@@ -1,5 +1,4 @@
-# Reference files that live in the repo but are not part of the website
-DEPLOY.md
-*.md
-*.sql
-supabase/
+# Reference files that live in the repo but are not part of the website.
+# Leading slash = repo root only (an unanchored "supabase/" also hid vendor/supabase/).
+/*.md
+/supabase/

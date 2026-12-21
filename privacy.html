@@ -1,206 +1,53 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#05070d">
-<title>Privacy Policy — Loot Fleet</title>
-<meta name="description" content="How Loot Fleet collects, uses, and protects your data. Read our full privacy policy.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy Policy · Loot Fleet</title>
+<meta name="description" content="How Loot Fleet collects, uses and protects your data, including accounts, game saves and Loot Fleet Pro payments.">
+<link rel="canonical" href="https://lootfleet.com/privacy">
+<meta name="theme-color" content="#05030d">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#05070d; --bg-2:#0b1018; --panel:#141d2b; --panel-2:#1a2435;
-    --line:#26324a; --line-2:#37475f;
-    --gold:#f2b24b; --gold-2:#ffd07a; --cyan:#5fd1ff;
-    --text:#eaf0fa; --muted:#93a2ba; --muted-2:#647189;
-    --c-uncommon:#46d27a;
-    --disp:'Orbitron','Rajdhani',sans-serif; --ui:'Rajdhani','Segoe UI',sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0;}
-  html{scroll-behavior:smooth;}
-  body{font-family:var(--ui);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;}
-  a{color:inherit;text-decoration:none;}
-  .wrap{max-width:1140px;margin:0 auto;padding:0 22px;}
+<link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Loot Fleet">
+<meta property="og:title" content="Privacy Policy · Loot Fleet"><meta property="og:description" content="How Loot Fleet collects, uses and protects your data, including accounts, game saves and Loot Fleet Pro payments.">
+<meta property="og:url" content="https://lootfleet.com/privacy"><meta property="og:image" content="https://lootfleet.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Privacy Policy · Loot Fleet"><meta name="twitter:description" content="How Loot Fleet collects, uses and protects your data, including accounts, game saves and Loot Fleet Pro payments."><meta name="twitter:image" content="https://lootfleet.com/img/og.jpg">
+<link rel="stylesheet" href="site.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
 
-  .space-bg{position:fixed;inset:0;z-index:-1;background:
-    radial-gradient(110% 70% at 50% -10%, #16203a 0%, #0a0f1b 45%, #05070d 100%);}
-  .space-bg::before{content:'';position:absolute;inset:0;background:
-    radial-gradient(1.6px 1.6px at 18% 24%, rgba(190,210,255,.5), transparent 60%),
-    radial-gradient(1.4px 1.4px at 72% 16%, rgba(190,210,255,.4), transparent 60%),
-    radial-gradient(1.5px 1.5px at 58% 62%, rgba(190,210,255,.35), transparent 60%),
-    radial-gradient(1.2px 1.2px at 33% 78%, rgba(190,210,255,.3), transparent 60%),
-    radial-gradient(1.3px 1.3px at 86% 70%, rgba(190,210,255,.3), transparent 60%),
-    radial-gradient(1.2px 1.2px at 8% 56%, rgba(190,210,255,.25), transparent 60%);}
-
-  /* nav */
-  header.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);
-    background:linear-gradient(180deg, rgba(5,7,13,.86), rgba(5,7,13,.5));
-    border-bottom:1px solid var(--line);}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:62px;}
-  .brand{display:flex;align-items:center;gap:10px;}
-  .nav-cta{display:flex;align-items:center;gap:18px;}
-  .nav-link{color:var(--muted);font-weight:600;font-size:14px;letter-spacing:.02em;}
-  .nav-link:hover{color:var(--text);}
-  .btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--ui);font-weight:700;
-    border-radius:11px;cursor:pointer;border:1px solid transparent;letter-spacing:.03em;
-    transition:transform .12s, box-shadow .18s, filter .18s;}
-  .btn:active{transform:translateY(1px) scale(.99);}
-  .btn-primary{background:linear-gradient(180deg,var(--gold-2),var(--gold));color:#1c1206;
-    padding:11px 20px;font-size:15px;box-shadow:0 8px 26px rgba(242,178,75,.28), inset 0 1px 0 rgba(255,255,255,.4);}
-  .btn-primary:hover{filter:brightness(1.06);}
-  .btn-sm{padding:9px 16px;font-size:14px;}
-  .wm{font-family:var(--disp);font-style:italic;font-weight:900;letter-spacing:.03em;display:inline-flex;gap:.16em;font-size:25px;}
-  .wm-l{color:var(--gold);text-shadow:0 0 14px rgba(242,178,75,.45);}
-  .wm-f{color:var(--cyan);text-shadow:0 0 14px rgba(95,209,255,.45);}
-  .brand-mark{width:24px;height:24px;object-fit:contain;flex:none;filter:drop-shadow(0 0 8px rgba(242,178,75,.45));}
-  .nav-toggle{display:none;flex-direction:column;justify-content:center;gap:5px;width:44px;height:44px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.04);cursor:pointer;padding:0 11px;-webkit-tap-highlight-color:transparent;}
-  .nav-toggle .nt-bar{display:block;height:2px;border-radius:2px;background:var(--text);transition:transform .25s ease, opacity .2s ease;}
-  .nav-toggle[aria-expanded="true"] .nt-bar:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .nav-toggle[aria-expanded="true"] .nt-bar:nth-child(2){opacity:0;}
-  .nav-toggle[aria-expanded="true"] .nt-bar:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-  .mobile-menu{display:none;flex-direction:column;padding:6px 20px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg, rgba(5,7,13,.98), rgba(5,7,13,.94));backdrop-filter:blur(10px);}
-  .mobile-menu.open{display:flex;}
-  .mobile-menu a:not(.btn){color:var(--text);font-weight:600;font-size:16px;padding:15px 6px;border-bottom:1px solid rgba(255,255,255,.07);}
-  .mobile-menu .mm-play{margin-top:14px;justify-content:center;font-size:15px;padding:15px;}
-
-  /* doc hero */
-  .doc-hero{padding:60px 0 34px;border-bottom:1px solid var(--line);}
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;
-    letter-spacing:.18em;text-transform:uppercase;color:var(--gold);
-    background:rgba(242,178,75,.08);border:1px solid rgba(242,178,75,.28);
-    padding:6px 12px;border-radius:999px;margin-bottom:20px;}
-  .doc-hero h1{font-family:var(--disp);font-weight:900;line-height:1.05;letter-spacing:.01em;
-    font-size:clamp(34px,5vw,52px);margin-bottom:14px;}
-  .doc-hero .lead{font-size:17px;color:var(--muted);max-width:42em;}
-  .doc-meta{margin-top:18px;display:flex;gap:22px;flex-wrap:wrap;color:var(--muted-2);font-size:13px;font-weight:600;}
-  .doc-meta span{display:inline-flex;align-items:center;gap:7px;}
-  .doc-meta .dot{width:6px;height:6px;border-radius:50%;background:var(--c-uncommon);box-shadow:0 0 7px var(--c-uncommon);}
-
-  /* doc body */
-  .doc{display:grid;grid-template-columns:230px 1fr;gap:46px;padding:46px 0 30px;align-items:start;}
-  .toc{position:sticky;top:84px;font-size:13.5px;}
-  .toc-title{font-family:var(--disp);font-weight:700;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted-2);margin-bottom:14px;}
-  .toc a{display:block;color:var(--muted);padding:7px 0;border-left:2px solid var(--line);padding-left:14px;line-height:1.35;transition:color .15s,border-color .15s;}
-  .toc a:hover{color:var(--text);border-color:var(--gold-2);}
-  .prose{max-width:64ch;}
-  .prose section{margin-bottom:38px;scroll-margin-top:84px;}
-  .prose h2{font-family:var(--disp);font-weight:700;font-size:22px;letter-spacing:.02em;margin-bottom:14px;display:flex;align-items:baseline;gap:12px;}
-  .prose h2 .num{color:var(--gold);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;}
-  .prose h3{font-family:var(--ui);font-weight:700;font-size:16px;color:var(--cyan);margin:20px 0 8px;letter-spacing:.01em;}
-  .prose p{color:var(--muted);font-size:15.5px;margin-bottom:13px;}
-  .prose ul{list-style:none;margin:0 0 14px;padding:0;}
-  .prose li{color:var(--muted);font-size:15.5px;padding-left:22px;position:relative;margin-bottom:9px;}
-  .prose li::before{content:'';position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:2px;background:var(--gold);box-shadow:0 0 7px rgba(242,178,75,.5);transform:rotate(45deg);}
-  .prose strong{color:var(--text);font-weight:700;}
-  .prose a.inl{color:var(--cyan);font-weight:600;border-bottom:1px solid rgba(95,209,255,.35);}
-  .prose a.inl:hover{border-color:var(--cyan);}
-  .callout{background:linear-gradient(180deg,#131c2b,#0e1521);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:12px;padding:18px 20px;margin:16px 0;}
-  .callout p{margin:0;color:var(--text);font-size:14.5px;}
-  .callout p:not(:last-child){margin-bottom:8px;}
-  .contact-card{background:radial-gradient(120% 160% at 0% 0%, rgba(242,178,75,.1), transparent 60%),linear-gradient(180deg,#141d2b,#0e1521);
-    border:1px solid rgba(242,178,75,.25);border-radius:16px;padding:24px;margin-top:8px;}
-  .contact-card .em{font-family:var(--disp);font-weight:700;color:var(--gold-2);font-size:17px;}
-
-  footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 0;color:var(--muted-2);}
-  .foot-in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;}
-  .foot-links{display:flex;gap:20px;flex-wrap:wrap;}
-  .foot-links a:hover{color:var(--text);}
-
-  @media (max-width:860px){
-    .doc{grid-template-columns:1fr;gap:0;}
-    .toc{display:none;}
-    .nav-link{display:none;}
-    .nav-toggle{display:flex;}
-  }
-</style>
 </head>
 <body>
-<div class="space-bg"></div>
-
-<header class="nav">
-  <div class="wrap nav-in">
-    <a class="brand" href="index.html">
-      <span class="wm"><span class="wm-l">LOOT</span><span class="wm-f">FLEET</span></span>
-    </a>
-    <div class="nav-cta">
-      <a class="nav-link" href="features.html">Features</a>
-      <a class="nav-link" href="index.html#how">How it works</a>
-      <a class="nav-link" href="guides.html">Guides</a>
-      <a class="btn btn-primary btn-sm" href="game.html">Play Free</a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-        <span class="nt-bar"></span><span class="nt-bar"></span><span class="nt-bar"></span>
-      </button>
-    </div>
-  </div>
-  <nav class="mobile-menu" id="mobileMenu" aria-hidden="true">
-    <a href="features.html">Features</a>
-    <a href="index.html#how">How it works</a>
-    <a href="guides.html">Guides</a>
-    <a href="terms.html">Terms of Service</a>
-    <a class="btn btn-primary mm-play" href="game.html">▸ Play Free</a>
-  </nav>
-</header>
-
-<main>
-  <section class="doc-hero">
-    <div class="wrap">
-      <span class="eyebrow">Legal · Loot Fleet</span>
-      <h1>Privacy Policy</h1>
-      <p class="lead">This policy explains what we collect when you play Loot Fleet, why we collect it, and the choices you have over your data. We keep it plain — no dark patterns, no selling your information.</p>
-      <div class="doc-meta">
-        <span><span class="dot"></span>Last updated: June 30, 2026</span>
-        <span><span class="dot"></span>Effective: June 30, 2026</span>
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap doc">
-    <nav class="toc" aria-label="Contents">
-      <div class="toc-title">Contents</div>
-      <a href="#intro">Overview</a>
-      <a href="#who">1 · Who we are</a>
-      <a href="#collect">2 · What we collect</a>
-      <a href="#use">3 · How we use it</a>
-      <a href="#legal">4 · Legal bases</a>
-      <a href="#share">5 · Who we share with</a>
-      <a href="#cookies">6 · Cookies &amp; storage</a>
-      <a href="#retention">7 · Data retention</a>
-      <a href="#rights">8 · Your rights</a>
-      <a href="#children">9 · Children</a>
-      <a href="#security">10 · Security</a>
-      <a href="#transfers">11 · International transfers</a>
-      <a href="#changes">12 · Changes</a>
-      <a href="#contact">13 · Contact us</a>
-    </nav>
-
-    <article class="prose">
-      <section id="intro">
-        <p>Loot Fleet (&ldquo;<strong>Loot Fleet</strong>,&rdquo; &ldquo;<strong>we</strong>,&rdquo; &ldquo;<strong>us</strong>&rdquo;) is a free, browser-based idle space-ARPG available at <strong>lootfleet.com</strong>. We respect your privacy and designed the game to work with as little personal data as possible — you can even play as a guest without an account.</p>
-        <div class="callout">
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"></div>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="index.html" aria-label="Loot Fleet home"><img src="logo.webp" alt="" width="34" height="34">LOOT <b>FLEET</b></a>
+ <nav class="links" id="links" aria-label="Main"><a href="index.html#features">Features</a><a href="index.html#galaxy">Galaxy</a><a href="index.html#arena">Arena</a><a href="index.html#ships">Ships</a><a href="index.html#pro">Pro</a><a href="guides.html">Guide</a><a href="support.html">Support</a></nav>
+ <div class="cta"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>Play free</a></div>
+ <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap doc"><nav class="toc" aria-label="Contents"><a href="#who">01. Who we are</a><a href="#collect">02. What we collect</a><a href="#gamedata">03a. Game features and your data</a><a href="#use">03. How we use your data</a><a href="#legal">04. Legal bases (EEA/UK)</a><a href="#share">05. Who we share data with</a><a href="#cookies">06. Cookies &amp; local storage</a><a href="#retention">07. Data retention</a><a href="#rights">08. Your rights &amp; choices</a><a href="#children">09. Children's privacy</a><a href="#security">10. Security</a><a href="#transfers">11. International transfers</a><a href="#changes">12. Changes to this policy</a><a href="#contact">13. Contact us</a></nav><article class="prose">
+<span class="kick">Legal · Loot Fleet</span><h1>Privacy Policy</h1><p class="meta">Last updated: December 14, 2026 · Effective: December 14, 2026</p><p>This policy explains what we collect when you play Loot Fleet, why we collect it, and the choices you have over your data. We keep it plain: no dark patterns, and we never sell your information.</p>
+        <p>Loot Fleet (&ldquo;<strong>Loot Fleet</strong>,&rdquo; &ldquo;<strong>we</strong>,&rdquo; &ldquo;<strong>us</strong>&rdquo;) is a free, browser-based 3D space shooter available at <strong>lootfleet.com</strong>. We respect your privacy and designed the game to work with as little personal data as possible — you can even play as a guest without an account.</p>
+        <div class="note">
           <p><strong>The short version:</strong> We collect what we need to save your fleet, process purchases, run leaderboards, and keep the game working. We don't sell your data, and we don't show third-party ads.</p>
         </div>
-      </section>
-
-      <section id="who">
-        <h2><span class="num">01</span>Who we are</h2>
-        <p>Loot Fleet is the data controller for the personal information described in this policy. If you have any questions about how we handle your data, you can reach us any time at <a class="inl" href="mailto:privacy@lootfleet.com">privacy@lootfleet.com</a>.</p>
-      </section>
-
-      <section id="collect">
-        <h2><span class="num">02</span>What we collect</h2>
+      
+        <h2 id="who">01. Who we are</h2>
+        <p>Loot Fleet is the data controller for the personal information described in this policy. If you have any questions about how we handle your data, you can reach us any time at <a href="mailto:privacy@lootfleet.com">privacy@lootfleet.com</a>.</p>
+      
+        <h2 id="collect">02. What we collect</h2>
         <h3>Account information</h3>
         <p>If you create an account, we store your <strong>email address</strong> and a <strong>display name</strong>. Passwords are handled by our authentication provider and are stored only as salted, hashed values — we never see or keep your plaintext password.</p>
         <h3>Game progress</h3>
-        <p>To save and sync your fleet across devices, we store your gameplay state: level, current zone, ships, equipped gear, currencies, skill-tree choices, kills, territory holdings, and other in-game statistics.</p>
+        <p>To save and sync your fleet across devices, we store your gameplay state: pilot level, sectors cleared, ships, equipped gear, currencies, skill-tree choices, kills, galaxy territory, arena results, season progress, and other in-game statistics.</p>
         <h3>Purchase information</h3>
-        <p>When you buy in-game coins or other items, payment is processed by <strong>Stripe</strong>. We receive a record of the transaction — item, amount, currency, timestamp, and a payment confirmation ID — but <strong>we never receive or store your full card number</strong>.</p>
+        <p>When you subscribe to Loot Fleet Pro or make another purchase, payment is processed by <strong>Stripe</strong>. We receive a record of the transaction — item, amount, currency, timestamp, and a payment confirmation ID — but <strong>we never receive or store your full card number</strong>.</p>
         <h3>Usage &amp; device data</h3>
-        <p>We collect basic, privacy-respecting analytics to understand how the game is used and to fix problems:</p>
+        <p>We may collect basic, privacy-respecting analytics to understand how the game is used and to fix problems:</p>
         <ul>
           <li>Pages or screens visited and approximate time on them</li>
           <li>Referring site or source that brought you to us</li>
@@ -209,26 +56,26 @@
         </ul>
         <h3>Guest play</h3>
         <p>If you play as a guest, your progress is stored locally in your browser. We don't tie it to an identity until you choose to create an account.</p>
-      </section>
-
-      <section id="use">
-        <h2><span class="num">03</span>How we use your data</h2>
+      <h2 id="gamedata">03a. Game features and your data</h2>
+<ul><li><b>Saves on your device.</b> A local copy of your save, your personal-best ghost routes and any unsaved Idle Endless rewards are stored in your browser's local storage. They stay on that device unless you create an account.</li>
+<li><b>Account saves.</b> With an account, your save is stored with our database provider (Supabase) so it syncs across devices.</li>
+<li><b>Invite links.</b> Your invite link contains your account ID. When a friend signs up with it, we record which account invited which, and when, so we can give both of you the reward. We don't share this with anyone.</li>
+<li><b>Analytics.</b> Our website and game use Vercel Web Analytics to count page views and a few in-game milestones (for example, finishing the training flight or starting Idle mode). It uses no cookies and doesn't track you across other sites.</li></ul>
+        <h2 id="use">03. How we use your data</h2>
         <ul>
           <li>Operate the game — save your progress and sync it across your devices</li>
           <li>Authenticate you and keep your account secure</li>
           <li>Process purchases and provide receipts and support</li>
-          <li>Run weekly leaderboard heats and territory features, which display your chosen <strong>display name</strong> to other players</li>
+          <li>Run leaderboards, the arena and galaxy features, which display your chosen <strong>display name</strong> to other players</li>
           <li>Understand usage patterns, diagnose bugs, and improve the game</li>
           <li>Communicate essential account, security, or service messages</li>
           <li>Detect, prevent, and address fraud, cheating, and abuse</li>
         </ul>
-        <div class="callout">
+        <div class="note">
           <p>We do <strong>not</strong> use your data for third-party advertising, and we do <strong>not</strong> sell or rent your personal information to anyone.</p>
         </div>
-      </section>
-
-      <section id="legal">
-        <h2><span class="num">04</span>Legal bases (EEA/UK)</h2>
+      
+        <h2 id="legal">04. Legal bases (EEA/UK)</h2>
         <p>If you are in the European Economic Area or the UK, we rely on the following legal bases under the GDPR:</p>
         <ul>
           <li><strong>Performance of a contract</strong> — to provide the game, save progress, and process purchases you request</li>
@@ -236,32 +83,24 @@
           <li><strong>Consent</strong> — where required, for example for non-essential storage; you can withdraw consent at any time</li>
           <li><strong>Legal obligation</strong> — to comply with tax, accounting, and other laws</li>
         </ul>
-      </section>
-
-      <section id="share">
-        <h2><span class="num">05</span>Who we share data with</h2>
+      
+        <h2 id="share">05. Who we share data with</h2>
         <p>We share data only with service providers who help us run the game, under contracts that require them to protect it:</p>
         <ul>
           <li><strong>Supabase</strong> — account authentication and database hosting for your game data</li>
-          <li><strong>Stripe</strong> — payment processing for in-game purchases</li>
+          <li><strong>Stripe</strong> — payment processing for subscriptions and purchases</li>
           <li><strong>Hosting &amp; delivery providers</strong> — to serve the website and game files</li>
         </ul>
-        <p>We may also disclose information if required by law, to enforce our <a class="inl" href="terms.html">Terms of Service</a>, or to protect the rights, safety, and property of our players or Loot Fleet.</p>
-      </section>
-
-      <section id="cookies">
-        <h2><span class="num">06</span>Cookies &amp; local storage</h2>
+        <p>We may also disclose information if required by law, to enforce our <a href="terms.html">Terms of Service</a>, or to protect the rights, safety, and property of our players or Loot Fleet.</p>
+      
+        <h2 id="cookies">06. Cookies &amp; local storage</h2>
         <p>We use a small number of cookies and your browser's local storage to keep you signed in, remember settings, and store guest progress. We use only <strong>essential</strong> and <strong>first-party analytics</strong> storage — we do not use third-party advertising or cross-site tracking cookies.</p>
         <p>You can clear this data at any time through your browser settings, though doing so may sign you out or remove unsynced guest progress.</p>
-      </section>
-
-      <section id="retention">
-        <h2><span class="num">07</span>Data retention</h2>
+      
+        <h2 id="retention">07. Data retention</h2>
         <p>We keep your account and game data for as long as your account is active. If you delete your account, we remove your personal data within <strong>30 days</strong>, except where we must retain certain records (such as purchase records) to comply with legal and accounting obligations. Aggregated, anonymized analytics that cannot identify you may be retained longer.</p>
-      </section>
-
-      <section id="rights">
-        <h2><span class="num">08</span>Your rights &amp; choices</h2>
+      
+        <h2 id="rights">08. Your rights &amp; choices</h2>
         <p>Depending on where you live, you may have the right to:</p>
         <ul>
           <li>Access the personal data we hold about you</li>
@@ -271,67 +110,43 @@
           <li>Object to or restrict certain processing</li>
           <li>Withdraw consent where processing is based on consent</li>
         </ul>
-        <p>To exercise any of these, email <a class="inl" href="mailto:privacy@lootfleet.com">privacy@lootfleet.com</a>. We will respond within the timeframe required by applicable law. You also have the right to lodge a complaint with your local data-protection authority.</p>
-      </section>
-
-      <section id="children">
-        <h2><span class="num">09</span>Children's privacy</h2>
+        <p>To exercise any of these, email <a href="mailto:privacy@lootfleet.com">privacy@lootfleet.com</a>. We will respond within the timeframe required by applicable law. You also have the right to lodge a complaint with your local data-protection authority.</p>
+      
+        <h2 id="children">09. Children's privacy</h2>
         <p>Loot Fleet is not directed to children under <strong>13</strong> (or the minimum age required in your country), and we do not knowingly collect personal data from them. If you believe a child has provided us personal data, contact us and we will delete it.</p>
-      </section>
-
-      <section id="security">
-        <h2><span class="num">10</span>Security</h2>
+      
+        <h2 id="security">10. Security</h2>
         <p>We use industry-standard safeguards — encryption in transit, hashed passwords, access controls, and reputable infrastructure providers — to protect your data. No system is perfectly secure, but we work to reduce risk and respond promptly to any incident.</p>
-      </section>
-
-      <section id="transfers">
-        <h2><span class="num">11</span>International transfers</h2>
+      
+        <h2 id="transfers">11. International transfers</h2>
         <p>Our service providers may process data in countries other than your own. Where we transfer personal data internationally, we rely on appropriate safeguards, such as standard contractual clauses, to ensure your data remains protected.</p>
-      </section>
-
-      <section id="changes">
-        <h2><span class="num">12</span>Changes to this policy</h2>
+      
+        <h2 id="changes">12. Changes to this policy</h2>
         <p>We may update this policy as the game evolves or the law changes. When we make material changes, we will update the &ldquo;Last updated&rdquo; date above and, where appropriate, notify you in-game or by email. Continued use of Loot Fleet after changes take effect means you accept the updated policy.</p>
-      </section>
-
-      <section id="contact">
-        <h2><span class="num">13</span>Contact us</h2>
+      
+        <h2 id="contact">13. Contact us</h2>
         <p>Questions, requests, or concerns about your privacy? We're happy to help.</p>
-        <div class="contact-card">
-          <p style="color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;">Privacy &amp; Data Requests</p>
-          <p class="em">privacy@lootfleet.com</p>
+        <div class="note">
+          <p>Privacy &amp; Data Requests</p>
+          <p >privacy@lootfleet.com</p>
         </div>
-      </section>
-    </article>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap foot-in">
-    <a class="brand" href="index.html" style="gap:8px;">
-      <span class="wm" style="font-size:13px;"><span class="wm-l">LOOT</span><span class="wm-f">FLEET</span></span>
-    </a>
-    <div class="foot-links">
-      <a href="game.html">Play</a>
-      <a href="features.html">Features</a>
-      <a href="guides.html">Guides</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-    </div>
-    <div>© <span id="yr"></span> Loot Fleet · lootfleet.com</div>
-  </div>
-</footer>
-
+      </article></div></main><footer><div class="wrap">
+ <div><a class="logo" href="index.html"><img src="logo.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
+</div></footer>
+<div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>Play free</a></div>
 <script>
-  document.getElementById('yr').textContent=new Date().getFullYear();
-  (function(){
-    var t=document.getElementById('navToggle'), m=document.getElementById('mobileMenu');
-    if(!t||!m) return;
-    function set(open){ m.classList.toggle('open',open); t.setAttribute('aria-expanded',open?'true':'false'); m.setAttribute('aria-hidden',open?'false':'true'); }
-    t.addEventListener('click', function(){ set(!m.classList.contains('open')); });
-    m.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ set(false); }); });
-    addEventListener('resize', function(){ if(innerWidth>860) set(false); });
-  })();
+document.documentElement.classList.remove('no-js');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(a)try{va('event',{name:'cta_click',where:a.dataset.cta})}catch(_){}});
+(()=>{try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[0-9a-f-]{36}$/i.test(r))localStorage.setItem('lfRef',r)}catch(_){}})();
+(()=>{const b=document.getElementById('burger'),l=document.getElementById('links');if(b)b.onclick=()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+l&&l.addEventListener('click',e=>{if(e.target.closest('a')){l.classList.remove('open');b&&b.setAttribute('aria-expanded',false)}});
+const st=document.getElementById('sticky'),hero=document.querySelector('[data-hero]');
+const upd=()=>{const y=hero?hero.getBoundingClientRect().bottom:300;st.classList.toggle('on',y<0||(!hero&&scrollY>300))};addEventListener('scroll',upd,{passive:true});upd();
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+const v=document.getElementById('hvid'),vt=document.getElementById('vtog');if(v){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){v.removeAttribute('autoplay');v.pause()}const sync=()=>{vt.textContent=v.paused?'▶':'❚❚';vt.setAttribute('aria-label',(v.paused?'Play':'Pause')+' background video')};vt.onclick=()=>{v.paused?v.play():v.pause();sync()};v.addEventListener('play',sync);v.addEventListener('pause',sync);sync()}
+const more=document.getElementById('shipMore');if(more)more.onclick=()=>{const g=document.getElementById('shipGrid');const lim=g.classList.toggle('lim');more.textContent=lim?'Show all 21 ships':'Show fewer'};
+})();
 </script>
-</body>
-</html>
+</body></html>

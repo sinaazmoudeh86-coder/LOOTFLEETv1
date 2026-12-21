@@ -1,0 +1,5 @@
+# Reference files that live in the repo but are not part of the website
+DEPLOY.md
+*.md
+*.sql
+supabase/

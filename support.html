@@ -1,124 +1,83 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Support — Loot Fleet</title>
-<meta name="description" content="Loot Fleet support: get help, ask questions, report bugs, manage or delete your account.">
-<link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{--bg:#070b13;--panel:#0e1421;--line:#1d2940;--text:#e8eefb;--muted:#8b96ad;--gold:#f2b24b;--blue:#4fa6ff;--red:#ff6b7c;
-    --disp:'Orbitron',sans-serif;--ui:'Rajdhani',sans-serif;}
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg);color:var(--text);font-family:var(--ui);font-size:16px;line-height:1.6;}
-  a{color:var(--blue);}a:hover{color:var(--gold);}
-  .wrap{max-width:840px;margin:0 auto;padding:0 22px;}
-  header{border-bottom:1px solid var(--line);padding:18px 0;}
-  .head-in{display:flex;align-items:center;justify-content:space-between;gap:14px;}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--disp);font-weight:800;font-size:15px;letter-spacing:.06em;}
-  .brand img{width:30px;height:30px;}
-  .head-in nav{display:flex;gap:18px;font-weight:700;font-size:14px;}
-  .head-in nav a{text-decoration:none;color:var(--muted);}
-  .head-in nav a:hover{color:var(--gold);}
-  h1{font-family:var(--disp);font-size:34px;font-weight:800;margin:42px 0 8px;}
-  .sub{color:var(--muted);margin-bottom:34px;font-size:17px;}
-  h2{font-family:var(--disp);font-size:17px;font-weight:700;color:var(--gold);letter-spacing:.06em;margin:36px 0 14px;}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-bottom:14px;}
-  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
-  .contact-grid .card{margin:0;}
-  .card b.t{display:block;font-family:var(--disp);font-size:14px;margin-bottom:6px;color:var(--text);}
-  .card p{color:var(--muted);font-size:14.5px;}
-  details{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;}
-  summary{cursor:pointer;padding:15px 18px;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;gap:10px;}
-  summary::after{content:'+';color:var(--gold);font-weight:800;}
-  details[open] summary::after{content:'–';}
-  details div{padding:0 18px 15px;color:var(--muted);font-size:14.5px;}
-  details div ol{margin:6px 0 0 20px;}
-  .danger{border-color:rgba(255,107,124,.4);}
-  .danger b.t{color:var(--red);}
-  footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 0;color:var(--muted);font-size:13px;}
-  .foot-in{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;}
-  .foot-in a{text-decoration:none;color:var(--muted);margin-left:16px;}
-  .foot-in a:hover{color:var(--gold);}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Support · Loot Fleet</title>
+<meta name="description" content="Get help with Loot Fleet: accounts and saves, sign-in, performance, Loot Fleet Pro and billing, and how to contact us.">
+<link rel="canonical" href="https://lootfleet.com/support">
+<meta name="theme-color" content="#05030d">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Loot Fleet">
+<meta property="og:title" content="Support · Loot Fleet"><meta property="og:description" content="Get help with Loot Fleet: accounts and saves, sign-in, performance, Loot Fleet Pro and billing, and how to contact us.">
+<meta property="og:url" content="https://lootfleet.com/support"><meta property="og:image" content="https://lootfleet.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Support · Loot Fleet"><meta name="twitter:description" content="Get help with Loot Fleet: accounts and saves, sign-in, performance, Loot Fleet Pro and billing, and how to contact us."><meta name="twitter:image" content="https://lootfleet.com/img/og.jpg">
+<link rel="stylesheet" href="site.css">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+
 </head>
 <body>
-<header>
-  <div class="wrap head-in">
-    <a class="brand" href="index.html"><img src="logo.png" alt="Loot Fleet">LOOT FLEET</a>
-    <nav><a href="game.html">Play</a><a href="guides.html">Guides</a><a href="features.html">Features</a></nav>
-  </div>
-</header>
-<main class="wrap">
-  <h1>Support</h1>
-  <p class="sub">Questions, bug reports, purchases, account help — we answer every message, usually within 24 hours.</p>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"></div>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="index.html" aria-label="Loot Fleet home"><img src="logo.webp" alt="" width="34" height="34">LOOT <b>FLEET</b></a>
+ <nav class="links" id="links" aria-label="Main"><a href="index.html#features">Features</a><a href="index.html#galaxy">Galaxy</a><a href="index.html#arena">Arena</a><a href="index.html#ships">Ships</a><a href="index.html#pro">Pro</a><a href="guides.html">Guide</a><a href="support.html" aria-current="page">Support</a></nav>
+ <div class="cta"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>Play free</a></div>
+ <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div></header>
+<main id="main"><div class="wrap doc">
+<nav class="toc" aria-label="On this page"><a href="#account">Account and saves</a><a href="#play">Playing</a><a href="#pro">Pro and billing</a><a href="#contact">Contact us</a></nav>
+<article class="prose">
+<span class="kick">Support</span>
+<h1>How can we help?</h1>
+<p>Most answers are below. If you're still stuck, <a href="#contact">email us</a> and a real person will reply.</p>
 
-  <h2>CONTACT US</h2>
-  <div class="contact-grid">
-    <div class="card">
-      <b class="t">📧 Email support</b>
-      <p>For anything: questions, bugs, billing, feedback.<br><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></p>
-    </div>
-    <div class="card">
-      <b class="t">💳 Purchases &amp; refunds</b>
-      <p>Missing LootCoins or a billing issue? Email us with your account email and receipt — we make it right.<br><a href="mailto:support@lootfleet.com?subject=Billing">support@lootfleet.com</a></p>
-    </div>
-  </div>
+<h2 id="account">Account and saves</h2>
+<h3>How do I save my progress?</h3><p>As a guest, progress saves in that browser only. Create a free account (the Save button at the top, or the Pilot tab) and it saves to the cloud automatically and loads on any device you sign in on. Your guest progress moves into the new account.</p>
+<h3>I played the original Loot Fleet. Where is my fleet?</h3><p>Your login still works, but the new game starts a fresh fleet. Your original progress is kept separately and isn't changed.</p>
+<h3>My progress looks out of date on another device.</h3><p>Make sure you're signed in to the same account on both devices, then reload. The Pilot tab shows the sync status.</p>
+<h3>A sign-in button doesn't work.</h3><p>Sign-in sends you to Google or Apple and back. Make sure your browser allows cookies for lootfleet.com, or use email sign-in instead. Some private-browsing modes block this.</p>
+<h3>How do I delete my account?</h3><p>Email <a href="mailto:support@lootfleet.com?subject=Delete%20my%20account">support@lootfleet.com</a> from the address on your account. We delete your personal data within 30 days.</p>
 
-  <h2>FREQUENTLY ASKED QUESTIONS</h2>
-  <details>
-    <summary>How do I recover my account or reset my password?</summary>
-    <div>Open the game, tap <b>Log In</b>, then use the email/password form. To reset a password: sign in screen → enter your email → in-game <b>⚙ Account → Security → Send password-reset email</b>. If you're locked out, email us from the address on the account.</div>
-  </details>
-  <details>
-    <summary>Where do I buy LootCoins, and where do they show up?</summary>
-    <div>In the game: <b>Hangar tab → “Get LootCoins” banner</b> at the top of the store. Packs: 25,000 · 50,000 · 75,000 · 100,000. Coins are delivered to your balance (top HUD) right after checkout — if they haven't appeared, restart the game once, then contact us.</div>
-  </details>
-  <details>
-    <summary>My purchase didn't arrive</summary>
-    <div>Coins normally land within a minute. If not: 1) fully close and reopen the game, 2) make sure you're signed into the same account you purchased on, 3) email <a href="mailto:support@lootfleet.com?subject=Missing%20purchase">support@lootfleet.com</a> with your receipt — we'll credit it manually.</div>
-  </details>
-  <details>
-    <summary>How do I save my progress across devices?</summary>
-    <div>Create a free account (email or Google/Apple sign-in) from the login screen. Guest progress lives only on the current device; signed-in progress syncs to the cloud automatically.</div>
-  </details>
-  <details>
-    <summary>The game won't load / runs slowly</summary>
-    <div>Loot Fleet runs best on an up-to-date browser or the app. Try a hard refresh, close other tabs, and lower battle speed to 1×. Still broken? Email us with your device model and a screenshot.</div>
-  </details>
-  <details>
-    <summary>How do I report a bug or cheater?</summary>
-    <div>Email <a href="mailto:support@lootfleet.com?subject=Bug%20report">support@lootfleet.com</a> with what happened, your pilot name, and a screenshot if you have one.</div>
-  </details>
+<h2 id="play">Playing</h2>
+<h3>The game is slow or choppy.</h3><p>Close other heavy tabs, make sure hardware acceleration is on in your browser settings, and zoom the camera in a little with the + button. Loot Fleet runs best in an up-to-date Chrome, Edge, Safari or Firefox.</p>
+<h3>I want to see the tutorial again.</h3><p>Open Pilot, then Coaching, then Training flight. You can also replay all the one-time tips there.</p>
+<h3>Is the Arena against real players?</h3><p>Empty seats are filled by AI pilots tuned to your ship's power.</p>
+<p>See the <a href="guides.html">player guide</a> for how every system works.</p>
 
-  <h2>YOUR ACCOUNT &amp; DATA</h2>
-  <div class="card danger" id="delete-account">
-    <b class="t">Delete your account</b>
-    <p>You can permanently delete your account and all data <b>directly in the game</b> — no email or phone call required:</p>
-    <div style="color:var(--muted);font-size:14.5px;">
-      <ol>
-        <li>Open Loot Fleet and sign in</li>
-        <li>Tap the <b>⚙ gear</b> in the top status bar to open <b>Account</b></li>
-        <li>Scroll to <b>Danger zone → Delete account…</b></li>
-        <li>Type <b>DELETE</b> to confirm</li>
-      </ol>
-      <p style="margin-top:8px;">This immediately and permanently erases your save, LootCoins balance, leaderboard entry, and login credentials. It cannot be undone. If you prefer, you can also request deletion by emailing <a href="mailto:support@lootfleet.com?subject=Delete%20my%20account">support@lootfleet.com</a>.</p>
-    </div>
-  </div>
-  <div class="card">
-    <b class="t">Privacy &amp; data</b>
-    <p>What we store and why is covered in our <a href="privacy.html">Privacy Policy</a>. Terms of service are <a href="terms.html">here</a>.</p>
-  </div>
-</main>
-<footer>
-  <div class="wrap foot-in">
-    <span>© <span id="yr"></span> Loot Fleet · lootfleet.com</span>
-    <span><a href="index.html">Home</a><a href="game.html">Play</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></span>
-  </div>
-</footer>
-<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
-</body>
-</html>
+<h2 id="pro">Pro and billing</h2>
+<h3>How do I subscribe?</h3><p>Sign in, then tap <b>Go Pro</b> at the top of the hangar. Checkout opens in a new tab, and Pro switches on within a minute of payment.</p>
+<h3>I paid but Pro isn't active.</h3><p>Return to the game tab and reload, making sure you're signed in to the same account you paid with. If it still isn't active after a few minutes, email <a href="mailto:support@lootfleet.com?subject=Missing%20Pro">support@lootfleet.com</a> with your receipt.</p>
+<h3>How do I cancel?</h3><p>Open Pilot, then Account, then Manage subscription. Pro stays active until the end of the month you've paid for.</p>
+<h3>Refunds</h3><p>See section 6 of our <a href="terms.html#refunds">Terms</a>, or email <a href="mailto:support@lootfleet.com?subject=Billing">support@lootfleet.com</a> and we'll take a look.</p>
+
+<h2 id="contact">Contact us</h2>
+<div class="cards" style="margin-top:16px">
+ <a class="card" style="--c:#3df0ff;text-decoration:none" href="mailto:support@lootfleet.com?subject=Help"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg></span><h3>General help</h3><p>support@lootfleet.com</p></a>
+ <a class="card" style="--c:#ff3d8b;text-decoration:none" href="mailto:support@lootfleet.com?subject=Bug%20report"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><h3>Report a bug</h3><p>Tell us your device, browser and what happened.</p></a>
+ <a class="card" style="--c:#ffc94a;text-decoration:none" href="mailto:support@lootfleet.com?subject=Billing"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><h3>Billing</h3><p>Pro, receipts and refunds.</p></a>
+</div>
+</article></div></main><footer><div class="wrap">
+ <div><a class="logo" href="index.html"><img src="logo.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
+</div></footer>
+<div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>Play free</a></div>
+<script>
+document.documentElement.classList.remove('no-js');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(a)try{va('event',{name:'cta_click',where:a.dataset.cta})}catch(_){}});
+(()=>{try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[0-9a-f-]{36}$/i.test(r))localStorage.setItem('lfRef',r)}catch(_){}})();
+(()=>{const b=document.getElementById('burger'),l=document.getElementById('links');if(b)b.onclick=()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)};
+l&&l.addEventListener('click',e=>{if(e.target.closest('a')){l.classList.remove('open');b&&b.setAttribute('aria-expanded',false)}});
+const st=document.getElementById('sticky'),hero=document.querySelector('[data-hero]');
+const upd=()=>{const y=hero?hero.getBoundingClientRect().bottom:300;st.classList.toggle('on',y<0||(!hero&&scrollY>300))};addEventListener('scroll',upd,{passive:true});upd();
+if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+const v=document.getElementById('hvid'),vt=document.getElementById('vtog');if(v){const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){v.removeAttribute('autoplay');v.pause()}const sync=()=>{vt.textContent=v.paused?'▶':'❚❚';vt.setAttribute('aria-label',(v.paused?'Play':'Pause')+' background video')};vt.onclick=()=>{v.paused?v.play():v.pause();sync()};v.addEventListener('play',sync);v.addEventListener('pause',sync);sync()}
+const more=document.getElementById('shipMore');if(more)more.onclick=()=>{const g=document.getElementById('shipGrid');const lim=g.classList.toggle('lim');more.textContent=lim?'Show all 21 ships':'Show fewer'};
+})();
+</script>
+</body></html>

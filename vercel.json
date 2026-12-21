@@ -1,21 +1,220 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/features",
+      "destination": "/#features",
+      "permanent": true
+    },
+    {
+      "source": "/brand",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/game-preview",
+      "destination": "/game",
+      "permanent": true
+    },
+    {
+      "source": "/play",
+      "destination": "/game",
+      "permanent": false
+    },
+    {
+      "source": "/guides/how-to-play",
+      "destination": "/guides#start",
+      "permanent": true
+    },
+    {
+      "source": "/guides/galaxy-territory",
+      "destination": "/guides#galaxy",
+      "permanent": true
+    },
+    {
+      "source": "/guides/ships-and-fleet",
+      "destination": "/guides#ships",
+      "permanent": true
+    },
+    {
+      "source": "/guides/loot-rarity",
+      "destination": "/guides#loadout",
+      "permanent": true
+    },
+    {
+      "source": "/guides/weapon-classes",
+      "destination": "/guides#weapons",
+      "permanent": true
+    },
+    {
+      "source": "/guides/zones-and-citadels",
+      "destination": "/guides#sectors",
+      "permanent": true
+    },
+    {
+      "source": "/guides/command-systems",
+      "destination": "/guides",
+      "permanent": true
+    },
+    {
+      "source": "/how-to-play",
+      "destination": "/guides#start",
+      "permanent": true
+    },
+    {
+      "source": "/galaxy-territory",
+      "destination": "/guides#galaxy",
+      "permanent": true
+    },
+    {
+      "source": "/ships-and-fleet",
+      "destination": "/guides#ships",
+      "permanent": true
+    },
+    {
+      "source": "/loot-rarity",
+      "destination": "/guides#loadout",
+      "permanent": true
+    },
+    {
+      "source": "/weapon-classes",
+      "destination": "/guides#weapons",
+      "permanent": true
+    },
+    {
+      "source": "/zones-and-citadels",
+      "destination": "/guides#sectors",
+      "permanent": true
+    },
+    {
+      "source": "/index-2",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/fleet-rank-embed",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/launch/:slug*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/galaxy",
+      "destination": "/guides#galaxy",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug*",
+      "destination": "/guides",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/game",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/config.live.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
       ]
     },
     {
       "source": "/sw.js",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
     },
     {
-      "source": "/manifest.json",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      "source": "/fonts/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/vendor/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/ships/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
     }
   ]
 }

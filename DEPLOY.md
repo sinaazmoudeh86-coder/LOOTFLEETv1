@@ -1,207 +1,185 @@
-# Loot Fleet — deploy v259 · build 734 · PLAYER BUG PASS + COMMAND SECTIONS
+# Loot Fleet 1.5: deploy with GitHub and Vercel
 
-Push the **contents of this folder** to the repo root Vercel serves.
+This folder is the whole of lootfleet.com for v2: the marketing site **and** the
+game. It is a static site, so there is no build step. Deploying it to the
+lootfleet.com Vercel project replaces the v1 site; old v1 URLs redirect to their
+v2 equivalents.
+Accounts use the **same Supabase project as the original Loot Fleet**
+(`emldvvlaanyivpmxyylr`), so every existing player can log straight in with
+Google, Apple or email. v2 keeps its saves and leaderboard in **new tables**
+(`saves_v2`, `lb_v2`), so the original game's data is never touched.
 
-Service worker cache is `lootfleet-v734`. **Login screen reads `BUILD 734`.**
-The update gate force-reloads every live session within ~90s of the beacon.
+## What's in the folder
 
-> **`deploy-v256` / build 729 is STILL WHAT PLAYERS ARE RUNNING.** 730, 731, 732,
-> 733 and 734 were each cut and verified without ever being pushed. This folder
-> therefore carries **five builds** to the population at once, and its patch card
-> carries all five builds' rows for that reason — see below.
-
-> **Client-only.** No SQL, no Edge Function, no new save field, no migration.
-> Nothing in 734 changes the shape of anything already stored.
-
-**Superseded — do not push, and do not re-seed from root:** `deploy-v256` (729),
-`deploy-v257` (730), `deploy-v258` (733). Root is 734.
-
----
-
-## 1. NO SQL, NO EDGE FUNCTION
-
-Nothing to run. All three of 729's server items were completed and confirmed
-before that push: `global-chat.sql` (installed and `chat_post()` smoke-tested),
-`temple-retire.sql` (run once), and the `discord-feed` redeploy at `FEED_VER 727`.
-
-**Do not re-run any of them as routine.** None touches `lb_upsert`, so none is
-*dangerous* to repeat, but the standing hazard list is unchanged: re-running
-`new-ladders.sql`, `cargo-ladder.sql`, `nanocore-ladder.sql` or
-`discord-art-publish.sql` re-adds an older `lb_upsert` overload and requires
-re-running `pilot-ladder.sql`.
-
-**Do NOT run `supabase/temple.sql` — it no longer exists and must not be
-recreated.**
-
----
-
-## 2. PUSH THE SITE, `version.json` LAST
-
-Never bump the beacon ahead of the files. `js/update-gate.js` polls
-`version.json` every 90s and force-reloads any session where
-`version.json build > LF_BUILD` — publish the beacon first and you evict every
-player onto code that is not there yet.
-
----
-
-## BUILD STAMPS
-
-| stamp | value |
+| File | What it does |
 |---|---|
-| root `game.html` `window.LF_BUILD` | 734 |
-| root `version.json` | 734 |
-| `deploy-v259/version.json` | 734 |
-| `deploy-v259/sw.js` `CACHE` | `lootfleet-v734` |
-| `discord-feed` `FEED_VER` | 727 (deployed — nothing to do) |
+| `index.html` | Landing page (the new lootfleet.com home) |
+| `game.html` | The game, including the login screen. `game.html#signup` and `game.html#login` open the matching login tab |
+| `guides.html`, `support.html` | Player guide and support/FAQ |
+| `privacy.html`, `terms.html` | Legal, updated for v2 and the Pro subscription. **Have these reviewed before launch** |
+| `site.css`, `fonts/`, `img/` | Site styles, self-hosted Chakra Petch font (SIL OFL) and screenshots |
+| `sw.js` | Removes v1's offline cache from returning visitors' browsers. Keep it for a few months |
+| `robots.txt`, `sitemap.xml` | Search engines |
+| `config.live.js` | Supabase URL and public (anon) key, Pro checkout link, site URL for invite links. Players start as guests and are prompted to create an account; leave the Supabase strings empty only for an offline test build |
+| `vendor/` | three.js 0.160 and supabase-js 2.45.4, self-hosted so the game doesn't depend on outside CDNs (licences included) |
+| `404.html` | Not-found page (Vercel serves it automatically) |
+| `logo.webp`, `icon-192.png`, `icon-512.png`, `manifest.json` | Branding and install icon |
+| `vercel.json` | Clean URLs, redirects for old v1 pages, security and cache headers |
+| `supabase/lootfleet-v2.sql` | Saves and leaderboard. Run once in Supabase |
+| `supabase/pro-v2.sql` | Pro entitlement table. Run once in Supabase |
+| `supabase/referrals-v2.sql` | Bring-a-friend referrals. Run once in Supabase |
+| `supabase/territory-v2.sql` | Live galaxy turf war (shared ownership, claim/release functions, Realtime). Run once in Supabase |
+| `ships/` | The 21 ship models (GLB). Keep them next to `game.html` |
+| `supabase/functions/stripe-webhook-v2/index.ts` | Stripe → Pro webhook (Edge Function) |
 
-All four agree.
+## 1. Supabase (5 min)
 
-**Verified by script before handover:**
+1. Open the Loot Fleet project at **supabase.com** → **SQL Editor** → **New query**.
+2. Paste all of `supabase/lootfleet-v2.sql` → **Run**. It's safe to run again.
+   Then do the same, in this order, with `supabase/pro-v2.sql`, `supabase/referrals-v2.sql`
+   and `supabase/territory-v2.sql`.
+3. **Authentication → URL Configuration → Redirect URLs** → add your v2 address,
+   for example:
+   * `https://lootfleet.com/game` (the game's address with clean URLs on)
+   * `https://lootfleet-v2.vercel.app/game` (your Vercel preview domain)
+   Keep the existing lootfleet.com entries. If v2 replaces the live site, set
+   **Site URL** to `https://lootfleet.com/game`.
 
-- All **101** `js`/`css` files `game.html` references diffed byte-for-byte
-  against the project root — **101/101 identical, zero stale, zero missing,
-  every ref cache-busted.**
-- Every file whose content actually differs from `deploy-v258` (build 733) was
-  checked against its `?v=` token: **10 changed, 10 bumped, none missed and none
-  bumped needlessly.** `js/config-v2.js` did **not** change since 733 and
-  correctly keeps `?v=733`.
-- Folder seeded from `deploy-v258` **first**, then every referenced text file
-  re-synced from root. That order is deliberate: the copy brings the art and the
-  operator docs, the sync guarantees the code matches root.
-- **Root `sw.js` was NOT copied.** Root's is the 945-byte self-retiring
-  kill-switch for an old poisoned origin; this folder's is the real 9,116-byte
-  caching worker, and only its `CACHE` token was stamped. Confirmed by size and
-  by the presence of `caches.open` in the folder copy. A blind root→folder text
-  sync replaces the worker with the kill-switch and every cached client
-  unregisters itself.
-- `js/social-upload.js` **excluded** and confirmed not referenced by `game.html`.
-  Local operator tool; reads a service key from localStorage; must never ship.
-- `audit/` excluded (dev harnesses).
+Google and Apple are already switched on from the original setup, and their
+redirect goes to the Supabase callback, so nothing changes on Google's side.
+**Apple only:** if v2 lives on a new domain, add that domain to your Services
+ID → *Sign In with Apple* → **Domains and Subdomains** (see OAUTH-SETUP.md,
+Part 2 Step 2).
 
-### Files at `?v=734` (changed this build)
+## 2. GitHub (5 min)
 
+```bash
+cd lootfleet-v2
+git init
+git add .
+git commit -m "Loot Fleet v2 build 2.0.0"
+git branch -M main
+git remote add origin https://github.com/YOUR-ACCOUNT/lootfleet-v2.git
+git push -u origin main
 ```
-css/fx-aaa.css          disabled sheet-CTA / feed paint fixes
-js/game-v93.js          Aegis auto-sell holes, rim-tile sealing, void spires vs citadels
-js/ui-v94.js            Zone Grind paging, Pilot Tree chips, Command-adjacent UI
-js/dreadnaught.js       dread core payout figures
-js/ranks-boards.js      board fixes
-js/mail.js              stale war-report suppression
-js/cargo-defense.js     gold + dread core payout corrections
-js/nanocores.js         crate price ×2 · legendary dupe 5:1 conversion
-js/nanocores-ui.js      exchange row for the legendary trade
-js/patch-notes.js       734 card — carries 730–733's rows (see below)
-```
 
-`game.html` also changed (Command sections; it is the page, so it carries no
-`?v=` — the service worker's new `CACHE` token is what re-fetches it).
+Or on github.com: **New repository** → **uploading an existing file** → drag
+in everything from this folder → **Commit**.
 
-**A player on 733 re-fetches 10 files. A player on 729 — which is everyone —
-re-fetches 18**, being everything whose token moved after 729.
+## 3. Vercel (3 min)
 
----
+1. **vercel.com → Add New → Project** → import the `lootfleet-v2` repo.
+2. **Framework Preset:** `Other`. Leave Build Command and Output Directory empty.
+3. **Deploy.**
+4. Optional: **Settings → Domains** → add `v2.lootfleet.com` (or `lootfleet.com`
+   when v2 replaces the original). Add whatever domain you use to the Supabase
+   Redirect URLs from step 1.
 
-## THE PATCH CARD CARRIES 730–733's ROWS, DELIBERATELY
+Every push to `main` redeploys automatically.
 
-`js/patch-notes.js` shows exactly one card, keyed on `LF_BUILD` in localStorage.
-730, 731, 732 and 733 were each cut without being pushed, so **no live account
-has ever seen any of their cards.** A 734-only card would mean the population
-jumps 729 → 734 and never sees the Home Citadel wave-pay **nerf**, the ◇ Dread
-Core **scarcity pass**, the contiguity bonus or the siege shield — and CLAUDE.md
-requires a nerf be stated out loud or it reads as a bug.
+## 4. Test it
 
-Drop the older rows only once 734 has been live long enough for the population to
-turn over.
+* Open the site → **Log in** with an existing Loot Fleet account → you land in
+  the hangar. Pilot tab shows your email and **Cloud saved**.
+* Play a run, then open the site on another device and log in → same fleet.
+* Open the game in a private window: you land straight in the training flight. Play, then tap **Save** in the top bar →
+  create an account → the guest progress moves into the new account.
 
----
+## How saves work
 
-## WHAT CHANGED SINCE 733
+* Every change saves to the device instantly, then syncs to `saves_v2` about
+  2.5 seconds later, and again when the tab is hidden or closed.
+* Writes are compare-and-set: if two devices play at once, the one with less
+  progress picks up the other's save instead of erasing it.
+* Guests save on their device only. The first time a guest signs into an
+  account with no v2 save, their guest progress moves into the account.
 
-### The player bug pass
+## If a sign-in button doesn't work
 
-Nine reports, all client-side:
+The login screen prints the reason under the buttons.
 
-- **Stale war mail.** A report is only filed if it can be dated within 36h or was
-  confirmed yours this session; the mailbox record itself blocks duplicates.
-- **Zone Grind froze the tab.** The list drew every zone ever unlocked — ~750
-  planets and labels rebuilt on each open. Now pages 120 rows at a time
-  (330KB → 54KB per page) with your recommended and current zone always in view.
-- **Aegis auto-sell.** Fitted Aegis mounts are treated as holes, so a parked hull
-  can give up a worse item.
-- **AUTO toggling back on.** The choice is session-only and cleared at boot.
-- **Cargo Defense** gold and ◇ core payouts corrected; core figures are no longer
-  scaled twice by the scarcity rate.
-- **Rim tiles** acknowledge the map edge instead of asking you to fill borders
-  that do not exist.
-- **Void spires** no longer count toward the citadel total.
-- **Legendary nanocore dupes** convert 5:1 into a Legendary for a hull you are
-  missing.
-- **Pilot Tree** ◇1 chips kept only on ◇3 nodes and the selected node.
+| Message | Fix |
+|---|---|
+| "That sign-in option isn't switched on yet" | Provider toggle is off in Supabase → Authentication → Providers |
+| "rejected the return address" / bounces back to login | Add the site to Supabase → URL Configuration → Redirect URLs |
+| `invalid_client` on Apple's page | Add the new domain to the Apple Services ID |
+| Buttons do nothing, a note says you're in preview | `config.live.js` is empty, or you're viewing the Claude preview (sign-in only works on your own domain) |
 
-### Nanocore Crates cost twice what they did
+## 5. Loot Fleet Pro (Stripe, about 15 min)
 
-`CFG.crate` only: single `30,000 → 60,000`, ten `270,000 → 540,000`, list price
-`300,000 → 600,000`. The 10% bundle discount is preserved. Balance lives in `CFG`
-and the UI quotes it directly, so no screen restates the figure. **Nothing is
-taken off an account** — a price rise cannot revoke a core or an ingot already
-held.
+Pro works like the original game: Stripe checkout, a webhook writes `pro_until`
+to Supabase, and the game reads it. The browser can never grant Pro to itself.
 
-### Command is grouped into six foldable sections
+1. **SQL:** run `supabase/pro-v2.sql` in the SQL Editor.
+2. **Stripe product:** Products → add **Loot Fleet Pro**, recurring monthly
+   ($19.99, or reuse the original Pro price). Create a **Payment Link** for it.
+   After payment → redirect to your v2 URL.
+3. **Edge Function:** Supabase → Edge Functions → deploy `stripe-webhook-v2`
+   from `supabase/functions/stripe-webhook-v2/index.ts`. Turn **Verify JWT off**.
+   Add secrets `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET`.
+4. **Stripe webhook:** Developers → Webhooks → add endpoint
+   `https://emldvvlaanyivpmxyylr.supabase.co/functions/v1/stripe-webhook-v2` with events
+   `checkout.session.completed`, `invoice.paid`, `customer.subscription.updated`,
+   `customer.subscription.deleted`. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+5. **Config:** paste the Payment Link into `proLink` in `config.live.js`, and your
+   customer-portal login link into `proPortal`. Push. Vercel redeploys.
 
-25 destinations in one flat grid was ~2.6 screens of scroll on a phone with every
-card weighing the same. They now sit under **Live & Events · Empire · Power ·
-Workshop · More**, each with a sticky header that rolls up the live badge count
-of the cards beneath it.
+The game adds `client_reference_id` (the player's account id) and their email
+to the link, so the webhook knows who paid. After checkout opens, the game checks
+for Pro every 10 seconds for 5 minutes, and again whenever the tab regains focus.
+Cancelled subscriptions simply run to the end of the paid month (plus one day of grace).
+Guests must sign in before they can subscribe.
 
-**The 25 cards were not rewritten.** They keep their markup, ids, badge elements
-and `[data-go]` handlers; the script only reorders the nodes and inserts headers,
-so `sync()`, the beta gate, the star-locks, the lock chips and the click dispatch
-are all the same code. Three CSS pins had to be released — `.cmd-sdread` and
-`.cmd-galaxy` were nailed to `grid-row:1` and `.pa-pill` carries `order:-1`, and
-visual order beats DOM order in a grid, so all three were escaping their group.
+**iOS/Android apps:** Apple and Google require their own in-app purchase for
+digital subscriptions. The web checkout above is for the browser game. The
+original's `iap-validate` flow can write the same `pro_v2` table when the
+native apps ship.
 
-Also fixed in passing: `#mega-hint` (the "next system unlocks at Level N" line)
-was being inserted as the first child of `#mega`, **before** `.mega-back`, which
-is absolutely positioned over the whole inset — so it has been painting
-underneath the backdrop. It now goes into the grid, which is what its
-`grid-column:1/-1` was written for.
+## Season clock
 
-**No save footprint.** Fold state is a device fact in
-`localStorage.lf_cmd_folded`, next to `lf_gc_open` and `lf_pltree_view`. Nothing
-in `state`, no `saveWeight()` term, no `mergeSaves()` union block, nothing in
-`ASC_KEEP`. Default is all-open, so an existing player sees the same 25 cards.
+Tour of Duty seasons are 8 weeks long and begin Monday 7 Dec 2026 (UTC). Season 2
+starts on its own 1 Feb 2027 with fresh boards and ladder. The season clock reads the
+device time, the same as daily missions, so a player who changes their clock can
+shift their own daily resets. Moving this to server time is a follow-up.
 
-Harness: `audit/command-sections.html` (not shipped) drives the real `game.html`
-in iframes at 360×640, 740×450 and 1100×700 — **48/48**, including "no card sits
-above the first header", "no card escapes its group via order/grid-row" and
-"nothing written into state".
 
----
+## Launch-day checks (1.0)
 
-## POST-PUSH CHECKS
+* **Accounts are required to play.** New visitors land on Create account; returning players on lootfleet.com/game#login.
+  Old guest progress on a device moves into the account the first time that person signs up there.
+* **Email confirmation:** in Supabase → Authentication → Providers → Email, decide on "Confirm email".
+  On: email sign-ups must click a link before playing (slower start). Off: they're in instantly.
+  Google and Apple sign-ups are instant either way.
+* **Analytics:** in Vercel → your project → Analytics → **Enable Web Analytics**. Page views work on every plan;
+  the in-game funnel events (`training_done`, `first_ship`, `planet_conquered`, `idle_start`, `pro_checkout`,
+  `cta_click`) need a plan with custom events. Nothing is sent until it's enabled.
+* **Run all three SQL files** in `supabase/` (saves, Pro, referrals) and deploy the Stripe webhook.
+* **Test on real phones** (an iPhone and an Android) before announcing: sign up, training flight, ship pick, one sector, Idle.
+* The game reports its version as **1.0.0**. The `LF-ALLSHIPS` redeem code only works in previews and on localhost.
 
-1. **Login screen reads `BUILD 734`.** If it reads 729 the html did not land.
-2. **A live session force-reloads within ~90s** of `version.json` going up.
-3. **Command opens on five headers, all expanded**, with all 25 systems present
-   and Pilot Ascension sitting inside **POWER** — not pinned to the top row. If
-   it is at the top, `.pa-pill{order:-1}` is winning and the html is stale.
-4. **Fold a header, reload.** It should still be folded, and its header should
-   still show the count and any badge total from inside it.
-5. **Nanocore crate reads ◈ 60,000 / ◈ 540,000** in Crates ▸ Nanocore Crate, and
-   the "not enough ingots" copy quotes the same number.
-6. **Patch card:** a player coming from 729 sees one card reading `BUILD 734`
-   carrying every row from 730 through 734.
+## 1.1–1.2: fleet, arsenal and balance
+- Ship models live in `ships/*.glb` (meshopt-compressed glTF, about 2.5 MB total). The game loads the player's ship and the three starters first, then the rest in the background; a simple stand-in shows until each model arrives.
+- `vendor/three/examples/jsm/loaders/GLTFLoader.js` and `vendor/three/examples/jsm/libs/meshopt_decoder.module.js` are required. Keep them with the other vendor files.
+- `vercel.json` caches `/ships/` for 7 days. If you replace a model, rename it or wait out the cache.
+- Saves from 1.0 migrate on load (Kestrel → Razor, Aegis → Bastion and so on), keeping upgrades. Old leaderboard rows show the new ship name.
+- Vesper is a free hero ship, unlocked by conquering The Core on Tier 1.
+- 1.2 adds 10 weapons (unlocked by pilot level), weapon masteries, fighters that fetch loot and a smoother planet 4–5 difficulty curve. No new files or database changes.
 
----
+## 1.3: live galaxy turf war
+- **Run `supabase/territory-v2.sql` in the SQL Editor** (after the other SQL files). It creates the shared ownership table, the `claim_tile_v2` / `release_tile_v2` functions and adds the table to Realtime.
+- Until that SQL has run, the game falls back to a local galaxy: the Galaxy tab shows "LOCAL MAP" and everything still works on the device.
+- The map is now 468 systems in 12 rings. Rings 9–12 (Deep Rim) open after The Core at pilot levels 14, 18, 22 and 26.
+- Capture shield 6 hours (server-enforced), 10-minute regroup after a failed siege (client), server cap 70 systems per pilot.
+- First live session on a save publishes the systems that player already held, with a 1-hour shield. After that, the server is the truth: a system another pilot claims is removed from the loser's save.
+- Trust: combat runs in the browser, so a determined cheater could call `claim_tile_v2` without fighting. Fine for a social map; verify wins on a server before territory carries real stakes.
 
-## ROLLBACK
+## 1.4: open campaign galaxy
+- 18 worlds in four regions around a black hole (the Singularity). Conquering a world opens every hyperlane out of it; the Singularity opens after 3 of the 5 Inner Reach worlds. Conquering it unlocks the next Campaign Tier (no cap).
+- Existing saves keep their progress: the eight original worlds keep their ids, and the old route still connects.
+- Galaxy territory rings now follow how many campaign Outposts you've cleared; the Deep Rim needs 10 conquered worlds. No server changes.
 
-Re-push the contents of `deploy-v256` (build 729 — the current live build) and
-set `version.json` back to `{"build":729,"label":"V3.0 BETA"}`.
-
-**Caveat: the update gate only forces players FORWARD** — it triggers on
-`version.json build > LF_BUILD`. Sessions already on 734 stay on 734 until they
-reload of their own accord. Rolling back the site does not recall them.
-
-Nothing server-side to roll back, and nothing in this build changes the shape of
-a save, so a rollback cannot cost player progress.
+## 1.5: play first, save later
+- "Play free now" goes straight into the training flight as a guest; no login screen. `game.html#login` / `#signup` still open the sign-in sheet for returning players.
+- Guests are nagged to create an account but never blocked: save sheet after the first ship, the first world conquered, 5 runs, pilot level 6, then every 6 runs (max once per 15 minutes); a "Not saved · Save" pill in the header; a "Save my fleet" card on results; sign-up prompts on the live galaxy and Pro. Guest progress moves into the new account.
+- Analytics: `save_prompt` (with the reason) and `signup_from_prompt` measure the funnel.
+- Economy: ship prices ×5 with +6% compounding per rank. Loot: 10 tiers gated by world threat and Campaign Tier. Tabs renamed: Loadout → Loot, Command → Missions.

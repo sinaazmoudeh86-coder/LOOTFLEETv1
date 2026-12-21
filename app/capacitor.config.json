@@ -2,9 +2,24 @@
   "appId": "com.lootfleet.game",
   "appName": "LootFleet",
   "webDir": "www",
-  "ios": { "contentInset": "never", "scheme": "LootFleet", "backgroundColor": "#05030d" },
+  "ios": {
+    "contentInset": "never",
+    "scheme": "LootFleet",
+    "backgroundColor": "#05030d"
+  },
   "plugins": {
-    "SplashScreen": { "launchShowDuration": 600, "backgroundColor": "#05030d", "showSpinner": false },
-    "StatusBar": { "style": "DARK", "overlaysWebView": true }
+    "SplashScreen": {
+      "launchShowDuration": 600,
+      "backgroundColor": "#05030d",
+      "showSpinner": false
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "overlaysWebView": true
+    }
+  },
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force",
+    "backgroundColor": "#05030d"
   }
 }

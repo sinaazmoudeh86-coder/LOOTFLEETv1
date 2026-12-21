@@ -890,7 +890,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.6.0';
+const LF_BUILD='1.6.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2303,7 +2303,7 @@ function proSheet(){const c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||
  const priv=NATIVE?'https://lootfleet.com/privacy':c.privacy,terms=NATIVE?'https://lootfleet.com/terms':c.terms;
  let foot;
  if(on)foot=`<button class="btn" data-pro="close">Close</button>${NATIVE?`<button class="btn" data-pro="iapManage">Manage subscription</button>`:c.proPortal?`<button class="btn" data-pro="manage">Manage subscription</button>`:''}`;
- else if(NATIVE)foot=PRO.busy?`<button class="btn" data-pro="close">Close</button><button class="big pri" disabled>Waiting for the App Store…</button>`:`<button class="btn" data-pro="close">Close</button><button class="big pri" data-pro="iap"${iapStore()?'':' disabled'}>★ Subscribe · ${esc(price)}/mo</button>`;
+ else if(NATIVE)foot=PRO.busy?`<button class="btn" data-pro="close">Close</button><button class="big pri" disabled>${ANDROID?'Waiting for Google Play…':'Waiting for the App Store…'}</button>`:`<button class="btn" data-pro="close">Close</button><button class="big pri" data-pro="iap"${iapStore()?'':' disabled'}>★ Subscribe · ${esc(price)}/mo</button>`;
  else if(SANDBOX)foot=`<button class="btn" data-pro="close">Close</button><button class="big pri" disabled>Subscriptions open on the live game</button>`;
  else if(!AUTH.uid)foot=`<button class="btn" data-pro="close">Close</button><button class="big pri" data-pro="signin">Sign in to subscribe</button>`;
  else if(!c.proLink)foot=`<button class="btn" data-pro="close">Close</button><button class="big pri" disabled>Checkout not configured</button>`;
@@ -2312,19 +2312,20 @@ function proSheet(){const c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||
  <div class="proR"><span>Plan</span><b>Monthly · auto-renews</b></div><div class="proR"><span>Price</span><b>${esc(price)} / month</b></div>
  <h4>WHAT YOU GET</h4>${PERKS.map(([ic,n,d])=>`<div class="proP">${I(ic)}<span>${n}</span><b>${d}</b></div>`).join('')}
  <p class="mut">Pro never touches ship stats, so arena fights stay fair. ${NATIVE&&!AUTH.uid?'Bonuses start right after purchase. Sign in any time to carry Pro to your other devices.':'Bonuses apply as soon as checkout finishes, on every device you sign in to.'}</p>
- <p class="mut proL">${NATIVE?`Loot Fleet Pro, 1 month, auto-renewing. Payment is charged to your Apple ID when you confirm the purchase. It renews each month at ${esc(price)} unless auto-renew is turned off at least 24 hours before the period ends. Manage or cancel in your App Store account settings.`:`You're charged when you confirm the purchase. The subscription renews each month at ${esc(price)} unless you cancel at least 24 hours before the period ends. Manage or cancel anytime from Pilot → Account.`}${priv||terms?`<br>${priv?`<a href="${esc(priv)}" target="_blank" rel="noopener">Privacy Policy</a>`:''}${priv&&terms?' · ':''}${terms?`<a href="${esc(terms)}" target="_blank" rel="noopener">Terms of Use</a>`:''}`:''}</p>
+ <p class="mut proL">${NATIVE?`Loot Fleet Pro, 1 month, auto-renewing. ${ANDROID?`Payment is charged to your Google Play account when you confirm the purchase. It renews each month at ${esc(price)} until you cancel. Manage or cancel any time in Google Play → Payments & subscriptions.`:`Payment is charged to your Apple ID when you confirm the purchase. It renews each month at ${esc(price)} unless auto-renew is turned off at least 24 hours before the period ends. Manage or cancel in your App Store account settings.`}`:`You're charged when you confirm the purchase. The subscription renews each month at ${esc(price)} unless you cancel at least 24 hours before the period ends. Manage or cancel anytime from Pilot → Account.`}${priv||terms?`<br>${priv?`<a href="${esc(priv)}" target="_blank" rel="noopener">Privacy Policy</a>`:''}${priv&&terms?' · ':''}${terms?`<a href="${esc(terms)}" target="_blank" rel="noopener">Terms of Use</a>`:''}`:''}</p>
  ${NATIVE&&!on&&!PRO.busy?`<div class="proRs">Already subscribed? <button data-pro="restore">Restore purchases</button></div>`:''}<div class="proF">${foot}</div></div>`}
 function showPro(){const b=$('proM');b.innerHTML=proSheet();b.classList.remove('hide')}
 function hidePro(){$('proM').classList.add('hide')}
 /* ---- Apple in-app purchase (iOS app only; the website keeps Stripe) ---- */
-const IAP_ID='com.lootfleet.pro_monthly_v2';
+const PLAT=NATIVE&&window.Capacitor.getPlatform?window.Capacitor.getPlatform():'web';const ANDROID=PLAT==='android';
+const IAP_ID=ANDROID?'pro_monthly_v2':'com.lootfleet.pro_monthly_v2';
 function iapStore(){if(!NATIVE)return null;const C=window.Capacitor;return C&&((C.Plugins&&C.Plugins.LFStore)||(C.registerPlugin&&C.registerPlugin('LFStore')))||null}
 function proWelcome(){clearInterval(PRO.polling);PRO.polling=null;hidePro();toastMenu('Loot Fleet Pro is active. Welcome aboard.');sfx('level');if(!G)renderMenu()}
 function proRedraw(){const b=$('proM');if(b&&!b.classList.contains('hide'))b.innerHTML=proSheet()}
-async function iapSync(jws){if(!AUTH.cloud||!AUTH.uid||!jws||!jws.length)return;try{const{data}=await AUTH.client.auth.getSession();const tok=data&&data.session&&data.session.access_token;if(!tok)return;const c=PRO.cfg();
- const r=await fetch(c.supabaseUrl+'/functions/v1/iap-apple-v2',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok,apikey:c.supabaseAnonKey},body:JSON.stringify({jws})});const j=await r.json().catch(()=>({}));
+async function iapSync(items){if(!AUTH.cloud||!AUTH.uid||!items||!items.length)return;try{const{data}=await AUTH.client.auth.getSession();const tok=data&&data.session&&data.session.access_token;if(!tok)return;const c=PRO.cfg();
+ const r=await fetch(c.supabaseUrl+'/functions/v1/'+(ANDROID?'iap-google-v2':'iap-apple-v2'),{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok,apikey:c.supabaseAnonKey},body:JSON.stringify(ANDROID?{tokens:items}:{jws:items})});const j=await r.json().catch(()=>({}));
  if(r.status===409&&j.error)toastMenu(j.error);await fetchPro()}catch(e){}}
-async function iapApply(r,quiet){const was=proOn();let m=0;((r&&r.active)||[]).forEach(a=>{if(+a.expires>m)m=+a.expires});PRO.local=m;await iapSync(r&&r.jws);if(!was&&proOn()&&!quiet)proWelcome();else{proRedraw();if(!G)renderMenu()}}
+async function iapApply(r,quiet){const was=proOn();let m=0;((r&&r.active)||[]).forEach(a=>{if(+a.expires>m)m=+a.expires});PRO.local=m;await iapSync(r&&(r.jws||r.tokens));if(!was&&proOn()&&!quiet)proWelcome();else{proRedraw();if(!G)renderMenu()}}
 async function iapRefresh(quiet){const st=iapStore();if(!st)return;try{await iapApply(await st.entitlements(),quiet)}catch(e){}}
 let iapReady=false;
 async function iapInit(){const st=iapStore();if(!st||iapReady)return;iapReady=true;
@@ -2333,12 +2334,13 @@ async function iapInit(){const st=iapStore();if(!st||iapReady)return;iapReady=tr
  iapRefresh(true)}
 async function iapBuy(){const st=iapStore();if(!st||PRO.busy)return;PRO.busy=true;proRedraw();track('pro_checkout');const was=proOn();
  try{const r=await st.purchase({id:IAP_ID,account:AUTH.uid||''});
-  if(r.status==='success'){PRO.local=Math.max(PRO.local,+r.expires||0);PRO.busy=false;await iapSync([r.jws]);if(!was&&proOn())proWelcome();else proRedraw()}
+  if(r.status==='success'){PRO.local=Math.max(PRO.local,+r.expires||0);PRO.busy=false;await iapSync(r.tokens||[r.jws]);if(!was&&proOn())proWelcome();else proRedraw()}
+  else if(r.status==='owned'){PRO.busy=false;await iapRefresh(false)}
   else if(r.status==='pending'){toastMenu('Purchase is waiting for approval. Pro turns on once it goes through.')}
- }catch(e){toastMenu('The App Store purchase did not go through.')}
+ }catch(e){toastMenu(ANDROID?'The Google Play purchase did not go through.':'The App Store purchase did not go through.')}
  PRO.busy=false;proRedraw()}
-async function iapRestore(){const st=iapStore();if(!st)return;const was=proOn();try{await iapApply(await st.restore(),true);toastMenu(proOn()?(was?'Your subscription is active.':'Purchase restored. Loot Fleet Pro is active.'):'No active App Store subscription found for this Apple ID.')}catch(e){toastMenu('Could not reach the App Store. Try again in a moment.')}}
-async function iapManage(){const st=iapStore();if(st){try{await st.manage()}catch(e){}}iapRefresh(true)}
+async function iapRestore(){const st=iapStore();if(!st)return;const was=proOn();try{await iapApply(await st.restore(),true);toastMenu(proOn()?(was?'Your subscription is active.':'Purchase restored. Loot Fleet Pro is active.'):ANDROID?'No active Google Play subscription found on this account.':'No active App Store subscription found for this Apple ID.')}catch(e){toastMenu(ANDROID?'Could not reach Google Play. Try again in a moment.':'Could not reach the App Store. Try again in a moment.')}}
+async function iapManage(){const st=iapStore();if(st){try{await st.manage({id:IAP_ID})}catch(e){}}iapRefresh(true)}
 if(NATIVE){setTimeout(iapInit,800);document.addEventListener('click',e=>{const a=e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();try{window.Capacitor.Plugins.Browser.open({url:a.href})}catch(_){location.href=a.href}},true)}
 function proBuy(){const c=PRO.cfg();if(!c.proLink||!AUTH.uid)return;track('pro_checkout');const u=new URL(c.proLink);u.searchParams.set('client_reference_id',AUTH.uid);if(AUTH.email)u.searchParams.set('prefilled_email',AUTH.email);window.open(u.toString(),'_blank','noopener');
  clearInterval(PRO.polling);let n=0;PRO.polling=setInterval(()=>{if(++n>30){clearInterval(PRO.polling);PRO.polling=null;return}fetchPro()},10000);

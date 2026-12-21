@@ -3,7 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Loot Fleet</title>
+<title>Play Loot Fleet: Free 3D Space Shooter Game Online</title>
+<meta name="description" content="Play Loot Fleet now: a free neon 3D space shooter game in your browser. No download and no sign-up to start.">
+<link rel="canonical" href="https://lootfleet.com/game">
+<meta property="og:title" content="Play Loot Fleet: Free 3D Space Shooter Game Online"><meta property="og:image" content="https://lootfleet.com/img/og.jpg"><meta property="og:url" content="https://lootfleet.com/game">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});
+gtag('js',new Date());gtag('config','G-BJTTZJJNN4',{page_title:'Game'});
+if(/(^|\.)lootfleet\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id=G-BJTTZJJNN4';document.head.appendChild(g)}</script>
+
 <meta name="claude:search" content="Loot Fleet is a 3D neon space roguelite shooter with a persistent hangar. You fly ships from a light frigate up to carriers and super carriers over a rippling neon grid, auto-firing into swarms, drafting upgrade cards, and beating bosses across eight sectors with ten difficulty tiers. Between runs you buy and upgrade ships, equip rare parts from an inventory, unlock skills, climb pilot ranks, complete daily contracts and compare fleet power on a leaderboard, like a survivors-like crossed with an online space game.">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -880,7 +889,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.5.0';
+const LF_BUILD='1.5.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const AUTH={cloud:false,client:null,uid:null,email:'',provider:'',guest:false,rev:-1,pushT:null,pushing:false,dirty:false,status:'local',last:0,mode:'create'};
 const cfg=window.LOOTFLEET||{};
@@ -923,8 +932,8 @@ async function emailSubmit(ev){ev.preventDefault();if(!AUTH.cloud)return;const e
  catch(e){msg(friendly(e))}finally{$('lgS').disabled=false}}
 async function forgot(){const email=$('lgE').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return msg('Type your email above first.');
  const{error}=await AUTH.client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg(error?friendly(error):'Reset link sent. Check your inbox.',!error)}
-function enterGuest(){if(AUTH.savePrompt||AUTH.guest&&S){saveLater();return}AUTH.guest=true;AUTH.uid=null;try{localStorage.setItem('lf2-guest','1')}catch(_){}S=loadLocal(GUEST_KEY);ensureStarter();hideLogin();setStatus('local');galInit();galWelcome();enterGame();pushLB()}
-async function enterUser(user){
+function enterGuest(){try{if(!sessionStorage.getItem('lf2-ga-g')){sessionStorage.setItem('lf2-ga-g','1');track('guest_start')}}catch(_){}if(AUTH.savePrompt||AUTH.guest&&S){saveLater();return}AUTH.guest=true;AUTH.uid=null;try{localStorage.setItem('lf2-guest','1')}catch(_){}S=loadLocal(GUEST_KEY);ensureStarter();hideLogin();setStatus('local');galInit();galWelcome();enterGame();pushLB()}
+async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){sessionStorage.setItem('lf2-ga-auth','1');const pv=(user.app_metadata||{}).provider||'email',nw=Date.now()-new Date(user.created_at).getTime()<300000;track(nw?'sign_up':'login',{method:pv})}}catch(_){}
  if(AUTH.savePrompt){track('signup_from_prompt',{stage:AUTH.savePrompt});AUTH.savePrompt=0;$('lgGu').textContent='Continue as guest →'}if(G){G.state='over';G=null;show('menu')}$('trLog').classList.add('hide');
  AUTH.uid=user.id;AUTH.email=user.email||'';AUTH.provider=(user.app_metadata&&user.app_metadata.provider)||'email';AUTH.guest=false;try{localStorage.removeItem('lf2-guest')}catch(_){}
  const meta=user.user_metadata||{};let local=null,cloud=null,note='';
@@ -1670,7 +1679,7 @@ function endRun(win){
   if(first){if(m.skill&&!S.skills[m.skill]){S.skills[m.skill]=1;notes.push([`Skill unlocked: ${SKILLS[m.skill].name}`,'#3df0ff'])}}}
  const st=S.st;st.runs++;st.kills+=G.kills;st.elites+=G.elites;st.time+=G.t;st.parts+=parts.length;if(win)st.bosses++;if(G.mode==='endless')st.best=Math.max(st.best,G.t);
  misProgress({kills:G.kills,elites:G.elites,parts:parts.length,t:G.t,win:win&&!AR,end,tier:G.tier,cr:credits,arena:!!AR,ap:plc});
- tdSweep();if(G.tutS!=null){S.tutDone=1;setTimeout(refSync,800);track('training_done',{win:win?1:0})}else if(G.mode==='run'&&win&&G.sec===2&&G.tier===1)track('planet_conquered',{planet:G.mi+1});save();pushLB();dpsReport();
+ tdSweep();if(G.tutS!=null){S.tutDone=1;setTimeout(refSync,800);track('training_done',{win:win?1:0})}else if(G.mode==='run'&&win&&G.sec===2&&G.tier===1)track('planet_conquered',{planet:G.mi+1});track('run_end',{mode:G.mode||'run',win:win?1:0,level:G.lvl|0});save();pushLB();dpsReport();
  lastRun={win,mode:G.mode};arenaTeardown();
  const t=$('ovT');t.textContent=AR?(plc===1?'Arena victory':`Placed #${plc}`):G.sg?(win?(G.sg.kind==='defend'?'System defended':'System captured'):(G.sg.kind==='defend'?'System lost':'Siege failed')):win?'Sector cleared':end?'Gauntlet over':'Hull breached';t.className=win?'win':'lose';
  $('oTime').textContent=fmt(G.t);$('oKill').textContent=G.kills;countUp($('oCr'),credits,'+');countUp($('oXp'),pxp,'+');$('oPt').textContent=parts.length;$('oLvl').textContent=G.lvl;
@@ -1688,7 +1697,7 @@ let LOC=null;function locDraw(p){if(!LOC){LOC=new THREE.Group();const mat=c=>new
  const show=G&&G.state!=='over'&&p.hp>0;LOC.visible=!!show;if(!show)return;LOC.position.set(p.x,1.5,p.y);LOC.scale.setScalar(p.r);LOC.rotation.y=-p.ang;
  const op=.35+.2*Math.sin(clock*4);LOC.children[0].material.opacity=op;LOC.userData.ch.material.opacity=op+.15;
  const c=G.p.hp<G.p.maxHp*.3?'#ff3d8b':'#3df0ff';LOC.children[0].material.color.copy(C(c,1));LOC.userData.ch.material.color.copy(C(c,1))}
-function track(n,d){try{window.va&&window.va('event',Object.assign({name:n},d||{}))}catch(_){}}
+function track(n,d){try{window.va&&window.va('event',Object.assign({name:n},d||{}))}catch(_){}try{window.gtag&&window.gtag('event',({training_done:'tutorial_complete'})[n]||n,d||{})}catch(_){}}
 function countUp(el,to,pre=''){const t0=performance.now(),d=RM?0:650;const st=()=>{const k=d?Math.min(1,(performance.now()-t0)/d):1,e=1-Math.pow(1-k,3);el.textContent=pre+num(Math.round(to*e));if(k<1)requestAnimationFrame(st)};st()}
 const salv=it=>[15,40,110,280,700,1700,4200,10000,24000,60000][it.rar]+it.il*2;
 $('pz').addEventListener('click',togglePause);

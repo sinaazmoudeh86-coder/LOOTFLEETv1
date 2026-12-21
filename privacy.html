@@ -7,6 +7,7 @@
 <meta name="description" content="How Loot Fleet collects, uses and protects your data, including accounts, game saves and Loot Fleet Pro payments.">
 <link rel="canonical" href="https://lootfleet.com/privacy">
 <meta name="theme-color" content="#05030d">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
@@ -16,6 +17,11 @@
 <meta property="og:url" content="https://lootfleet.com/privacy"><meta property="og:image" content="https://lootfleet.com/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Privacy Policy · Loot Fleet"><meta name="twitter:description" content="How Loot Fleet collects, uses and protects your data, including accounts, game saves and Loot Fleet Pro payments."><meta name="twitter:image" content="https://lootfleet.com/img/og.jpg">
 <link rel="stylesheet" href="site.css">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
+gtag('consent','default',{analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});
+gtag('js',new Date());gtag('config','G-BJTTZJJNN4');
+if(/(^|\.)lootfleet\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id=G-BJTTZJJNN4';document.head.appendChild(g)}</script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 
@@ -60,7 +66,7 @@
 <ul><li><b>Saves on your device.</b> A local copy of your save, your personal-best ghost routes and any unsaved Idle Endless rewards are stored in your browser's local storage. They stay on that device unless you create an account.</li>
 <li><b>Account saves.</b> With an account, your save is stored with our database provider (Supabase) so it syncs across devices.</li>
 <li><b>Invite links.</b> Your invite link contains your account ID. When a friend signs up with it, we record which account invited which, and when, so we can give both of you the reward. We don't share this with anyone.</li>
-<li><b>Analytics.</b> Our website and game use Vercel Web Analytics to count page views and a few in-game milestones (for example, finishing the training flight or starting Idle mode). It uses no cookies and doesn't track you across other sites.</li></ul>
+<li><b>Analytics.</b> Our website and game use Vercel Web Analytics and Google Analytics to count visits and a few in-game milestones (for example, finishing the training flight, creating an account or conquering a planet). Google Analytics sets first-party cookies to tell visits apart; in the EEA, UK and Switzerland it runs without analytics cookies by default. We do not use advertising cookies, we do not share analytics with advertisers, and you can block analytics with your browser's privacy settings or an extension.</li></ul>
         <h2 id="use">03. How we use your data</h2>
         <ul>
           <li>Operate the game — save your progress and sync it across your devices</li>
@@ -132,13 +138,13 @@
         </div>
       </article></div></main><footer><div class="wrap">
  <div><a class="logo" href="index.html"><img src="logo.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
- <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg>Play free</a></div>
 <script>
 document.documentElement.classList.remove('no-js');
-document.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(a)try{va('event',{name:'cta_click',where:a.dataset.cta})}catch(_){}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-cta]');if(a)try{va('event',{name:'cta_click',where:a.dataset.cta});gtag('event','cta_click',{where:a.dataset.cta,link_url:a.getAttribute('href')})}catch(_){}});
 (()=>{try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[0-9a-f-]{36}$/i.test(r))localStorage.setItem('lfRef',r)}catch(_){}})();
 (()=>{const b=document.getElementById('burger'),l=document.getElementById('links');if(b)b.onclick=()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)};
 l&&l.addEventListener('click',e=>{if(e.target.closest('a')){l.classList.remove('open');b&&b.setAttribute('aria-expanded',false)}});

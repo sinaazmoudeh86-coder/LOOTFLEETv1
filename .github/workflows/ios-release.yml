@@ -1,9 +1,11 @@
-# Builds the Loot Fleet iOS app from the live web game and uploads it to App Store Connect (TestFlight).
+# Builds the Loot Fleet iOS app from the live web game, signs it and uploads it to App Store Connect (TestFlight).
 # Run it from GitHub: Actions > "iOS release" > Run workflow.
-# Needs three repository secrets (App Store Connect > Users and Access > Integrations > App Store Connect API, role "App Manager" or "Admin"):
-#   ASC_KEY_ID      the key's ID
-#   ASC_ISSUER_ID   the issuer ID shown above the keys list
-#   ASC_KEY_P8      the full contents of the downloaded AuthKey_XXXX.p8 file
+#
+# Repository secrets (Settings > Secrets and variables > Actions):
+#   IOS_DIST_P12           base64 of the Apple Distribution certificate + key (.p12)
+#   IOS_DIST_P12_PASSWORD  the .p12 password
+#   APPLE_APP_PASSWORD     an app-specific password for rafeekiwins@gmail.com (account.apple.com > Sign-In and Security)
+# The App Store provisioning profile "LootFleet App Store CI" is committed at app/ios-build/LootFleet_App_Store_CI.mobileprovision.
 name: iOS release
 on:
   workflow_dispatch:
@@ -18,6 +20,8 @@ jobs:
     timeout-minutes: 45
     env:
       TEAM_ID: BH78M4P75M
+      APPLE_ID: rafeekiwins@gmail.com
+      PROFILE_NAME: LootFleet App Store CI
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,36 +32,47 @@ jobs:
           npm ci
           npm run www
           npx cap sync ios
-      - name: App Store Connect API key
+      - name: Install signing certificate and profile
         env:
-          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          P12: ${{ secrets.IOS_DIST_P12 }}
+          P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
         run: |
-          test -n "$ASC_KEY_P8" || { echo "::error::Add the ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8 secrets first"; exit 1; }
-          mkdir -p ~/private_keys
-          printf '%s' "$ASC_KEY_P8" > ~/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          test -n "$P12" || { echo "::error::Add the IOS_DIST_P12, IOS_DIST_P12_PASSWORD and APPLE_APP_PASSWORD secrets first"; exit 1; }
+          KC=$RUNNER_TEMP/build.keychain-db; KCP=$(uuidgen)
+          echo "$P12" | base64 --decode > $RUNNER_TEMP/dist.p12
+          security create-keychain -p "$KCP" $KC
+          security set-keychain-settings -lut 21600 $KC
+          security unlock-keychain -p "$KCP" $KC
+          security import $RUNNER_TEMP/dist.p12 -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k $KC
+          security set-key-partition-list -S apple-tool:,apple: -k "$KCP" $KC >/dev/null
+          security list-keychain -d user -s $KC $(security list-keychains -d user | tr -d '"')
+          rm $RUNNER_TEMP/dist.p12
+          PP=app/ios-build/LootFleet_App_Store_CI.mobileprovision
+          UUID=$(security cms -D -i $PP | plutil -extract UUID raw -)
+          mkdir -p ~/Library/MobileDevice/Provisioning\ Profiles
+          cp $PP ~/Library/MobileDevice/Provisioning\ Profiles/$UUID.mobileprovision
+          security find-identity -v -p codesigning $KC
       - name: Archive
         working-directory: app/ios/App
         run: |
           BUILD=$((2000 + ${{ github.run_number }}))
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/App.xcarchive \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
-            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
-            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} \
-            DEVELOPMENT_TEAM=$TEAM_ID CODE_SIGN_STYLE=Automatic \
             MARKETING_VERSION=${{ inputs.version }} CURRENT_PROJECT_VERSION=$BUILD \
-            archive | tail -n 40
-      - name: Upload to App Store Connect
+            archive | tail -n 60
+          test -d $RUNNER_TEMP/App.xcarchive
+      - name: Export the .ipa
         working-directory: app/ios/App
         run: |
           xcodebuild -exportArchive -archivePath $RUNNER_TEMP/App.xcarchive \
-            -exportOptionsPlist ../../ios-build/ExportOptions.plist -exportPath $RUNNER_TEMP/export \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8 \
-            -authenticationKeyID ${{ secrets.ASC_KEY_ID }} \
-            -authenticationKeyIssuerID ${{ secrets.ASC_ISSUER_ID }} | tail -n 40
-      - name: Clean up key
+            -exportOptionsPlist ../../ios-build/ExportOptions.plist -exportPath $RUNNER_TEMP/export | tail -n 40
+          ls -la $RUNNER_TEMP/export
+      - name: Upload to App Store Connect
+        env:
+          APP_PW: ${{ secrets.APPLE_APP_PASSWORD }}
+        run: |
+          xcrun altool --upload-app --type ios --file $RUNNER_TEMP/export/App.ipa \
+            --username "$APPLE_ID" --password "$APP_PW" --output-format normal
+      - name: Clean up
         if: always()
-        run: rm -rf ~/private_keys
+        run: security delete-keychain $RUNNER_TEMP/build.keychain-db || true

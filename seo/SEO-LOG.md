@@ -49,3 +49,9 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
   - Next: (1) /guides title is only "Player guide · Loot Fleet"; it is the longest page (~2,500 words), retitle it and
     add breadcrumb schema; (2) sitemap lastmod is stamped with today's date on every build, make it change only when a
     page changes; (3) hero video weight on the homepage (media/gameplay-720.mp4 is 3.6 MB), check mobile speed.
+- 2026-12-21 (evening): Homepage pass. H1 now leads with the primary keyword ("Free 3D space shooter game") above the
+  tagline. Hero video no longer autoplays on page load: it starts after `load`, and never on Save-Data / 2G (LCP is the
+  poster image). iOS app is live, so App Store links in the hero micro-copy and a new FAQ (tracked as cta_click
+  where=appstore / appstore-faq). Three new FAQs (iPhone/Android app, Chromebook, "what kind of game") in HTML and
+  FAQPage schema. VideoGame schema gets sameAs → App Store; added VideoObject for the hero video. Meta description
+  mentions iPhone (159 chars).

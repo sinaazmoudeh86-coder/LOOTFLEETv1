@@ -58,3 +58,8 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
 - 2026-12-21 (evening) GA4: last 28 days still 18 sessions, 100% Direct, 0 key events. Marked key events:
   cta_click (site → game), tutorial_complete (activation), signup_from_prompt (account), pro_checkout (revenue intent).
   From now on judge pages by key-event rate per landing page, not sessions alone.
+
+## 2026-12-21 — Distribution
+- itch.io page live: https://lootfleet.itch.io/loot-fleet (HTML5 portal build 1.6.7, free, AI disclosure filled). Added to VideoGame schema sameAs.
+- CrazyGames developer account made; submissions reopen Jan 10.
+- Daily outreach task created (log: seo/OUTREACH-LOG.md).

@@ -30,6 +30,7 @@ button:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .ov{position:fixed;inset:0;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 16px 24px}
 .cr{width:11px;height:11px;background:var(--gd);transform:rotate(45deg);box-shadow:0 0 8px var(--gd);display:inline-block;margin-right:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.native [data-pro="open"],html.native .proAc{display:none!important}
 </style>
 </head>
 <body>
@@ -891,6 +892,8 @@ const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
 const LF_BUILD='1.5.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
+if(NATIVE)document.documentElement.classList.add('native');
 const AUTH={cloud:false,client:null,uid:null,email:'',provider:'',guest:false,rev:-1,pushT:null,pushing:false,dirty:false,status:'local',last:0,mode:'create'};
 const cfg=window.LOOTFLEET||{};
 const cloudReady=()=>!SANDBOX&&!!(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase&&window.supabase.createClient);
@@ -922,7 +925,12 @@ function friendly(e){const s=String((e&&e.message)||e||'');
  if(/already registered|already been registered/i.test(s))return'That email already has an account. Switch to Log in.';if(/rate limit/i.test(s))return'Too many tries. Wait a minute and try again.';
  if(/redirect/i.test(s))return'The sign-in service rejected the return address. Add this site to Supabase redirect URLs.';return s||'Something went wrong. Try again.'}
 async function oauth(provider){if(!AUTH.cloud)return;msg('Opening '+(provider==='google'?'Google':'Apple')+'…',1);
+ if(NATIVE){const{data,error}=await AUTH.client.auth.signInWithOAuth({provider,options:{redirectTo:NATIVE_CB,skipBrowserRedirect:true}});if(error)return msg(friendly(error));try{await window.Capacitor.Plugins.Browser.open({url:data.url,presentationStyle:'popover'})}catch(e){msg('Could not open the sign-in window.')}return}
  const{error}=await AUTH.client.auth.signInWithOAuth({provider,options:{redirectTo:location.origin+location.pathname}});if(error)msg(friendly(error))}
+async function nativeAuthReturn(url){if(!url||url.indexOf('com.lootfleet.game://')!==0)return;try{window.Capacitor.Plugins.Browser.close()}catch(_){}
+ try{const u=new URL(url.replace('com.lootfleet.game://','https://cb.local/')),h=new URLSearchParams(u.hash.slice(1)),code=u.searchParams.get('code');
+  if(code){const{error}=await AUTH.client.auth.exchangeCodeForSession(code);if(error)throw error}else if(h.get('access_token')){const{error}=await AUTH.client.auth.setSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')});if(error)throw error}else if(h.get('error_description')||u.searchParams.get('error_description'))throw new Error(h.get('error_description')||u.searchParams.get('error_description'));
+  const{data}=await AUTH.client.auth.getSession();if(data&&data.session){$('login').classList.add('hide');await enterUser(data.session.user)}}catch(e){showLogin();msg(friendly(e))}}
 async function emailSubmit(ev){ev.preventDefault();if(!AUTH.cloud)return;const email=$('lgE').value.trim(),pw=$('lgP').value;
  if(!/^\S+@\S+\.\S+$/.test(email))return msg('Enter a valid email.');if(pw.length<6)return msg('Password needs at least 6 characters.');
  $('lgS').disabled=true;msg(AUTH.mode==='create'?'Creating your account…':'Logging in…',1);
@@ -931,7 +939,7 @@ async function emailSubmit(ev){ev.preventDefault();if(!AUTH.cloud)return;const e
   else{const{data,error}=await AUTH.client.auth.signInWithPassword({email,password:pw});if(error)throw error;await enterUser(data.user)}}
  catch(e){msg(friendly(e))}finally{$('lgS').disabled=false}}
 async function forgot(){const email=$('lgE').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return msg('Type your email above first.');
- const{error}=await AUTH.client.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});msg(error?friendly(error):'Reset link sent. Check your inbox.',!error)}
+ const{error}=await AUTH.client.auth.resetPasswordForEmail(email,{redirectTo:NATIVE?WEB_GAME:location.origin+location.pathname});msg(error?friendly(error):'Reset link sent. Check your inbox.',!error)}
 function enterGuest(){try{if(!sessionStorage.getItem('lf2-ga-g')){sessionStorage.setItem('lf2-ga-g','1');track('guest_start')}}catch(_){}if(AUTH.savePrompt||AUTH.guest&&S){saveLater();return}AUTH.guest=true;AUTH.uid=null;try{localStorage.setItem('lf2-guest','1')}catch(_){}S=loadLocal(GUEST_KEY);ensureStarter();hideLogin();setStatus('local');galInit();galWelcome();enterGame();pushLB()}
 async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){sessionStorage.setItem('lf2-ga-auth','1');const pv=(user.app_metadata||{}).provider||'email',nw=Date.now()-new Date(user.created_at).getTime()<300000;track(nw?'sign_up':'login',{method:pv})}}catch(_){}
  if(AUTH.savePrompt){track('signup_from_prompt',{stage:AUTH.savePrompt});AUTH.savePrompt=0;$('lgGu').textContent='Continue as guest →'}if(G){G.state='over';G=null;show('menu')}$('trLog').classList.add('hide');
@@ -944,6 +952,14 @@ async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){se
  S=normalize(pick);if(!S.callsign)S.callsign=cleanName(meta.full_name||meta.name||(AUTH.email.split('@')[0]))||'Pilot';ensureStarter();
  persist();clearTimeout(AUTH.pushT);await pushSave();hideLogin();galInit();galWelcome();enterGame();if(note)toastMenu(note);pushLB();fetchPro();refSync()}
 function toastMenu(t){const d=document.createElement('div');d.className='mtoast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
+async function deleteAccount(){if(!AUTH.uid||!AUTH.client)return;
+ if(!confirm('Delete your Loot Fleet account?\n\nThis permanently erases your cloud save, ships, galaxy systems and leaderboard entry. It cannot be undone.'))return;
+ const t=prompt('Type DELETE to confirm.');if(t==null||t.trim().toUpperCase()!=='DELETE')return;
+ try{const{data}=await AUTH.client.auth.getSession();const tok=data&&data.session&&data.session.access_token;const c=PRO.cfg();
+  const r=await fetch(c.supabaseUrl+'/functions/v1/delete-account-v2',{method:'POST',headers:{'Authorization':'Bearer '+tok,'apikey':c.supabaseAnonKey,'Content-Type':'application/json'},body:'{}'});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||('HTTP '+r.status));
+  track('account_deleted');try{for(const k of Object.keys(localStorage))if(k.indexOf('lf2')===0)localStorage.removeItem(k)}catch(_){}
+  try{await AUTH.client.auth.signOut()}catch(_){}alert('Your account has been deleted.');location.reload()}catch(e){alert('Could not delete your account: '+(e.message||e)+'\nPlease try again or email support@lootfleet.com.')}}
 async function signOut(){if(AUTH.uid&&AUTH.dirty)await pushSave();try{await AUTH.client.auth.signOut()}catch(_){}try{localStorage.removeItem('lf2-guest')}catch(_){}location.reload()}
 async function authStart(){
  $('lgTabC').addEventListener('click',()=>setMode('create'));$('lgTabL').addEventListener('click',()=>setMode('login'));
@@ -951,7 +967,7 @@ async function authStart(){
  $('rsF').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('rsP').value;if(pw.length<6){$('rsM').textContent='At least 6 characters.';return}const{error}=await AUTH.client.auth.updateUser({password:pw});$('rsM').textContent=error?friendly(error):'Password saved.';if(!error)setTimeout(()=>$('resetM').classList.add('hide'),900)});
  const DL=(location.hash||'').toLowerCase(),wantAuth=DL==='#signup'||DL==='#login';if(wantAuth){AUTH.mode=DL==='#signup'?'create':'login';try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}}
  if(cloudReady()){try{AUTH.cloud=true;AUTH.client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-   AUTH.client.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')$('resetM').classList.remove('hide')});
+   AUTH.client.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')$('resetM').classList.remove('hide')});if(NATIVE){try{window.Capacitor.Plugins.App.addListener('appUrlOpen',e=>nativeAuthReturn(e&&e.url))}catch(_){}}
    const{data}=await AUTH.client.auth.getSession();if(data&&data.session){await enterUser(data.session.user);return}}catch(e){AUTH.cloud=false}}
  if(AUTH.cloud&&wantAuth){showLogin();setMode(AUTH.mode);return}
  if(wantAuth&&!SANDBOX){showLogin();setMode(AUTH.mode);return}
@@ -960,7 +976,7 @@ async function authStart(){
  try{localStorage.setItem('lf2-seen','1')}catch(_){}enterGuest()}
 function accountCard(){
  if(AUTH.uid){const prov={google:'Google',apple:'Apple',email:'Email'}[AUTH.provider]||AUTH.provider;
-  return`<div class="card2 acct"><div class="av">${esc((S.callsign||'P')[0].toUpperCase())}</div><div><b>${esc(S.callsign||'Pilot')}</b><div class="mut" style="font-size:13px">${esc(AUTH.email)} · ${esc(prov)}</div><div id="syncD" style="font-size:12.5px;font-weight:600"></div></div><button class="btn" data-signout>Sign out</button><div class="proAc">${proOn()?`<b style="color:#ffc94a">★ Pro active</b> until ${new Date(PRO.until).toLocaleDateString()}`:'<b>Loot Fleet Pro</b> · 2× XP, 1.5× credits, bigger empire'}<button class="btn" data-pro="open">${proOn()?'Details':'See Pro'}</button></div>
+  return`<div class="card2 acct"><div class="av">${esc((S.callsign||'P')[0].toUpperCase())}</div><div><b>${esc(S.callsign||'Pilot')}</b><div class="mut" style="font-size:13px">${esc(AUTH.email)} · ${esc(prov)}</div><div id="syncD" style="font-size:12.5px;font-weight:600"></div></div><button class="btn" data-signout>Sign out</button><button class="btn" data-delacct style="color:#ff6b8a">Delete account</button><div class="proAc">${proOn()?`<b style="color:#ffc94a">★ Pro active</b> until ${new Date(PRO.until).toLocaleDateString()}`:'<b>Loot Fleet Pro</b> · 2× XP, 1.5× credits, bigger empire'}<button class="btn" data-pro="open">${proOn()?'Details':'See Pro'}</button></div>
   <form class="nm" data-rename><label class="mut" for="csIn" style="font-size:12px">Callsign on the leaderboard</label><div style="display:flex;gap:6px"><input id="csIn" maxlength="24" value="${esc(S.callsign||'')}" autocomplete="nickname"><button class="btn p" type="submit">Save</button></div></form></div>`}
  return`<div class="card2 acct"><div class="av">G</div><div><b>Guest pilot</b><div class="mut" style="font-size:13px">Progress is saved on this device only.</div><div id="syncD" style="font-size:12.5px;font-weight:600"></div></div><button class="btn g" data-account>${AUTH.cloud?'Create account':'Sign in'}</button><form class="nm" data-redeem><label class="mut" for="rdIn" style="font-size:12px">Redeem code (guest saves only)</label><div style="display:flex;gap:6px"><input id="rdIn" maxlength="32" autocomplete="off" spellcheck="false"><button class="btn p" type="submit">Redeem</button></div></form></div>`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -2296,7 +2312,7 @@ function proSheet(){const c=PRO.cfg(),price=c.proPrice||'$19.99',on=proOn(),unti
  <p class="mut">Pro never touches ship stats, so arena fights stay fair. Bonuses apply as soon as checkout finishes, on every device you sign in to.</p>
  <p class="mut proL">You're charged when you confirm the purchase. The subscription renews each month at ${esc(price)} unless you cancel at least 24 hours before the period ends. Manage or cancel anytime from Pilot → Account.${c.privacy||c.terms?`<br>${c.privacy?`<a href="${esc(c.privacy)}" target="_blank" rel="noopener">Privacy Policy</a>`:''}${c.privacy&&c.terms?' · ':''}${c.terms?`<a href="${esc(c.terms)}" target="_blank" rel="noopener">Terms of Use</a>`:''}`:''}</p>
  <div class="proF">${foot}</div></div>`}
-function showPro(){const b=$('proM');b.innerHTML=proSheet();b.classList.remove('hide')}
+function showPro(){if(NATIVE)return;const b=$('proM');b.innerHTML=proSheet();b.classList.remove('hide')}
 function hidePro(){$('proM').classList.add('hide')}
 function proBuy(){const c=PRO.cfg();if(!c.proLink||!AUTH.uid)return;track('pro_checkout');const u=new URL(c.proLink);u.searchParams.set('client_reference_id',AUTH.uid);if(AUTH.email)u.searchParams.set('prefilled_email',AUTH.email);window.open(u.toString(),'_blank','noopener');
  clearInterval(PRO.polling);let n=0;PRO.polling=setInterval(()=>{if(++n>30){clearInterval(PRO.polling);PRO.polling=null;return}fetchPro()},10000);
@@ -2835,6 +2851,7 @@ $('panel').addEventListener('click',e=>{
  else if(el=q('[data-skill]')){if(S.skills[el.dataset.skill])S.skill=el.dataset.skill}
  else if(el=q('[data-coachset]')){const a=el.dataset.coachset;if(a==='tog')S.coach=coachOn()?0:1;else if(a==='reset'){S.tips={};S.hintro=0;toastMenu('Tips reset. You will see them again.')}else{save();startTraining();return}}
  else if(q('[data-signout]')){signOut();return}
+ else if(q('[data-delacct]')){deleteAccount();return}
  else if(q('[data-account]')){openSignup('menu');return}
  else if(q('[data-sup]')){claimSup();sfx('loot');ripple(0,0,1.5)}
  else if(el=q('[data-claim]')){claimMis(misAll()[+el.dataset.claim]);sfx('level')}

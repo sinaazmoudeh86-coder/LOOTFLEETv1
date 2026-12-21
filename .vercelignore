@@ -2,3 +2,5 @@
 # Leading slash = repo root only (an unanchored "supabase/" also hid vendor/supabase/).
 /*.md
 /supabase/
+/app/
+/.github/

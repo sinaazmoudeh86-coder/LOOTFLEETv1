@@ -8,8 +8,8 @@
 window.LOOTFLEET = {
   supabaseUrl:     'https://emldvvlaanyivpmxyylr.supabase.co',
   supabaseAnonKey: 'sb_publishable_IQWzW1tsUf-Rsg9Q55sJrA_RkdNIe6R',
-  proLink:   '',   // e.g. 'https://buy.stripe.com/xxxxxxxx'
-  proPortal: '',   // e.g. 'https://billing.stripe.com/p/login/xxxxxxxx'
+  proLink:   'https://buy.stripe.com/5kQeV57660hY5tsbbU7N600',   // e.g. 'https://buy.stripe.com/xxxxxxxx'
+  proPortal: 'https://billing.stripe.com/p/login/5kQeV57660hY5tsbbU7N600',   // e.g. 'https://billing.stripe.com/p/login/xxxxxxxx'
   proPrice:  '$19.99',
   siteUrl:   'https://lootfleet.com',   // used for bring-a-friend invite links
   privacy:   '/privacy.html',

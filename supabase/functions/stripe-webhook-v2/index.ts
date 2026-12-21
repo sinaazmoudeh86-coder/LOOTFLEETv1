@@ -14,7 +14,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function setBySub(sub: Stripe.Subscription, userId?: string | null) {
   const until = sub.status === "canceled" || sub.status === "incomplete_expired"
     ? new Date((sub.ended_at ?? Math.floor(Date.now() / 1000)) * 1000).toISOString()
-    : iso(sub.current_period_end);
+    : iso((sub as any).current_period_end ?? (sub as any).items?.data?.[0]?.current_period_end);
   if (userId) {
     const { error } = await db.from("pro_v2").upsert({ user_id: userId, pro_until: until, stripe_customer: String(sub.customer), stripe_sub: sub.id, updated_at: new Date().toISOString() });
     if (error) throw error;
@@ -41,10 +41,14 @@ Deno.serve(async (req) => {
         await setBySub(await stripe.subscriptions.retrieve(String(s.subscription)), uid);
       }
     } else if (ev.type === "invoice.paid") {
-      const inv = ev.data.object as Stripe.Invoice;
-      if (inv.subscription) await setBySub(await stripe.subscriptions.retrieve(String(inv.subscription)));
+      const inv = ev.data.object as any;
+      // the field moved in newer Stripe API versions; support both shapes
+      const subId = inv.subscription ?? inv.parent?.subscription_details?.subscription;
+      if (subId) await setBySub(await stripe.subscriptions.retrieve(String(subId)));
     } else if (ev.type === "customer.subscription.updated" || ev.type === "customer.subscription.deleted") {
-      await setBySub(ev.data.object as Stripe.Subscription);
+      // re-read through the pinned API version so the period fields have a known shape
+      const sub = ev.data.object as Stripe.Subscription;
+      await setBySub(ev.type === "customer.subscription.deleted" ? sub : await stripe.subscriptions.retrieve(sub.id));
     }
   } catch (e) {
     // 500 makes Stripe retry later

@@ -890,7 +890,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.6.2';
+const LF_BUILD='1.6.3';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1736,7 +1736,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.state
 function toHangar(){$('trLog').classList.add('hide');$('idleH').classList.add('hide');$('idleR').classList.add('hide');if(G&&G.idle&&G.state!=='over'){const b=idleBank();if(b.cr||b.xp){S.idleB=b;setTimeout(idleRecover,400)}}idleWake(false);arenaTeardown();G=null;bossG.visible=false;aegM.visible=false;wellG.visible=false;coachScope(0);show('menu');if(!needPick())nagCheck();{const sm=S.sel.map;if(MAPS[sm]&&conquered(sm,1)&&tierP()===1){const n=campNext();if(n){S.sel.map=n.mi;S.sel.sec=n.sec}}}if(needPick())setTimeout(showPick,350);else if(S.st.runs<=2)setTimeout(hintroStart,500)}
 
 /* ===================== GALAXY: territory war ===================== */
-const GX={R:12,PR:8,SHIELD_H:6,RETRY_M:10,LOCK_H:24,CAP_H:12,SIM_MIN:4,RAID_MIN:15,HS:40,PCOL:'#ff2e63'};
+const GX={AI_RAIDS:false,R:12,PR:8,SHIELD_H:6,RETRY_M:10,LOCK_H:24,CAP_H:12,SIM_MIN:4,RAID_MIN:15,HS:40,PCOL:'#ff2e63'};
 const RMP=n=>MAPS[Math.min(n,8)-1],deepLv=n=>10+4*(n-8),RNAME=n=>n>GX.PR?'Deep Rim':RMP(n).name;
 const H_MS=3.6e6;
 const FAC=[{n:'Gilded Syndicate',c:'#e3c04a'},{n:'Void Wardens',c:'#b46bff'},{n:'Ashen Choir',c:'#ff9a3d'},{n:'Iron Covenant',c:'#9fb4c8'},{n:'Neon Corsairs',c:'#3dffb8'},{n:'Pale Armada',c:'#f4ecc0'}];
@@ -1812,7 +1812,7 @@ function siegeCfg(id,defend){const t=TBY[id],o=defend?S.gx.raid.f:ownerOf(id),ri
 function startSiege(id,defend){const chk=defend?{fee:0,why:[]}:attackCheck(id);if(chk.why.length)return;S.cr-=chk.fee;save();const c=siegeCfg(id,defend);newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
 function captureTile(id){settle();const g=S.gx,o=ownerOf(id),t=TBY[id],pr=pRow(id);let cit=0;if(pr)cit=pr.citadel_lv||0;else if(o!=null&&o!=='me'){cit=g.rcit[id]||0;delete g.riv[id];delete g.rcit[id]}
  g.own[id]={t:Date.now(),cit};g.sh[id]=Date.now()+GX.SHIELD_H*H_MS;g.v++;g.caps++;feed(`You captured ${t.name}${o!=null&&o!=='me'?' from '+ownerName(o):''}.`,'#7dff6a');liveClaim(id)}
-function loseTile(id,f){settle();const g=S.gx,c=citRank(id),t=TBY[id];delete g.own[id];g.riv[id]=f;if(c)g.rcit[id]=c;g.sh[id]=Date.now()+GX.SHIELD_H*H_MS;g.v++;if(g.raid&&g.raid.id===id)g.raid=null;
+function loseTile(id,f){settle();const g=S.gx,c=citRank(id),t=TBY[id];delete g.own[id];liveRelease(id);g.riv[id]=f;if(c)g.rcit[id]=c;g.sh[id]=Date.now()+GX.SHIELD_H*H_MS;g.v++;if(g.raid&&g.raid.id===id)g.raid=null;
  feed(`${FAC[f].n} seized ${t.name}. Retake it when the shield drops.`,'#ff6a8a');if(!G)toastMenu(`${FAC[f].n} seized ${t.name}!`)}
 function abandonTile(id){settle();const g=S.gx;delete g.own[id];liveRelease(id);g.lock[id]=Date.now()+GX.LOCK_H*H_MS;g.v++;if(g.raid&&g.raid.id===id)g.raid=null;feed(`You abandoned ${TBY[id].name}.`)}
 function resist(id){const t=TBY[id];if(t.type==='cit')return .85;const r=clamp(power(S.ship)/recPow(Math.min(7,t.n-1),1)-1,-.2,.3);return Math.min(.9,.35+.08*citRank(id)+r)}
@@ -1824,14 +1824,14 @@ function simEvent(live){const g=S.gx,now=Date.now(),R=Math.random(),f=Math.floor
   if(!c.length)c=TILES.filter(t=>t.n>=3&&ownerOf(t.id)==null&&free(t.id)).map(t=>t.id);if(!c.length)return;const id=pick(c);g.riv[id]=f;g.sh[id]=now+GX.SHIELD_H*H_MS;g.v++;feed(`${FAC[f].n} claimed ${TBY[id].name}.`,FAC[f].c)}
  else if(R<.8){const c=[];for(const id of mine)for(const x of nbrs(TBY[id])){const o=ownerOf(x.id);if(o!=null&&o!=='me'&&!isP(o)&&o!==f&&free(x.id)&&!sealed(x.id,o))c.push(x.id)}if(!c.length)return;const id=pick(c),o=g.riv[id];
   if(Math.random()<.5){g.riv[id]=f;delete g.rcit[id];g.sh[id]=now+GX.SHIELD_H*H_MS;g.v++;feed(`${FAC[f].n} took ${TBY[id].name} from ${FAC[o].n}.`,FAC[f].c)}else feed(`${FAC[o].n} held ${TBY[id].name} against ${FAC[f].n}.`,FAC[o].c)}
- else{if(g.raid)return;const c=ownedIds().filter(id=>free(id)&&!shieldLeft(id)&&!sealed(id,'me'));if(!c.length)return;const near=c.filter(id=>nbrs(TBY[id]).some(x=>{const o=ownerOf(x.id);return o!=null&&o!=='me'&&!isP(o)}));const id=pick(near.length?near:c);
+ else{if(!GX.AI_RAIDS){g.raid=null;return}if(g.raid)return;const c=ownedIds().filter(id=>free(id)&&!shieldLeft(id)&&!sealed(id,'me'));if(!c.length)return;const near=c.filter(id=>nbrs(TBY[id]).some(x=>{const o=ownerOf(x.id);return o!=null&&o!=='me'&&!isP(o)}));const id=pick(near.length?near:c);
   const adj=nbrs(TBY[id]).map(x=>ownerOf(x.id)).filter(o=>o!=null&&o!=='me'&&!isP(o)),af=adj.length?pick(adj):f;
   if(live){g.raid={id,f:af,until:now+GX.RAID_MIN*60000};feed(`${FAC[af].n} is attacking ${TBY[id].name}!`,'#ff6a8a');if(!G)toastMenu(`${TBY[id].name} is under attack!`);else toast(`${TBY[id].name} is under attack!`,'#ff6a8a')}
   else{g.raid={id,f:af,until:now};resolveRaid()}}}
 let galTickT=0;
 function galTick(force){if(!S.gx)return;const now=Date.now();if(!force&&now-galTickT<60000)return;galTickT=now;settle(now);liveSync();const g=S.gx,step=GX.SIM_MIN*60000;let n=0;
  while(now-g.simT>=step&&n<8){g.simT+=step;n++;simEvent(now-g.simT<step*2)}if(now-g.simT>=step)g.simT=now;
- if(g.raid&&now>g.raid.until)resolveRaid();save();if(!G&&S.tab==='gal')renderMenu()}
+ if(!GX.AI_RAIDS)g.raid=null;if(g.raid&&now>g.raid.until)resolveRaid();save();if(!G&&S.tab==='gal')renderMenu()}
 function galWelcome(){if(!S.gx)return;const g=S.gx,away=Date.now()-g.last,w=settle();if(away>10*60000&&w>0){feed(`Your territory paid ${num(w)} credits while you were away.`,'#ffe95a');setTimeout(()=>toastMenu(`+${num(w)} credits from your territory`),600)}galTick(true)}
 // ---- live sync ----
 const liveReady=()=>AUTH.cloud&&AUTH.uid&&AUTH.client&&!SANDBOX_LIVE_OFF();
@@ -2019,8 +2019,8 @@ function tileSheet(id){if(id==='home')return sheetHome();const t=TBY[id],o=owner
  const tm=[];if(shL)tm.push(`${I('shield')}${me?'Shielded':'Attackable in'} ${dur2(shL)}`);else if(riv)tm.push(`${I('dmg')}Open to attack`);if(rtL)tm.push(`${I('lock')}Your retry ${dur2(rtL)}`);if(lkL)tm.push(`${I('lock')}Retake lock ${dur2(lkL)}`);if(me&&sealed(id,'me'))tm.push(`${I('shield')}Sealed: can't be attacked`);if(tm.length)h+=`<div class="chipz">${tm.map(x=>`<span>${x}</span>`).join('')}</div>`;
  if(me){const rd=S.gx.raid&&S.gx.raid.id===id;
   if(rd)h+=`<div class="graid">${I('skull')}<div><b>${FAC[S.gx.raid.f].n} is attacking</b><span>${dur2(S.gx.raid.until-Date.now())} to respond. If you don't, defenses hold ${Math.round(resist(id)*100)}% of the time.</span></div><button class="btn g" data-gx="defend">Defend</button></div>`;
-  if(t.type==='cit')h+=`<p class="mut" style="margin:10px 0 0">Natural citadel: pays ×12 and resists 85% of raids.</p>`;
-  else{const c=citRank(id),cost=citCost(t,c||1);h+=`<div class="gact"><div><b>${c?`Citadel rank ${c}/5`:'No citadel'}</b><span class="mut">${c<5?`${c?'Rank up':'Build'}: output ×${c+2}, raid resistance +8%`:'Max rank: output ×6'}</span></div>${c<5?`<button class="btn ${S.cr>=cost?'g':''}" data-gx="cit" ${S.cr<cost?'disabled':''}>${I('cred')}${num(cost)}</button>`:''}</div>`}
+  if(t.type==='cit')h+=`<p class="mut" style="margin:10px 0 0">Natural citadel: pays ×12 and is much harder for pilots to siege.</p>`;
+  else{const c=citRank(id),cost=citCost(t,c||1);h+=`<div class="gact"><div><b>${c?`Citadel rank ${c}/5`:'No citadel'}</b><span class="mut">${c<5?`${c?'Rank up':'Build'}: output ×${c+2}, +10% siege defense against pilots`:'Max rank: output ×6'}</span></div>${c<5?`<button class="btn ${S.cr>=cost?'g':''}" data-gx="cit" ${S.cr<cost?'disabled':''}>${I('cred')}${num(cost)}</button>`:''}</div>`}
   h+=`<div class="acts"><button class="btn" data-gx="abandon">${galConfirm===id?'Tap again to abandon':'Abandon'}</button></div>`}
  else{const chk=attackCheck(id),sc=siegeCfg(id,false),rp=recPow(sc.mi,sc.tier),pw=power(S.ship);
   h+=`<div class="gsiege"><b>${I('dmg')} Siege</b><span>Survive ${sc.bt}s, then destroy ${sc.kind==='pilot'?'':'the '}${esc(sc.boss)}. ${MAPS[sc.mi].name} T${sc.tier} · ${I('power')}${num(rp)} recommended (you ${num(pw)}).</span></div>`;
@@ -2578,7 +2578,7 @@ function ghEnd(win,notes){if(!GH.key||!GH.rec)return;const b=GH.best;
 // ---- 9. Unlock previews ----
 const LOCKS={
  gal:{need:()=>((S.camp||{}).verge||0)>=1||Object.keys((S.gx&&S.gx.own)||{}).length>0,req:'Clear the Outpost on Neon Verge',prog:()=>[(S.camp||{}).verge?1:0,1],go:'camp:0:0',
-  t:'Galaxy',d:'Claim star systems, build citadels and earn credits every hour, even while you are away.',pts:['Six rival factions fight over the rings','Owned systems pay credits by the hour','Defend your systems when raiders attack']},
+  t:'Galaxy',d:'Claim star systems, build citadels and earn credits every hour, even while you are away.',pts:['Six rival factions fight over the rings','Owned systems pay credits by the hour','Only other pilots can take your systems']},
  arena:{need:()=>S.lvl>=3||((S.ar&&S.ar.m)||0)>0,req:'Reach pilot level 3',prog:()=>[Math.min(S.lvl,3),3],go:'go',
   t:'Arena',d:'Five pilots, one sector, four minutes. Level up mid-fight and outscore everyone.',pts:['Free-for-all against four pilots','Rating climbs with every top-three finish','Big credit payouts for first place']}};
 const locked=id=>LOCKS[id]&&!LOCKS[id].need();

@@ -128,6 +128,8 @@ button:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
 .top{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;align-items:center;gap:14px 22px;padding:max(10px,env(safe-area-inset-top)) 18px 22px;background:linear-gradient(rgba(5,3,13,.95),rgba(5,3,13,0));flex-wrap:wrap}
 .logo{font-weight:700;font-size:24px;line-height:1;color:#fff;text-shadow:0 0 14px var(--cy);white-space:nowrap}
+.verP{display:none;align-self:center;padding:3px 9px;border-radius:999px;border:1px solid rgba(61,240,255,.35);background:rgba(61,240,255,.08);color:#9fefff;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.4;white-space:nowrap}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){body.signedIn .verP{display:inline-block}}
 .logo span{color:var(--mg);text-shadow:0 0 14px var(--mg)}
 .pil{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;min-width:180px}
 .pil .bdg{grid-row:span 2;width:38px;height:38px;border-radius:9px;border:1.5px solid var(--gd);display:grid;place-items:center;font-weight:700;color:var(--gd);box-shadow:0 0 12px rgba(255,233,90,.35)}
@@ -270,6 +272,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 <div id="menu" class="hide">
  <header class="top">
   <div class="logo">LOOT <span>FLEET</span></div>
+  <span class="verP" id="verP" title="Game version"></span>
   <div class="pil"><div class="bdg" id="rkL">1</div><b id="rkN">Cadet</b><div class="xb"><i id="rkX"></i></div></div>
   <div class="cur"><span id="proT"></span><button id="gSave" class="gsave hide" aria-label="Your progress is not saved. Create a free account"><i></i><span class="gs1">Not saved</span><b>Save</b></button><div class="syncS stop"></div><div><small>CREDITS</small><span id="crN">0</span></div><div><small>FLEET POWER</small><span id="pwN">0</span></div></div>
  </header>
@@ -890,7 +893,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.6.3';
+const LF_BUILD='1.6.4';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2736,6 +2739,7 @@ function misCount(){ensureMis();return misAll().filter(misReady).length+(supRead
 const newCount=()=>S.inv.filter(i=>i.nw).length;
 function betterFor(it){const cur=S.inv.find(i=>i.id===S.equip[it.slot]);return!cur||partScore(it)>partScore(cur)}
 function renderTop(){
+ {const v=$('verP');if(v)v.textContent='v'+LF_BUILD;document.body.classList.toggle('signedIn',!!(AUTH&&AUTH.uid))}
  $('rkL').textContent=S.lvl;$('rkN').textContent=rankName(S.lvl);$('rkX').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
  $('proT').innerHTML=proPill();$('crN').innerHTML=I('cred')+num(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${num(galIncome())}/h</em>`:'');$('pwN').innerHTML=I('power')+num(power(S.ship));
  const k=S.view,s=SHIPS[k],st=shipStats(k);

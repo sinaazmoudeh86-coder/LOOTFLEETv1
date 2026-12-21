@@ -1,0 +1,4 @@
+-- 2026-12-21: claim_tile_v2 read FOUND after `select count(*) into held`, which always sets FOUND=true,
+-- so fresh captures inserted citadel_lv = NULL and failed (HTTP 400). The game then dropped the tile on
+-- the next sync. Fixed by capturing FOUND into `existed` right after the row lookup (applied as
+-- migration lootfleet_v2_fix_claim_tile_found).

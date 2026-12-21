@@ -890,7 +890,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.6.1';
+const LF_BUILD='1.6.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1853,8 +1853,10 @@ async function liveSync(force){if(!liveReady()){LIVE.on=false;return}if(LIVE.bus
   if(!g.liveMig){g.liveMig=1;for(const id of ownedIds())if(!res.rows[id])await liveClaim(id,60,true);const again=await liveRead();if(!again.error)res.rows=again.rows}
   const old=LIVE.rows;LIVE.rows={};for(const id in res.rows){LIVE.rows[id]=old[id]||res.rows[id];liveApply(res.rows[id])}
   for(const id in old)if(!res.rows[id])liveApply(old[id],true);
-  for(const id of ownedIds()){const r=res.rows[id];if(!r&&!LIVE.pend[id]&&Date.now()-(g.own[id].t||0)>120000){settle();delete g.own[id];feed(`Lost contact with ${TBY[id].name}. It is unclaimed again.`,'#a39bcc')}}
-  for(const id in LIVE.pend)if(g.own[id])liveClaim(id);
+  // a system we hold that the server doesn't know about gets (re)published, never silently dropped;
+  // the server decides: if another pilot holds it, liveClaim's ok:false path hands it over.
+  for(const id of ownedIds())if(!res.rows[id]&&!LIVE.pend[id])LIVE.pend[id]=1;
+  for(const id in LIVE.pend)if(g.own[id])liveClaim(id,undefined,true);else delete LIVE.pend[id];
   if(!LIVE.ch&&AUTH.client.channel){try{LIVE.ch=AUTH.client.channel('territory_v2').on('postgres_changes',{event:'*',schema:'public',table:'territory_v2'},p=>{liveApply(p.eventType==='DELETE'?p.old:p.new,p.eventType==='DELETE');save();if(!G&&S.tab==='gal')renderMenu()}).subscribe()}catch(e){}}
   g.v++;save();if(!G&&S.tab==='gal')renderMenu()}
  catch(e){LIVE.ok=false;LIVE.why='err'}finally{LIVE.busy=false}}

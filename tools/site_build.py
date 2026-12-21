@@ -1,0 +1,702 @@
+#!/usr/bin/env python3
+"""Builds the Loot Fleet marketing site from shared parts. Run: python3 build.py"""
+import os, html
+TOOLS = os.path.dirname(os.path.abspath(__file__))
+OUT = os.environ.get('LF_OUT') or os.path.dirname(TOOLS)  # repo root = the deployed site
+SITE = 'https://lootfleet.com'
+UPDATED = 'December 14, 2026'
+
+ICONS = {
+ 'play':'<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',
+ 'user':'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+ 'check':'<path d="M4 12.5 9.5 18 20 6.5"/>',
+ 'bolt':'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+ 'hex':'<path d="M12 2.8 19.8 7.4v9.2L12 21.2l-7.8-4.6V7.4z"/><path d="M12 8.2 15.3 10.1v3.8L12 15.8l-3.3-1.9v-3.8z"/>',
+ 'arena':'<path d="M4 4l9.5 9.5M20 4l-9.5 9.5"/><path d="M7.5 15.5l-3 3M16.5 15.5l3 3M6 14l4 4M18 14l-4 4"/>',
+ 'ship':'<path d="M21 12 4 5l3 7-3 7z"/><path d="M7 12h6"/>',
+ 'star':'<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/>',
+ 'chev':'<path d="M6 15l6-6 6 6"/><path d="M6 20l6-6 6 6" opacity=".5"/>',
+ 'crate':'<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+ 'cred':'<path d="M12 2.5 21 12l-9 9.5L3 12z"/><path d="M12 7.5 16.5 12 12 16.5 7.5 12z"/>',
+ 'phone':'<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+ 'cloud':'<path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6A3.3 3.3 0 0 0 7 18.5z"/>',
+ 'shield':'<path d="M12 2.8 19.5 6v6c0 4.6-3.2 8.1-7.5 9.4C7.7 20.1 4.5 16.6 4.5 12V6z"/>',
+ 'boss':'<path d="M12 2.5 20.2 7.2v9.6L12 21.5l-8.2-4.7V7.2z"/><path d="M12 7.5 16 12l-4 4.5L8 12z"/>',
+ 'clock':'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ 'speed':'<path d="M3 12h10M5 7h9M5 17h9"/><path d="M15 6l6 6-6 6"/>',
+ 'gift':'<rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-4-6-4-6-1.5S10 9 12 9c2 0 6 0 6-1.5S13.5 5 12 9z"/>',
+ 'grid':'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+ 'menu':'<path d="M4 7h16M4 12h16M4 17h16"/>',
+ 'mail':'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/>',
+ 'book':'<path d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4zM20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z"/>',
+}
+def I(k): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[k]}</svg>'
+
+NAV = [('index.html#features','Features','features'),('index.html#galaxy','Galaxy','galaxy'),('index.html#arena','Arena','arena'),('index.html#ships','Ships','ships'),('index.html#pro','Pro','pro'),('guides.html','Guide','guide'),('support.html','Support','support')]
+
+def head(title, desc, path, extra=''):
+    url = SITE + '/' + ('' if path=='index.html' else path.replace('.html',''))
+    return f'''<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{html.escape(title)}</title>
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#05030d">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website"><meta property="og:site_name" content="Loot Fleet">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="{SITE}/img/og.jpg">
+<link rel="stylesheet" href="site.css">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
+gtag('consent','default',{{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'}});
+gtag('consent','default',{{analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']}});
+gtag('js',new Date());gtag('config','G-BJTTZJJNN4');
+if(/(^|\\.)lootfleet\\.com$/.test(location.hostname)){{var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id=G-BJTTZJJNN4';document.head.appendChild(g)}}</script>
+<script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments)}};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+{extra}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bg" aria-hidden="true"></div>
+'''
+
+def nav(active):
+    links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if k==active else ""}>{n}</a>' for h,n,k in NAV)
+    return f'''<header class="nav"><div class="wrap">
+ <a class="logo" href="index.html" aria-label="Loot Fleet home"><img src="logo.webp" alt="" width="34" height="34">LOOT <b>FLEET</b></a>
+ <nav class="links" id="links" aria-label="Main">{links}</nav>
+ <div class="cta"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="nav">{I('play')}Play free</a></div>
+ <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links">{I('menu')}</button>
+</div></header>
+'''
+
+FOOT = f'''<footer><div class="wrap">
+ <div><a class="logo" href="index.html"><img src="logo.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
+</div></footer>
+<div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}Play free</a></div>
+<script>
+document.documentElement.classList.remove('no-js');
+document.addEventListener('click',e=>{{const a=e.target.closest('[data-cta]');if(a)try{{va('event',{{name:'cta_click',where:a.dataset.cta}});gtag('event','cta_click',{{where:a.dataset.cta,link_url:a.getAttribute('href')}})}}catch(_){{}}}});
+(()=>{{try{{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[0-9a-f-]{{36}}$/i.test(r))localStorage.setItem('lfRef',r)}}catch(_){{}}}})();
+(()=>{{const b=document.getElementById('burger'),l=document.getElementById('links');if(b)b.onclick=()=>{{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)}};
+l&&l.addEventListener('click',e=>{{if(e.target.closest('a')){{l.classList.remove('open');b&&b.setAttribute('aria-expanded',false)}}}});
+const st=document.getElementById('sticky'),hero=document.querySelector('[data-hero]');
+const upd=()=>{{const y=hero?hero.getBoundingClientRect().bottom:300;st.classList.toggle('on',y<0||(!hero&&scrollY>300))}};addEventListener('scroll',upd,{{passive:true}});upd();
+if('IntersectionObserver'in window){{const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target)}}}}),{{rootMargin:'0px 0px -8% 0px'}});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}}else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+const v=document.getElementById('hvid'),vt=document.getElementById('vtog');if(v){{const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){{v.removeAttribute('autoplay');v.pause()}}const sync=()=>{{vt.textContent=v.paused?'▶':'❚❚';vt.setAttribute('aria-label',(v.paused?'Play':'Pause')+' background video')}};vt.onclick=()=>{{v.paused?v.play():v.pause();sync()}};v.addEventListener('play',sync);v.addEventListener('pause',sync);sync()}}
+const more=document.getElementById('shipMore');if(more)more.onclick=()=>{{const g=document.getElementById('shipGrid');const lim=g.classList.toggle('lim');more.textContent=lim?'Show all 21 ships':'Show fewer'}};
+}})();
+</script>
+</body></html>
+'''
+
+def page(path, title, desc, active, body, extra=''):
+    with open(os.path.join(OUT, path), 'w') as f:
+        f.write(head(title, desc, path, extra) + nav(active) + '<main id="main">' + body + '</main>' + FOOT)
+
+# ------------------------------------------------------------------ data
+SHIPS = [  # key, name, class, rank, cost, color, signature
+ ('razor','Razor','Interceptor',1,0,'#3dd8ff','Wingtip blasters · +6% crit'),
+ ('wisp','Wisp','Interceptor',2,3500,'#ff3d5e','Twin rapid cannons'),
+ ('viper','Viper','Corvette',3,8000,'#8a6bff','Seeker missile racks'),
+ ('mantis','Mantis','Corvette',4,13500,'#3dff9e','Fastest hull · +12% crit'),
+ ('talon','Talon','Frigate',5,19100,'#d84dff','Cluster pod raider'),
+ ('specter','Specter','Frigate',6,25200,'#4d7bff','Twin rapid cannons · pierce'),
+ ('shard','Shard','Destroyer',7,34800,'#ff5a3d','Ricochet star brawler'),
+ ('reaper','Reaper','Destroyer',8,46100,'#a65cff','Spinal arc lance'),
+ ('onyx','Onyx','Cruiser',9,56400,'#3d9cff','Shield tank · siphon'),
+ ('tempest','Tempest','Cruiser',10,71700,'#ff3d6a','Broadsides · mortars'),
+ ('revenant','Revenant','Battlecruiser',12,101400,'#6a5cff','Missile grid'),
+ ('sabre','Sabre','Battlecruiser',13,120900,'#3dffc4','Arc lance · +10% crit'),
+ ('bastion','Bastion','Battleship',14,142400,'#ff4a4a','Turret wall · shock ring'),
+ ('warlock','Warlock','Battleship',16,191200,'#a35cff','Broadsides · siphon field'),
+ ('hive','Hive','Carrier',17,218600,'#3dd8ff','Wing of 6 fighters'),
+ ('slipstream','Slipstream','Carrier',18,248700,'#ff8a3d','7 fast fighters'),
+ ('nemesis','Nemesis','Dreadnought',20,311600,'#d84dff','Siege torpedoes'),
+ ('eclipse','Eclipse','Dreadnought',22,381100,'#ff5a4a','Torpedoes · broadsides'),
+ ('sovereign','Sovereign','Supercarrier',26,538600,'#7a7aff','Swarm of 12 fighters'),
+ ('leviathan','Leviathan','Supercarrier',30,742100,'#c46bff','Torpedoes · fighters · broadsides'),
+ ('vesper','Vesper','Hero ship',0,0,'#c9a6ff','Unlocked by conquering the Singularity'),
+]
+def credits(n): return 'Starter ship' if n==0 else f'{n:,} credits'
+
+# ------------------------------------------------------------------ index
+ship_cards = ''.join(f'<article class="ship" style="--c:{c}"><img src="img/ship-{k}.webp" alt="{n}, {cl.lower()}" width="480" height="331" loading="lazy"><div><b>{n}</b><span>{cl} · {('Conquer the Singularity' if r==0 else f'Rank {r}')}</span></div></article>' for k,n,cl,r,cost,c,sig in SHIPS)
+
+INDEX = f'''
+<section class="hero hv" data-hero>
+ <video class="hvid" id="hvid" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg?v=3" aria-label="Loot Fleet gameplay: combat with the damage meter, an arena level-up, a boss fight and the galaxy map"><source src="media/gameplay-720.mp4?v=3" type="video/mp4" media="(max-width: 760px)"><source src="media/gameplay.mp4?v=3" type="video/mp4"></video>
+ <div class="hshade" aria-hidden="true"></div>
+ <div class="wrap hcontent">
+  <span class="kick"><i></i>Free 3D space shooter game · Play online, no download</span>
+  <h1>Build a fleet.<br><em>Take the galaxy.</em></h1>
+  <p class="lead">A neon 3D space shooter you play right in your browser. Level up in the middle of a fight, loot rare parts, claim territory that pays you every hour, and take on four rival pilots in the Arena.</p>
+  <div class="acts"><a class="btn pri lg" href="game.html" data-cta="hero">{I('play')}Play free now</a><a class="btn ghost lg" href="game.html#login" data-cta="hero-login">{I('user')}I have an account · Log in</a></div>
+  <p class="micro">No sign-up, no download. Tap Play and you're flying in seconds. Save your fleet with a free account whenever you like.</p>
+  <div class="chips"><span>{I('check')}Free to play</span><span>{I('phone')}Phone, tablet or desktop</span><span>{I('check')}No sign-up to start</span><span>{I('cloud')}Free account saves your fleet</span></div>
+ </div>
+ <button class="vtog" id="vtog" aria-label="Pause background video">❚❚</button>
+</section>
+<div class="wrap" style="margin-top:28px"><div class="ret rv"><p><b>Played the original Loot Fleet?</b> Your Google, Apple or email login still works. The new game starts a fresh fleet, and your original save stays untouched.</p><a class="btn gold" href="game.html#login">Log in</a></div></div>
+
+<section id="features"><div class="wrap center">
+ <span class="kick">What's inside</span>
+ <h2>A whole space war in <em>one tab</em></h2>
+ <p class="lead">Real 3D combat, a territory war, an arena and seasons. All free, all in your browser.</p>
+ <div class="cards" style="text-align:left">
+  <article class="card rv" style="--c:#3df0ff"><span class="ic">{I('bolt')}</span><h3>A campaign across the stars</h3><p>Start on the outer rim of a 3D galaxy and fight your way in any direction, world by world, toward the black hole at its heart. Every world fields tougher enemies and adds new weapon cards to a deck of 19 weapons, each with its own upgrade cards.</p></article>
+  <article class="card rv" style="--c:#ff7af5"><span class="ic">{I('hex')}</span><h3>Live galaxy turf war</h3><p>468 systems on one shared map. Take territory from real pilots and AI factions, hold it behind shields, and earn credits every hour.</p></article>
+  <article class="card rv" style="--c:#ffe95a"><span class="ic">{I('arena')}</span><h3>Five-pilot Arena</h3><p>Four minutes, free-for-all. Level up off the swarm and take down rival pilots for the top score.</p></article>
+  <article class="card rv" style="--c:#7dff6a"><span class="ic">{I('ship')}</span><h3>21 ships</h3><p>From a nimble interceptor to a station-sized supercarrier, plus a hero ship for pilots who conquer the Singularity. Bigger hulls carry more weapon slots and a specialty weapon.</p></article>
+  <article class="card rv" style="--c:#ffc94a"><span class="ic">{I('chev')}</span><h3>Tour of Duty seasons</h3><p>An 8-week season track with 50 levels. Daily orders and weekly operations fill it, with a season paint and legendary parts as rewards.</p></article>
+  <article class="card rv" style="--c:#b46bff"><span class="ic">{I('crate')}</span><h3>Loot</h3><p>Parts drop in ten tiers, from Common to Cosmic, and the best only drop deep in the galaxy on high Campaign Tiers. Equip the best ones, salvage the rest, and claim daily missions and supply drops.</p></article>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="feat">
+  <div class="txt rv">
+   <span class="kick">How it plays</span>
+   <h2>Every run is a <em>new build</em></h2>
+   <p class="lead">Short sorties, big decisions. Each run you shape your ship as you go, then bring the loot home to make the next run stronger.</p>
+   <div class="steps" style="grid-template-columns:1fr;margin-top:26px">
+    <div class="step"><h3>Fly into a planet</h3><p>Pick a world on the neon star chart and warp in. You steer and dodge; your weapons aim and fire on their own.</p></div>
+    <div class="step"><h3>Level up mid-fight</h3><p>Grab XP crystals and choose 1 of 3 cards each level: a new weapon, a mod for one you own, or a ship system.</p></div>
+    <div class="step"><h3>Conquer and grow</h3><p>Clear all three sectors to conquer the planet and add new weapon cards to your deck. Spend credits on upgrades and new ships.</p></div>
+   </div>
+  </div>
+  <div class="rv"><div class="shot"><img src="img/shot-levelup.webp" alt="Level-up screen offering three upgrade cards" width="1000" height="660" loading="lazy"></div>
+   <div class="shot" style="margin-top:16px"><img src="img/shot-boss.webp" alt="A sector boss dreadnought facing the player's battleship" width="1200" height="800" loading="lazy"></div></div>
+ </div>
+</div></section>
+
+<section id="dps"><div class="wrap">
+ <div class="feat flip">
+  <div class="txt rv" style="--c:#ff3d8b">
+   <span class="kick" style="color:var(--mg)">Damage meter</span>
+   <h2>See what's <em>carrying</em> your run</h2>
+   <p class="lead">A live DPS meter tracks every weapon and skill while you fight, so you know which upgrade to pick next.</p>
+   <ul class="list">
+    <li><span><b>Live DPS and peak,</b> with a sparkline of the last 40 seconds.</span></li>
+    <li><span><b>Split by source:</b> each weapon and skill gets its own bar and share of total damage.</span></li>
+    <li><span><b>Full report after every run</b> shows where your damage came from.</span></li>
+    <li><span><b>Your call:</b> keep it open, shrink it to one number, or hide it with <span class="kbd">T</span>.</span></li>
+   </ul>
+  </div>
+  <div class="rv dpsvis"><div class="shot"><img src="img/shot-dps.webp" alt="Live damage meter showing DPS by weapon during combat" width="1280" height="720" loading="lazy"></div>
+   <div class="shot dpsrep"><img src="img/shot-dps-report.webp" alt="End-of-run damage report" width="780" height="378" loading="lazy"></div></div>
+ </div>
+</div></section>
+
+<section id="galaxy"><div class="wrap">
+ <div class="feat flip">
+  <div class="txt rv" style="--c:#3df0ff">
+   <span class="kick">Galaxy</span>
+   <h2>Own space. <em>Get paid</em> every hour.</h2>
+   <p class="lead">Every signed-in pilot fights over the same 3D hex galaxy, live. Your systems glow cyan, enemy pilots' systems burn red, and six AI factions hold the rest.</p>
+   <ul class="list">
+    <li><span><b>Opens with the campaign.</b> Rings 1–8 are the campaign planets' orbits. The four Deep Rim rings open for veterans who have conquered 10 worlds.</span></li>
+    <li><span><b>Attack real pilots.</b> Their systems are guarded by a copy of their flagship, so they don't need to be online. Win, and the system changes hands for everyone at once.</span></li>
+    <li><span><b>Shields and cooldowns.</b> A captured system is shielded for 6 hours. Lose a siege and you regroup for 10 minutes before trying that system again.</span></li>
+    <li><span><b>Claim systems with a short siege.</b> Warp in, survive, destroy the garrison, and the system is yours.</span></li>
+    <li><span><b>Build citadels up to rank 5.</b> Each rank multiplies the system's output and makes it harder for other pilots to siege.</span></li>
+    <li><span><b>Hold touching systems</b> for Cluster, Compact and Dominion block bonuses.</span></li>
+    <li><span><b>Your systems stay yours.</b> AI factions fight each other for open space, but only another pilot can take a system you hold, and only after its 6-hour shield drops.</span></li>
+    <li><span><b>Earn while you're away.</b> Territory pays credits even when you're offline.</span></li>
+   </ul>
+   <div class="stat"><div><b>468</b><span>SYSTEMS</span></div><div><b>12</b><span>RINGS</span></div><div><b>LIVE</b><span>SHARED MAP</span></div></div>
+  </div>
+  <div class="rv"><div class="shot"><img src="img/shot-galaxy-map.webp" alt="The 3D neon galaxy map with owned systems, citadels and income streams" width="1110" height="820" loading="lazy"></div></div>
+ </div>
+</div></section>
+
+<section id="arena"><div class="wrap">
+ <div class="feat">
+  <div class="txt rv" style="--c:#ffe95a">
+   <span class="kick" style="color:var(--gd)">Arena</span>
+   <h2>Five pilots. Four minutes. <em>One winner.</em></h2>
+   <p class="lead">Warp into one sector with four rival pilots and the regular swarm. Everyone levels up, and everyone is a target.</p>
+   <ul class="list">
+    <li><span><b>Score is simple:</b> 10 points per level, 30 per pilot you take down.</span></li>
+    <li><span><b>The match never pauses.</b> Upgrade cards slide in while you keep flying.</span></li>
+    <li><span><b>Rivals match your ship.</b> Opponents are tuned to the power of the ship you bring.</span></li>
+    <li><span><b>Climb the rating.</b> Placement pays credits and moves your arena rating.</span></li>
+   </ul>
+  </div>
+  <div class="rv"><div class="shot"><img src="img/shot-arena.webp" alt="Arena match with five pilots, a live scoreboard and upgrade cards" width="1600" height="900" loading="lazy"></div></div>
+ </div>
+</div></section>
+
+<section id="ships"><div class="wrap center">
+ <span class="kick">Shipyard</span>
+ <h2>21 ships, from <em>interceptor to supercarrier</em></h2>
+ <p class="lead">New hulls unlock as your pilot rank climbs, and you buy them with credits you earn in play. Bigger ships bring more weapon slots and a specialty weapon of their own.</p>
+ <div class="ships lim" id="shipGrid" style="text-align:left">{ship_cards}</div>
+ <button class="btn ghost" id="shipMore" style="margin-top:20px">Show all 21 ships</button>
+</div></section>
+
+<section id="tour"><div class="wrap">
+ <div class="feat flip">
+  <div class="txt rv" style="--c:#ffc94a">
+   <span class="kick" style="color:var(--gd)">Tour of Duty</span>
+   <h2>A new season <em>every 8 weeks</em></h2>
+   <p class="lead">Every order you complete in Missions fills a 50-level season track. Play most days and you'll finish it.</p>
+   <ul class="list">
+    <li><span><b>Free Enlisted track</b> for everyone: credits and parts on every level.</span></li>
+    <li><span><b>Commissioned track</b> unlocks with credits you earn in game.</span></li>
+    <li><span><b>Admiralty track</b> comes with Loot Fleet Pro.</span></li>
+    <li><span><b>Level 25 season paint, level 50 legendary parts,</b> and bonus caches past 50.</span></li>
+   </ul>
+  </div>
+  <div class="rv" style="display:flex;justify-content:center"><div class="shot" style="max-width:420px"><img src="img/shot-tour.webp" alt="Tour of Duty season panel with daily missions" width="480" height="820" loading="lazy"></div></div>
+ </div>
+</div></section>
+
+<section id="pro"><div class="wrap pro">
+ <div class="rv">
+  <span class="kick" style="color:var(--gd)">Loot Fleet Pro</span>
+  <h2>Go further, <em>faster</em></h2>
+  <p class="lead">Loot Fleet is free to play from start to finish. Pro is an optional monthly subscription for players who want faster progress and a bigger empire.</p>
+  <div class="note" style="margin-top:22px;max-width:520px"><p><b>Fair by design.</b> Pro never changes ship stats, so Arena fights stay even.</p></div>
+  <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn pri lg" href="game.html" data-cta="pro">{I('play')}Start free</a><a class="btn ghost lg" href="guides.html#pro">What's included</a></div>
+ </div>
+ <div class="price rv">
+  <div class="hd"><b>★ PRO</b><span>$19.99 <small>/ month</small></span></div>
+  <div class="perk">{I('bolt')}<span><b>2× pilot XP</b> from every run, siege and match</span></div>
+  <div class="perk">{I('cred')}<span><b>1.5× credits</b> from runs, sieges and the Arena</span></div>
+  <div class="perk">{I('crate')}<span><b>+50% part drops</b> on every wreck</span></div>
+  <div class="perk">{I('speed')}<span><b>Overdrive:</b> optional 1.5× battle speed in sectors</span></div>
+  <div class="perk">{I('hex')}<span><b>+10 galaxy systems</b> and 24 hours of offline income</span></div>
+  <div class="perk">{I('chev')}<span><b>Admiralty track</b> on the Tour of Duty, +1 reroll per run, 2× supply drops</span></div>
+  <p class="fine">Subscribe from inside the game after signing in. Renews monthly until you cancel. Cancel anytime.</p>
+ </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+ <div class="center"><span class="kick">FAQ</span><h2>Quick answers</h2></div>
+ <div class="faq">
+  <details><summary>Is Loot Fleet free?</summary><p>Yes. Every sector, ship, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it doesn't sell stronger ships or stats.</p></details>
+  <details><summary>Do I need to download anything?</summary><p>No. Loot Fleet runs in any modern browser on desktop, tablet or phone. You can also add it to your home screen from the browser menu.</p></details>
+  <details><summary>Can I play on my phone?</summary><p>Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom. Upgrade cards and menus are built for touch.</p></details>
+  <details><summary>Do I need an account?</summary><p>No. Tap Play and you're flying straight away as a guest pilot. Your progress saves on that device, and a free account (Google, Apple or email) saves it to the cloud, follows you to every device, puts you on the leaderboard and lets you join the live galaxy turf war. When you sign up, your guest progress moves into your account.</p></details>
+  <details><summary>I played the original Loot Fleet. What happens to my account?</summary><p>Your existing login still works. The new game starts a fresh fleet; your original progress is stored separately and isn't changed.</p></details>
+  <details><summary>Is there PvP?</summary><p>The Arena is a five-pilot free-for-all. Empty seats are filled by AI pilots tuned to your ship's power. The galaxy is a live shared map: you take systems from other real pilots by beating a copy of their flagship, and six AI factions fight each other for open space but never take systems you hold.</p></details>
+  <details><summary>How do I cancel Pro?</summary><p>Open Pilot, then Account, then Manage subscription in the game, or email <a href="mailto:support@lootfleet.com" style="color:var(--cy)">support@lootfleet.com</a>. Pro stays active until the end of the month you paid for.</p></details>
+ </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap"><div class="final rv">
+ <span class="kick">Ready for launch</span>
+ <h2>Your fleet is <em>waiting</em></h2>
+ <p class="lead" style="margin:0 auto">Tap Play and you're in a 2-minute training flight within seconds. No sign-up needed to start.</p>
+ <div class="acts"><a class="btn pri lg" href="game.html" data-cta="final">{I('play')}Play free now</a><a class="btn ghost lg" href="game.html#login" data-cta="final-login">{I('user')}Log in</a></div>
+</div></div></section>
+'''
+LD = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Loot Fleet","url":"https://lootfleet.com/"},{"@type":"Organization","name":"Loot Fleet","url":"https://lootfleet.com/","logo":"https://lootfleet.com/icon-512.png","email":"support@lootfleet.com"},{"@type":["VideoGame","WebApplication"],"name":"Loot Fleet","url":"https://lootfleet.com/","image":"https://lootfleet.com/img/og.jpg","description":"Free neon 3D space shooter game in the browser. Level up mid-fight, loot rare parts in ten tiers, fly 21 spaceships, conquer a live 468-system galaxy and battle in a five-pilot arena.","genre":["Space shooter","Action roguelite","Survivors-like","Idle"],"gamePlatform":["Web browser","PC","Mac","Chromebook","iOS","Android"],"operatingSystem":"Any (web browser)","applicationCategory":"GameApplication","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Loot Fleet free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every sector, ship, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it does not sell stronger ships or stats."}},{"@type":"Question","name":"Do I need to download anything?","acceptedAnswer":{"@type":"Answer","text":"No. Loot Fleet runs in any modern browser on desktop, tablet or phone."}},{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Tap Play and you are flying straight away as a guest. A free account saves your fleet to the cloud and lets you join the live galaxy turf war."}}]}]}</script>'''
+page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Download)',
+ 'Play Loot Fleet free: a neon 3D space shooter game in your browser. Level up mid-fight, loot rare parts, fly 21 spaceships and conquer a live galaxy. No download.',
+ '', INDEX, LD)
+
+# ------------------------------------------------------------------ guide
+ship_rows = ''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td class="m">{cl}</td><td class="m">{r}</td><td class="m">{credits(cost)}</td><td class="m">{sig}</td></tr>' for k,n,cl,r,cost,c,sig in SHIPS)
+GUIDE = f'''<div class="wrap doc">
+<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Command and Tour</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
+<article class="prose">
+<span class="kick">Player guide</span>
+<h1>How to play Loot Fleet</h1>
+<p>Everything you need for your first week, from the first sortie to running a galaxy empire. New players get a 2-minute training flight with step-by-step coaching, and the hangar always shows a <b>Flight Plan</b> card with your best next moves.</p>
+
+<h2 id="start">Getting started</h2>
+<ol><li><a href="game.html">Open the game</a> and you're straight into a training flight as a guest pilot. Create a free account with Google, Apple or email whenever you like, from the Save button at the top or the Pilot tab, and your guest progress moves into it. Already have an account? Use <a href="game.html#login">Log in</a>.</li>
+<li>Fly the training flight. You'll learn to steer, collect XP, pick upgrades, use your skill and beat a boss.</li>
+<li>Choose your first ship: Razor (precision), Wisp (rapid fire) or Viper (tough, with missiles). It's yours to keep.</li>
+<li>In the hangar, follow the Flight Plan: claim your Starter Path reward, upgrade your ship and clear the next sector.</li></ol>
+
+<h2 id="newpilot">Help for new pilots</h2>
+<ul><li><b>Starter Path:</b> seven daily rewards at the top of the Missions tab, one per day: credits, a rare part, the Pathfinder paint, an epic part and a legendary part on day 7.</li>
+<li><b>Recommended cards:</b> on level-up, the card that helps most right now is marked, with a short reason, for example which of your weapons deals most of your damage.</li>
+<li><b>Second chance:</b> new pilots get three free revives in campaign sectors (one per run). You come back with half hull and full shields.</li>
+<li><b>Flight assist:</b> lose the same first-tier sector twice and the next attempt has slightly weaker enemies. It's shown on the HUD and switches off once you clear it.</li>
+<li><b>Run recap:</b> after a loss you see what went wrong and one best next step, like equipping a better part or buying an upgrade, with a button that does it.</li>
+<li><b>Ghost race:</b> clear a sector and your best run becomes a ghost ship. Replays show whether you're ahead or behind it.</li>
+<li><b>Upgrade arrows:</b> green arrows mark better parts and the best-value ship upgrade, and the Loot and Fleet tabs light up when one is waiting.</li>
+<li><b>Bring a friend:</b> share your invite link from the Pilot tab. When a friend signs up with it and finishes training, you both get the Ally paint and +20% credits for 3 days. Needs a free account.</li></ul>
+
+<h2 id="combat">Combat</h2>
+<p>You steer; your weapons aim and fire on their own. Destroyed enemies drop green XP crystals, so keep moving through them. Each sector's boss arrives on a timer. Destroy it to clear the sector.</p>
+<ul><li><b>Shields, then hull.</b> Blue shields absorb damage first and refill after about 3 seconds without being hit. Pink is hull.</li>
+<li><b>Skill.</b> Your active skill (EMP Burst to start) recharges. New skills unlock on first clears of certain sectors.</li>
+<li><b>Read the warnings.</b> Red lines mean a lancer is about to charge. Purple circles are mortar strikes. Glowing boss circles and beams fire a moment later, so step out.</li>
+<li><b>Elites</b> have gold rings. They hit harder and often drop parts.</li>
+<li><b>Swarms</b> close in as a ring. Break out through the thinnest side.</li></ul>
+<figure><img src="img/shot-combat.webp" alt="Combat on a neon grid" loading="lazy" width="1600" height="900"></figure>
+
+<h2 id="weapons">Weapons and level-up cards</h2>
+<p>Every level, pick one of three cards. Reroll if nothing fits.</p>
+<ul><li><b>New weapon:</b> fills an empty weapon slot. There are 19 weapons, from seeker missiles and arc lasers to rail lances, napalm trails, storm blades and void vortices.</li>
+<li><b>Weapon level:</b> picking a weapon you own makes it stronger, up to level 5.</li>
+<li><b>Weapon mods:</b> once you own a weapon, its own upgrade cards join the deck: every weapon has 2 or 3 mods, each up to 3 ranks (4 for your ship's specialty).</li>
+<li><b>Mastery:</b> each of the 10 newer weapons has one mastery card, offered once the weapon reaches level 5. It changes how the weapon works for the rest of the run, for example slugs that detonate or mines that hunt.</li>
+<li><b>Mods:</b> weapon-specific upgrades, such as more missiles per volley or more laser jumps.</li>
+<li><b>Ship systems:</b> fire rate, shields, crits, speed and more.</li></ul>
+<p>Each ship has a <b>specialty weapon</b> (marked with a star) that gains extra power from its Fleet upgrades. Once your slots are full, new weapons stop appearing and you'll see mods for the weapons you own instead.</p>
+
+<h2 id="sectors">Campaign: planets and sectors</h2>
+<p>The Campaign tab is a 3D galaxy of 18 worlds in four regions: the Outer Rim, the Mid Expanse, the Inner Reach and, at the centre, the Singularity, a black hole. You start on Neon Verge at the rim. Hyperlanes join neighbouring worlds, and conquering a world opens every lane out of it, so you can push in any direction. Worlds get harder the closer they are to the centre; each one shows its threat level from 1 to 9.</p>
+<ul><li><b>Three sectors per planet:</b> Outpost (survive 1:30, then destroy the Outpost Warden), Stronghold (2:30 against heavier waves, then the Commander) and the Planet core (3:30, then the planet boss). Clear them in order.</li>
+<li><b>Conquer a world</b> to open the hyperlanes to its neighbours. Some worlds also add a weapon card, an active skill or a perk.</li>
+<li><b>The Singularity</b> opens once you have conquered three of the five Inner Reach worlds. Its gravity drags you toward the event horizon at the centre of the arena, and touching it tears your hull.</li>
+<li><b>Enemies scale</b> with a world's threat level. Lancers join from threat 2 and brutes from threat 3. Rim worlds are tuned for big, satisfying swarms: lots of enemies that go down fast and hit softer. From threat 5, elites carry shields that soak most damage, and from threat 7 they also move faster.</li>
+<li><b>Campaign Tiers, no cap.</b> Conquer the Singularity and the next tier opens: the whole galaxy again with enemies about 1.55× tougher and rewards about 1.5× richer each tier. Pick any unlocked tier at the top of the Campaign panel.</li></ul>
+<h3>Your card deck</h3>
+<p>You start with Seeker Pods, Arc Coil and Halo Orbs (plus your ship's own starting weapon). Each conquered planet adds a weapon: Ricochet Star, Sentry Drop, Cluster Rack, Mortar Battery, Siphon Field and Shock Ring. Pilot levels add ten more: Rail Lance (level 3), Flak Burst (4), Needle Swarm (5), Plasma Mines (6), Cryo Pulse (8), Prism Shard (10), Storm Blades (12), Ion Beam (14), Napalm Trail (16) and Void Vortex (18). Clearing a planet's Stronghold adds an advanced ship-system card such as Split barrel or Targeting AI. Conquering Void Spire gives you 4 card choices per level, and conquering The Core adds a weapon slot to every ship.</p>
+<h3>Idle Endless</h3>
+<p>Tap <b>Idle</b> next to Launch and pick a difficulty tier (one per planet you've conquered). Your ship flies itself, picks its own level-up cards and fights waves that reset every 4 minutes. Touch or steer at any time to take over; the autopilot resumes after a couple of seconds.</p>
+<ul><li><b>Rewards:</b> mostly credits, plus some pilot XP and at most one part (up to rare) per 15 minutes. Idle pays about a fifth of what flying yourself pays, and nothing counts toward the campaign, orders or the Tour.</li>
+<li><b>Deaths:</b> you respawn after 1 second, then 2, 4, 8 and so on, up to 5 minutes. Every 5 minutes you survive knocks the timer back down a step.</li>
+<li><b>Limits:</b> rewards halve after an hour and stop at three hours. If you switch tabs, the time away pays half the idle rate, up to two hours.</li>
+<li><b>Collect &amp; leave</b> banks everything. If you close the tab, your last saved bank is collected the next time you open the game.</li></ul>
+
+<h2 id="ships">Ships</h2>
+<p>Ships unlock with your pilot rank and are bought with credits. Upgrade hull, shields, weapons, fire rate, engines, reactor and the ship's specialty in the Fleet tab. Upgrades belong to each ship. Carriers launch four-wing strike fighters that hunt across a wide range and, when the area is clear, fly out to fetch parts and crystals for you.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Ship</th><th>Class</th><th>Rank</th><th>Cost</th><th>Signature</th></tr></thead><tbody>{ship_rows}</tbody></table></div>
+
+<h2 id="loadout">Loot and loadout</h2>
+<p>Parts drop in ten tiers: Common, Uncommon, Rare, Epic, Legendary, Mythic, Relic, Exotic, Ascendant and Cosmic. Each tier needs a deep enough world: Rare from threat 2, Epic from threat 3, Legendary from threat 5, Mythic from threat 7, then Relic on Tier 2, Exotic on Tier 3, Ascendant on Tier 4 and Cosmic only on Tier 6 near the galaxy's centre. Past Legendary each tier is roughly five times rarer than the last, and the Loot tab shows the whole ladder with your odds. Equip parts in the Loot tab. Green arrows mark parts that beat what you have on, and <b>Auto-equip</b> picks your best set in one tap. Salvage spare parts for credits.</p>
+
+<h2 id="galaxy">Galaxy</h2>
+<p>The Galaxy tab unlocks when you clear the Outpost on Neon Verge. It's one shared 3D hex map of 468 systems in 12 rings around the Home Citadel, and every signed-in pilot plays on it live. Ring <i>N</i> of rings 1–8 opens when you have cleared <i>N</i> campaign Outposts, and its natural citadel can be claimed once you have conquered <i>N</i> worlds. Rings 9–12 are the Deep Rim: they open after you conquer 10 worlds, at pilot levels 14, 18, 22 and 26. You can hold 8 systems, plus 3 for every world you conquer and 6 more once the Deep Rim opens (up to 60, plus 10 with Pro).</p>
+<ul><li><b>Who owns what:</b> your systems glow cyan with a light column, other pilots' systems burn red with a pulsing beacon, and AI factions keep their own colors. A dome marks any system that is still shielded.</li>
+<li><b>Claim:</b> tap a system and warp in. You pay a credits warp fee, survive, and destroy the garrison. The system is yours for everyone to see, with a 6-hour capture shield nobody can attack through, its old owner included.</li>
+<li><b>Attack a pilot:</b> their system's sheet shows who holds it, their flagship and power. You fight a copy of that flagship, so they don't need to be online. If two pilots win at the same moment, the first claim to reach the server counts.</li>
+<li><b>Regroup cooldown:</b> lose a siege and you can't warp to that same system for 10 minutes.</li>
+<li><b>Income:</b> each system pays credits every hour, even while you're offline (up to 12 hours, or 24 with Pro). Rare systems, boss systems and natural citadels pay more.</li>
+<li><b>Citadels:</b> build one on a system you own and rank it up to 5. Each rank multiplies output and makes the system harder for other pilots to siege.</li>
+<li><b>Blocks:</b> 4 or more touching systems form a Cluster, 10 a Compact and 20 a Dominion, each adding a flat bonus to every system in it.</li>
+<li><b>Losing a system:</b> if a pilot takes one of yours, you get a toast and a feed line, and you can strike back when its shield drops.</li>
+<li><b>Holding systems:</b> AI factions expand and fight each other, but they never take your systems. Only another pilot can, by winning a siege after the 6-hour capture shield drops.</li>
+<li><b>Sealed regions:</b> a system with every neighbor held by one owner can't be attacked. Break in through a border system first.</li></ul>
+<figure><img src="img/shot-galaxy.webp" alt="Galaxy view with the system panel" loading="lazy" width="1600" height="900"></figure>
+
+<h2 id="arena">Arena</h2>
+<p>The Arena unlocks at pilot level 3. It's a four-minute free-for-all with five pilots in one sector. Everyone levels up from the swarm, and anyone can shoot anyone. Score is <b>10 × level + 30 × pilot kills</b>. Downed pilots respawn in a few seconds, and the killer takes the points.</p>
+<ul><li>The match never pauses: upgrade cards appear at the bottom while you fly. Press 1, 2 or 3 or tap a card.</li>
+<li>Empty seats are filled by AI pilots tuned to the power of the ship you bring.</li>
+<li>Placement pays credits and moves your arena rating. Top-3 finishes count toward Arena missions.</li></ul>
+
+<h2 id="tour">Missions and Tour of Duty</h2>
+<p>The Missions tab holds the season, your orders and the daily supply beacon.</p>
+<ul><li><b>Orders:</b> three daily orders and three weekly operations pay credits and parts. Claiming one also adds Tour XP (50 for a daily, 150 for a weekly). Tap <b>Go</b> on any order to jump straight to the campaign, galaxy or arena.</li>
+<li><b>Supply beacon:</b> collect once a day for credits and 20 Tour XP. Keep the streak going; every third day adds a rare part.</li>
+<li><b>Tour of Duty:</b> seasons last 8 weeks and have 50 levels on a horizontal reward rail. Daily orders alone take you about two thirds of the way; weekly operations close the gap.</li>
+<li><b>Tracks:</b> Enlisted (free), Commissioned (20,000 credits per season) and Admiralty (included with Pro). Tracks stack, so you claim every track you own on each level. Level 25 unlocks the season ship paint on paid tracks, level 50 pays legendary parts, and every 250 XP past 50 is a bonus cache.</li></ul>
+
+<h2 id="pro">Loot Fleet Pro</h2>
+<p>An optional subscription at $19.99 a month, bought inside the game after you sign in. Pro gives:</p>
+<ul><li>2× pilot XP and 1.5× credits from runs, sieges and the Arena</li><li>+50% part drop chance</li><li>Overdrive: an optional 1.5× battle speed in sectors</li><li>+10 galaxy systems and 24 hours of offline income</li><li>+1 upgrade reroll per run and 2× daily supply credits</li><li>The Admiralty Tour of Duty track</li></ul>
+<p>Pro never changes ship stats, so Arena fights stay fair. It renews monthly until you cancel, and stays active until the end of the paid month.</p>
+
+<h2 id="controls">Controls</h2>
+<div class="tblw"><table class="tbl"><thead><tr><th>Action</th><th>Desktop</th><th>Touch</th></tr></thead><tbody>
+<tr><td>Steer</td><td class="m"><span class="kbd">WASD</span> or arrow keys, or drag</td><td class="m">Drag anywhere</td></tr>
+<tr><td>Skill</td><td class="m"><span class="kbd">Space</span></td><td class="m">Round button, bottom right</td></tr>
+<tr><td>Pick upgrade</td><td class="m"><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span>, <span class="kbd">R</span> to reroll</td><td class="m">Tap a card</td></tr>
+<tr><td>Zoom</td><td class="m"><span class="kbd">+</span> <span class="kbd">−</span> <span class="kbd">0</span> or mouse wheel</td><td class="m">Pinch, or the + and − buttons</td></tr>
+<tr><td>Damage meter</td><td class="m"><span class="kbd">T</span></td><td class="m">Meter button</td></tr>
+<tr><td>Pause / menu</td><td class="m"><span class="kbd">Esc</span> or <span class="kbd">P</span></td><td class="m">Pause button (the Arena never pauses)</td></tr>
+</tbody></table></div>
+<div class="final" style="margin-top:46px;padding:40px 22px"><h2 style="margin-top:0">Ready to fly?</h2><div class="acts" style="margin-top:16px"><a class="btn pri lg" href="game.html">{I('play')}Play free</a></div></div>
+</article></div>'''
+page('guides.html','Player guide · Loot Fleet',
+ 'How to play Loot Fleet: combat, weapons and level-up cards, sectors and tiers, all 21 ships, loot, the galaxy territory war, the Arena, Tour of Duty seasons and Pro.',
+ 'guide', GUIDE)
+
+# ------------------------------------------------------------------ support
+SUPPORT = f'''<div class="wrap doc">
+<nav class="toc" aria-label="On this page"><a href="#account">Account and saves</a><a href="#play">Playing</a><a href="#pro">Pro and billing</a><a href="#contact">Contact us</a></nav>
+<article class="prose">
+<span class="kick">Support</span>
+<h1>How can we help?</h1>
+<p>Most answers are below. If you're still stuck, <a href="#contact">email us</a> and a real person will reply.</p>
+
+<h2 id="account">Account and saves</h2>
+<h3>How do I save my progress?</h3><p>As a guest, progress saves in that browser only. Create a free account (the Save button at the top, or the Pilot tab) and it saves to the cloud automatically and loads on any device you sign in on. Your guest progress moves into the new account.</p>
+<h3>I played the original Loot Fleet. Where is my fleet?</h3><p>Your login still works, but the new game starts a fresh fleet. Your original progress is kept separately and isn't changed.</p>
+<h3>My progress looks out of date on another device.</h3><p>Make sure you're signed in to the same account on both devices, then reload. The Pilot tab shows the sync status.</p>
+<h3>A sign-in button doesn't work.</h3><p>Sign-in sends you to Google or Apple and back. Make sure your browser allows cookies for lootfleet.com, or use email sign-in instead. Some private-browsing modes block this.</p>
+<h3>How do I delete my account?</h3><p>Email <a href="mailto:support@lootfleet.com?subject=Delete%20my%20account">support@lootfleet.com</a> from the address on your account. We delete your personal data within 30 days.</p>
+
+<h2 id="play">Playing</h2>
+<h3>The game is slow or choppy.</h3><p>Close other heavy tabs, make sure hardware acceleration is on in your browser settings, and zoom the camera in a little with the + button. Loot Fleet runs best in an up-to-date Chrome, Edge, Safari or Firefox.</p>
+<h3>I want to see the tutorial again.</h3><p>Open Pilot, then Coaching, then Training flight. You can also replay all the one-time tips there.</p>
+<h3>Is the Arena against real players?</h3><p>Empty seats are filled by AI pilots tuned to your ship's power.</p>
+<p>See the <a href="guides.html">player guide</a> for how every system works.</p>
+
+<h2 id="pro">Pro and billing</h2>
+<h3>How do I subscribe?</h3><p>Sign in, then tap <b>Go Pro</b> at the top of the hangar. Checkout opens in a new tab, and Pro switches on within a minute of payment.</p>
+<h3>I paid but Pro isn't active.</h3><p>Return to the game tab and reload, making sure you're signed in to the same account you paid with. If it still isn't active after a few minutes, email <a href="mailto:support@lootfleet.com?subject=Missing%20Pro">support@lootfleet.com</a> with your receipt.</p>
+<h3>How do I cancel?</h3><p>Open Pilot, then Account, then Manage subscription. Pro stays active until the end of the month you've paid for.</p>
+<h3>Refunds</h3><p>See section 6 of our <a href="terms.html#refunds">Terms</a>, or email <a href="mailto:support@lootfleet.com?subject=Billing">support@lootfleet.com</a> and we'll take a look.</p>
+
+<h2 id="contact">Contact us</h2>
+<div class="cards" style="margin-top:16px">
+ <a class="card" style="--c:#3df0ff;text-decoration:none" href="mailto:support@lootfleet.com?subject=Help"><span class="ic">{I('mail')}</span><h3>General help</h3><p>support@lootfleet.com</p></a>
+ <a class="card" style="--c:#ff3d8b;text-decoration:none" href="mailto:support@lootfleet.com?subject=Bug%20report"><span class="ic">{I('bolt')}</span><h3>Report a bug</h3><p>Tell us your device, browser and what happened.</p></a>
+ <a class="card" style="--c:#ffc94a;text-decoration:none" href="mailto:support@lootfleet.com?subject=Billing"><span class="ic">{I('star')}</span><h3>Billing</h3><p>Pro, receipts and refunds.</p></a>
+</div>
+</article></div>'''
+page('support.html','Support · Loot Fleet',
+ 'Get help with Loot Fleet: accounts and saves, sign-in, performance, Loot Fleet Pro and billing, and how to contact us.',
+ 'support', SUPPORT)
+print('built')
+
+# ------------------------------------------------------------------ legal (carried over from v1, updated for v2 and Pro)
+import re
+def legal(src, out, title, desc, intro, subs, insert_after=None, insert_html='', extra_secs=()):
+    s = open(os.path.join(TOOLS, 'oldsite', src)).read()
+    secs = re.findall(r'<section id="([a-z]+)"[^>]*>(.*?)</section>', s, re.S)
+    toc, body = [], []
+    for sid, b in secs:
+        m = re.search(r'<h2>(?:<span class="num">(\d+)</span>)?(.*?)</h2>', b, re.S)
+        if m:
+            label = re.sub(r'<[^>]+>', '', m.group(2)).strip()
+            num = m.group(1)
+            toc.append(f'<a href="#{sid}">{(num+". ") if num else ""}{label}</a>')
+            b = b.replace(m.group(0), f'<h2 id="{sid}">{(num+". ") if num else ""}{m.group(2).strip()}</h2>')
+        b = re.sub(r'class="callout[^"]*"', 'class="note"', b).replace('class="contact-card"', 'class="note"')
+        b = re.sub(r'\s*style="[^"]*"', '', b).replace('class="em"', '').replace('class="upper"', '').replace('class="inl" ', '')
+        for a, c in subs: b = b.replace(a, c)
+        body.append(b)
+        if insert_after == sid: body.append(insert_html)
+        for (aft, eid, elabel, ehtml) in extra_secs:
+            if aft == sid: body.append(ehtml)
+    if insert_after: toc.insert([i for i,(sid,_) in enumerate(secs) if sid==insert_after][0]+1, '<a href="#subscriptions">05a. Subscriptions (Pro)</a>')
+    for (aft, eid, elabel, ehtml) in extra_secs:
+        idx=[i for i,x in enumerate(toc) if f'href="#{aft}"' in x][0]
+        toc.insert(idx+1, f'<a href="#{eid}">{elabel}</a>')
+    html_ = f'''<div class="wrap doc"><nav class="toc" aria-label="Contents">{''.join(toc)}</nav><article class="prose">
+<span class="kick">Legal · Loot Fleet</span><h1>{title}</h1><p class="meta">Last updated: {UPDATED} · Effective: {UPDATED}</p><p>{intro}</p>{''.join(body)}</article></div>'''
+    page(out, title + ' · Loot Fleet', desc, '', html_)
+
+COMMON = [('free, browser-based idle space-ARPG','free, browser-based 3D space shooter'),('free browser-based idle space-ARPG','free browser-based 3D space shooter'),
+          ('idle space-ARPG','3D space shooter'),('level, current zone, ships','pilot level, sectors cleared, ships'),
+          ('kills, territory holdings, and other in-game statistics','kills, galaxy territory, arena results, season progress, and other in-game statistics'),
+          ('Run weekly leaderboard heats and territory features','Run leaderboards, the arena and galaxy features')]
+PRIV_GAME = '''<h2 id="gamedata">03a. Game features and your data</h2>
+<ul><li><b>Saves on your device.</b> A local copy of your save, your personal-best ghost routes and any unsaved Idle Endless rewards are stored in your browser's local storage. They stay on that device unless you create an account.</li>
+<li><b>Account saves.</b> With an account, your save is stored with our database provider (Supabase) so it syncs across devices.</li>
+<li><b>Invite links.</b> Your invite link contains your account ID. When a friend signs up with it, we record which account invited which, and when, so we can give both of you the reward. We don't share this with anyone.</li>
+<li><b>Analytics.</b> Our website and game use Vercel Web Analytics and Google Analytics to count visits and a few in-game milestones (for example, finishing the training flight, creating an account or conquering a planet). Google Analytics sets first-party cookies to tell visits apart; in the EEA, UK and Switzerland it runs without analytics cookies by default. We do not use advertising cookies, we do not share analytics with advertisers, and you can block analytics with your browser's privacy settings or an extension.</li></ul>'''
+legal('privacy.html','privacy.html','Privacy Policy','How Loot Fleet collects, uses and protects your data, including accounts, game saves and Loot Fleet Pro payments.',
+ 'This policy explains what we collect when you play Loot Fleet, why we collect it, and the choices you have over your data. We keep it plain: no dark patterns, and we never sell your information.',
+ COMMON+[('When you buy in-game coins or other items, payment is processed by','When you subscribe to Loot Fleet Pro or make another purchase, payment is processed by'),
+         ('We collect basic, privacy-respecting analytics','We may collect basic, privacy-respecting analytics'),
+         ('payment processing for in-game purchases','payment processing for subscriptions and purchases')],
+ extra_secs=[('collect','gamedata','03a. Game features and your data',PRIV_GAME)])
+SUBS = '''<h2 id="subscriptions">05a. Subscriptions (Loot Fleet Pro)</h2>
+<p>Loot Fleet Pro is an optional monthly subscription. The price and what Pro includes are shown before you confirm. By subscribing you agree that:</p>
+<ul><li>Payment is charged to your payment method when you confirm the purchase.</li>
+<li>Your subscription <b>renews automatically each month</b> at the then-current price until you cancel.</li>
+<li>You can cancel anytime from the game (Pilot, then Account, then Manage subscription) or by emailing support@lootfleet.com. Cancel at least 24 hours before the end of the current period to avoid being charged for the next one.</li>
+<li>When you cancel, Pro stays active until the end of the period you already paid for. We don't give partial refunds for unused time, except where the law requires it.</li>
+<li>We may change the price or the benefits of Pro. We'll tell you in advance of any price increase, and it takes effect at your next renewal.</li>
+<li>Pro is tied to your Loot Fleet account and needs you to be signed in. Purchases made through an app store are also subject to that store's terms.</li></ul>'''
+legal('terms.html','terms.html','Terms of Service','The agreement between you and Loot Fleet: accounts, the license to play, purchases, Loot Fleet Pro subscriptions, refunds and acceptable use.',
+ 'These terms are the agreement between you and Loot Fleet. They cover your account, purchases and subscriptions, virtual items, how you may use the game, and the rights of everyone involved. By playing, you accept them.',
+ COMMON+[('You may choose to buy in-game coins or other virtual items','You may choose to subscribe to Loot Fleet Pro or buy other virtual items'),
+         ('Coins, gear, ships, currencies, and other in-game items','Credits, parts, ships, territory, and other in-game items'),
+         ('use bots, scripts, or automation beyond the in-game idle features','use bots, scripts, or automation other than the game\'s own Idle Endless mode, or create extra accounts to collect invite rewards'),
+         ('ship classes, gear, zones, and other content','ships, parts, sectors, seasons, and other content')],
+ insert_after='purchases', insert_html=SUBS)
+page('404.html','Lost in space · Loot Fleet','This page drifted out of range.','','''<section class="final" style="padding:120px 22px;text-align:center"><span class="kick">404 · Signal lost</span><h1 style="margin:10px 0">This sector is <em>empty</em></h1><p class="lead" style="margin:0 auto">The page you were looking for drifted out of range.</p><div class="acts" style="margin-top:22px;justify-content:center"><a class="btn pri lg" href="/game" data-cta="404">'''+I('play')+'''Play free now</a><a class="btn ghost lg" href="/">Back to home</a></div></section>''')
+# 404 is served at any depth, so make its links root-absolute
+_p=os.path.join(OUT,'404.html');_s=open(_p).read()
+_s=re.sub(r'(href|src)="(?!https?:|/|#|mailto:|data:)([^"]+)"',r'\1="/\2"',_s);_s=_s.replace("url(fonts/","url(/fonts/").replace('<head>','<head>\n<meta name="robots" content="noindex">',1)
+open(_p,'w').write(_s)
+print('legal built')
+
+# ------------------------------------------------------------------ SEO landing pages (keyword hubs)
+import json as _json
+LANDS = [
+ ('space-shooter-game','Free space shooter game','Free Space Shooter Game: Play Online in 3D · Loot Fleet',
+  'Play a free 3D space shooter game online. No download: fly, dodge and level up mid-fight in your browser on PC, Mac, Chromebook, iPhone or Android.',
+  'A free <em>space shooter game</em> you play in your browser',
+  'Loot Fleet is a neon 3D space shooter that starts the moment you tap Play. No download, no install and no account needed to start.',
+  'shot-combat.webp','Loot Fleet combat: a ship firing into an enemy swarm with the damage meter open',
+  [('Shoot first, think fast','You steer and dodge; your weapons aim and fire on their own. That keeps the controls simple on a phone or a trackpad and puts the skill where it counts: where you fly, what you dodge and which upgrades you pick. Every few seconds the screen fills with enemy fighters, drones and turrets, and every few levels a boss dreadnought arrives.'),
+   ('Level up in the middle of a fight','Grab the XP crystals that wrecks leave behind and the game pauses for a level-up: pick one of three cards. Take a new weapon, a mod for one you already own, or a ship system. There are 19 weapons, from auto cannons and arc lasers to rail guns, homing needles, cryo fields and a vortex that drags enemies together, and each one has its own upgrade cards and a mastery card at level 5.'),
+   ('A real 3D space shooter, not a 2D arcade clone','The battlefield is fully 3D. Ships bank and pitch as they turn, lasers light the bloom, and the camera pulls back when the swarm gets big. It runs on WebGL, so it plays smoothly on a modern laptop and on most phones from the last few years.'),
+   ('Something to shoot for after every run','Runs are short, but progress sticks. Bring loot home to equip better parts, buy new ships, and push deeper into an 18-world campaign that ends at a black hole. When that is done, harder Campaign Tiers unlock with rarer loot.')],
+  [('Is this space shooter really free?','Yes. Every world, ship and mode is free. Loot Fleet Pro is optional and speeds up progress; it does not sell stronger ships.'),
+   ('Do I need to download anything?','No. Loot Fleet runs in your browser. You can add it to your home screen if you want it to feel like an app.'),
+   ('Can I play this space shooter on my phone?','Yes. Drag anywhere to steer and tap the round button for your skill. Menus and upgrade cards are built for touch.')]),
+ ('spaceship-games','Spaceship game','Spaceship Game Online: Fly and Upgrade 21 Ships · Loot Fleet',
+  'A free spaceship game in your browser. Start in a nimble interceptor, unlock 21 ships up to a station-sized supercarrier, and upgrade every one. No download.',
+  'A <em>spaceship game</em> with 21 ships to fly',
+  'Start in a light interceptor and work your way up to carriers, dreadnoughts and a hero ship you can only earn at the black hole.',
+  'shot-hangar.webp','The Loot Fleet hangar showing a ship and its upgrades',
+  [('Ships that change how you play','Small hulls are fast and fragile. Big hulls are slow, but they carry more weapon slots and a specialty weapon of their own. Carriers launch fighter wings that dogfight on their own and even collect loot for you. Every ship can be upgraded, so a favourite never goes to waste.'),
+   ('From interceptor to supercarrier','The hangar holds 21 ships, from interceptors and corvettes through destroyers, cruisers and battleships to carriers. You buy most of them with credits you earn in battle; ship prices climb steeply toward the end of the list, so the biggest hulls are a real goal. The Vesper hero ship is only unlocked by conquering the Singularity at the centre of the galaxy.'),
+   ('Outfit your ship with loot','Wrecks drop parts in ten tiers, from Common up to Cosmic. The rarest tiers only drop deep in the galaxy on higher Campaign Tiers. Equip the best with one tap, or tune each slot yourself and salvage the rest.'),
+   ('Take your fleet into the galaxy','Your flagship is also your calling card. Claim a system on the live galaxy map and other pilots who attack it fight a copy of your ship, scaled to its power.')],
+  [('How many ships are in Loot Fleet?','21, from the starter Razor to the Leviathan supercarrier, plus the Vesper hero ship.'),
+   ('Do I have to pay for ships?','No. Every ship is bought with in-game credits you earn by playing.'),
+   ('Can I play this spaceship game online with other players?','Yes. The galaxy territory war is shared with real pilots, and the Arena is a five-pilot free-for-all where AI pilots fill empty seats.')]),
+ ('idle-space-game','Idle space game','Idle Space Game with Real 3D Combat · Loot Fleet',
+  'An idle space game that is also a real 3D shooter. Let Idle Endless fight for you, earn credits from galaxy territory while you are away, and come back stronger.',
+  'An <em>idle space game</em> that still feels like a shooter',
+  'Play hands-on when you have time and let the fleet keep earning when you do not. Loot Fleet mixes real 3D combat with idle progress.',
+  'shot-dps-report.webp','The Loot Fleet damage report showing which weapons did the most damage',
+  [('Idle Endless: auto-farm while you watch','Idle Endless sends your ship into a never-ending wave on autopilot. It picks upgrade cards for you, banks credits and loot, and keeps going until you call it back. It is a relaxed way to farm parts for your next push, and the full damage meter shows you exactly which weapons are carrying the run.'),
+   ('Territory that pays you every hour','Systems you hold on the galaxy map earn credits every hour, even when the game is closed. Collect when you come back, then reinvest in upgrades, new ships or a stronger citadel to defend what you hold.'),
+   ('Active play when you want it','When you want to play, the campaign, sieges and the Arena are all hands-on. Short runs fit a coffee break: each sector takes a few minutes.'),
+   ('Progress that follows you','Play as a guest on any device, then create a free account to save your fleet to the cloud and pick it up on your phone, tablet or laptop.')],
+  [('Is Loot Fleet an idle game or a shooter?','Both. It is an action space shooter first, with Idle Endless and hourly territory income for the times you cannot play actively.'),
+   ('Does it earn while I am offline?','Yes. Galaxy systems you hold keep earning credits for a set time while you are away. Loot Fleet Pro extends that to 24 hours.'),
+   ('Is it free?','Yes. Idle Endless and the galaxy are free for everyone.')]),
+ ('space-survivors','Survivors-like space game','Survivors-Like Space Game in 3D: Free in Your Browser · Loot Fleet',
+  'Like Vampire Survivors, but in space and in 3D. Auto-firing weapons, level-up cards, huge swarms and boss fights, free in your browser with no download.',
+  'A <em>survivors-like</em> space game in full 3D',
+  'If you love games like Vampire Survivors, Brotato or Soulstone Survivors, this is that loop in space: dodge the swarm, stack weapons and watch the screen melt.',
+  'shot-levelup.webp','The Loot Fleet level-up screen with three upgrade cards',
+  [('The bullet-heaven loop, in space','Your weapons fire on their own. You move, dodge and collect XP, and every level you choose one of three cards. Builds snowball fast: a homing needle swarm, a wall of mines, a cryo field that freezes the horde for your rail gun. Nineteen weapons, each with three mods and a mastery card, make a lot of builds.'),
+   ('Bigger fights, bigger bosses','Each world has three sectors, and each sector ends with a boss. The deeper you go toward the galactic core, the denser the swarm and the tougher the bosses, until the final fight at the black hole pulls you toward its event horizon.'),
+   ('A roguelite with a meta game','Between runs you keep what you earned: credits, ships and loot in ten tiers. Higher Campaign Tiers unlock after you clear the galaxy, with rarer drops for the pilots who go back in.'),
+   ('Built for the browser','No download, no launcher. It runs on desktop and on phones, with touch controls designed for one-hand play.')],
+  [('Is Loot Fleet like Vampire Survivors?','The core loop is similar: auto-firing weapons, swarms, XP and level-up choices. Loot Fleet adds 3D space combat, ships, loot and a shared galaxy map.'),
+   ('How long is a run?','A sector takes a few minutes, and a planet has three sectors.'),
+   ('Can I play it on mobile?','Yes. It runs in your phone browser with touch controls.')]),
+ ('galaxy-conquest-game','Galaxy conquest game','Galaxy Conquest Game: Live Space Territory War · Loot Fleet',
+  'Conquer a live galaxy of 468 systems shared with real pilots and AI factions. Win sieges, hold territory behind shields and earn credits every hour. Free in your browser.',
+  'A <em>galaxy conquest game</em> on one shared, live map',
+  'One galaxy, 468 systems, real pilots and six AI factions. Every system you take pays you, and every system you hold can be taken.',
+  'shot-galaxy-map.webp','The Loot Fleet galaxy map with territory held by pilots and AI factions',
+  [('Take systems by force','Pick a system next to your territory and launch a siege. Against an AI faction you fight its defenders; against another pilot you fight a copy of their flagship, scaled to their power. Win, and the system is yours.'),
+   ('Hold the line','A freshly captured system gets a shield for six hours, so nobody can take it straight back. After that it is open to attack. A failed attack has a short cooldown before you can try the same system again. Upgrade a system\'s citadel to make it harder to take.'),
+   ('A galaxy that grows with you','The map has 12 rings. The inner rings open as you conquer more of the campaign, and the outer Deep Rim opens for veterans. Your color, other pilots\' colors and every AI faction are drawn on the map, and changes of hands show up live.'),
+   ('Earn while you are away','Every system you hold earns credits every hour. Collect when you come back and spend it on ships, upgrades and stronger defences.')],
+  [('Is the galaxy really shared with other players?','Yes. Ownership is stored on our servers and updates live. Real pilots and AI factions share the same map.'),
+   ('Do I need an account to join the galaxy war?','Yes. A free account (Google, Apple or email) puts your systems on the shared map. You can try everything else as a guest.'),
+   ('Can someone take my systems while I am offline?','After the six-hour capture shield ends, yes. That is the turf war. Stronger citadels make your systems harder to take.')]),
+ ('games-like-vampire-survivors','Games like Vampire Survivors','Games Like Vampire Survivors: Free 3D Space Survivors-Like · Loot Fleet',
+  'Looking for games like Vampire Survivors? Loot Fleet is a free 3D survivors-like set in space: auto-firing weapons, level-up cards and huge swarms, right in your browser.',
+  'Looking for <em>games like Vampire Survivors</em>? Try it in space',
+  'Loot Fleet takes the survivors formula you already love (auto-firing weapons, a screen full of enemies, a new upgrade every level) and puts it in a neon 3D space war. It is free and runs in your browser.',
+  'shot-levelup.webp','Loot Fleet level-up screen offering three upgrade cards in the middle of a fight',
+  [('The loop you know, in a new setting','You steer, your guns fire on their own, and wrecks drop XP crystals. Fill the bar and the fight pauses for a choice of three cards: a new weapon, a mod for one you already carry, or a ship system. Twenty minutes later your little interceptor is a screen-clearing storm of lasers, missiles and drones.'),
+   ('Weapons that evolve','There are 19 weapons, from auto cannons and arc lasers to rail guns, homing needles, cryo fields and a vortex that pulls enemies together. Each weapon has its own upgrade cards and a mastery card at level 5, so two runs with the same ship can feel completely different.'),
+   ('More to do between runs','Survivors-likes live or die on the meta game. Loot Fleet sends you home with loot in 10 rarity tiers, credits for 21 ships, an 18-world campaign that ends at a black hole, a five-pilot Arena and a shared galaxy map where you hold territory against other players.'),
+   ('Built for short sessions','A run takes a few minutes, it saves when you leave, and it works with a mouse, a trackpad or a touchscreen. No download, no install and no account needed to start.')],
+  [('Is Loot Fleet a Vampire Survivors clone?','No. It shares the survivors-like loop of auto-firing weapons and level-up cards, but it is its own game: a 3D space shooter with ships, loot tiers, a campaign and a shared galaxy map. It is not affiliated with Vampire Survivors or its developer.'),
+   ('Is it free?','Yes. Every world, ship and mode is free. Loot Fleet Pro is optional and speeds up progress; it does not sell stronger ships.'),
+   ('Can I play it on a phone?','Yes. Drag anywhere to steer. It also works on iPhone, Android, Chromebook, Mac and PC browsers.')]),
+ ('bullet-heaven-games','Bullet heaven game','Bullet Heaven Game Online: Free 3D Space Bullet Heaven · Loot Fleet',
+  'Play a free bullet heaven game online. In Loot Fleet you are the one filling the screen with fire: auto-aiming weapons, stacking upgrades and boss fights in 3D space.',
+  'A free <em>bullet heaven</em> game where the screen is yours',
+  'In a bullet hell you dodge the bullets. In a bullet heaven, you are the bullets. Loot Fleet hands you a growing arsenal that fires on its own while you weave through the swarm.',
+  'shot-dps.webp','Loot Fleet combat with the live damage meter showing damage per weapon',
+  [('Your build, on screen','Every level adds something: a new weapon, a mod, a ship system. Weapons stack and combine. Arc lasers chain between targets, missiles split into clusters, a vortex drags the swarm into your rail gun. The live damage meter shows exactly what each weapon is doing, so you can tune the build as you go.'),
+   ('Bosses that push back','Every few levels a boss dreadnought arrives with its own attack patterns. Elite waves bring armored enemies and shields that need the right weapon to crack.'),
+   ('Progress that carries over','Runs end, but the loot comes home. Equip better parts, unlock bigger hulls and push into harder campaign tiers with rarer drops.'),
+   ('Plays anywhere','It runs in the browser on PC, Mac, Chromebook, iPhone and Android with no download. Pick it up for one run or settle in for an hour.')],
+  [('What is a bullet heaven game?','A bullet heaven flips a bullet hell around: instead of dodging a screen full of enemy fire, you build up an arsenal until your own attacks fill the screen. Weapons usually fire automatically and you choose upgrades as you level.'),
+   ('Is Loot Fleet free?','Yes. Loot Fleet Pro is an optional subscription that speeds up progress; it does not sell stronger ships or stats.'),
+   ('Do I need an account?','No. Tap Play and you are flying as a guest. A free account saves your progress to the cloud.')]),
+ ('free-space-games','Free space games','Free Space Games Online: Shoot, Loot and Conquer · Loot Fleet',
+  'Free space games online with no download. Loot Fleet mixes a 3D space shooter, ship collecting, loot and a live galaxy war. Play in your browser on any device.',
+  'Free <em>space games</em> you can play right now',
+  'Loot Fleet packs several space games into one free browser game: an arcade shooter, a ship collector, a loot chase and a galaxy you fight other pilots over.',
+  'shot-galaxy-map.webp','The Loot Fleet 3D galaxy map with owned systems and income streams',
+  [('A space shooter','Fly into a sector, dodge the swarm and let your auto-firing weapons do the rest. Pick upgrades as you level and take down a boss dreadnought at the end.'),
+   ('A spaceship collection','Start in an interceptor and unlock 21 ships: corvettes, destroyers, cruisers, battleships and carriers that launch their own fighter wings. Every ship can be upgraded.'),
+   ('A loot game','Every run drops parts in 10 rarity tiers. Equip the best in one tap and salvage the rest for credits.'),
+   ('A galaxy to conquer','Claim star systems on a shared 3D map. They earn credits every hour, even while you are away, and other pilots can try to take them once the capture shield drops.')],
+  [('Are these space games really free?','Yes. Everything in Loot Fleet is free to play. An optional Pro subscription speeds up progress.'),
+   ('Do I need to download anything?','No. It runs in Chrome, Safari, Edge and Firefox on desktop and mobile. There are also iPhone and Android apps.'),
+   ('Can kids play?','Loot Fleet is cartoon sci-fi combat with ships and robots, no blood and no chat with strangers.')]),
+ ('chromebook-games','Chromebook game','Free Chromebook Game: 3D Space Shooter, No Download · Loot Fleet',
+  'A free game for Chromebook that runs in Chrome with no download or install. Loot Fleet is a 3D space shooter that works with a trackpad or touchscreen.',
+  'A free <em>Chromebook game</em> that runs in Chrome',
+  'Loot Fleet runs straight in the Chrome browser, so it works on Chromebooks with nothing to install. Open the page and you are flying in seconds.',
+  'shot-combat.webp','Loot Fleet combat: a ship firing into an enemy swarm',
+  [('Nothing to install','Loot Fleet is a web game. There is no app store, no download and no extension. It also loads fine on managed Chromebooks that allow normal websites.'),
+   ('Made for a trackpad','You only steer; weapons aim and fire on their own. That makes it comfortable on a trackpad or a touchscreen, with no keyboard combos to learn.'),
+   ('Light enough for everyday laptops','The 3D graphics scale to the device. Auto quality keeps the frame rate up on lower-power Chromebooks, and you can switch to Low in the Pilot settings.'),
+   ('Your progress follows you','Sign in with Google, Apple or email and your fleet saves to the cloud, so you can pick up on another Chromebook, a phone or a PC.')],
+  [('Does Loot Fleet work on a school Chromebook?','It works on any Chromebook that can open regular websites. It does not try to get around network filters; if a site is blocked on your network, follow your school or workplace rules.'),
+   ('Is it free?','Yes. Pro is optional and speeds up progress.'),
+   ('Does it need a fast Chromebook?','No. Auto quality adapts to the device, and you can lower graphics in Pilot settings if it feels slow.')]),
+ ('browser-games-no-download','Browser game, no download','Free Browser Game, No Download: 3D Space Shooter · Loot Fleet',
+  'A free browser game with no download and no sign-up to start. Loot Fleet is a 3D space shooter with loot, 21 ships and a live galaxy war, playable on any device.',
+  'A free <em>browser game</em>, no download needed',
+  'Open the page, tap Play and you are in a fight. Loot Fleet runs on WebGL in any modern browser on PC, Mac, Chromebook, iPhone and Android.',
+  'shot-boss.webp','A Loot Fleet sector boss dreadnought facing the player battleship',
+  [('Instant start','No installer, no launcher and no account to begin. The first run starts in seconds, and a short tutorial shows you the controls while you play.'),
+   ('A full game, not a demo','Behind the quick start is a deep game: 21 ships, 19 weapons with their own upgrade trees, loot in 10 tiers, an 18-world campaign, a five-pilot Arena and a shared galaxy map.'),
+   ('Saves itself','Progress saves in your browser automatically. Make a free account and it syncs to the cloud, so you can switch devices.'),
+   ('Always up to date','Because it is a web game, you are always on the latest version. When an update ships, the game tells you and refreshes itself within about a minute.')],
+  [('Do I need to install anything?','No. Any recent version of Chrome, Safari, Edge or Firefox will run it.'),
+   ('Will I lose my progress if I close the tab?','No. It saves automatically. A free account backs it up to the cloud as well.'),
+   ('Is there an app as well?','Yes. Loot Fleet is also on iPhone and Android, with the same account and progress.')]),
+ ('roguelite-games','Roguelite game','Free Roguelite Game in Your Browser: 3D Space Runs · Loot Fleet',
+  'A free roguelite game you can play in your browser. Every Loot Fleet run builds a different ship from random upgrade cards, and your loot and ships carry over between runs.',
+  'A free <em>roguelite</em> where every run builds a new ship',
+  'Each run deals you a different hand of upgrade cards, so no two builds play the same. When the run ends, the loot, credits and ships you earned stay with you.',
+  'shot-dps-report.webp','Loot Fleet end-of-run damage report by weapon',
+  [('Random runs, real choices','Level-ups offer three cards drawn from 19 weapons and their mods. Rerolls let you steer the build. Commit to rail guns and pierce, or spread out with drones and cluster missiles.'),
+   ('Meta progression that matters','Between runs you equip loot from 10 rarity tiers, upgrade hulls and unlock ships with their own signature weapons. Harder campaign tiers bring rarer loot.'),
+   ('Read the run','The end-of-run report breaks down damage by weapon, so you can see what carried you and what to try next time.'),
+   ('Short or long, your call','A run takes a few minutes. Play one on a break or chain them through the 18-world campaign to the black hole.')],
+  [('Is Loot Fleet a roguelike or a roguelite?','A roguelite: each run is fresh, but you keep loot, credits and ships between runs.'),
+   ('Is it free?','Yes. Pro is optional and does not sell stronger ships.'),
+   ('Can I play it on mobile?','Yes. Browsers on iPhone and Android, and the iPhone and Android apps.')]),
+ ('shoot-em-up-games','Shoot em up game','Shoot \'em Up Game Online: Free 3D Space Shmup · Loot Fleet',
+  'Play a free shoot \'em up game online. Loot Fleet is a 3D space shmup with swarms, bosses and stacking weapons. No download, runs in your browser.',
+  'A free <em>shoot \'em up</em> in 3D space',
+  'Classic shmup energy, wave after wave of enemies and a boss at the end, with modern upgrades: pick a new weapon or mod every level and watch the screen fill with fire.',
+  'shot-arena.webp','Loot Fleet Arena match with five pilots and a live scoreboard',
+  [('Waves, elites and bosses','Each sector throws fighters, drones, turrets and armored elites at you, then a boss dreadnought with its own patterns. Clear it and the next world opens.'),
+   ('Dodge-focused controls','You fly; the guns fire themselves. All of your attention goes into weaving through the swarm and choosing upgrades.'),
+   ('Arena','Jump into a five-pilot free-for-all with a live scoreboard. Empty seats are filled by AI pilots tuned to your ship.'),
+   ('Upgrade between runs','Bring home loot, buy new ships and push into harder campaign tiers.')],
+  [('What is a shoot \'em up?','A shoot \'em up, or shmup, is an arcade shooter where you fly a ship through waves of enemies and bosses. Loot Fleet adds 3D graphics, level-up cards and loot.'),
+   ('Is it free?','Yes. Every world, ship and mode is free to play.'),
+   ('Does it work on phones?','Yes. Drag anywhere to steer; your weapons fire on their own.')]),
+]
+LAND_LINKS = [(k,n) for k,n,*_ in LANDS]
+def land_html(k, name, h1, lead, img, alt, secs, faqs):
+    from PIL import Image as _Im
+    _W,_H=_Im.open(os.path.join(OUT,'img',img)).size
+    toc = '<nav class="toc" aria-label="More ways to play"><b style="display:block;margin-bottom:8px;color:var(--dim2)">More ways to play</b>' + ''.join(f'<a href="{kk}.html"{" aria-current=\"page\"" if kk==k else ""}>{nn}</a>' for kk,nn in LAND_LINKS) + '<a href="guides.html">Player guide</a><a href="index.html">Loot Fleet home</a></nav>'
+    body = ''.join(f'<h2>{t}</h2><p>{p}</p>' for t,p in secs)
+    fq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)
+    cta = f'<div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0"><a class="btn pri lg" href="game.html" data-cta="land-{k}">{I("play")}Play free now</a><a class="btn ghost lg" href="guides.html">Read the guide</a></div>'
+    return f'''<div class="wrap doc">{toc}<article class="prose">
+<span class="kick">{name} · Free · No download</span><h1>{h1}</h1><p class="lead">{lead}</p>{cta}
+<div class="shot"><img src="img/{img}" alt="{alt}" width="{_W}" height="{_H}" loading="eager" fetchpriority="high"></div>
+{body}{cta}<h2>Questions</h2><div class="faq" style="margin:14px 0 0">{fq}</div></article></div>'''
+for k,name,title,desc,h1,lead,img,alt,secs,faqs in LANDS:
+    ld = {'@context':'https://schema.org','@graph':[
+      {'@type':'WebPage','name':title,'url':f'{SITE}/{k}','description':desc,'isPartOf':{'@type':'WebSite','name':'Loot Fleet','url':SITE+'/'},'about':{'@type':'VideoGame','name':'Loot Fleet','url':SITE+'/'}},
+      {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'},{'@type':'ListItem','position':2,'name':name,'item':f'{SITE}/{k}'}]},
+      {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faqs]}]}
+    page(k+'.html', title, desc, '', land_html(k,name,h1,lead,img,alt,secs,faqs), '<script type="application/ld+json">'+_json.dumps(ld)+'</script>')
+
+# sitemap + robots
+from datetime import date as _d
+_today=_d.today().isoformat()
+_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
+open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{_today}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u,p,c in _urls)+'</urlset>\n')
+open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
+print('seo pages built', len(LANDS))

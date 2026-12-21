@@ -9,7 +9,7 @@ Loot Fleet is a free 3D space shooter you can pick up in seconds. Fly a starfigh
 FIGHT
 • Fast arcade combat with 21 ships and a growing arsenal of weapons
 • Pick an upgrade card every level, so every run plays differently
-• Bosses, elite waves and a campaign across three star systems that ends at the black hole
+• Bosses, elite waves and an 18-world campaign that ends at the black hole
 
 LOOT AND UPGRADE
 • 10 loot tiers, from scrap to legendary gear
@@ -34,7 +34,7 @@ Terms of Use: https://lootfleet.com/terms
 ## Release notes (402/500)
 Loot Fleet 2.0 is a complete rebuild.
 • All-new 3D space combat with 21 ships and new weapons
-• Campaign across three star systems, ending at the black hole
+• An 18-world campaign that ends at the black hole
 • Galaxy conquest, offline income and the Arena
 • 10 loot tiers and one-tap Equip best
 • Cloud saves with Google, Apple or email sign-in

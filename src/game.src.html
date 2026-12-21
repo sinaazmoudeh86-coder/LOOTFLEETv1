@@ -644,6 +644,8 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 window.__ps=1;
+/* Theme hooks: a theme pack (window.LF_THEME) can reskin data, models, scene and text. Loot Fleet itself runs with none. */
+const THEME=window.LF_THEME||null;const NOARENA=!!(THEME&&THEME.noArena);const TRL=(THEME&&THEME.tracerLen)||1,TRW=(THEME&&THEME.tracerW)||1,EBK=(THEME&&THEME.enemyBright)||1;
 const $=id=>document.getElementById(id);
 $('loadMsg').remove();
 const TAU=Math.PI*2,rand=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>v<a?a:v>b?b:v,pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -883,12 +885,12 @@ const xpNeed=l=>Math.round(350*Math.pow(l,1.32));
 const GUEST_KEY='photonSwarm2';
 const storeKey=()=>AUTH.uid?'lootfleet2::u_'+AUTH.uid:GUEST_KEY;
 const DEF={cr:0,lvl:1,xp:0,fv:2,ship:'razor',view:'razor',fleet:{razor:{up:{}}},skill:'emp',skills:{emp:1},maps:{},sel:{map:0,tier:1},inv:[],equip:{},nid:1,cam:'normal',mute:0,st:{runs:0,kills:0,elites:0,bosses:0,best:0,time:0,parts:0},mis:null,sup:null,tab:'map',flt:'all',srt:'rar',lb:null,callsign:''};
-function normalize(r){let s;if(!r||typeof r!=='object')r={};{const fv=r.fv||(r.ship?1:2);s=Object.assign(JSON.parse(JSON.stringify(DEF)),r);if(fv<2||!SHIPS[s.ship]){migrateFleet(s);s.fv=2}s.st=Object.assign({},DEF.st,r.st);if(!['load','fleet','map','pilot','mis','gal','arena'].includes(s.tab))s.tab='map';if(!s.ar)s.ar={m:0,w:0,top:0,k:0,rt:1000,best:0};if(!s.tips)s.tips={};if(!s.camp){s.camp={};for(const id in (s.maps||{}))if(s.maps[id]&&s.maps[id].best)s.camp[id]=3}if(s.sel&&s.sel.sec==null)s.sel.sec=0;if(!s.ctMax)s.ctMax=1;if(!s.ctSel)s.ctSel=1;if(!s.campT)s.campT={}}return s}
+function normalize(r){let s;if(!r||typeof r!=='object')r={};{const fv=r.fv||(r.ship?1:2);s=Object.assign(JSON.parse(JSON.stringify(DEF)),r);if(fv<2||!SHIPS[s.ship]){migrateFleet(s);s.fv=2}s.st=Object.assign({},DEF.st,r.st);if(!['load','fleet','map','pilot','mis','gal','arena'].includes(s.tab)||(NOARENA&&s.tab==='arena'))s.tab='map';if(!s.ar)s.ar={m:0,w:0,top:0,k:0,rt:1000,best:0};if(!s.tips)s.tips={};if(!s.camp){s.camp={};for(const id in (s.maps||{}))if(s.maps[id]&&s.maps[id].best)s.camp[id]=3}if(s.sel&&s.sel.sec==null)s.sel.sec=0;if(!s.ctMax)s.ctMax=1;if(!s.ctSel)s.ctSel=1;if(!s.campT)s.campT={}}return s}
 function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if(r)return normalize(r);const s=normalize(null);if(k===GUEST_KEY){const o=JSON.parse(localStorage.getItem('photonSwarm')||'null');if(o&&o.shards)s.cr=o.shards*5}return s}catch(e){return normalize(null)}}
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.6.6';
+const LF_BUILD='1.6.7';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1052,6 +1054,7 @@ function sfx(k){if(S.mute||!AC)return;const n=AC.currentTime;if(last[k]&&n-last[
   case'buy':tone(600,1200,.12,'sine',.05);break;case'shield':tone(900,420,.14,'sine',.06);break;
  }}catch(e){}}
 
+if(THEME&&THEME.data)THEME.data({SHIPS,SKILLS,MAPS,WEAP,XM,STATS,UPG,RANKS,EDEF,SLOTN,NOUNS,RAR,PREF});
 /* ===================== 3D SETUP ===================== */
 const cv=$('cv');
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
@@ -1100,6 +1103,7 @@ const bhG=new THREE.Group();bhG.visible=false;scene.add(bhG);{const d=new THREE.
  const v=new THREE.Mesh(new THREE.CircleGeometry(150,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x000000}));v.position.y=.2;bhG.add(v);
  const ph=new THREE.Mesh(new THREE.RingGeometry(150,162,96).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(3,2.2,1.2)}));ph.position.y=.4;bhG.add(ph);bhG.userData.ph=ph}
 function applyMap(i){if(curMap===i)return;curMap=i;const m=MAPS[i];bhG.visible=!!m.bh;gridMat.uniforms.uC.value.set(m.grid);gridMat.uniforms.uH.value.set(m.hi);for(const w of wallMats)w.color.copy(C(m.wall,w.userData.k));scene.background.set(m.fog);scene.fog.color.set(m.fog);floorMat.color.set(m.floor)}
+if(THEME&&THEME.scene)THEME.scene({THREE,scene,floor,floorMat,gridMat,wallMats,sun,ARENA,C});
 applyMap(S.sel.map);
 const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(0,0,0,'YXZ'),_s=new THREE.Vector3(),_p=new THREE.Vector3();
 function inst(geo,mat,n){const m=new THREE.InstancedMesh(geo,mat,n);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;m.setColorAt(0,new THREE.Color());m.instanceColor.setUsage(THREE.DynamicDrawUsage);m.count=0;scene.add(m);return m}
@@ -1136,6 +1140,7 @@ const ENEMY={
   const g=[T(gB,.84,.1,0,.05,.05,.42),T(gB,-.94,0,.3,.05,.18,.22),T(gB,-.94,0,-.3,.05,.18,.22),T(gO,.0,.76,0,.07,.07,.07)];for(let i=0;i<4;i++)for(const s of[1,-1])g.push(T(gB,.25-i*.22,.05,(.62+i*.03)*s,.1,.04,.02));
   return{body:b,glow:g}}
 };
+if(THEME&&THEME.enemies)THEME.enemies(ENEMY,{THREE,T,X,MZ,V,gO,gB,gConeX,strip});
 const enemyBodyMat=new THREE.MeshStandardMaterial({color:0xffffff,metalness:.6,roughness:.35,flatShading:true,envMapIntensity:.7});
 const EM={};for(const k in ENEMY){const d=ENEMY[k]();EM[k]={body:inst(MG(d.body),enemyBodyMat,320),glow:inst(MG(d.glow),new THREE.MeshBasicMaterial(),320)}}
 
@@ -1182,7 +1187,7 @@ const MAT={
 const GEO={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(1,1,1,14).rotateZ(Math.PI/2),cylY:new THREE.CylinderGeometry(1,1,1,16),sph:new THREE.SphereGeometry(1,16,12),tor:new THREE.TorusGeometry(1,.18,8,24).rotateY(Math.PI/2),
  noz:new THREE.LatheGeometry([[.08,0],[.1,.02],[.12,.1],[.15,.22],[.17,.3],[.16,.32]].map(([r,h])=>new THREE.Vector2(r,h)),20).rotateZ(Math.PI/2),
  disc:new THREE.CircleGeometry(.14,20).rotateY(-Math.PI/2),flame:new THREE.ConeGeometry(.13,.9,16,1,true).rotateZ(Math.PI/2),dish:new THREE.SphereGeometry(1,16,8,0,TAU,0,Math.PI*.32)};
-function buildShip(kind){if(GLB[kind])return glbShip(kind);return buildShipProc(SHIP_PROC[kind]||kind)}
+function buildShip(kind){if(THEME&&THEME.buildShip){const m=THEME.buildShip(kind,{THREE,SHIPS,GEO});if(m)return m}if(GLB[kind])return glbShip(kind);return buildShipProc(SHIP_PROC[kind]||kind)}
 function buildShipProc(kind){
  const g=new THREE.Group(),col=new THREE.Color((SHIPS_OLD[kind]||SHIPS_OLD.kestrel).col);
  const acc=new THREE.MeshStandardMaterial({color:col.clone().multiplyScalar(.12),metalness:.9,roughness:.22,emissive:col.clone().multiplyScalar(.07),envMapIntensity:1,flatShading:true});
@@ -1373,7 +1378,7 @@ function buildShipProc(kind){
 }
 /* ===== GLB ship models: authored hulls in /ships, forward +Z -> game forward +X ===== */
 const GLB={},GLBL={},GLB_Q=[];let glbLoader=null,activeKey=null;
-function glbLoad(k){if(GLB[k]||GLBL[k]||!SHIPS[k])return GLBL[k];if(!glbLoader){glbLoader=new GLTFLoader();glbLoader.setMeshoptDecoder(MeshoptDecoder)}
+function glbLoad(k){if(THEME&&THEME.buildShip)return Promise.resolve();if(GLB[k]||GLBL[k]||!SHIPS[k])return GLBL[k];if(!glbLoader){glbLoader=new GLTFLoader();glbLoader.setMeshoptDecoder(MeshoptDecoder)}
  const ok=g=>{try{GLB[k]=glbPrep(g.scene);glbSwap(k)}catch(e){console.warn('ship',k,e)}};const ext=window.LF_SHIP_EXT||'glb';
  GLBL[k]=new Promise(res=>glbLoader.load('ships/'+k+'.'+ext,g=>{ok(g);res()},undefined,()=>{if(ext==='json'){res();return}glbLoader.load('ships/'+k+'.json',g=>{ok(g);res()},undefined,e=>{console.warn('ship load',k,e);res()})}));return GLBL[k]}
 function glbPreload(){const first=[S&&S.ship||'razor','razor','wisp','viper'];const rest=SHIPK.filter(k=>!first.includes(k));(async()=>{for(const k of first)await glbLoad(k);for(const k of rest)await glbLoad(k)})()}
@@ -1410,7 +1415,7 @@ function glbSwap(k){
 const shipModels={};
 function shipModel(k){if(!shipModels[k]){shipModels[k]=buildShip(k);scene.add(shipModels[k])}return shipModels[k]}
 let activeShip=null;
-function animShip(sm,thrust,dt){const u=sm.userData;for(const f of u.flames){const k=.2+thrust*.75+Math.random()*.12;f.scale.set(f.userData.s*k,f.userData.s*(.9+Math.random()*.2),f.userData.s*(.9+Math.random()*.2));f.position.x=f.userData.x-.45*f.userData.s*k}
+function animShip(sm,thrust,dt){const u=sm.userData;if(u.tick)u.tick(dt,thrust,sm);for(const f of u.flames){const k=.2+thrust*.75+Math.random()*.12;f.scale.set(f.userData.s*k,f.userData.s*(.9+Math.random()*.2),f.userData.s*(.9+Math.random()*.2));f.position.x=f.userData.x-.45*f.userData.s*k}
  for(const r of u.spin)r.rotation.y+=dt*1.6;u.turrets.forEach((t,i)=>{t.rotation.y=(t.userData.b??(t.userData.b=t.rotation.y))+Math.sin(clock*.7+i*1.7)*.5});
  const bl=(Math.sin(clock*4)>.6)?1:.08;u.lights[0].color.setRGB(3*bl,.15*bl,.3*bl);u.lights[1].color.setRGB(.2*bl,3*bl,.7*bl);const b2=(Math.sin(clock*2.3+1)>.85)?3:.1;u.lights[2].color.setRGB(b2,b2,b2)}
 function useShip(k){activeKey=k;for(const key in shipModels)shipModels[key].visible=false;activeShip=shipModel(k);activeShip.visible=true;const c=SHIPS[k].col;activeShip.userData.lm.color.copy(C(c,1));activeShip.userData.em.color.copy(C(S.paint?paintCol(S.paint):c,1.5));for(const f of activeShip.userData.flames)f.material.color.copy(C(c,1));shipLight.color.set(c);return activeShip}
@@ -1448,6 +1453,7 @@ const bossC=(()=>{const arm=[[1.55,.2],[1.3,.6],[-.6,.78],[-1.1,.62],[-1.1,.22],
  for(const z of[-.25,0,.25])g.push(T(gB,-1.61,0,z,.03,.18,.14));
  for(let i=0;i<8;i++)for(const s of[1,-1])g.push(T(gO,1.1-i*.22,.19,.33*s,.02,.02,.02));
  return bossModel(b,g)})();
+if(THEME&&THEME.bosses)THEME.bosses({THREE,bossD,bossC,bossMat,bossGlow,MG,T,X,MZ,gB,gO,gConeX,strip});
 const hzPool={c:[],b:[]};
 function hzC(i){let o=hzPool.c[i];if(!o){const g=new THREE.Group();const ring=new THREE.Mesh(new THREE.RingGeometry(.93,1,56),add());const fill=new THREE.Mesh(new THREE.CircleGeometry(1,48),new THREE.MeshBasicMaterial({transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending}));ring.rotation.x=fill.rotation.x=-Math.PI/2;fill.position.y=-.5;g.add(ring,fill);g.userData={ring,fill};scene.add(g);o=hzPool.c[i]=g}return o}
 function hzB(i){let o=hzPool.b[i];if(!o){const g=new THREE.Group();const outer=new THREE.Mesh(new THREE.PlaneGeometry(1,1),add()),core=new THREE.Mesh(new THREE.PlaneGeometry(1,1),add());outer.rotation.x=core.rotation.x=-Math.PI/2;core.position.y=1;g.add(outer,core);g.userData={outer,core};scene.add(g);o=hzPool.b[i]=g}return o}
@@ -2099,7 +2105,7 @@ SYSTEMS.forEach((sy,k)=>sy.p=MAPS.map((m,i)=>m.reg===k?i:-1).filter(i=>i>=0));
 const MD=mi=>MAPS[mi]?MAPS[mi].d:0;
 const SECT=[{n:'Outpost',bt:90,hp:.32,r:.7,boss:'Outpost Warden',desc:'Survive 1:30, then destroy the Outpost Warden.',mult:.6},
  {n:'Stronghold',bt:150,hp:.55,r:.85,boss:'Stronghold Commander',desc:'Survive 2:30 against heavier waves, then break the Commander.',mult:.8},
- {n:'Planet core',bt:210,hp:1,r:1,boss:null,desc:'Survive 3:30 and destroy the planet boss to conquer the world.',mult:1}];
+ {n:'Planet core',bt:210,hp:1,r:1,boss:null,desc:'Survive 3:30 and destroy the planet boss to conquer the world.',mult:1}];if(THEME&&THEME.sect)THEME.sect(SECT);
 // weapon cards: these three are always in the deck; each conquered planet adds one more
 const W_BASE=['missile','arc','orbs'];
 const W_UNLOCK={verge:'comet',ember:'turret',glass:'cluster',rift:'mortar',static:'siphon',crimson:'ring'};
@@ -2386,8 +2392,8 @@ const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const today=()=>dayKey(new Date());
 function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return'w'+dayKey(d)}
 const MT={kills:{d:n=>`Destroy ${num(n)} enemies`,ic:'dmg'},elites:{d:n=>`Destroy ${n} elites`,ic:'crit'},clear:{d:n=>`Clear ${n} campaign sector${n>1?'s':''}`,ic:'map'},parts:{d:n=>`Recover ${n} parts`,ic:'crate'},time:{d:n=>`Fly ${n} minutes`,ic:'clock'},boss:{d:n=>`Defeat ${n} boss${n>1?'es':''} or guardian${n>1?'s':''}`,ic:'boss'},runs:{d:n=>`Launch ${n} sorties`,ic:'fleet'},gold:{d:n=>`Earn ${num(n)} credits from runs`,ic:'cred'},capture:{d:n=>`Capture ${n} galaxy system${n>1?'s':''}`,ic:'hex'},arena:{d:n=>`Finish top 3 in ${n} arena match${n>1?'es':''}`,ic:'arena'}};
-const DAILY={kills:[300,600,1000],elites:[4,8,14],clear:[1,2,3],parts:[2,4,6],time:[6,10,15],boss:[1,2,3],runs:[2,3,5],gold:[600,1200,2000],capture:[1,2,3],arena:[1,2,3]};
-const WEEKLY={kills:[3000,5000],elites:[40,70],clear:[3,5],parts:[15,25],time:[45,80],boss:[6,10],gold:[6000,12000],capture:[8,15],arena:[6,12]};
+const DAILY={kills:[300,600,1000],elites:[4,8,14],clear:[1,2,3],parts:[2,4,6],time:[6,10,15],boss:[1,2,3],runs:[2,3,5],gold:[600,1200,2000],capture:[1,2,3],arena:[1,2,3]};if(NOARENA)delete DAILY.arena;
+const WEEKLY={kills:[3000,5000],elites:[40,70],clear:[3,5],parts:[15,25],time:[45,80],boss:[6,10],gold:[6000,12000],capture:[8,15],arena:[6,12]};if(NOARENA)delete WEEKLY.arena;
 function mkMis(seed,tbl,daily){const r=seedRng(seed),ks=Object.keys(tbl),out=[];
  while(out.length<3&&ks.length){const k=ks.splice(Math.floor(r()*ks.length),1)[0],di=Math.floor(r()*tbl[k].length);
   out.push({k,n:tbl[k][di],di,prog:0,claimed:0,rew:daily?Math.round(250*(1+di*.6)/10)*10:Math.round(1500*(1+di*.5)/10)*10,part:daily?-1:2+di})}return out}
@@ -2432,8 +2438,8 @@ const TD_COST=20000;
 const tdSeason=()=>Math.floor((Date.now()-TD.EPOCH)/(TD.WEEKS*7*864e5))+1;
 const tdEnd=()=>TD.EPOCH+tdSeason()*TD.WEEKS*7*864e5;
 const tdName=n=>TD_NAMES[(n-1)%TD_NAMES.length];
-const TD_DAILY=[{m:'kills',n:1200,t:'Destroy {N} enemies',ic:'dmg'},{m:'bosses',n:2,t:'Defeat {N} bosses',ic:'boss'},{m:'parts',n:4,t:'Recover {N} parts',ic:'crate'},{m:'mins',n:15,t:'Fly {N} minutes',ic:'clock'},{m:'elites',n:12,t:'Destroy {N} elites',ic:'crit'},{m:'atop',n:1,t:'Finish top 3 in {N} arena match',ic:'arena'},{m:'caps',n:1,t:'Capture {N} galaxy system',ic:'hex'},{m:'runs',n:4,t:'Launch {N} sorties',ic:'fleet'}];
-const TD_WEEKLY=[{m:'kills',n:10000,t:'Destroy {N} enemies',ic:'dmg'},{m:'bosses',n:10,t:'Defeat {N} bosses',ic:'boss'},{m:'caps',n:6,t:'Capture {N} galaxy systems',ic:'hex'},{m:'atop',n:5,t:'Finish top 3 in {N} arena matches',ic:'arena'},{m:'awin',n:2,t:'Win {N} arena matches',ic:'arena'},{m:'parts',n:25,t:'Recover {N} parts',ic:'crate'}];
+const TD_DAILY=[{m:'kills',n:1200,t:'Destroy {N} enemies',ic:'dmg'},{m:'bosses',n:2,t:'Defeat {N} bosses',ic:'boss'},{m:'parts',n:4,t:'Recover {N} parts',ic:'crate'},{m:'mins',n:15,t:'Fly {N} minutes',ic:'clock'},{m:'elites',n:12,t:'Destroy {N} elites',ic:'crit'},{m:'atop',n:1,t:'Finish top 3 in {N} arena match',ic:'arena'},{m:'caps',n:1,t:'Capture {N} galaxy system',ic:'hex'},{m:'runs',n:4,t:'Launch {N} sorties',ic:'fleet'}];if(NOARENA)for(let i=TD_DAILY.length-1;i>=0;i--)if(TD_DAILY[i].ic==='arena')TD_DAILY.splice(i,1);
+const TD_WEEKLY=[{m:'kills',n:10000,t:'Destroy {N} enemies',ic:'dmg'},{m:'bosses',n:10,t:'Defeat {N} bosses',ic:'boss'},{m:'caps',n:6,t:'Capture {N} galaxy systems',ic:'hex'},{m:'atop',n:5,t:'Finish top 3 in {N} arena matches',ic:'arena'},{m:'awin',n:2,t:'Win {N} arena matches',ic:'arena'},{m:'parts',n:25,t:'Recover {N} parts',ic:'crate'}];if(NOARENA)for(let i=TD_WEEKLY.length-1;i>=0;i--)if(TD_WEEKLY[i].ic==='arena')TD_WEEKLY.splice(i,1);
 function tdCounters(){const st=S.st;return{kills:st.kills|0,bosses:st.bosses|0,parts:st.parts|0,mins:Math.floor((st.time||0)/60),elites:st.elites|0,runs:st.runs|0,atop:(S.ar&&S.ar.top)|0,awin:(S.ar&&S.ar.w)|0,caps:(S.gx&&S.gx.caps)|0}}
 function tdPick(pool,n,seed){const r=seedRng(seed),a=pool.slice(),o=[];while(o.length<n&&a.length)o.push(a.splice(Math.floor(r()*a.length),1)[0]);return o}
 function tdState(){const sn=tdSeason();let t=S.td;if(!t||t.s!==sn){t=S.td={s:sn,xp:0,own:{},cl:{},ot:0,otc:0}}
@@ -2744,7 +2750,7 @@ function nextSteps(){const out=[],add=(ic,t,d,go,c)=>out.push({ic,t,d,go,c});
  const cn=campNext();if(cn){const pm=MAPS[cn.mi],wu=W_UNLOCK[pm.id];add('map',`${pm.name}: ${SECT[cn.sec].n}`,cn.sec<2?`Sector ${cn.sec+1} of 3. ${cn.sec===1&&S_LOCKED[pm.id]?'Clearing it adds '+STATS[S_LOCKED[pm.id]].name+' to your deck.':'Clear all three to conquer the planet.'}`:`Beat ${pm.boss} to conquer the planet${wu?' and unlock '+WEAP[wu].name:''}.`,'camp:'+cn.mi+':'+cn.sec,pm.hi)}
  else{const nt=S.ctMax,nn=campNext(nt);if(nn)add('map',`Tier ${nt}: ${MAPS[nn.mi].name}`,`Enemies ×${tierMul(nt,'hp').toFixed(1)} tougher, rewards ×${tierMul(nt,'rw').toFixed(1)}.`,'ctier:'+nt,'#ff7af5')}
  if(g&&!Object.keys(g.own).length&&S.st.runs>=1)add('hex','Claim your first galaxy system','Systems pay credits every hour, even while you are offline.','tab:gal','#3df0ff');
- if(S.st.runs>=2&&!S.ar.m)add('arena','Try the Arena','Four pilots, one sector, four minutes. Top score wins.','tab:arena','#ffe95a');
+ if(!NOARENA&&S.st.runs>=2&&!S.ar.m)add('arena','Try the Arena','Four pilots, one sector, four minutes. Top score wins.','tab:arena','#ffe95a');
  const nx=SHIPK.find(s=>!S.fleet[s]&&!SHIPS[s].hero&&SHIPS[s].rank>S.lvl);if(nx)add('pilot',`Reach level ${SHIPS[nx].rank}`,`That unlocks the ${SHIPS[nx].cls.toLowerCase()} ${SHIPS[nx].name}. Every run earns pilot XP.`,'go','#a39bcc');
  if(!AUTH.uid&&S.st.runs>=3&&!SANDBOX)add('pilot','Save your progress','Create a free account to keep your fleet on every device.','account','#3df0ff');
  if(!out.length)add('map','Launch a sortie','Every run earns credits, XP and parts.','go','#3df0ff');
@@ -2761,7 +2767,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(!
 /* ===================== HANGAR UI ===================== */
 const mapOpen=i=>i===0||campOf(MAPS[i].id)>=1;
 const recPow=(mi,t)=>Math.round(420*Math.pow(1.45,t-1)*(1+.3*mi)/10)*10;
-const TABS=[['gal','hex','Galaxy'],['map','map','Campaign'],['arena','arena','Arena'],['fleet','fleet','Fleet'],['load','gear','Loot'],['mis','missions','Missions'],['pilot','pilot','Pilot']];
+const TABS=[['gal','hex','Galaxy'],['map','map','Campaign'],['arena','arena','Arena'],['fleet','fleet','Fleet'],['load','gear','Loot'],['mis','missions','Missions'],['pilot','pilot','Pilot']].filter(t=>!(NOARENA&&t[0]==='arena'));
 const STN={hull:'Max hull',shield:'Shields',armor:'Armor',speed:'Speed',power:'Power'};
 function misCount(){ensureMis();return misAll().filter(misReady).length+(supReady()?1:0)}
 const newCount=()=>S.inv.filter(i=>i.nw).length;
@@ -3188,7 +3194,7 @@ function render(dt){
   const roll=Math.sin(clock*2.2+e.rot)*.22+(e.type==='lancer'&&e.st==='dash'?clock*16:0);
   if(e.type==='lancer'&&e.st==='aim'&&ac<60){const pr=1-e.stT/.7;setI(aimM,ac++,e.x+e.ax*170,2,e.y+e.ay*170,0,-Math.atan2(e.ay,e.ax),0,340,1,3+pr*5,C(e.col,.6+pr*1.4))}
   const s=e.r*1.05,ec=slowC?'#9ff3ff':e.col;
-  setI(M.body,i,e.x,y,e.y,roll,-e.ya,0,s,s,s,e.hit>0?C('#ffffff',1):C(ec,e.elite?.26:.16));
+  setI(M.body,i,e.x,y,e.y,roll,-e.ya,0,s,s,s,e.hit>0?C('#ffffff',1):C(ec,(e.elite?.26:.16)*EBK));
   setI(M.glow,i,e.x,y,e.y,roll,-e.ya,0,s,s,s,e.hit>0?WHITE:e.elite?GOLD:C(ec,2.5));
   if(e.elite&&hc<80)setI(halo,hc++,e.x,y,e.y,Math.PI/2,clock*2,0,e.r+9,e.r+9,e.r+9,e.esh>0?C('#3df0ff',2.2):GOLD)}
  for(const k2 in EM){fin(EM[k2].body,c[k2]);fin(EM[k2].glow,c[k2])}fin(halo,hc);fin(aimM,ac);
@@ -3197,7 +3203,7 @@ function render(dt){
   b.ya=b.ya===undefined?a:b.ya+((((a-b.ya)+Math.PI*3)%TAU)-Math.PI)*.03;bossD.visible=!car;bossC.visible=car;
   bossG.position.set(b.x,r*.4+Math.sin(clock*1.2)*6+(b.rise||0)*400,b.y);bossG.scale.setScalar(r*1.15);bossG.rotation.set(Math.sin(clock*.9)*.05,-b.ya,0,'YXZ');
   bossMat.color.copy(C(b.col,hf?.6:.24));bossGlow.color.copy(C(b.col,hf?3:1.5+Math.sin(clock*(low?10:4))*.45))}
- let n=0;for(const q of G.pb){if(n>=700)break;const a=Math.atan2(q.vy,q.vx),s=q.s||1;setI(pbM,n++,q.x,15,q.y,0,-a,0,24*s,q.w,q.w,q.c)}if(G.blP)for(const b of G.blP){if(n>=700)break;setI(pbM,n++,b[0],15,b[1],0,-b[2],0,40,6,6,C('#5affd0',2.8))}fin(pbM,n);
+ let n=0;for(const q of G.pb){if(n>=700)break;const a=Math.atan2(q.vy,q.vx),s=q.s||1;setI(pbM,n++,q.x,15,q.y,0,-a,0,24*s*TRL,q.w*TRW,q.w*TRW,q.c)}if(G.blP)for(const b of G.blP){if(n>=700)break;setI(pbM,n++,b[0],15,b[1],0,-b[2],0,40,6,6,C('#5affd0',2.8))}fin(pbM,n);
   n=0;for(const f of G.fire){if(n>=100)break;const k=Math.min(1,f.t*1.5)*(.75+.25*Math.sin(clock*11+f.x));setI(zoneM,n++,f.x,2,f.y,0,0,0,f.r,1,f.r,C('#ff4a0a',.26*k))}fin(zoneM,n);
   n=0;for(const v of G.vtx){const k=clamp(v.t/2.2,0,1);for(let j=0;j<3;j++){const rr=v.R*(((clock*.9+j/3)%1));setI(vxM,n++,v.x,4+j,v.y,0,clock*3,0,v.R-rr*(1-k*.0),1,v.R-rr,C(j?'#7a5cff':'#b9a6ff',(j?.9:.5)*(rr/v.R)))}setI(vxM,n++,v.x,6,v.y,0,0,0,26+30*(1-k),1,26+30*(1-k),C('#9d7aff',1.1))}fin(vxM,n);
  n=0;for(const q of G.eb){if(n>=500)break;setI(ebM,n++,q.x,13,q.y,0,0,0,q.r,q.r,q.r,slowC?C('#9ff3ff',1.6):q.c)}fin(ebM,n);

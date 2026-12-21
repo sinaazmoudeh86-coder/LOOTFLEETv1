@@ -11,3 +11,5 @@ The repo root is the deployed site (Vercel project `lootflee-tv1`, pushes to `ma
 - iOS/Android apps copy the repo-root `game.html` at build time (`app/scripts/build-www.mjs`).
 
 Always build, check the output, then commit both the source and the generated files.
+## Theme hooks
+The engine reads optional `window.LF_THEME` hooks (data, sect, buildShip, enemies, bosses, scene, noArena, tracerLen/tracerW, enemyBright) so a themed sibling game can reuse it. With no theme loaded, Loot Fleet runs unchanged. Theme packs are kept outside this public repo.

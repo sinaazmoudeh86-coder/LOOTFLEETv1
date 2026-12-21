@@ -55,3 +55,6 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
   where=appstore / appstore-faq). Three new FAQs (iPhone/Android app, Chromebook, "what kind of game") in HTML and
   FAQPage schema. VideoGame schema gets sameAs → App Store; added VideoObject for the hero video. Meta description
   mentions iPhone (159 chars).
+- 2026-12-21 (evening) GA4: last 28 days still 18 sessions, 100% Direct, 0 key events. Marked key events:
+  cta_click (site → game), tutorial_complete (activation), signup_from_prompt (account), pro_checkout (revenue intent).
+  From now on judge pages by key-event rate per landing page, not sessions alone.

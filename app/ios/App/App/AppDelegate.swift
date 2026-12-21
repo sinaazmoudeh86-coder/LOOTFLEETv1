@@ -1,5 +1,6 @@
 import UIKit
 import Capacitor
+import StoreKit
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -46,4 +47,102 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+}
+
+// MARK: - Loot Fleet Pro: StoreKit 2 bridge (JS name "LFStore")
+
+@objc(LFStorePlugin)
+public class LFStorePlugin: CAPPlugin, CAPBridgedPlugin {
+    public let identifier = "LFStorePlugin"
+    public let jsName = "LFStore"
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(name: "product", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "purchase", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "entitlements", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "restore", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "manage", returnType: CAPPluginReturnPromise)
+    ]
+    private var updates: Task<Void, Never>?
+
+    override public func load() {
+        // renewals, Ask to Buy approvals and refunds that arrive while the app runs
+        updates = Task.detached { [weak self] in
+            for await result in Transaction.updates {
+                if case .verified(let t) = result { await t.finish() }
+                self?.notifyListeners("transaction", data: ["jws": result.jwsRepresentation])
+            }
+        }
+    }
+
+    @objc func product(_ call: CAPPluginCall) {
+        let id = call.getString("id") ?? ""
+        Task {
+            do {
+                guard let p = try await Product.products(for: [id]).first else { call.reject("not_found"); return }
+                call.resolve(["id": p.id, "price": p.displayPrice, "title": p.displayName])
+            } catch { call.reject(error.localizedDescription) }
+        }
+    }
+
+    @objc func purchase(_ call: CAPPluginCall) {
+        let id = call.getString("id") ?? ""
+        let account = call.getString("account") ?? ""
+        Task {
+            do {
+                guard let p = try await Product.products(for: [id]).first else { call.reject("not_found"); return }
+                var opts: Set<Product.PurchaseOption> = []
+                if let u = UUID(uuidString: account) { opts.insert(.appAccountToken(u)) }
+                switch try await p.purchase(options: opts) {
+                case .success(let result):
+                    var expires: Double = 0
+                    if case .verified(let t) = result { expires = (t.expirationDate?.timeIntervalSince1970 ?? 0) * 1000; await t.finish() }
+                    call.resolve(["status": "success", "jws": result.jwsRepresentation, "expires": expires])
+                case .userCancelled: call.resolve(["status": "cancelled"])
+                case .pending: call.resolve(["status": "pending"])
+                @unknown default: call.resolve(["status": "unknown"])
+                }
+            } catch { call.reject(error.localizedDescription) }
+        }
+    }
+
+    // Every current entitlement as a signed JWS for the server, plus the ones StoreKit
+    // verified on device (so a guest gets Pro right away, before any account exists).
+    private func current() async -> [String: Any] {
+        var jws: [String] = []
+        var active: [[String: Any]] = []
+        for await r in Transaction.currentEntitlements {
+            jws.append(r.jwsRepresentation)
+            if case .verified(let t) = r, t.revocationDate == nil {
+                active.append(["id": t.productID, "expires": (t.expirationDate?.timeIntervalSince1970 ?? 0) * 1000])
+            }
+        }
+        return ["jws": jws, "active": active]
+    }
+
+    @objc func entitlements(_ call: CAPPluginCall) {
+        Task { call.resolve(await self.current()) }
+    }
+
+    @objc func restore(_ call: CAPPluginCall) {
+        Task {
+            do { try await AppStore.sync() } catch { call.reject(error.localizedDescription); return }
+            call.resolve(await self.current())
+        }
+    }
+
+    @objc func manage(_ call: CAPPluginCall) {
+        Task { @MainActor in
+            if let scene = UIApplication.shared.connectedScenes.first(where: { $0.activationState == .foregroundActive }) as? UIWindowScene
+                ?? UIApplication.shared.connectedScenes.first as? UIWindowScene {
+                try? await AppStore.showManageSubscriptions(in: scene)
+            }
+            call.resolve()
+        }
+    }
+}
+
+class LootFleetViewController: CAPBridgeViewController {
+    override open func capacitorDidLoad() {
+        bridge?.registerPluginInstance(LFStorePlugin())
+    }
 }

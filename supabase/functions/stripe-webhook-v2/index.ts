@@ -1,4 +1,4 @@
-// Loot Fleet v2 · Stripe webhook → pro_v2.pro_until
+// Loot Fleet v2 · Stripe webhook → pro_v2.stripe_until (trigger combines into pro_until)
 // Deploy: Supabase > Edge Functions > new function "stripe-webhook-v2", Verify JWT OFF.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are built in).
 // Stripe events: checkout.session.completed, invoice.paid, customer.subscription.updated, customer.subscription.deleted
@@ -16,10 +16,10 @@ async function setBySub(sub: Stripe.Subscription, userId?: string | null) {
     ? new Date((sub.ended_at ?? Math.floor(Date.now() / 1000)) * 1000).toISOString()
     : iso((sub as any).current_period_end ?? (sub as any).items?.data?.[0]?.current_period_end);
   if (userId) {
-    const { error } = await db.from("pro_v2").upsert({ user_id: userId, pro_until: until, stripe_customer: String(sub.customer), stripe_sub: sub.id, updated_at: new Date().toISOString() });
+    const { error } = await db.from("pro_v2").upsert({ user_id: userId, stripe_until: until, stripe_customer: String(sub.customer), stripe_sub: sub.id, updated_at: new Date().toISOString() });
     if (error) throw error;
   } else {
-    const { error } = await db.from("pro_v2").update({ pro_until: until, updated_at: new Date().toISOString() }).eq("stripe_sub", sub.id);
+    const { error } = await db.from("pro_v2").update({ stripe_until: until, updated_at: new Date().toISOString() }).eq("stripe_sub", sub.id);
     if (error) throw error;
   }
 }

@@ -98,7 +98,7 @@
       "permanent": true
     },
     {
-      "source": "/launch/:slug*",
+      "source": "/launch/:slug+",
       "destination": "/",
       "permanent": true
     },
@@ -108,7 +108,7 @@
       "permanent": true
     },
     {
-      "source": "/guides/:slug*",
+      "source": "/guides/:slug+",
       "destination": "/guides",
       "permanent": true
     }

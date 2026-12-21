@@ -36,3 +36,16 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
 - 2026-12-21: Added 7 landing pages (Vampire Survivors-like, bullet heaven, roguelite, shoot em up, free space games,
   no-download browser game, Chromebook). Site-wide footer links. Sitemap 11 → 18 URLs, resubmitted. Build tools moved
   into the repo (tools/, src/) so the daily routine can ship changes.
+- 2026-12-21 (daily routine run, 13:10):
+  - Data: NOT AVAILABLE. The run had no Chrome, so no Search Console or GA4. Organic clicks/impressions/top queries
+    unknown; the baseline above is still the latest real data. First Monday 7-day trend is still owed.
+  - Shipped: every internal link now uses the clean canonical URL (`/guides`, not `guides.html`). `cleanUrls` in
+    vercel.json redirects `.html` URLs, so all nav, footer, "More ways to play" and Play links went through a redirect
+    and disagreed with our canonicals and sitemap. Fixed once in `clean_links()` in tools/site_build.py; keep writing
+    `x.html` in the source, the build converts it. No copy, title or URL changes, so no sitemap resubmission needed.
+  - Not verified: live 200s (lootfleet.com is blocked by the cloud run's network settings).
+  - Note: GA4 `cta_click` `link_url` values change from `game.html` to `/game` from today.
+  - Watch: Pages report, "Page with redirect" should shrink and the 12 landing pages should move to indexed.
+  - Next: (1) /guides title is only "Player guide · Loot Fleet"; it is the longest page (~2,500 words), retitle it and
+    add breadcrumb schema; (2) sitemap lastmod is stamped with today's date on every build, make it change only when a
+    page changes; (3) hero video weight on the homepage (media/gameplay-720.mp4 is 3.6 MB), check mobile speed.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the Loot Fleet marketing site from shared parts. Run: python3 build.py"""
-import os, html
+import os, html, re as _re
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('LF_OUT') or os.path.dirname(TOOLS)  # repo root = the deployed site
 SITE = 'https://lootfleet.com'
@@ -101,9 +101,16 @@ const more=document.getElementById('shipMore');if(more)more.onclick=()=>{{const 
 </body></html>
 '''
 
+def clean_links(h):
+    """Vercel serves /guides and redirects /guides.html, so internal links must point at the canonical clean URL."""
+    def fix(m):
+        name, frag = m.group(1), m.group(2) or ''
+        return f'href="/{"" if name=="index" else name}{frag}"'
+    return _re.sub(r'href="/?([a-z0-9-]+)\.html(#[^"]*)?"', fix, h)
+
 def page(path, title, desc, active, body, extra=''):
     with open(os.path.join(OUT, path), 'w') as f:
-        f.write(head(title, desc, path, extra) + nav(active) + '<main id="main">' + body + '</main>' + FOOT)
+        f.write(clean_links(head(title, desc, path, extra) + nav(active) + '<main id="main">' + body + '</main>' + FOOT))
 
 # ------------------------------------------------------------------ data
 SHIPS = [  # key, name, class, rank, cost, color, signature

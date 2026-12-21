@@ -23,6 +23,8 @@ button:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 .ov{position:fixed;inset:0;overflow-y:auto;padding:max(16px,env(safe-area-inset-top)) 16px 24px}
 .cr{width:11px;height:11px;background:var(--gd);transform:rotate(45deg);box-shadow:0 0 8px var(--gd);display:inline-block;margin-right:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.portal .tdT{grid-template-columns:repeat(2,1fr)}html.portal .tdH,html.portal .tdr{grid-template-columns:30px repeat(2,1fr)}
+html.portal [data-pro],html.portal .proAc,html.portal .refc,html.portal [data-account],html.portal [data-redeem],html.portal .verP,html.portal #gSave,html.portal [data-gx="signup"]{display:none!important}
 </style>
 </head>
 <body>
@@ -886,10 +888,12 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.6.5';
+const LF_BUILD='1.6.6';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
+/* Portal builds (e.g. CrazyGames): local saves only, no accounts, no Pro, no outside links. */
+const PORTAL=(window.LOOTFLEET&&window.LOOTFLEET.portal)||'';if(PORTAL)document.documentElement.classList.add('portal');
 const AUTH={cloud:false,client:null,uid:null,email:'',provider:'',guest:false,rev:-1,pushT:null,pushing:false,dirty:false,status:'local',last:0,mode:'create'};
 const cfg=window.LOOTFLEET||{};
 const cloudReady=()=>!SANDBOX&&!!(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase&&window.supabase.createClient);
@@ -910,8 +914,14 @@ addEventListener('pagehide',()=>{if(AUTH.uid&&AUTH.dirty)pushSave()});
 /* ---- forced update for browser players (desktop + mobile web; native apps update through the stores) ----
    /version.json is written at deploy time. When it differs from LF_BUILD: 60s countdown, save, reload.
    Mid-battle the reload waits for the fight to end, at most 2 more minutes. */
+/* ---- Portal SDK (CrazyGames v3): loading + gameplay start/stop ---- */
+(()=>{if(PORTAL!=='crazygames')return;let sdk=null,playing=false;
+ const cg=()=>window.CrazyGames&&window.CrazyGames.SDK;
+ (async()=>{try{const S0=cg();if(!S0)return;await S0.init();sdk=S0;try{sdk.game.loadingStop()}catch(_){}}catch(e){}})();
+ setInterval(()=>{if(!sdk)return;const on=!!(typeof G!=='undefined'&&G&&G.state==='play'&&!document.hidden);if(on===playing)return;playing=on;try{on?sdk.game.gameplayStart():sdk.game.gameplayStop()}catch(_){}},500);
+})();
 const VUP={on:false,v:'',n:60,extra:120,t:null};
-async function verCheck(){if(NATIVE||VUP.on||!/^https?:$/.test(location.protocol))return;
+async function verCheck(){if(NATIVE||PORTAL||VUP.on||!/^https?:$/.test(location.protocol))return;
  try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(!j||!j.v||j.v===LF_BUILD)return;
   let tried='';try{tried=sessionStorage.getItem('lf_vreload')||''}catch(_){}
@@ -2052,7 +2062,7 @@ function tileSheet(id){if(id==='home')return sheetHome();const t=TBY[id],o=owner
 let galConfirm=null,galList='mine';
 function tabGal(){galInit();if(liveReady()&&Date.now()-LIVE.t>15000)liveSync();const g=S.gx,ids=ownedIds(),inc=galIncome(),bm=blocks(),big=Math.max(0,...Object.values(bm),0),bt=blkTier(big),nx=[...BLK].reverse().find(b=>big<b[0]);
  const np=new Set(Object.values(LIVE.rows).filter(r=>r.owner_id!==AUTH.uid).map(r=>r.owner_id)).size;
- let h=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):'Create a free account to fight real pilots for territory.'}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
+ let h=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
  <div class="glg"><span style="--c:#3df0ff">Yours</span><span style="--c:${GX.PCOL}">Enemy pilots</span><span style="--c:#b46bff">AI factions</span><span style="--c:#a39bcc">Unclaimed</span><span class="sd">Shielded ${GX.SHIELD_H}h after capture</span></div>`;
  if(g.raid&&g.own[g.raid.id])h+=`<div class="graid big2">${I('skull')}<div><b>${TBY[g.raid.id].name} is under attack</b><span>${FAC[g.raid.f].n} · ${dur2(g.raid.until-Date.now())} to respond</span></div><button class="btn g" data-gsel="${g.raid.id}">View</button></div>`;
  h+=`<div class="gsum"><div><small>INCOME</small><b>+${num(inc)}<em>/h</em></b></div><div><small>SYSTEMS</small><b class="${ids.length>=galCap()?'bad':''}">${ids.length}/${galCap()}</b></div><div><small>BLOCK</small><b>${bt?bt[1]:'—'}</b><em>${bt?`${big} systems · +${bt[2]}/system`:'4 touching = Cluster'}${nx&&big?` · ${nx[0]-big} to ${nx[1]}`:''}</em></div></div>`;
@@ -2417,6 +2427,7 @@ async function pushLB(){if(S.dev)return;if(AUTH.cloud){if(!AUTH.uid)return;const
 const TD={EPOCH:Date.UTC(2026,11,7),WEEKS:8,LV:50,XPL:250,XD:40,XW:150};
 const TD_NAMES=['First Light','Iron Tide','Hollow Crown','Red Meridian','Ghost Lattice','Long Watch'];
 const TRK=[{k:'en',n:'Enlisted',col:'#9fb4c8',mul:1,sub:'Free'},{k:'co',n:'Commissioned',col:'#5b9cff',mul:2,sub:'20,000 credits'},{k:'ad',n:'Admiralty',col:'#ffc94a',mul:4,sub:'Included with Pro'}];
+if(PORTAL)TRK.pop();
 const TD_COST=20000;
 const tdSeason=()=>Math.floor((Date.now()-TD.EPOCH)/(TD.WEEKS*7*864e5))+1;
 const tdEnd=()=>TD.EPOCH+tdSeason()*TD.WEEKS*7*864e5;

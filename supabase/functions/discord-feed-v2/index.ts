@@ -16,8 +16,11 @@
 //  Secrets:  DISCORD_WEBHOOK_URL (shared with v1), FEED_KEY (shared with v1).
 // =============================================================================
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
+import { Image } from 'npm:imagescript@1.3.0';
 
-const VER = '1.5.1';
+const VER = '1.6.0';
+const GIPHY = Deno.env.get('GIPHY_API_KEY') ?? '';
+const MAX_BATTLES = 3;
 const WEBHOOK = Deno.env.get('DISCORD_WEBHOOK_URL') ?? '';
 const FEED_KEY = Deno.env.get('FEED_KEY') ?? '';
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
@@ -93,6 +96,116 @@ function embedFor(k: string, who: string, d: any, evs: Ev[]): Embed | null {
   return null;
 }
 
+// ---------------------------------------------------------------- battle reports
+// A pilot-vs-pilot capture gets its own post: a rendered map of where it happened, both pilots, the fight stats and a reaction GIF.
+const SQ3 = Math.sqrt(3);
+const hexOf = (id: string) => { const [q, r] = String(id).split(',').map(Number); return { q, r, ring: Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) }; };
+const hexCol = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+function rng(seed: number) { let x = seed >>> 0 || 1; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); }
+
+async function battleMap(tileId: string, atk: string | null, def: string | null, rows: { tile_id: string; owner_id: string }[]): Promise<Uint8Array> {
+  const W = 1040, H = 520, img = new Image(W, H), px = img.bitmap;
+  const put = (x: number, y: number, c: number[], a: number) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H || a <= 0) return; const i = (y * W + x) * 4, k = Math.min(1, a); px[i] = px[i] + (c[0] - px[i]) * k; px[i + 1] = px[i + 1] + (c[1] - px[i + 1]) * k; px[i + 2] = px[i + 2] + (c[2] - px[i + 2]) * k; px[i + 3] = 255; };
+  const add = (x: number, y: number, c: number[], a: number) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H || a <= 0) return; const i = (y * W + x) * 4; px[i] = Math.min(255, px[i] + c[0] * a); px[i + 1] = Math.min(255, px[i + 1] + c[1] * a); px[i + 2] = Math.min(255, px[i + 2] + c[2] * a); };
+  // background: deep space gradient + stars
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const i = (y * W + x) * 4, g = 1 - Math.hypot(x / W - .5, y / H - .5); px[i] = 5 + 8 * g; px[i + 1] = 3 + 4 * g; px[i + 2] = 14 + 22 * g; px[i + 3] = 255; }
+  const rnd = rng(tileId.split('').reduce((a, c) => a * 31 + c.charCodeAt(0), 7));
+  for (let i = 0; i < 520; i++) { const x = rnd() * W, y = rnd() * H, b = rnd(); add(x, y, [255, 255, 255], .25 + b * .6); if (b > .93) { add(x + 1, y, [180, 220, 255], .3); add(x - 1, y, [180, 220, 255], .3); add(x, y + 1, [180, 220, 255], .3); add(x, y - 1, [180, 220, 255], .3); } }
+  const own = new Map(rows.map(r => [r.tile_id, r.owner_id]));
+  const T = hexOf(tileId);
+  const colorFor = (id: string) => { const o = own.get(id); if (id === tileId) return hexCol('#ffd23d'); if (!o) return hexCol('#2a2448'); if (o === atk) return hexCol('#3df0ff'); if (o === def) return hexCol('#ff2e63'); return hexCol('#b46bff'); };
+  const inHex = (dx: number, dy: number, R: number) => { dx = Math.abs(dx); dy = Math.abs(dy); return dx <= R * SQ3 / 2 && dy <= R - dx / SQ3; };
+  const hex = (cx: number, cy: number, R: number, c: number[], fillA: number, edge: number[], edgeA: number, ew: number, x0: number, x1: number) => {
+    const bx = Math.ceil(R * SQ3 / 2) + 1, by = Math.ceil(R) + 1;
+    for (let y = cy - by; y <= cy + by; y++) for (let x = Math.max(x0, cx - bx); x <= Math.min(x1, cx + bx); x++) { const dx = x - cx, dy = y - cy; if (!inHex(dx, dy, R)) continue; if (!inHex(dx, dy, R - ew)) put(x, y, edge, edgeA); else put(x, y, c, fillA); }
+  };
+  const glow = (cx: number, cy: number, rad: number, c: number[], a: number) => { for (let y = cy - rad; y <= cy + rad; y++) for (let x = cx - rad; x <= cx + rad; x++) { const d = Math.hypot(x - cx, y - cy) / rad; if (d < 1) add(x, y, c, a * (1 - d) * (1 - d)); } };
+  const line = (x0: number, y0: number, x1: number, y1: number, w: number, c: number[], a: number) => { const L = Math.hypot(x1 - x0, y1 - y0) || 1; for (let t = 0; t <= L; t += .5) { const x = x0 + (x1 - x0) * t / L, y = y0 + (y1 - y0) * t / L; for (let oy = -w; oy <= w; oy++) for (let ox = -w; ox <= w; ox++) if (ox * ox + oy * oy <= w * w) put(x + ox, y + oy, c, a); } };
+  const all: { id: string; q: number; r: number }[] = [];
+  for (let q = -12; q <= 12; q++) for (let r = -12; r <= 12; r++) if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= 12) all.push({ id: `${q},${r}`, q, r });
+  // left: the whole galaxy, the battle marked
+  { const HS = 11.2, ox = 260, oy = 260;
+    for (const t of all) { const x = ox + HS * SQ3 * (t.q + t.r / 2), y = oy + HS * 1.5 * t.r, c = colorFor(t.id), owned = own.has(t.id) || t.id === tileId; hex(Math.round(x), Math.round(y), HS - .8, c, owned ? .85 : .35, c, owned ? 1 : .55, 1.2, 0, 519); }
+    const x = ox + HS * SQ3 * (T.q + T.r / 2), y = oy + HS * 1.5 * T.r;
+    glow(Math.round(x), Math.round(y), 70, [255, 210, 61], .55);
+    for (const [a, b] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) line(x + a * 20, y + b * 20, x + a * 44, y + b * 44, 1, [255, 230, 140], .9);
+  }
+  // divider
+  for (let y = 24; y < H - 24; y++) put(520, y, [61, 240, 255], .25);
+  // right: zoomed neighbourhood, contested system centre stage
+  { const HS = 40, ox = 780, oy = 260;
+    for (const t of all) { const dq = t.q - T.q, dr = t.r - T.r; if (Math.max(Math.abs(dq), Math.abs(dr), Math.abs(dq + dr)) > 3) continue;
+      const x = Math.round(ox + HS * SQ3 * (dq + dr / 2)), y = Math.round(oy + HS * 1.5 * dr), c = colorFor(t.id), owned = own.has(t.id);
+      if (t.id === tileId) continue;
+      hex(x, y, HS - 2, c, owned ? .55 : .22, c, owned ? 1 : .6, 2.5, 521, W - 1);
+      if (owned) glow(x, y, 26, c, .25); }
+    glow(ox, oy, 120, [255, 46, 99], .35); glow(ox, oy, 90, [255, 210, 61], .55);
+    hex(ox, oy, HS + 4, hexCol('#3df0ff'), .55, hexCol('#ffffff'), 1, 4, 521, W - 1);
+    // crossed swords
+    const sw = (s: number) => { line(ox - 22 * s, oy - 22, ox + 22 * s, oy + 22, 2.4, [255, 255, 255], 1); line(ox + 14 * s, oy + 6, ox + 6 * s, oy + 14, 2.4, [255, 210, 61], 1); };
+    sw(1); sw(-1);
+  }
+  return await img.encode(1);
+}
+
+async function gif(q: string): Promise<string | null> {
+  if (!GIPHY) return null;
+  try {
+    const u = new URL('https://api.giphy.com/v1/gifs/search'); u.searchParams.set(['api', 'key'].join('_'), GIPHY); u.searchParams.set('q', q); u.searchParams.set('limit', '25'); u.searchParams.set('rating', 'pg'); u.searchParams.set('lang', 'en');
+    const r = await fetch(u);
+    if (!r.ok) return null;
+    const j = await r.json(); const d = (j.data ?? []).filter((g: any) => g?.images?.downsized?.url);
+    if (!d.length) return null;
+    return d[Math.floor(Math.random() * d.length)].images.downsized.url;
+  } catch { return null; }
+}
+const TAUNT = ['mic drop', 'get rekt', 'you shall not pass', 'this is fine fire', 'rage quit', 'it is mine', 'victory dance', 'surprised pikachu', 'outplayed', 'bye felicia', 'oh no no no', 'sweep the leg'];
+const TAUNT_LINE = ['Somebody check on {d}.', '{d} logged in to find a new neighbour.', '{a} sends their regards.', 'GG, {d}. Mostly G for {a}.', '{d}\'s clone has been returned to sender.', 'Real estate in ring {r} just got spicy.', 'The galaxy remembers, {d}.'];
+
+async function battlePost(e: Ev, rows: { tile_id: string; owner_id: string }[]): Promise<boolean> {
+  const d = e.data ?? {}, b = d.build ?? {}, f = b.f ?? {}, a = esc(e.name), df = esc(d.prev_name), T = hexOf(d.tile);
+  const dur = (s: number) => s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : `${s}s`;
+  const held = (since: string) => { if (!since) return null; const h = (Date.now() - Date.parse(since)) / 36e5; return h < 1 ? `${Math.max(1, Math.round(h * 60))} min` : h < 48 ? `${Math.round(h)} h` : `${Math.round(h / 24)} days`; };
+  const png = await battleMap(d.tile, e.user_id, d.prev_id, rows).catch(err => { console.error('map', err); return null; });
+  const fn = `battle-${e.id}.png`, line = TAUNT_LINE[Math.floor(Math.random() * TAUNT_LINE.length)].replace('{a}', a).replace(/\{d\}/g, df).replace('{r}', String(T.ring));
+  const weap = Object.entries(b.weap ?? {}).map(([k, v]) => `${k} ${v}`).slice(0, 5).join(' · ');
+  const main: Record<string, unknown> = {
+    color: 0xff2e63, title: `⚔ TURF WAR · ${a} takes system ${d.tile} from ${df}`, url: PLAY,
+    description: `**${a}** warped into ring ${T.ring}, broke **${df}**'s guardian and shot down the clone of their **${SHIP_NAME(d.prev_ship)}**${d.prev_lvl ? ` (level ${d.prev_lvl})` : ''}. The system is theirs, shielded for 6 hours.\n\n*${line}*`,
+    fields: [
+      { name: '🟦 Attacker', value: `**${a}**\n${SHIP_NAME(d.ship)} · ⚡ ${fmt(+d.power || 0)}\n${b.lvl ? `Level ${b.lvl} in the fight` : ''}${weap ? `\n-# ${weap}` : ''}`, inline: true },
+      { name: '🟥 Defender', value: `**${df}**\n${SHIP_NAME(d.prev_ship)} · ⚡ ${fmt(+d.prev_power || 0)}\n${d.prev_lvl ? `Clone level ${d.prev_lvl}` : 'Clone flew'}${held(d.prev_since) ? `\n-# Held it ${held(d.prev_since)}` : ''}`, inline: true },
+      { name: '⬡ The system', value: `**${d.tile}** · ring ${T.ring}${f.w ? `\n+${fmt(f.w)} credits/hour` : ''}\n6h shield up`, inline: true },
+      { name: 'Battle', value: [f.t ? `⏱ ${dur(f.t)}` : null, f.k ? `💥 ${f.k} ships down` : null, f.cl ? `👾 clone Lv ${f.cl} destroyed` : null].filter(Boolean).join(' · ') || 'Siege won', inline: false },
+      { name: 'Score', value: `**${a}** now holds **${d.held}** system${d.held == 1 ? '' : 's'} · **${df}** has **${d.prev_held ?? '?'}** left`, inline: false },
+    ],
+    footer: { text: 'Loot Fleet galaxy · gold = contested · cyan = attacker · red = defender · purple = other pilots' },
+    timestamp: e.created_at,
+    ...(SHIP_IMG(d.ship) ? { thumbnail: { url: SHIP_IMG(d.ship) } } : {}),
+    ...(png ? { image: { url: `attachment://${fn}` } } : {}),
+  };
+  const embeds: Record<string, unknown>[] = [main];
+  const g = await gif(TAUNT[Math.floor(Math.random() * TAUNT.length)]);
+  if (g) embeds.push({ color: 0xff2e63, image: { url: g }, footer: { text: 'Powered by GIPHY' } });
+  const payload = { content: `## ⚔ ${a} vs ${df}`, embeds };
+  if (!png) return post(payload);
+  return postFiles(payload, [{ name: fn, data: png }]);
+}
+
+async function postFiles(payload: Record<string, unknown>, files: { name: string; data: Uint8Array }[]): Promise<boolean> {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const fd = new FormData();
+    fd.append('payload_json', JSON.stringify({ username: 'Loot Fleet', avatar_url: `${SITE}/icon-192.png`, allowed_mentions: { parse: [] }, attachments: files.map((f, i) => ({ id: i, filename: f.name })), ...payload }));
+    files.forEach((f, i) => fd.append(`files[${i}]`, new Blob([f.data], { type: 'image/png' }), f.name));
+    const r = await fetch(WEBHOOK + (WEBHOOK.includes('?') ? '&' : '?') + 'wait=true', { method: 'POST', body: fd });
+    if (r.ok) return true;
+    if (r.status === 429) { const j = await r.json().catch(() => ({})); await new Promise(res => setTimeout(res, Math.min(5000, ((j as any).retry_after ?? 1) * 1000))); continue; }
+    console.error('discord files', r.status, await r.text().catch(() => ''));
+    return false;
+  }
+  return false;
+}
+
 async function post(payload: Record<string, unknown>): Promise<boolean> {
   for (let attempt = 0; attempt < 3; attempt++) {
     const r = await fetch(WEBHOOK + (WEBHOOK.includes('?') ? '&' : '?') + 'wait=true', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: 'Loot Fleet', avatar_url: `${SITE}/icon-192.png`, allowed_mentions: { parse: [] }, ...payload }) });
@@ -133,9 +246,17 @@ Deno.serve(async (req) => {
   for (const e of rows ?? []) (now - Date.parse(e.created_at) > NEWS_MAX ? stale : fresh).push(e as any);
   if (stale.length) await db.from('feed_v2_events').update({ posted_at: new Date().toISOString() }).in('id', stale);
 
+  // pilot-vs-pilot battles: one full report each (up to MAX_BATTLES a tick; any extra fold into the summary below)
+  const battles = fresh.filter(e => e.kind === 'capture' && e.data?.prev_id && e.data.prev_id !== e.user_id).slice(0, MAX_BATTLES);
+  const done = new Set<number>();
+  if (battles.length) {
+    const { data: terr } = await db.from('territory_v2').select('tile_id,owner_id');
+    for (const e of battles) { if (await battlePost(e, terr ?? [])) { done.add(e.id); await db.from('feed_v2_events').update({ posted_at: new Date().toISOString() }).eq('id', e.id); } }
+  }
   // group by pilot + kind (captures from another pilot are "steals")
   const groups = new Map<string, Ev[]>();
   for (const e of fresh) {
+    if (done.has(e.id)) continue;
     const k = e.kind === 'capture' && e.data?.prev_id && e.data.prev_id !== e.user_id ? 'steal' : e.kind;
     const key = k + '|' + (e.user_id ?? e.id);
     (groups.get(key) ?? groups.set(key, []).get(key)!).push(e);
@@ -153,6 +274,7 @@ Deno.serve(async (req) => {
     const was = await getState('throne');
     if (!was) await setState('throne', { uid: top[0].user_id });
     else if (was.uid !== top[0].user_id && top[0].power > 0) {
+      { const g = await gif('new king crown'); if (g) embeds.push({ _p: PRIO.throne - 1, color: COLOR.throne, image: { url: g }, footer: { text: 'Powered by GIPHY' } }); }
       embeds.push({ _p: PRIO.throne, color: COLOR.throne, title: `♛ NEW #1 · ${esc(top[0].name)}`, url: PLAY, description: `**${esc(top[0].name)}** is now the most powerful pilot in Loot Fleet at **${fmt(top[0].power)}** fleet power${top[1] ? `, ahead of **${esc(top[1].name)}**` : ''}.`, footer: { text: 'Loot Fleet · lootfleet.com' }, ...(SHIP_IMG(top[0].ship) ? { thumbnail: { url: SHIP_IMG(top[0].ship)! } } : {}) });
       await setState('throne', { uid: top[0].user_id });
     }
@@ -199,7 +321,7 @@ Deno.serve(async (req) => {
 
   // housekeeping: keep 30 days of events for the stats
   if (Math.random() < 0.02) await db.from('feed_v2_events').delete().lt('created_at', new Date(now - 30 * 864e5).toISOString());
-  return json({ ok, ver: VER, events: fresh.length, posted: shown.length, retired: stale.length });
+  return json({ ok, ver: VER, events: fresh.length, posted: shown.length, battles: done.size, retired: stale.length });
 });
 
 function json(o: unknown, status = 200) { return new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } }); }

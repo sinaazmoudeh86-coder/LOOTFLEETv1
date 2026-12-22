@@ -901,7 +901,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.7.7';
+const LF_BUILD='1.7.8';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1891,7 +1891,7 @@ function siegeCfg(id,defend){const t=TBY[id],o=defend?S.gx.raid.f:ownerOf(id),ri
  const tier=1+(t.type==='boss'?1:0)+(t.type==='cit'?3:0)+(riv?1:0)+Math.max(0,t.n-GX.PR);
  return{id,kind,bt:C[0],hp:C[1],boss:C[2],tier:Math.min(12,tier),mi:Math.min(7,t.n-1),col:riv?ownerCol(o):null,owner:pr?pr.owner_id:null,clone:pr?{ship:pr.ship,name:pr.owner_name||'Pilot',build:pr.build||null,power:pr.power||0}:null,title:(defend?'Defend ':'Siege · ')+t.name}}
 function startSiege(id,defend){const chk=defend?{fee:0,why:[]}:attackCheck(id);if(chk.why.length)return;S.cr-=chk.fee;save();const c=siegeCfg(id,defend);newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
-function buildSnap(){if(!G||!G.p)return null;const p=G.p,w={};for(const k in G.weap||{})if(G.weap[k])w[k]=G.weap[k];return{lvl:G.lvl,weap:w,hp:Math.round(p.maxHp),sh:Math.round(p.shMax),dmg:+p.dmg.toFixed(2),rate:+p.rate.toFixed(2),crit:+(p.crit||0).toFixed(2),spd:Math.round(p.spd),armor:+(p.armor||0).toFixed(2),ship:S.ship}}
+function buildSnap(id){if(!G||!G.p)return null;const p=G.p,w={};for(const k in G.weap||{})if(G.weap[k])w[k]=G.weap[k];let wt=0;try{wt=Math.round(baseRate(TBY[id]))}catch(_){}return{lvl:G.lvl,weap:w,f:{t:Math.round(G.t),k:G.kills,w:wt,cl:G.clone?G.clone.lvl:0},hp:Math.round(p.maxHp),sh:Math.round(p.shMax),dmg:+p.dmg.toFixed(2),rate:+p.rate.toFixed(2),crit:+(p.crit||0).toFixed(2),spd:Math.round(p.spd),armor:+(p.armor||0).toFixed(2),ship:S.ship}}
 // ---- pilot clone: the ship that took this system, in the leveled state it won with ----
 function spawnClone(){const c=G.sg.clone,bd=c.build||{},k=SHIPS[c.ship]?c.ship:SHIPS[bd.ship]?bd.ship:'razor',s=SHIPS[k],bs=G.boss;
  const lv=clamp(bd.lvl||Math.round(4+G.tier*1.5),1,60),nw=clamp(Object.keys(bd.weap||{}).length||2,1,6),wl=Object.values(bd.weap||{}).reduce((a,b)=>a+b,0)||nw;
@@ -1918,7 +1918,7 @@ function cloneDraw(e,dt){const m=e.model;if(!m)return;m.visible=!e.dead;if(e.dea
 function cloneDown(e){e.dead=1;G.kills++;burst(e.x,e.y,e.col,140,600,600,40);burst(e.x,e.y,'#ffffff',60,420,500,30);ripple(e.x,e.y,2.4);flash(.6);sfx('big');G.shake=20;if(e.model)e.model.visible=false;dropPart(e.x,e.y,2,1.5);
  if(!G.boss||G.boss.dead){G.winT=3.2;G.p.inv=99;banner('CLONE DESTROYED · SYSTEM TAKEN');for(const o of G.en)if(!o.dead){o.dead=1;burst(o.x,o.y,o.col,6)}G.eb=[];G.hz=[];for(const l of G.loot)l.pull=1;for(const g of G.gems)g.pull=1}
  else banner('CLONE DESTROYED · NOW THE '+bossName().toUpperCase())}
-function captureTile(id){LIVE.build=buildSnap();settle();const g=S.gx,o=ownerOf(id),t=TBY[id],pr=pRow(id);let cit=0;if(pr)cit=pr.citadel_lv||0;else if(o!=null&&o!=='me'){cit=g.rcit[id]||0;delete g.riv[id];delete g.rcit[id]}
+function captureTile(id){LIVE.build=buildSnap(id);settle();const g=S.gx,o=ownerOf(id),t=TBY[id],pr=pRow(id);let cit=0;if(pr)cit=pr.citadel_lv||0;else if(o!=null&&o!=='me'){cit=g.rcit[id]||0;delete g.riv[id];delete g.rcit[id]}
  g.own[id]={t:Date.now(),cit};g.sh[id]=Date.now()+GX.SHIELD_H*H_MS;g.v++;g.caps++;feed(`You captured ${t.name}${o!=null&&o!=='me'?' from '+ownerName(o):''}.`,'#7dff6a');liveClaim(id)}
 function loseTile(id,f){settle();const g=S.gx,c=citRank(id),t=TBY[id];delete g.own[id];liveRelease(id);g.riv[id]=f;if(c)g.rcit[id]=c;g.sh[id]=Date.now()+GX.SHIELD_H*H_MS;g.v++;if(g.raid&&g.raid.id===id)g.raid=null;
  feed(`${FAC[f].n} seized ${t.name}. Retake it when the shield drops.`,'#ff6a8a');if(!G)toastMenu(`${FAC[f].n} seized ${t.name}!`)}

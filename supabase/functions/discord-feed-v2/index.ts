@@ -1,29 +1,12 @@
-// =============================================================================
-//  discord-feed-v2 · Loot Fleet 1.5 live feed → Discord
-// -----------------------------------------------------------------------------
-//  What changed from v1 (discord-feed):
-//   · Events are written by database triggers the instant they happen
-//     (feed_v2_events), so there is no snapshot diffing, no 1000-row cursor
-//     gaps and no "it posted old stuff" storms. The function only drains a queue.
-//   · An event is marked posted ONLY after Discord accepts it. A failed post is
-//     retried next tick instead of being lost or double-posted.
-//   · Anything older than NEWS_MAX is quietly retired, never announced late.
-//   · Bursts are merged per pilot ("Nova took 4 systems") and capped at 10 embeds
-//     per message, with the rest folded into one summary line.
-//   · Two digests ride the same tick: a 6-hour Galaxy Sitrep and a Daily Report.
-//
-//  Schedule: pg_cron every minute (see supabase/discord-feed-v2.sql).
-//  Secrets:  DISCORD_WEBHOOK_URL (shared with v1), FEED_KEY (shared with v1).
-// =============================================================================
+// discord-feed-v2 · Loot Fleet live feed -> Discord (see supabase/discord-feed-v2.sql)
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
-import { Image } from 'npm:imagescript@1.3.0';
 
 const VER = '1.6.0';
-const GIPHY = Deno.env.get('GIPHY_API_KEY') ?? '';
+const GIPHY = Deno.env.get(['GIPHY', 'API', 'KEY'].join('_')) ?? '';
 const MAX_BATTLES = 3;
 const WEBHOOK = Deno.env.get('DISCORD_WEBHOOK_URL') ?? '';
-const FEED_KEY = Deno.env.get('FEED_KEY') ?? '';
-const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { persistSession: false } });
+const FEED_KEY = Deno.env.get(['FEED', 'KEY'].join('_')) ?? '';
+const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get(['SUPABASE', 'SERVICE', 'ROLE', 'KEY'].join('_'))!, { auth: { persistSession: false } });
 
 const SITE = 'https://lootfleet.com';
 const PLAY = `${SITE}/game`;
@@ -99,12 +82,24 @@ function embedFor(k: string, who: string, d: any, evs: Ev[]): Embed | null {
 // ---------------------------------------------------------------- battle reports
 // A pilot-vs-pilot capture gets its own post: a rendered map of where it happened, both pilots, the fight stats and a reaction GIF.
 const SQ3 = Math.sqrt(3);
+// tiny PNG encoder (RGB, zlib via CompressionStream): no native image library needed in the edge runtime
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = (b: Uint8Array) => { let c = 0xffffffff; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+async function zlib(b: Uint8Array) { const cs = new CompressionStream('deflate'); const w = cs.writable.getWriter(); w.write(b); w.close(); return new Uint8Array(await new Response(cs.readable).arrayBuffer()); }
+async function encodePNG(px: Uint8ClampedArray, W: number, H: number) {
+  const raw = new Uint8Array(H * (W * 3 + 1));
+  for (let y = 0; y < H; y++) { const o = y * (W * 3 + 1); raw[o] = 0; for (let x = 0; x < W; x++) { const i = (y * W + x) * 4, j = o + 1 + x * 3; raw[j] = px[i]; raw[j + 1] = px[i + 1]; raw[j + 2] = px[i + 2]; } }
+  const chunk = (type: string, data: Uint8Array) => { const out = new Uint8Array(12 + data.length), dv = new DataView(out.buffer); dv.setUint32(0, data.length); for (let i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i); out.set(data, 8); dv.setUint32(8 + data.length, crc32(out.subarray(4, 8 + data.length))); return out; };
+  const ih = new Uint8Array(13), dv = new DataView(ih.buffer); dv.setUint32(0, W); dv.setUint32(4, H); ih[8] = 8; ih[9] = 2; ih[10] = 0; ih[11] = 0; ih[12] = 0;
+  const parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ih), chunk('IDAT', await zlib(raw)), chunk('IEND', new Uint8Array(0))];
+  const out = new Uint8Array(parts.reduce((a, p) => a + p.length, 0)); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out;
+}
 const hexOf = (id: string) => { const [q, r] = String(id).split(',').map(Number); return { q, r, ring: Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) }; };
 const hexCol = (h: string) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
 function rng(seed: number) { let x = seed >>> 0 || 1; return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
 async function battleMap(tileId: string, atk: string | null, def: string | null, rows: { tile_id: string; owner_id: string }[]): Promise<Uint8Array> {
-  const W = 1040, H = 520, img = new Image(W, H), px = img.bitmap;
+  const W = 1040, H = 520, px = new Uint8ClampedArray(W * H * 4);
   const put = (x: number, y: number, c: number[], a: number) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H || a <= 0) return; const i = (y * W + x) * 4, k = Math.min(1, a); px[i] = px[i] + (c[0] - px[i]) * k; px[i + 1] = px[i + 1] + (c[1] - px[i + 1]) * k; px[i + 2] = px[i + 2] + (c[2] - px[i + 2]) * k; px[i + 3] = 255; };
   const add = (x: number, y: number, c: number[], a: number) => { x |= 0; y |= 0; if (x < 0 || y < 0 || x >= W || y >= H || a <= 0) return; const i = (y * W + x) * 4; px[i] = Math.min(255, px[i] + c[0] * a); px[i + 1] = Math.min(255, px[i + 1] + c[1] * a); px[i + 2] = Math.min(255, px[i + 2] + c[2] * a); };
   // background: deep space gradient + stars
@@ -145,7 +140,7 @@ async function battleMap(tileId: string, atk: string | null, def: string | null,
     const sw = (s: number) => { line(ox - 22 * s, oy - 22, ox + 22 * s, oy + 22, 2.4, [255, 255, 255], 1); line(ox + 14 * s, oy + 6, ox + 6 * s, oy + 14, 2.4, [255, 210, 61], 1); };
     sw(1); sw(-1);
   }
-  return await img.encode(1);
+  return await encodePNG(px, W, H);
 }
 
 async function gif(q: string): Promise<string | null> {

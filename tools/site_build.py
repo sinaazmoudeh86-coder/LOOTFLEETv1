@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds the Loot Fleet marketing site from shared parts. Run: python3 build.py"""
-import os, html, re as _re
+import os, html, re as _re, json as _json
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('LF_OUT') or os.path.dirname(TOOLS)  # repo root = the deployed site
 SITE = 'https://lootfleet.com'
@@ -428,9 +428,12 @@ GUIDE = f'''<div class="wrap doc">
 </tbody></table></div>
 <div class="final" style="margin-top:46px;padding:40px 22px"><h2 style="margin-top:0">Ready to fly?</h2><div class="acts" style="margin-top:16px"><a class="btn pri lg" href="game.html">{I('play')}Play free</a></div></div>
 </article></div>'''
-page('guides.html','Player guide · Loot Fleet',
- 'How to play Loot Fleet: combat, weapons and level-up cards, sectors and tiers, all 21 ships, loot, the galaxy territory war, the Arena, Tour of Duty seasons and Pro.',
- 'guide', GUIDE)
+_GUIDE_TITLE='How to Play Loot Fleet: Ships, Weapons and Arena Guide'
+_GUIDE_DESC='How to play Loot Fleet: combat, weapons and level-up cards, sectors and tiers, all 21 ships, loot, the galaxy territory war, the Arena, Tour of Duty seasons and Pro.'
+_GUIDE_LD={'@context':'https://schema.org','@graph':[
+ {'@type':'Article','headline':'How to play Loot Fleet','description':_GUIDE_DESC,'url':SITE+'/guides','mainEntityOfPage':SITE+'/guides','inLanguage':'en','author':{'@type':'Organization','name':'Loot Fleet','url':SITE+'/'},'publisher':{'@type':'Organization','name':'Loot Fleet','url':SITE+'/','logo':{'@type':'ImageObject','url':SITE+'/icon-512.png'}},'about':{'@type':'VideoGame','name':'Loot Fleet','url':SITE+'/'}},
+ {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Player guide','item':SITE+'/guides'}]}]}
+page('guides.html',_GUIDE_TITLE,_GUIDE_DESC,'guide', GUIDE,'<script type="application/ld+json">'+_json.dumps(_GUIDE_LD)+'</script>')
 
 # ------------------------------------------------------------------ support
 SUPPORT = f'''<div class="wrap doc">
@@ -707,6 +710,20 @@ for k,name,title,desc,h1,lead,img,alt,secs,faqs in LANDS:
 from datetime import date as _d
 _today=_d.today().isoformat()
 _urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
-open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{_today}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u,p,c in _urls)+'</urlset>\n')
+# lastmod moves only when a page's HTML changes (hashes kept in tools/lastmod.json)
+import hashlib as _h
+_lmf=os.path.join(os.path.dirname(os.path.abspath(__file__)),'lastmod.json')
+try: _lm=_json.load(open(_lmf))
+except Exception: _lm={}
+def _lastmod(u):
+    fp=os.path.join(OUT,(u or 'index')+'.html')
+    try: hx=_h.sha256(open(fp,'rb').read()).hexdigest()
+    except OSError: return _today
+    e=_lm.get(u or '/')
+    if not e or e['sha']!=hx: e={'sha':hx,'date':_today}; _lm[u or '/']=e
+    return e['date']
+_mods={u:_lastmod(u) for u,_,_ in _urls}
+open(_lmf,'w').write(_json.dumps(_lm,indent=1,sort_keys=True)+'\n')
+open(os.path.join(OUT,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{SITE}/{u}</loc><lastmod>{_mods[u]}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n' for u,p,c in _urls)+'</urlset>\n')
 open(os.path.join(OUT,'robots.txt'),'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 print('seo pages built', len(LANDS))

@@ -63,3 +63,18 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
 - itch.io page live: https://lootfleet.itch.io/loot-fleet (HTML5 portal build 1.6.7, free, AI disclosure filled). Added to VideoGame schema sameAs.
 - CrazyGames developer account made; submissions reopen Jan 10.
 - Daily outreach task created (log: seo/OUTREACH-LOG.md).
+
+## 2026-12-22 (daily routine run, 13:11)
+- Data: NOT AVAILABLE. No Chrome in this cloud run, so no Search Console or GA4. Latest real data is still the
+  2026-12-21 baseline (GA4 28d: 18 sessions, 100% Direct, 0 Organic; GSC performance still processing).
+  The Monday 7-day trend is still owed.
+- Shipped:
+  - /guides retitled "How to Play Loot Fleet: Ships, Weapons and Arena Guide" (was "Player guide · Loot Fleet");
+    targets "how to play loot fleet" and "loot fleet ships/weapons/arena" brand queries. Added Article +
+    BreadcrumbList JSON-LD (validated as JSON). URL, H1, description and copy unchanged.
+  - Sitemap lastmod is now honest: it changes only when a page's HTML hash changes (tools/lastmod.json, seeded from
+    each file's last git commit date). Before, every build stamped every URL with the build date, which teaches Google
+    to ignore our lastmod.
+- Watch: /guides CTR and queries once GSC has data; rich-result report for Breadcrumbs.
+- Next: (1) hero video weight on mobile (media/gameplay-720.mp4 3.6 MB); (2) add visible breadcrumbs + BreadcrumbList
+  to /support; (3) first real GSC pull as soon as a run has Chrome — then pick pages by impressions/CTR, not guesswork.

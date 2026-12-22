@@ -8,6 +8,8 @@ The repo root is the deployed site (Vercel project `lootflee-tv1`, pushes to `ma
 - Marketing site + landing pages + sitemap: `python3 tools/site_build.py` (needs Pillow) writes all
   `*.html`, `sitemap.xml` and `robots.txt` at the repo root. Landing pages live in the `LANDS` list.
   New landing pages also go in the footer `<nav aria-label="Footer">` line.
+  Sitemap `<lastmod>` only moves when a page's HTML changes: hashes and dates live in `tools/lastmod.json`
+  (commit it with the build).
 - iOS/Android apps copy the repo-root `game.html` at build time (`app/scripts/build-www.mjs`).
 
 Always build, check the output, then commit both the source and the generated files.

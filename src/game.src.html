@@ -892,7 +892,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.7.8';
+const LF_BUILD='1.7.9';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3616,6 +3616,8 @@ h3.sh .autoBtn .ibT b{font-size:15px;text-shadow:0 0 10px rgba(125,255,106,.6)}h
 @media (max-width:640px) and (orientation:portrait){
  /* in-run HUD: objective becomes its own chip under the bars instead of running under them */
  .tl{width:40vw}
+ .tr:has(#autoB:not(.hide)) #kc{display:none}
+ #autoB{height:40px;padding:0 9px;font-size:11px}
  .tc{top:max(10px,env(safe-area-inset-top))}
  #obj{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 30px);max-width:none;width:max-content;max-width:78vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;line-height:1;padding:5px 11px;border-radius:99px;background:rgba(8,5,20,.72);border:1px solid rgba(61,240,255,.18);color:#cfc8ee}
  #obj:empty{display:none}

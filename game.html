@@ -783,7 +783,7 @@ SDEF('vesper','specter',{name:'Vesper',cls:'Hero',rank:15,cost:0,hero:'core',r:1
 // 1.2 ladder: every hull outclasses the one before it (buff-only, capped at +45% hull/shields, +20% damage)
 {const FIT={razor:[99,67,1.051],viper:[115,74,0.953],mantis:[102,78,1.055],talon:[163,103,1.047],shard:[216,118,1.112],reaper:[128,80,1.022],onyx:[278,265,1.095],tempest:[292,145,1.167],revenant:[269,149,1.094],sabre:[255,152,1.212],bastion:[434,223,1.32],warlock:[488,344,1.379],hive:[452,296,1.319],slipstream:[416,282,1.354],nemesis:[761,380,1.819],eclipse:[778,371,1.768],sovereign:[441,235,1.166],leviathan:[576,310,1.367],vesper:[448,373,1.708]};for(const k in FIT){const s=SHIPS[k],[h,sh,dm]=FIT[k];s.hp=Math.round(Math.max(s.hp,Math.min(h,s.hp*1.45)));s.sh=Math.round(Math.max(s.sh,Math.min(sh,s.sh*1.45)));s.dmg=+Math.max(s.dmg,Math.min(dm,s.dmg*1.2)).toFixed(3)}}
 // 1.5 economy: new hulls cost 5× more, and the price climbs exponentially (+6% per step on top) up the ladder
-{let i=0;for(const k of Object.keys(SHIPS).filter(k=>!SHIPS[k].hero&&SHIPS[k].cost>0).sort((a,b)=>SHIPS[a].rank-SHIPS[b].rank)){i++;SHIPS[k].cost=Math.round(SHIPS[k].cost*5*Math.pow(1.06,i-1)/100)*100}}
+{let i=0;for(const k of Object.keys(SHIPS).filter(k=>!SHIPS[k].hero&&SHIPS[k].cost>0).sort((a,b)=>SHIPS[a].rank-SHIPS[b].rank)){i++;SHIPS[k].cost=Math.round(SHIPS[k].cost*50*Math.pow(1.06,i-1)/100)*100}}
 // GLB circuit colours are the authored ones; UI colours above are lightened for legibility.
 function migrateFleet(s){const nf={};for(const k in s.fleet||{}){const nk=SHIPS[k]&&!SHIP_MIG[k]?k:(SHIP_MIG[k]||k);if(!SHIPS[nk])continue;const up=(s.fleet[k]&&s.fleet[k].up)||{};if(!nf[nk])nf[nk]={up:{}};for(const u in up)nf[nk].up[u]=Math.max(nf[nk].up[u]||0,up[u])}
  if(!nf.razor)nf.razor={up:{}};s.fleet=nf;const m=k=>SHIPS[k]&&!SHIP_MIG[k]?k:(SHIP_MIG[k]||'razor');s.ship=m(s.ship);s.view=m(s.view);if(s.fs)s.fs=m(s.fs);if(!s.fleet[s.ship])s.ship='razor'}
@@ -900,7 +900,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.7.3';
+const LF_BUILD='1.7.4';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2706,7 +2706,7 @@ $('revY').addEventListener('click',revDo);$('revX').addEventListener('click',rev
 
 /* ===== IDLE ENDLESS ===== */
 // Your ship flies itself through looping waves. Rewards are deliberately thin: about a fifth to a third of active play.
-const IDLE={W:240,K:.4,XK:.25,AWAY:.5,AWAY_CAP:7200,PART_EVERY:900};
+const IDLE={W:240,K:.2,XK:.25,AWAY:.5,AWAY_CAP:7200,PART_EVERY:900};
 function idleTiers(){const out=[],mx=S.ctMax||1,ord=MAPS.map((m,i)=>i).sort((a,b)=>MD(a)-MD(b)||a-b);for(let ct=1;ct<=mx;ct++)for(const mi of ord){const k=(ct-1)*100+mi+1,open=k===1||conquered(mi,ct);if(open)out.push({k,ct,mi,m:MAPS[mi],mult:tierMul(ct,'rw')*(1+.25*MD(mi)),rp:recPow(MD(mi),ct)})}return out}
 const idleEst=t=>Math.round(330*1.2*t.mult*IDLE.K*(proOn()?PX.cr:1)/5)*5;
 function showIdle(){const ts=idleTiers(),pw=power(S.ship);if(S.idleK==null||!ts.find(t=>t.k===S.idleK)){const ok=ts.filter(t=>t.rp<=pw*1.05);S.idleK=(ok.length?ok[ok.length-1]:ts[0]).k}

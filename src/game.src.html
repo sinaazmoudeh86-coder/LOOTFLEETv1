@@ -516,6 +516,7 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(96px,calc(env(safe-area-ins
 #obj{font-size:13px;color:var(--dim);margin-top:3px;white-space:nowrap}
 .tr{position:absolute;right:12px;top:14px;display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
 #pz{pointer-events:auto;width:44px;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-weight:700}
+#autoB{pointer-events:auto;height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-weight:800;font-size:12px;letter-spacing:.08em;color:var(--dim)}#autoB.on{color:#04121a;background:linear-gradient(180deg,#9ff3ff,#3df0ff);border-color:#3df0ff;box-shadow:0 0 14px rgba(61,240,255,.55)}#autoB.lk::after{content:' ★';color:#ffc94a}#autoB.hide{display:none}
 #boss{position:absolute;left:50%;top:76px;transform:translateX(-50%);width:min(520px,84vw);text-align:center;font-size:13px;letter-spacing:.08em;color:#ff8fae}
 #boss div{height:10px;margin-top:4px;border:1px solid #ff2e63;border-radius:4px;overflow:hidden}
 #bf{display:block;height:100%;width:100%;background:#ff2e63;box-shadow:0 0 12px #ff2e63}
@@ -585,7 +586,7 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(96px,calc(env(safe-area-ins
  <div id="xpbar"><i id="xpf"></i></div>
  <div class="tl"><div class="hp sb"><i id="sbf"></i><span id="sbt"></span></div><div class="hp"><i id="hpf"></i><span id="hpt"></span></div><div id="lv">LV 1</div></div>
  <div class="tc"><div id="tm">0:00</div><div id="obj"></div><div id="ghR" class="gh hide"></div><div id="idleH" class="hide"><span class="ib">IDLE</span><span>Wave <b id="idleW">1</b></span><span>Banked <b id="idleB" class="g">0</b> cr</span><span><b id="idleM">—</b>/min</span><span>Deaths <b id="idleD">0</b><em id="idleN"></em></span><button id="idleC" class="btn p">Collect &amp; leave</button></div></div>
- <div class="tr"><span id="kc">0</span><button id="pz" aria-label="Pause">II</button></div>
+ <div class="tr"><span id="kc">0</span><button id="autoB" class="hide" aria-pressed="false" aria-label="Auto battle (Pro)">AUTO</button><button id="pz" aria-label="Pause">II</button></div>
  <div id="boss" class="hide"><span id="bnm">THE LATTICE</span><div><i id="bf"></i></div></div>
  <div id="tb"></div>
  <div id="dps"><div class="dh"><button id="dpsT" aria-expanded="true" aria-label="Collapse damage meter"><span class="dl"></span><span><small>DPS</small><b id="dpsN">0</b></span><span class="dsub"><small>PEAK</small><b id="dpsP">0</b></span><span class="dsub"><small>TOTAL</small><b id="dpsA">0</b></span><span class="chev"></span></button><button id="dpsX" aria-label="Hide damage meter">×</button></div>
@@ -623,7 +624,7 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(96px,calc(env(safe-area-ins
 #ovX div{padding:8px 12px;border-radius:10px;background:var(--pn);border:1px solid var(--rc,var(--ln));color:var(--rc,var(--ink));font-weight:600;font-size:15px}
 </style>
 <div id="lvl" class="ov modal hide"><h2>Level up</h2><p id="lvlH" class="mut" style="margin:-8px 0 0"></p><div id="cards"></div><div id="lvlTB" class="tb2"></div><div class="mb"><button id="rrB">Reroll</button></div></div>
-<div id="pause" class="ov modal hide"><h2 id="pzH">Paused</h2><p class="mut arnote">Arena matches never pause. Your ship keeps flying while this menu is open.</p><div id="build" class="mb" style="max-width:640px"></div><div class="mb"><button id="resB">Resume</button><button id="camB">Camera</button><button id="dpsB2">Damage meter</button><button id="muteB2">Sound on</button><button id="ovdB">Overdrive</button><button id="quitB">Abandon run</button></div></div>
+<div id="pause" class="ov modal hide"><h2 id="pzH">Paused</h2><p class="mut arnote">Arena matches never pause. Your ship keeps flying while this menu is open.</p><div id="build" class="mb" style="max-width:640px"></div><div class="mb"><button id="resB">Resume</button><button id="camB">Camera</button><button id="dpsB2">Damage meter</button><button id="muteB2">Sound on</button><button id="ovdB">Overdrive</button><button id="autoB2">Auto battle</button><button id="quitB">Abandon run</button></div></div>
 <div id="rev" class="ov modal hide" role="dialog" aria-modal="true" aria-labelledby="revH"><div class="rvc"><h2 id="revH">Second chance</h2><p>Revive with half hull and full shields, right where you fell.</p><p id="revN" class="mut" style="margin-top:-8px;font-size:13px"></p><div class="rvb"><i id="revB"></i></div><div class="mb"><button id="revY" class="pri" style="color:#04121a;background:#7dff6a;border-color:#7dff6a">Revive</button><button id="revX">End run</button></div></div></div>
 <div id="idleS" class="hide" role="dialog" aria-modal="true" aria-label="Idle endless"></div><div id="idleR" class="hide" role="status"><small>SHIP DOWN</small><b>Respawning in <span id="idleRt">1s</span></b></div>
 <div id="pickS" class="hide" role="dialog" aria-modal="true" aria-label="Choose your first ship"></div>
@@ -891,7 +892,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.7.5';
+const LF_BUILD='1.7.6';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1494,7 +1495,13 @@ cv.addEventListener('pointerdown',e=>{if(!G||G.state!=='play')return;joy.on=1;jo
 cv.addEventListener('pointermove',e=>{if(joy.on&&e.pointerId===joy.id){joy.x=e.clientX;joy.y=e.clientY}});
 const jEnd=e=>{if(e.pointerId===joy.id)joy.on=0};cv.addEventListener('pointerup',jEnd);cv.addEventListener('pointercancel',jEnd);
 let padPrev={};
-function inputVec(){const v=inputVecRaw();if(G&&G.idle&&G.state==='play'){const now=performance.now();if(Math.hypot(v.x,v.y)>.15)G.idle.man=now;if(now-G.idle.man>2500)return idleSteer()}return v}
+function autoOn(){return!!(G&&S.autoF&&proOn()&&!G.idle&&!G.arena&&G.tutS==null)}
+function inputVec(){const v=inputVecRaw();if(G&&G.state==='play'&&(G.idle||autoOn())){const now=performance.now(),o=G.idle||G;if(Math.hypot(v.x,v.y)>.15)o.man=now;if(now-(o.man||0)>2500)return idleSteer()}return v}
+function autoTick(){const p=G.p;if(p.skillT>0)return;let n=0;for(const e of G.en)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<260*260)n++;const b=G.boss&&!G.boss.dead&&(G.boss.x-p.x)**2+(G.boss.y-p.y)**2<420*420;if(n>=7||b)useSkill()}
+function autoSet(on){if(on&&!proOn()){showPro();return}S.autoF=on?1:0;save();autoUI();toast(on?'Auto battle on · your ship flies and upgrades itself. Steer any time to take over.':'Auto battle off','#3df0ff');track('auto_battle',{on:on?1:0})}
+function autoUI(){const b=$('autoB'),b2=$('autoB2'),ok=!!(G&&!G.idle&&!G.arena&&G.tutS==null),on=ok&&!!S.autoF&&proOn();if(b){b.classList.toggle('hide',!ok);b.classList.toggle('on',on);b.classList.toggle('lk',!proOn());b.setAttribute('aria-pressed',on?'true':'false')}if(b2){b2.classList.toggle('hide',!ok);b2.textContent='Auto battle: '+(on?'On':'Off')+(proOn()?'':' ★ Pro')}}
+$('autoB').addEventListener('pointerdown',e=>e.stopPropagation());$('autoB').addEventListener('click',e=>{e.stopPropagation();autoSet(!(S.autoF&&proOn()))});
+$('autoB2').addEventListener('click',()=>autoSet(!(S.autoF&&proOn())));
 function inputVecRaw(){
  let x=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),y=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
  if(joy.on){const dx=joy.x-joy.ox,dy=joy.y-joy.oy,d=Math.hypot(dx,dy);if(d>6){const m=Math.min(1,d/60);x=dx/d*m;y=dy/d*m}}
@@ -1636,7 +1643,7 @@ function rollCards(){
  for(const k in STATS){const l=G.stat[k]||0;if(!sUnlocked(k))continue;if(l<STATS[k].max)pool.push({kind:'s',k,w:STATS[k].risky?.5:1.3})}
  const out=[],nc=perkOn('spire')?4:3;while(out.length<nc&&pool.length){let s=pool.reduce((a,b)=>a+b.w,0)*Math.random(),i=0;for(;i<pool.length-1;i++){if((s-=pool[i].w)<=0)break}out.push(pool.splice(i,1)[0])}
  if(!out.length)out.push({kind:'heal'});return out}
-function openLevel(){if(G.mode==='idle'){idlePick();return}G.cards=rollCards();sfx('level');ripple(G.p.x,G.p.y,1);if(G.arena){G.pickOpen=true;drawCards();const l=$('lvl');l.classList.add('live');l.classList.remove('hide');return}G.state='level';drawCards();show('lvl')}
+function openLevel(){if(G.mode==='idle'||autoOn()){idlePick();return}G.cards=rollCards();sfx('level');ripple(G.p.x,G.p.y,1);if(G.arena){G.pickOpen=true;drawCards();const l=$('lvl');l.classList.add('live');l.classList.remove('hide');return}G.state='level';drawCards();show('lvl')}
 const picking=()=>G&&(G.state==='level'||G.pickOpen);
 const pips=(l,mx,c)=>`<span class="lp">${Array.from({length:mx},(_,i)=>`<i style="${i<l?`background:${c};box-shadow:0 0 5px ${c}`:''}"></i>`).join('')}</span>`;
 function drawCards(){
@@ -1718,7 +1725,7 @@ function dpsReport(){const tot=Object.values(G.dt).reduce((a,b)=>a+b,0),ks=Objec
 function togglePause(){if(!G)return;if(G.arena){if(G.state!=='play')return;const pz=$('pause');$('pzH').textContent='Match menu';if(pz.classList.contains('hide')){drawBuild();pz.classList.add('live');pz.classList.remove('hide')}else{pz.classList.add('hide');pz.classList.remove('live')}return}
  $('pzH').textContent='Paused';if(G.state==='play'){G.state='pause';drawBuild();show('pause')}else if(G.state==='pause'){G.state='play';show('hud')}}
 function drawBuild(){const p=G.p;$('build').innerHTML=`<div class="tb2">${tbHTML()}</div><div class="kv" style="max-width:560px;width:100%">${[['hull','Hull',`${Math.ceil(p.hp)}/${p.maxHp}`],['shield','Shields',`${Math.ceil(p.sh)}/${Math.round(p.shMax)}`],['dmg','Damage','×'+p.dmg.toFixed(2)],['rate','Fire rate','×'+p.rate.toFixed(2)],['crit','Crit',Math.round(p.crit*100)+'%'],['speed','Speed',Math.round(p.spd)]].map(([i,n,v])=>`<div><b>${I(i)} ${v}</b><span>${n}</span></div>`).join('')}</div>`;
- $('camB').textContent='Camera: '+S.cam[0].toUpperCase()+S.cam.slice(1);$('muteB2').textContent=S.mute?'Sound off':'Sound on'}
+ autoUI();$('camB').textContent='Camera: '+S.cam[0].toUpperCase()+S.cam.slice(1);$('muteB2').textContent=S.mute?'Sound off':'Sound on'}
 let lastRun=null;
 function endRun(win){
  if(G.state==='over')return;G.state='over';
@@ -2371,7 +2378,7 @@ const PRO={until:0,local:0,iapPrice:'',busy:false,polling:null,cfg:()=>window.LO
 const proEnd=()=>Math.max(PRO.until,PRO.local||0);const proOn=()=>Date.now()<proEnd();
 const PX={xp:2,cr:1.5,loot:1.5,cap:10,offH:24,reroll:1,sup:2,speed:1.5};
 const PL=()=>proOn()?PX.loot:1;
-const PERKS=[['xp','Experience',`${PX.xp}× pilot XP from every run, siege and match`],['cred','Credits',`${PX.cr}× credits from runs, sieges and the arena`],['crate','Loot',`+${Math.round((PX.loot-1)*100)}% part drop chance on every wreck`],['speed','Overdrive',`${PX.speed}× battle speed in sectors, Pro only`],['hex','Empire',`+${PX.cap} galaxy systems and ${PX.offH}h offline income (instead of ${GX.CAP_H}h)`],['chev','Rerolls',`+${PX.reroll} upgrade reroll every run`],['crate','Supply drop',`${PX.sup}× daily supply credits`],['arena','Fair arena','Arena combat stays even. Pro only boosts the payout']];
+const PERKS=[['xp','Experience',`${PX.xp}× pilot XP from every run, siege and match`],['cred','Credits',`${PX.cr}× credits from runs, sieges and the arena`],['crate','Loot',`+${Math.round((PX.loot-1)*100)}% part drop chance on every wreck`],['speed','Overdrive',`${PX.speed}× battle speed in sectors, Pro only`],['power','Auto battle','Your ship flies, fires its skill and picks upgrades by itself in Campaign and Galaxy fights. One tap to toggle'],['hex','Empire',`+${PX.cap} galaxy systems and ${PX.offH}h offline income (instead of ${GX.CAP_H}h)`],['chev','Rerolls',`+${PX.reroll} upgrade reroll every run`],['crate','Supply drop',`${PX.sup}× daily supply credits`],['arena','Fair arena','Arena combat stays even. Pro only boosts the payout']];
 async function fetchPro(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.from('pro_v2').select('pro_until').eq('user_id',AUTH.uid).maybeSingle();if(error)throw error;const was=proOn();PRO.until=data&&data.pro_until?Date.parse(data.pro_until):0;
  if(!was&&proOn()){clearInterval(PRO.polling);PRO.polling=null;hidePro();toastMenu('Loot Fleet Pro is active. Welcome aboard.');sfx('level')}if(!G)renderMenu()}catch(e){}}
 function proSheet(){const c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||'$19.99',on=proOn(),until=on?new Date(proEnd()).toLocaleDateString():'';
@@ -2738,7 +2745,7 @@ function idleSteer(){const now=performance.now();if(now-IDLEP.at<180)return IDLE
  fx+=-fy*.35;fy+=fx*.35;const m=Math.hypot(fx,fy);IDLEP.last=m<.05?{x:0,y:0}:{x:fx/m,y:fy/m};return IDLEP.last}
 function idlePick(){G.state='level';let g=0,names=[];while(G.state==='level'&&g++<20){G.cards=rollCards();const w=G.cards.map(cardWhy);let bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i});const c=G.cards[bi];
   names.push(c.kind==='w'?WEAP[c.k].name:c.kind==='x'?XM[c.k][0]:c.kind==='m'?MODOF[c.k].n:c.kind==='s'?STATS[c.k].name:'Field repair');pickCard(bi)}
- show('hud');$('idleH').classList.remove('hide');if(names.length){const now=performance.now();G.idle.pk=(G.idle.pk||[]).concat(names);if(!G.idle.pt||now-G.idle.pt>6000){G.idle.pt=now;toast('Auto-upgrade: '+G.idle.pk.slice(-3).join(', '),'#7dff6a');G.idle.pk=[]}}}
+ show('hud');if(G.idle)$('idleH').classList.remove('hide');const T=G.idle||G;if(names.length){const now=performance.now();T.pk=(T.pk||[]).concat(names);if(!T.pt||now-T.pt>6000){T.pt=now;toast('Auto-upgrade: '+T.pk.slice(-3).join(', '),'#7dff6a');T.pk=[]}}}
 document.addEventListener('visibilitychange',()=>{if(!G||G.mode!=='idle'||!G.idle)return;const I=G.idle;
  if(document.hidden){I.hid=Date.now();idleWake(false)}else if(I.hid){const away=Math.min(IDLE.AWAY_CAP,(Date.now()-I.hid)/1000);I.hid=0;idleWake(true);
   if(away>20&&G.t>30){const rc=I.cr/G.t,rx=I.xp/G.t,gc=Math.round(rc*away*IDLE.AWAY),gx=Math.round(rx*away*IDLE.AWAY);I.cr+=gc;I.xp+=gx;toast(`While away (${fmt(away)}): +${num(gc)} credits banked`,'#ffe95a')}}});
@@ -2986,7 +2993,7 @@ function update(dt){
  G.fx=G.fx.filter(f=>f.life>0);for(const n of G.nums)n.t+=dt;G.nums=G.nums.filter(n=>n.t<.8);
  if(G.state==='respawn'&&G.idle){idleResp(dt);return}
  if(G.state!=='play')return;
- const p=G.p;G.t+=dt;if(G.idle)idleTick(dt);G.slow-=dt;ghTick(dt);
+ const p=G.p;G.t+=dt;if(G.idle)idleTick(dt);else if(autoOn())autoTick();G.slow-=dt;ghTick(dt);
  if(G.winT>0){G.winT-=dt;if(G.winT<=0)endRun(true)}
  const iv=inputVec(),sp=p.spd*(p.surge>0?1.3:1),acc=Math.min(1,dt*(10-Math.min(6,(p.r-13)*.25)));
  p.vx+=(iv.x*sp-p.vx)*acc;p.vy+=(iv.y*sp-p.vy)*acc;
@@ -3290,7 +3297,7 @@ function hud(){if(G&&G.p){const lw=G.state==='play'&&G.p.hp>0&&G.p.hp<G.p.maxHp*
  $('hpf').style.width=(p.hp/p.maxHp*100)+'%';$('hpt').textContent=Math.ceil(p.hp)+' / '+p.maxHp;$('sbf').style.width=(p.sh/p.shMax*100)+'%';$('sbt').textContent=Math.ceil(p.sh)+' / '+Math.round(p.shMax);
  $('lv').textContent='LV '+G.lvl;$('xpf').style.width=(G.xp/G.next*100)+'%';
  $('tm').textContent=fmt(G.t);$('kc').textContent=G.kills+' down';
- const b=G.boss,m=MAPS[G.mi],bn=bossName(),bt=G.sg?G.sg.bt:G.bossT||BOSS_T;arenaHud();ghHud();if(G.idle)idleHud();
+ const b=G.boss,m=MAPS[G.mi],bn=bossName(),bt=G.sg?G.sg.bt:G.bossT||BOSS_T;arenaHud();ghHud();if(G.idle)idleHud();autoUI();
  $('obj').textContent=G.tutS!=null&&!G.boss?`Training flight · ${bn} in ${fmt(bt-G.t)}`:G.arena?`Arena · ${m.name} · ${fmt(Math.max(0,G.arena.t))} left`:(G.mode==='idle'?`Idle · Tier ${G.idle?G.idle.k:1} · ${m.name}`:G.mode==='endless'?`Gauntlet · ${m.name}`:`${G.sg?G.sg.title:m.name+' T'+G.tier} · `+(b?(b.dead?'Target destroyed':'Destroy '+bn):bn+' in '+fmt(bt-G.t)))+(G.assist?' · Assist':'');
  $('boss').classList.toggle('hide',!(b&&!b.dead));if(b&&!b.dead){$('bf').style.width=(b.hp/b.max*100)+'%';$('bnm').textContent=bn.toUpperCase()}
  const sk=SKILLS[S.skill],cd=sk.cd*(1-p.cdr),fr=clamp(p.skillT/cd,0,1),el=$('sk');

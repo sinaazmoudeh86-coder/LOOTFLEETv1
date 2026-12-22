@@ -4,7 +4,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const app = dirname(dirname(fileURLToPath(import.meta.url))), root = dirname(app), www = join(app, 'www');
 rmSync(www, { recursive: true, force: true }); mkdirSync(www, { recursive: true });
-for (const p of ['vendor', 'ships', 'fonts', 'config.live.js', 'icon-192.png', 'icon-512.png']) if (existsSync(join(root, p))) cpSync(join(root, p), join(www, p), { recursive: true });
+for (const p of ['vendor', 'ships', 'fonts', 'config.live.js', 'icon-192.png', 'icon-512.png', 'logo.webp', 'manifest.json']) if (existsSync(join(root, p))) cpSync(join(root, p), join(www, p), { recursive: true });
 let html = readFileSync(join(root, 'game.html'), 'utf8');
 // native shell: no Vercel analytics script (it 404s inside the app)
 html = html.replace('<script defer src="/_vercel/insights/script.js"></script>', '');

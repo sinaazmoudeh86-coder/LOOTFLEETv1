@@ -304,7 +304,8 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 .gact{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;padding:10px;border-radius:11px;background:rgba(255,233,90,.06);border:1px solid rgba(255,233,90,.25)}.gact b{display:block}.gact span{font-size:12px}
 .gsiege{margin-top:12px;padding:10px;border-radius:11px;background:rgba(255,61,139,.06);border:1px solid rgba(255,61,139,.28);font-size:13px;color:var(--dim)}.gsiege b{display:flex;gap:6px;align-items:center;color:#ff8fae;margin-bottom:3px}.gsiege .ic{width:16px;height:16px}
 .gwhy{margin:10px 0 0;padding-left:18px;color:#ffb0c4;font-size:13px}.gwhy li{margin:3px 0}
-.gwarp{width:100%;margin-top:12px}.gwarp:disabled{opacity:.45}
+.gwarp{width:100%;margin-top:12px}.gsheet{margin-top:4px}.gsheet .gwhy{margin:8px 0 0}
+.gkey{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gkey>div{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);min-width:0}.gkey small{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--dim)}.gkey b{display:block;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gkey b em{font-style:normal;font-size:12px;color:var(--dim);margin-left:2px}.gk1 b{color:#7dff6a}.gkey span{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)}.gkey span .ic{width:13px;height:13px}.gwarp:disabled{opacity:.45}
 .gdoors{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gdoors b{width:100%;font-size:13px}
 .graid{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #ff3d5e;background:rgba(255,61,94,.12);animation:rp 1.4s infinite}.graid>.ic{width:26px;height:26px;color:#ff6a8a}.graid>div{flex:1}.graid b{display:block}.graid span{font-size:12px;color:var(--dim)}
 @keyframes rp{50%{box-shadow:0 0 18px rgba(255,61,94,.45)}}
@@ -890,7 +891,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.7.2';
+const LF_BUILD='1.7.3';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2066,7 +2067,8 @@ cv.addEventListener('wheel',e=>{if(!galActive())return;e.preventDefault();GV.tdi
 cv.addEventListener('contextmenu',e=>{if(galActive())e.preventDefault()});
 const gRay=new THREE.Raycaster(),gNdc=new THREE.Vector2();
 function galPick(x,y){gNdc.set(x/W*2-1,-(y/H)*2+1);gRay.setFromCamera(gNdc,galCam);const hit=gRay.intersectObject(tileM,false)[0];
- if(hit&&hit.instanceId!=null){galSel=TILES[hit.instanceId].id;sfx('pick')}else{const h2=gRay.intersectObject(homeG,true)[0];galSel=h2?'home':null}renderMenu()}
+ if(hit&&hit.instanceId!=null){galSel=TILES[hit.instanceId].id;sfx('pick')}else{const h2=gRay.intersectObject(homeG,true)[0];galSel=h2?'home':null}renderMenu();galTop()}
+function galTop(){if(!galSel)return;requestAnimationFrame(()=>{const p=$('panel');if(p)p.scrollTop=0;if(document.body.classList.contains('shMin')){const g=$('grab');g&&g.dispatchEvent(new PointerEvent('pointerdown',{clientY:0}));g&&g.dispatchEvent(new PointerEvent('pointerup',{clientY:0}))}})}
 function galFocus(id){const t=TBY[id];if(!t)return;const[x,z]=hxy(t);GV.tx=x;GV.tz=z+40;GV.tdist=Math.min(GV.tdist,900);galSel=id}
 // ---- galaxy panel ----
 function tileChips(t){return`<div class="chipz"><span>${I('hex')}Ring ${t.n} · ${RNAME(t.n)}</span><span>${I(TTYPE[t.type].ic)}${TTYPE[t.type].n}</span><span style="color:${TRAR[t.rar].c}">${TRAR[t.rar].n}</span></div>`}
@@ -2074,31 +2076,40 @@ function sheetHome(){const ids=ownedIds(),inc=galIncome();return`<div class="car
 function tileSheet(id){if(id==='home')return sheetHome();const t=TBY[id],o=ownerOf(id),me=o==='me',riv=o!=null&&!me,col=ownerCol(o),pr=isP(o)?pRow(id):null;
  const base=Math.round((20+15*t.n)),rate=baseRate(t),cr=me?citRank(id):pr?(pr.citadel_lv||0):riv?(S.gx.rcit[id]||0):0,out=me?tileOut(id):Math.round(rate*(cr&&t.type!=='cit'?1+cr:1));
  const bl=me?blkTier(blocks()[id]||0):null,shL=shieldLeft(id),lkL=left(S.gx.lock,id),rtL=left(S.gx.retry||{},id);
- let h=`<div class="card2 gsheet" style="--oc:${col}"><div class="gsh"><span class="gi2">${I(TTYPE[t.type].ic)}</span><div><small>${me?'YOUR SYSTEM':pr?'ENEMY PILOT':riv?'AI FACTION':'CLAIM'} · ${esc(ownerName(o))}</small><b>${t.name}</b></div><button class="btn" data-gx="close" aria-label="Close">✕</button></div>${tileChips(t)}
- <div class="gout"><b>+${num(out)}</b><span>credits / hour ${me?'':'once yours'}</span></div>
- <div class="gparts mut">${base} base × ${TRAR[t.rar].m} ${TRAR[t.rar].n.toLowerCase()} × ${TTYPE[t.type].m} ${TTYPE[t.type].n.toLowerCase()}${cr&&t.type!=='cit'?` × ${1+cr} citadel rank ${cr}`:''}${bl?` + ${bl[2]} ${bl[1].toLowerCase()} block`:''}</div>`;
- if(pr)h+=`<div class="gpil">${I('skull')}<div><b>Held by ${esc(pr.owner_name||'Pilot')}</b><span>Flagship ${(SHIPS[pr.ship]||SHIPS.razor).name} · ${I('power')}${num(pr.power||0)} · captured ${dur2(Date.now()-Date.parse(pr.captured_at||pr.updated_at))} ago. You fight a copy of their flagship; they don't need to be online.</span></div></div>`;
- const tm=[];if(shL)tm.push(`${I('shield')}${me?'Shielded':'Attackable in'} ${dur2(shL)}`);else if(riv)tm.push(`${I('dmg')}Open to attack`);if(rtL)tm.push(`${I('lock')}Your retry ${dur2(rtL)}`);if(lkL)tm.push(`${I('lock')}Retake lock ${dur2(lkL)}`);if(me&&sealed(id,'me'))tm.push(`${I('shield')}Sealed: can't be attacked`);if(tm.length)h+=`<div class="chipz">${tm.map(x=>`<span>${x}</span>`).join('')}</div>`;
+ const kind=me?'YOUR SYSTEM':pr?'ENEMY PILOT':riv?'AI FACTION':'UNCLAIMED';
+ // 1) header
+ let h=`<div class="card2 gsheet" style="--oc:${col}"><div class="gsh"><span class="gi2">${I(TTYPE[t.type].ic)}</span><div><small>${kind} · Ring ${t.n}</small><b>${t.name}</b></div><button class="btn" data-gx="close" aria-label="Close">✕</button></div>`;
+ // 2) primary action
+ let chk=null,sc=null;
  if(me){const rd=S.gx.raid&&S.gx.raid.id===id;
-  if(rd)h+=`<div class="graid">${I('skull')}<div><b>${FAC[S.gx.raid.f].n} is attacking</b><span>${dur2(S.gx.raid.until-Date.now())} to respond. If you don't, defenses hold ${Math.round(resist(id)*100)}% of the time.</span></div><button class="btn g" data-gx="defend">Defend</button></div>`;
-  if(t.type==='cit')h+=`<p class="mut" style="margin:10px 0 0">Natural citadel: pays ×12 and is much harder for pilots to siege.</p>`;
-  else{const c=citRank(id),cost=citCost(t,c||1);h+=`<div class="gact"><div><b>${c?`Citadel rank ${c}/5`:'No citadel'}</b><span class="mut">${c<5?`${c?'Rank up':'Build'}: output ×${c+2}, +10% siege defense against pilots`:'Max rank: output ×6'}</span></div>${c<5?`<button class="btn ${S.cr>=cost?'g':''}" data-gx="cit" ${S.cr<cost?'disabled':''}>${I('cred')}${num(cost)}</button>`:''}</div>`}
-  h+=`<div class="acts"><button class="btn" data-gx="abandon">${galConfirm===id?'Tap again to abandon':'Abandon'}</button></div>`}
- else{const chk=attackCheck(id),sc=siegeCfg(id,false),rp=recPow(sc.mi,sc.tier),pw=power(S.ship);
-  h+=`<div class="gsiege"><b>${I('dmg')} Siege</b><span>Survive ${sc.bt}s, then destroy ${sc.kind==='pilot'?'':'the '}${esc(sc.boss)}. ${MAPS[sc.mi].name} T${sc.tier} · ${I('power')}${num(rp)} recommended (you ${num(pw)}).</span></div>`;
-  if(riv&&sealed(id,o)){const ds=doors(id,o);h+=`<div class="gdoors"><b>Break a door first</b>${ds.map(d=>`<button class="btn" data-gsel="${d}">${TBY[d].name}</button>`).join('')||'<span class="mut">No reachable border right now.</span>'}</div>`}
+  if(rd)h+=`<button class="big pri gwarp pvp" data-gx="defend">${I('shield')} Defend now · ${dur2(S.gx.raid.until-Date.now())} left</button>`;
+  else if(t.type!=='cit'){const c=citRank(id),cost=citCost(t,c||1);if(c<5)h+=`<button class="big pri gwarp" data-gx="cit" ${S.cr<cost?'disabled':''}>${I('arrowUp')} ${c?`Rank up citadel to ${c+1}`:'Build citadel'} · ${num(cost)} credits</button>`}}
+ else{chk=attackCheck(id);sc=siegeCfg(id,false);
+  h+=`<button class="big pri gwarp ${pr?'pvp':''}" data-gx="warp" ${chk.why.length?'disabled':''}>${I('speed')} Warp &amp; ${pr?'attack '+esc(pr.owner_name||'pilot'):riv?'contest':'claim'} · ${num(chk.fee)} credits</button>`;
   if(chk.why.length)h+=`<ul class="gwhy">${chk.why.map(w=>`<li>${w}</li>`).join('')}</ul>`;
-  if(t.n<=GX.PR&&(!ringOpen(t.n)||(t.type==='cit'&&conqCount()<t.n)))h+=`<button class="btn" data-gx="camp" style="width:100%;margin-top:8px;justify-content:center">${I('map')} Open the Campaign</button>`;
-  h+=`<button class="big pri gwarp ${pr?'pvp':''}" data-gx="warp" ${chk.why.length?'disabled':''}>${I('speed')} Warp &amp; ${pr?'attack '+esc(pr.owner_name||'pilot'):riv?'contest':'claim'} · ${num(chk.fee)} credits</button>`}
+  if(t.n<=GX.PR&&(!ringOpen(t.n)||(t.type==='cit'&&conqCount()<t.n)))h+=`<button class="btn" data-gx="camp" style="width:100%;margin-top:8px;justify-content:center">${I('map')} Open the Campaign</button>`}
+ // 3) worth + owner + status
+ const st=shL?`${I('shield')}${me?'Shielded':'Shield'} ${dur2(shL)}`:riv?`${I('dmg')}Open to attack`:me?`${I('check')}Yours`:`${I('check')}Free to claim`;
+ h+=`<div class="gkey"><div class="gk1"><small>WORTH</small><b>+${num(out)}<em>/h</em></b><span>${me?'credits per hour':'credits per hour once yours'}</span></div><div class="gk2"><small>OWNER</small><b style="color:${col}">${esc(ownerName(o))}</b><span>${st}</span></div></div>`;
+ // 4) details
+ if(pr)h+=`<div class="gpil">${I('skull')}<div><b>Held by ${esc(pr.owner_name||'Pilot')}</b><span>Flagship ${(SHIPS[pr.ship]||SHIPS.razor).name} · ${I('power')}${num(pr.power||0)} · captured ${dur2(Date.now()-Date.parse(pr.captured_at||pr.updated_at))} ago. You fight a copy of their flagship; they don't need to be online.</span></div></div>`;
+ if(sc){const rp=recPow(sc.mi,sc.tier),pw=power(S.ship);h+=`<div class="gsiege"><b>${I('dmg')} Siege</b><span>Survive ${sc.bt}s, then destroy ${sc.kind==='pilot'?'':'the '}${esc(sc.boss)}. ${MAPS[sc.mi].name} T${sc.tier} · ${I('power')}${num(rp)} recommended (you ${num(pw)}).</span></div>`}
+ if(riv&&sealed(id,o)){const ds=doors(id,o);h+=`<div class="gdoors"><b>Break a door first</b>${ds.map(d=>`<button class="btn" data-gsel="${d}">${TBY[d].name}</button>`).join('')||'<span class="mut">No reachable border right now.</span>'}</div>`}
+ const tm=[];if(rtL)tm.push(`${I('lock')}Your retry ${dur2(rtL)}`);if(lkL)tm.push(`${I('lock')}Retake lock ${dur2(lkL)}`);if(me&&sealed(id,'me'))tm.push(`${I('shield')}Sealed: can't be attacked`);if(tm.length)h+=`<div class="chipz">${tm.map(x=>`<span>${x}</span>`).join('')}</div>`;
+ if(me){const rd=S.gx.raid&&S.gx.raid.id===id;if(rd)h+=`<div class="graid">${I('skull')}<div><b>${FAC[S.gx.raid.f].n} is attacking</b><span>If you don't respond, defenses hold ${Math.round(resist(id)*100)}% of the time.</span></div></div>`;
+  if(t.type==='cit')h+=`<p class="mut" style="margin:10px 0 0">Natural citadel: pays ×12 and is much harder for pilots to siege.</p>`;
+  else{const c=citRank(id);h+=`<p class="mut" style="margin:8px 0 0;font-size:12.5px">${c?`Citadel rank ${c}/5. `:''}${c<5?`${c?'Next rank':'A citadel'}: output ×${c+2}, +10% siege defense against pilots.`:'Max rank: output ×6.'}</p>`}}
+ h+=tileChips(t)+`<div class="gparts mut">${base} base × ${TRAR[t.rar].m} ${TRAR[t.rar].n.toLowerCase()} × ${TTYPE[t.type].m} ${TTYPE[t.type].n.toLowerCase()}${cr&&t.type!=='cit'?` × ${1+cr} citadel rank ${cr}`:''}${bl?` + ${bl[2]} ${bl[1].toLowerCase()} block`:''}</div>`;
+ if(me)h+=`<div class="acts"><button class="btn" data-gx="abandon">${galConfirm===id?'Tap again to abandon':'Abandon'}</button></div>`;
  return h+`</div>`}
 let galConfirm=null,galList='mine';
 function tabGal(){galInit();if(liveReady()&&Date.now()-LIVE.t>15000)liveSync();const g=S.gx,ids=ownedIds(),inc=galIncome(),bm=blocks(),big=Math.max(0,...Object.values(bm),0),bt=blkTier(big),nx=[...BLK].reverse().find(b=>big<b[0]);
  const np=new Set(Object.values(LIVE.rows).filter(r=>r.owner_id!==AUTH.uid).map(r=>r.owner_id)).size;
- let h=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
+ let h=galSel?tileSheet(galSel):'';h+=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
  <div class="glg"><span style="--c:#3df0ff">Yours</span><span style="--c:${GX.PCOL}">Enemy pilots</span><span style="--c:#b46bff">AI factions</span><span style="--c:#a39bcc">Unclaimed</span><span class="sd">Shielded ${GX.SHIELD_H}h after capture</span></div>`;
  if(g.raid&&g.own[g.raid.id])h+=`<div class="graid big2">${I('skull')}<div><b>${TBY[g.raid.id].name} is under attack</b><span>${FAC[g.raid.f].n} · ${dur2(g.raid.until-Date.now())} to respond</span></div><button class="btn g" data-gsel="${g.raid.id}">View</button></div>`;
  h+=`<div class="gsum"><div><small>INCOME</small><b>+${num(inc)}<em>/h</em></b></div><div><small>SYSTEMS</small><b class="${ids.length>=galCap()?'bad':''}">${ids.length}/${galCap()}</b></div><div><small>BLOCK</small><b>${bt?bt[1]:'—'}</b><em>${bt?`${big} systems · +${bt[2]}/system`:'4 touching = Cluster'}${nx&&big?` · ${nx[0]-big} to ${nx[1]}`:''}</em></div></div>`;
- h+=galSel?tileSheet(galSel):`<div class="empty" style="margin-top:12px">Tap a system on the map. Drag to pan, scroll or pinch to zoom, right-drag to rotate.</div>`;
+ h+=galSel?'':`<div class="empty" style="margin-top:12px">Tap a system on the map. Drag to pan, scroll or pinch to zoom, right-drag to rotate.</div>`;
  const F={mine:['Mine',t=>ownerOf(t.id)==='me'],pvp:['Pilots',t=>isP(ownerOf(t.id))],open:['Available',t=>ownerOf(t.id)!=='me'&&!attackCheck(t.id).why.filter(w=>!/Warp fee/.test(w)).length],riv:['Rivals',t=>{const o=ownerOf(t.id);return o!=null&&o!=='me'}],cit:['Citadels',t=>t.type==='cit'||!!citRank(t.id)]};
  const list=TILES.filter(F[galList][1]).map(t=>({t,o:ownerOf(t.id),v:ownerOf(t.id)==='me'?tileOut(t.id):baseRate(t)})).sort((a,b)=>b.v-a.v).slice(0,30);
  h+=`<h3 class="sh">SYSTEMS<span class="mut">${list.length} shown</span></h3><div class="flt">${Object.entries(F).map(([k,[n]])=>`<button data-glist="${k}" class="${galList===k?'on':''}">${n}</button>`).join('')}</div>
@@ -2109,7 +2120,7 @@ function tabGal(){galInit();if(liveReady()&&Date.now()-LIVE.t>15000)liveSync();c
  h+=`<h3 class="sh">POWER BALANCE</h3><div class="gbal">${[{f:{n:esc(S.callsign||'You'),c:'#3df0ff'},n:ids.length},...pb,...st].map(x=>`<div><span>${x.f.n}</span><i style="width:${x.n/mx*100}%;background:${x.f.c}"></i><b>${x.n}</b></div>`).join('')}</div>`;
  return h}
 function galClick(e){const q=s=>e.target.closest(s);let el;
- if(el=q('[data-gsel]')){galFocus(el.dataset.gsel);galConfirm=null}
+ if(el=q('[data-gsel]')){galFocus(el.dataset.gsel);galConfirm=null;setTimeout(galTop,0)}
  else if(el=q('[data-glist]'))galList=el.dataset.glist;
  else if(el=q('[data-gx]')){const a=el.dataset.gx,id=galSel;
   if(a==='camp'){S.tab='map';const nx=campNext();if(nx)selectPlanet(nx.mi)}

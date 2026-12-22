@@ -900,7 +900,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.7.4';
+const LF_BUILD='1.7.5';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1072,13 +1072,13 @@ renderer.toneMapping=THREE.NoToneMapping;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#05030d');scene.fog=new THREE.Fog(0x05030d,1100,3200);
 const camera=new THREE.PerspectiveCamera(48,1,10,8000);
 const TOUCHDEV=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
-const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:TOUCHDEV?0:4}));const rpass=new RenderPass(scene,camera);composer.addPass(rpass);
+const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:0}));const rpass=new RenderPass(scene,camera);composer.addPass(rpass);
 const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.9,.45,.2);composer.addPass(bloom);composer.addPass(new OutputPass());
 let W=0,H=0;
 const GFX={lvl:2,acc:0,n:0,cool:0,mode:()=>{try{return S&&S.gfx||'auto'}catch(_){return'auto'}},
  lv(){const m=this.mode();return m==='high'?2:m==='low'?0:this.lvl},
- pr(){const l=this.lv(),d=devicePixelRatio||1;return l>=2?Math.min(d,TOUCHDEV?1.6:2):l===1?Math.min(d,TOUCHDEV?1.25:1.5):TOUCHDEV?.85:1},
- ms(){if(TOUCHDEV)return 0;const l=this.lv();return l>=2?4:l===1?2:0},
+ pr(){const l=this.lv(),d=devicePixelRatio||1;return l>=2?(TOUCHDEV?Math.min(d,1.6):Math.min(Math.max(d,1.5),2)):l===1?Math.min(d,TOUCHDEV?1.25:1.5):TOUCHDEV?.85:1},
+ ms(){return 0},
  cap(){const m=this.mode(),l=m==='high'?2:m==='low'?0:this.lvl;return l>=1?1:.72},
  tick(dt){if(this.mode()!=='auto'||this.lvl===0||!G||G.state!=='play')return;this.cool-=dt;this.acc+=dt;this.n++;if(this.acc>=4){const fps=this.n/this.acc;this.acc=0;this.n=0;if(fps<42&&this.cool<=0){this.lvl--;this.cool=6;resize()}}}};
 function resize(){W=innerWidth;H=innerHeight;const pr=GFX.pr(),ms=GFX.ms();if(composer.renderTarget1.samples!==ms){for(const t of[composer.renderTarget1,composer.renderTarget2]){t.samples=ms;t.dispose()}}renderer.setPixelRatio(pr);renderer.setSize(W,H,false);composer.setPixelRatio(pr);composer.setSize(W,H);camera.aspect=W/H;camera.updateProjectionMatrix()}

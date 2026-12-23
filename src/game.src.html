@@ -1037,7 +1037,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.3.1';
+const LF_BUILD='2.3.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3327,7 +3327,7 @@ function tabFleet(){
   let btn;if(act)btn=`<span class="ok" style="display:flex;gap:4px;align-items:center;font-weight:700">${I('check')}Flying</span>`;else if(o)btn=`<button class="btn p" data-fly="${k2}">Fly this</button>`;else if(lock)btn=`<span class="mut" style="display:flex;gap:4px;align-items:center">${I('lock')}${s.hero?'Conquer the Singularity':s.art&&(S.ar?S.ar.rt:0)<s.art?arBadge(s.art,15)+' '+rtName(s.art)[1]+' arena rank':'Pilot Lv '+s.rank}</span>`;else if(s.hero)btn=`<button class="btn g" data-buy="${k2}">Claim free</button>`;else btn=`<button class="btn ${S.cr>=s.cost?'g':''}" data-buy="${k2}" ${S.cr<s.cost?'disabled':''}>${I('cred')}${num(s.cost)}</button>`;
   const sp=SPEC[s.spec];
   return`<div class="card2 shp ${on?'on':''}" data-view="${k2}" role="button" tabindex="0" aria-pressed="${on}" style="--sc:${s.col}"><div class="shg"><canvas class="thumb" data-k="${k2}" width="240" height="150" aria-label="${s.name} preview"></canvas><div><div class="hd"><b style="color:${s.col}">${s.name}</b><span class="mut">${s.cls}</span></div><div class="roles" style="color:${s.col}">${s.roles.map(r=>`<span>${r}</span>`).join('')}</div><div class="sfx">${I('gear')}${s.slots} weapon slots <span>${I(sp.ic)}★ ${sp.n}</span></div></div></div>${on?`<p class="mut" style="margin:8px 0 0">${s.desc}</p>${statBars(k2)}`:''}<div class="ft"><span class="mut" style="font-size:13px">${s.sig}</span>${btn}</div></div>`}).join('');
- return`${up}${SHIPS[k].titan?'':nanoCard(k)}${titanCards()}<h3 class="sh">SHIPYARD<span class="mut">${Object.keys(S.fleet).filter(k=>!SHIPS[k]||!SHIPS[k].titan).length}/${SHIPK.length} owned</span></h3>${list}`}
+ return`${up}${SHIPS[k].titan?'':nanoCard(k)}<h3 class="sh">SHIPYARD<span class="mut">${Object.keys(S.fleet).filter(k=>!SHIPS[k]||!SHIPS[k].titan).length}/${SHIPK.length} owned</span></h3>${list}<div style="margin-top:18px">${titanCards()}</div>`}
 
 // ---- Titan shipyard ----
 const TI={days:0,orders:{},off:0,ok:0,arm:null,busy:0};

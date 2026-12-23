@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-21",
-  "sha": "49c675fa5ee6e6096ed84331ec6ba7670a0c36c03792743fbbc764c1c401d6bb"
+  "date": "2026-12-23",
+  "sha": "7b69cf5caa7b61380a671be05d62d4caee58d993ded04ff0d9930c750509e7f7"
  },
  "browser-games-no-download": {
   "date": "2026-12-21",
@@ -24,8 +24,8 @@
   "sha": "c1f2ccf07326fee189d83877112b14a1b9e877f3ce7b8a7d3200075332ddb4af"
  },
  "game": {
-  "date": "2026-12-22",
-  "sha": "218d297d19e54cca99edffc93a866dc82da626a3dadd0d6ba99982cf23b922f0"
+  "date": "2026-12-23",
+  "sha": "392dd9082ae8132585c6ab1499aa40c7ec88938fb6b70d93978d9d22905ba556"
  },
  "games-like-vampire-survivors": {
   "date": "2026-12-21",
@@ -64,8 +64,8 @@
   "sha": "c03308b77295de5cf7b9734c6878dfe76530e28f7e7c5ff0d0cd11197e79af02"
  },
  "support": {
-  "date": "2026-12-21",
-  "sha": "d4a8b844aee28b4439dc85a70598646fb28b3239875e62ad4314d81b42d856ad"
+  "date": "2026-12-23",
+  "sha": "60843231a7763697d8d7060218225e97a02175a32ceeed32528e9c0b884a17f2"
  },
  "terms": {
   "date": "2026-12-21",

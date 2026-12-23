@@ -143,7 +143,7 @@ ship_cards = ''.join(f'<article class="ship" style="--c:{c}"><img src="img/ship-
 
 INDEX = f'''
 <section class="hero hv" data-hero>
- <video class="hvid" id="hvid" muted loop playsinline preload="none" poster="img/hero-poster.jpg?v=3" aria-label="Loot Fleet gameplay: combat with the damage meter, an arena level-up, a boss fight and the galaxy map"><source src="media/gameplay-720.mp4?v=3" type="video/mp4" media="(max-width: 760px)"><source src="media/gameplay.mp4?v=3" type="video/mp4"></video>
+ <video class="hvid" id="hvid" muted loop playsinline preload="none" poster="img/hero-poster.jpg?v=3" aria-label="Loot Fleet gameplay: combat with the damage meter, an arena level-up, a boss fight and the galaxy map"><source src="media/gameplay-720.mp4?v=4" type="video/mp4" media="(max-width: 760px)"><source src="media/gameplay.mp4?v=4" type="video/mp4"></video>
  <div class="hshade" aria-hidden="true"></div>
  <div class="wrap hcontent">
   <span class="kick"><i></i>Play online · No download · Also on iPhone</span>
@@ -460,7 +460,7 @@ SUPPORT = f'''<div class="wrap doc">
 <h3>How do I subscribe?</h3><p>Sign in, then tap <b>Go Pro</b> at the top of the hangar. Checkout opens in a new tab, and Pro switches on within a minute of payment.</p>
 <h3>I paid but Pro isn't active.</h3><p>Return to the game tab and reload, making sure you're signed in to the same account you paid with. If it still isn't active after a few minutes, email <a href="mailto:support@lootfleet.com?subject=Missing%20Pro">support@lootfleet.com</a> with your receipt.</p>
 <h3>How do I cancel?</h3><p>Open Pilot, then Account, then Manage subscription. Pro stays active until the end of the month you've paid for.</p>
-<h3>Refunds</h3><p>See section 6 of our <a href="terms.html#refunds">Terms</a>, or email <a href="mailto:support@lootfleet.com?subject=Billing">support@lootfleet.com</a> and we'll take a look.</p>
+<h3>Can I get a refund?</h3><p>See section 6 of our <a href="terms.html#refunds">Terms</a>, or email <a href="mailto:support@lootfleet.com?subject=Billing">support@lootfleet.com</a> and we'll take a look.</p>
 
 <h2 id="contact">Contact us</h2>
 <div class="cards" style="margin-top:16px">
@@ -469,9 +469,22 @@ SUPPORT = f'''<div class="wrap doc">
  <a class="card" style="--c:#ffc94a;text-decoration:none" href="mailto:support@lootfleet.com?subject=Billing"><span class="ic">{I('star')}</span><h3>Billing</h3><p>Pro, receipts and refunds.</p></a>
 </div>
 </article></div>'''
-page('support.html','Support · Loot Fleet',
- 'Get help with Loot Fleet: accounts and saves, sign-in, performance, Loot Fleet Pro and billing, and how to contact us.',
- 'support', SUPPORT)
+_SUP_DESC='Get help with Loot Fleet: accounts and saves, sign-in, performance, Loot Fleet Pro and billing, and how to contact us.'
+def _faq_from(htm):
+    # every <h3> question before the Contact section, answered by the text up to the next heading
+    htm=htm.split('id="contact"')[0]
+    out=[]
+    for q,a in _re.findall(r'<h3>(.*?)</h3>(.*?)(?=<h[23][ >]|</article>|$)',htm,_re.S):
+        a=html.unescape(_re.sub(r'\s+',' ',_re.sub(r'<[^>]+>',' ',a))).strip()
+        a=_re.sub(r' ([,.;:!?])',r'\1',a)
+        q=html.unescape(_re.sub(r'<[^>]+>','',q)).strip()
+        if a: out.append((q,a))
+    return out
+_SUP_LD={'@context':'https://schema.org','@graph':[
+ {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Support','item':SITE+'/support'}]},
+ {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in _faq_from(SUPPORT)]}]}
+page('support.html','Loot Fleet Support: Saves, Sign-in, Pro and Billing Help',_SUP_DESC,
+ 'support', SUPPORT,'<script type="application/ld+json">'+_json.dumps(_SUP_LD)+'</script>')
 print('built')
 
 # ------------------------------------------------------------------ legal (carried over from v1, updated for v2 and Pro)

@@ -78,3 +78,16 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
 - Watch: /guides CTR and queries once GSC has data; rich-result report for Breadcrumbs.
 - Next: (1) hero video weight on mobile (media/gameplay-720.mp4 3.6 MB); (2) add visible breadcrumbs + BreadcrumbList
   to /support; (3) first real GSC pull as soon as a run has Chrome — then pick pages by impressions/CTR, not guesswork.
+
+## 2026-12-23 (follow-up to the 12-22 run, Sina asked for more)
+- Data: still NOT AVAILABLE (no Chrome in this cloud session).
+- Shipped:
+  - Hero video re-encoded (two-pass H.264, faststart, no audio track): mobile media/gameplay-720.mp4 3.58 → 2.23 MB
+    (-38%), desktop media/gameplay.mp4 7.02 → 4.46 MB (-36%). SSIM vs old file ≈0.94; checked frames side by side, no
+    visible difference behind the hero shade. Cache-bust ?v=3 → ?v=4. Poster (the LCP image) unchanged.
+  - /support retitled "Loot Fleet Support: Saves, Sign-in, Pro and Billing Help" (was "Support · Loot Fleet").
+    Added BreadcrumbList + FAQPage JSON-LD built from the page's own Q&A headings (`_faq_from()` in site_build.py,
+    so the schema can't drift from the visible text). "Refunds" heading is now "Can I get a refund?".
+  - Sitemap lastmod moved only for /, /support and /game (game.html changed in 1.8.x), as designed.
+- Watch: homepage bandwidth/LCP on mobile; /support for "loot fleet login/save/pro" queries.
+- Next: first real GSC/GA4 pull; visible breadcrumb trail on /guides and /support; image weight audit (img/*.webp).

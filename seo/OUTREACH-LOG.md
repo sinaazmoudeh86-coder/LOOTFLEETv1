@@ -1,7 +1,7 @@
 # Loot Fleet: outreach log
 
 One section per run. Status words: DONE, DRAFT, AWAITING APPROVAL, APPROVED by Sina (with exact text), BLOCKED (captcha/password), SKIPPED.
-Rules: no "unblocked" keywords, no posting/emailing without Sina's approval, no secrets in this file. Referrer checks use GA4 property 571157020 only.
+Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina gave standing approval ("keep going forward without my approval"): runs may post, publish, submit and send outreach emails themselves. They still never accept exclusivity, contracts or payments, never type passwords or solve CAPTCHAs, and email each contact only once. Reddit is still drafted for Sina to post. Referrer checks use GA4 property 571157020 only.
 
 ## Coverage so far
 | Place | Status | Link |

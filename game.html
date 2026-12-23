@@ -911,7 +911,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.8.6';
+const LF_BUILD='1.8.7';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2663,7 +2663,31 @@ function cardWhy(c){const tot=Object.values(G.dt).reduce((a,b)=>a+b,0),p=G.p,own
  else if(c.kind==='s'){const s=STATS[c.k];if(s.risky){sc=.3;why='Risky: strong, with a downside.'}else if(low&&['hull','shield','regen','shreg','siphon'].includes(s.ic)){sc=2.9;why='Your hull is low. This keeps you alive.'}else if(['dmg','rate'].includes(s.ic)){sc=1.5;why='Boosts every weapon at once.'}else if(['hull','shield'].includes(s.ic)){sc=1.2;why='More room for mistakes.'}}
  else{sc=low?3:.5;why=low?'Your hull is low.':'Repairs hull and shields.'}
  if((c.kind==='w'&&G.spec===c.k)||(c.kind==='m'&&G.spec===MODOF[c.k].w))sc+=.4;
+ const b=buildFit(c,tot);sc=sc*b.m+b.a;if(b.why&&sc>1.3)why=b.why;
  return{sc,why}}
+// Build brain: weighs a card against this ship, its loadout, gear stats and the pilot's Academy training
+const SPLASHW=new Set(['missile','cluster','mortar','flak','mines','napalm','payload']);
+function buildFit(c,tot){const p=G.p,sh=SHIPS[S.ship]||{},T=G.tier||1,hpF=p.hp/p.maxHp;let m=1,a=0,why='';
+ const cannonSh=tot>0?(G.dt.cannon||0)/tot:((sh.multi||1)>1||G.spec==='cannon'||Object.keys(G.weap).length<2?.6:.35);
+ const tank=(sh.hp||120)>=220||(sh.armor||0)>=.15, fragile=(sh.hp||120)<130;
+ const defNeed=Math.min(1.6,(1-hpF)*1.4+(T-1)*.12+(fragile?.25:0));
+ const wk=c.kind==='w'?c.k:c.kind==='m'?MODOF[c.k].w:c.kind==='x'?c.k:null;
+ if(wk){const r=ptRank(wk);if(r){m*=1+PT_RANKS[r-1].dmg*1.6;why=`Academy rank ${r} in ${ptName(wk)}: your trained weapon hits ${Math.round(PT_RANKS[r-1].dmg*100)}% harder.`}
+  if(G.spec===wk){m*=1.15;if(!why)why=`${sh.name||'Your ship'} specialises in this weapon.`}
+  if(c.kind==='w'){const l=G.weap[c.k]||0;if(l===4&&XM[c.k]){a+=.6;why=`One more level unlocks the ${XM[c.k][0]} mastery.`}if(!l&&SPLASHW.has(c.k)&&(G.stat.demo||0)>0)a+=.3}}
+ if(c.kind==='s'){const k=c.k,l=G.stat[k]||0,mx=STATS[k].max;m*=1-.35*(l/mx);
+  if(k==='crit'&&(p.crit||0)>=.1){a+=.5;why=`Your build already crits ${Math.round(p.crit*100)}% of the time. More crits stack well.`}
+  if(k==='split'||k==='core'){a+=cannonSh>.4?.7:-.4;if(k==='split'&&(sh.multi||1)>1){a+=.3;why='Your ship fires multiple main guns. Each extra barrel multiplies that.'}else if(k==='core'&&(sh.pierce||p.pierce||0)>0){a+=.3;why='Your main gun already pierces. This makes each shot hit even more.'}else if(cannonSh>.4)why=`Your main gun deals ${Math.round(cannonSh*100)}% of your damage.`}
+  if(k==='demo'){const sw=Object.keys(G.weap).filter(w=>SPLASHW.has(w)).length+(p.payload?1:0);a+=sw?.35*sw:-.5;if(sw)why=`${sw} of your weapons deal splash damage.`}
+  if(k==='rate'&&(sh.rate||1)>=1.2)a+=.3;
+  if(k==='power'||k==='rate')a+=.25;
+  if(['plate','cap','recharge','nano','leech'].includes(k)){a+=defNeed*1.1-(tank?.3:0);if(defNeed>.7&&!why)why=`Tier ${T} enemies hit hard and your ${fragile?'light ':''}hull needs it.`}
+  if(k==='leech'&&Object.keys(G.weap).length>=3)a+=.2;
+  if(k==='thrust'||k==='afterburn')a-=.35;
+  if(k==='tractor')a-=.5;
+  if(k==='glass')a+=tank&&hpF>.8&&T<=2?.6:-1}
+ if(c.kind==='m'&&MODOF[c.k].w==='fighters'&&p.bay)a+=.3;
+ return{m,a,why}}
 
 // ---- 5. Flight assist after two losses ----
 function applyAssist(){if(!G||G.mode!=='run'||G.tier!==1||G.tutS!=null||G.sec==null)return;const n=(S.fail||{})[G.mi+':'+G.sec]||0;if(n<2)return;
@@ -2827,7 +2851,8 @@ function idleSteer(){const now=performance.now();if(now-IDLEP.at<180)return IDLE
  const th=Math.hypot(fx,fy);if(bd<520*520){const d=Math.sqrt(bd)||1,w=th<.5?1:.3;fx+=gx/d*w;fy+=gy/d*w}else{fx+=Math.cos(now/4000)*.4;fy+=Math.sin(now/4000)*.4}
  const L=ARENA-350;if(p.x>L)fx-=(p.x-L)/80;if(p.x<-L)fx+=(-L-p.x)/80;if(p.y>L)fy-=(p.y-L)/80;if(p.y<-L)fy+=(-L-p.y)/80;
  fx+=-fy*.35;fy+=fx*.35;const m=Math.hypot(fx,fy);IDLEP.last=m<.05?{x:0,y:0}:{x:fx/m,y:fy/m};return IDLEP.last}
-function idlePick(){G.state='level';let g=0,names=[];while(G.state==='level'&&g++<20){G.cards=rollCards();const w=G.cards.map(cardWhy);let bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i});const c=G.cards[bi];
+function idlePick(){G.state='level';let g=0,names=[];while(G.state==='level'&&g++<20){G.cards=rollCards();let w=G.cards.map(cardWhy),bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i});
+  if(w[bi].sc<1.4&&G.rerolls>0&&!G.idle){G.rerolls--;G.cards=rollCards();w=G.cards.map(cardWhy);bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i})}const c=G.cards[bi];
   names.push(c.kind==='w'?WEAP[c.k].name:c.kind==='x'?XM[c.k][0]:c.kind==='m'?MODOF[c.k].n:c.kind==='s'?STATS[c.k].name:'Field repair');pickCard(bi)}
  show('hud');if(G.idle)$('idleH').classList.remove('hide');const T=G.idle||G;if(names.length){const now=performance.now();T.pk=(T.pk||[]).concat(names);if(!T.pt||now-T.pt>6000){T.pt=now;toast('Auto-upgrade: '+T.pk.slice(-3).join(', '),'#7dff6a');T.pk=[]}}}
 document.addEventListener('visibilitychange',()=>{if(!G||G.mode!=='idle'||!G.idle)return;const I=G.idle;

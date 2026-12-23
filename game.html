@@ -917,7 +917,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.9.3';
+const LF_BUILD='1.9.4';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1725,9 +1725,23 @@ addEventListener('keydown',e=>{if(e.code==='KeyT'&&G){const m=S.dps||'open';dpsM
  const vars=()=>requestAnimationFrame(()=>{document.documentElement.style.setProperty('--shPx',ph()?sd.offsetHeight+'px':'')});
  const set=m=>{document.body.classList.toggle('shMin',m==='min');document.body.classList.toggle('shMax',m==='max');try{S.sheet=m;save()}catch(_){}setTimeout(vars,240);vars()};
  const cur=()=>document.body.classList.contains('shMin')?'min':document.body.classList.contains('shMax')?'max':'mid';
- let y0=null;g.addEventListener('pointerdown',e=>{y0=e.clientY;try{g.setPointerCapture(e.pointerId)}catch(_){}});
- g.addEventListener('pointerup',e=>{if(y0==null)return;const dy=e.clientY-y0,i=L.indexOf(cur());y0=null;
-  if(dy<-25)set(L[Math.min(2,i+1)]);else if(dy>25)set(L[Math.max(0,i-1)]);else set(cur()==='min'?'mid':'min')});
+ // live drag: the sheet follows the finger from the handle or the tab bar, then snaps (velocity-aware)
+ const vh=()=>window.innerHeight,minPx=()=>{let h=0;for(const c of sd.children)if(c.id!=='panel'&&c.offsetParent!==null)h+=c.offsetHeight;return Math.max(120,h+12)},
+  snaps=()=>[minPx(),vh()*.46,vh()*.84];
+ let d=null;const tabs=$('tabs');
+ const start=(e,src)=>{if(!ph())return;d={y0:e.clientY,h0:sd.offsetHeight,src,moved:false,id:e.pointerId,t:performance.now(),yl:e.clientY,tl:performance.now(),v:0}};
+ const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(!d.moved){if(Math.abs(dy)<(d.src==='tabs'?10:3))return;d.moved=true;sd.classList.add('drag');if(document.body.classList.contains('shMin')){document.body.classList.remove('shMin');sd.style.height=d.h0+'px'}try{(d.src==='tabs'?tabs:g).setPointerCapture(e.pointerId)}catch(_){}}
+  const now=performance.now();if(now>d.tl){d.v=(e.clientY-d.yl)/(now-d.tl);d.yl=e.clientY;d.tl=now}
+  const sn=snaps(),h=Math.max(sn[0]-20,Math.min(sn[2]+20,d.h0-dy));sd.style.height=h+'px';document.documentElement.style.setProperty('--shPx',h+'px');e.preventDefault()};
+ const end=e=>{if(!d||e.pointerId!==d.id)return;const was=d;d=null;
+  if(!was.moved){if(was.src==='grab')set(cur()==='min'?'mid':cur()==='mid'?'max':'mid');return}
+  sd.classList.remove('drag');const h=sd.offsetHeight-was.v*180,sn=snaps();let bi=0;sn.forEach((v,i)=>{if(Math.abs(v-h)<Math.abs(sn[bi]-h))bi=i});
+  // the browser's following click must not switch tabs after a drag
+  if(was.src==='tabs'){const kill=ev=>{ev.stopPropagation();ev.preventDefault()};tabs.addEventListener('click',kill,{capture:true,once:true});setTimeout(()=>tabs.removeEventListener('click',kill,true),350)}
+  sd.style.height='';set(L[bi])};
+ g.addEventListener('pointerdown',e=>start(e,'grab'));tabs&&tabs.addEventListener('pointerdown',e=>start(e,'tabs'));
+ for(const el of [g,tabs])if(el){el.addEventListener('pointermove',move,{passive:false});el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+ window.addEventListener('pointermove',move,{passive:false});window.addEventListener('pointerup',end);
  document.addEventListener('click',e=>{if(e.target.closest('.tabs button')&&cur()==='min')set('mid')},true);
  addEventListener('resize',vars);setTimeout(()=>{try{set(S.sheet==='max'?'mid':S.sheet||'mid')}catch(_){set('mid')}},0)})();
 $('dpsShow').innerHTML=I('power')+'DPS';$('dpsT').querySelector('.dl').innerHTML=I('power');$('dpsT').querySelector('.chev').innerHTML=I('chev');
@@ -3759,8 +3773,11 @@ h3.sh .autoBtn .ibT b{font-size:15px;text-shadow:0 0 10px rgba(125,255,106,.6)}h
  body.shMin #side{height:auto}body.shMin #panel{display:none}
  #tag{bottom:calc(var(--shPx,46%) + 8px)}#galH{bottom:calc(var(--shPx,46%) + 10px)}
  body:has(#menu:not(.hide)) #coach{bottom:calc(var(--shPx,46%) + 8px)}
- #grab{display:flex;align-items:center;justify-content:center;width:100%;height:22px;margin:-4px 0 2px;padding:0;background:none;border:0;flex:none;touch-action:none;cursor:grab}
- #grab::before{content:'';width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.28)}
+ #grab{display:flex;align-items:center;justify-content:center;width:100%;height:30px;margin:-6px 0 0;padding:0;background:none;border:0;flex:none;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+ #grab::before{content:'';width:56px;height:6px;border-radius:6px;background:rgba(255,255,255,.38);transition:background .15s,width .15s}
+ #grab:active::before,#side.drag #grab::before{background:#3df0ff;width:72px}
+ #tabs{touch-action:pan-x}
+ #side.drag{transition:none!important}#side.drag #panel{pointer-events:none}
  .tabs button{min-height:44px}
  .go{padding-top:6px;gap:4px}.go .big{min-height:46px}
  .tabs{gap:3px;padding:0 8px 8px;border-bottom:1px solid rgba(255,255,255,.06);margin-bottom:6px}

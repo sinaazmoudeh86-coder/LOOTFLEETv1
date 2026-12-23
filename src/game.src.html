@@ -341,6 +341,25 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 .rkShipCard{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 50%,transparent);background:color-mix(in srgb,var(--c) 8%,transparent);margin-bottom:10px}.rkShipCard>div{flex:1}.rkShipCard small{font-size:10.5px;letter-spacing:.14em;color:var(--dim)}.rkShipCard b{display:block;font-size:18px;color:var(--c)}.rkShipCard span{font-size:12px;color:var(--dim)}.rkShipCard strong{color:#ffe95a;display:flex;align-items:center;gap:4px}
 .rkT{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05)}.rkT span svg{width:18px;height:18px}.rkT b{flex:1;font-size:13.5px}.rkT i{display:flex;gap:3px}.rkT em{width:14px;height:6px;border-radius:3px;background:rgba(255,255,255,.1)}.rkT em.f{background:var(--c);box-shadow:0 0 6px var(--c)}.rkT small{font-size:10.5px;color:#ffe95a;font-weight:800}
 .rkU{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}.rkU span{width:84px;color:var(--dim)}.rkU i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.rkU em{display:block;height:100%;background:linear-gradient(90deg,#3df0ff,#9ff3ff)}.rkU b{width:38px;text-align:right;font-size:12px}
+
+/* arena rank effects: every rank from Gold up glows, the top ranks light up */
+.arPill,.aRt{position:relative;isolation:isolate;overflow:hidden}
+.rk2{box-shadow:0 0 8px color-mix(in srgb,var(--c) 55%,transparent);animation:rkPulse 2.6s ease-in-out infinite}
+.rk3::after,.rk4::after,.rk7::after{content:'';position:absolute;inset:-2px;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);background-size:250% 100%;animation:rkSweep 3.2s linear infinite}
+.rk3{box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
+.rk4{box-shadow:0 0 12px var(--c);animation:rkPulse 2.2s ease-in-out infinite}.rk4 .arB{animation:rkSpark 1.8s ease-in-out infinite}
+.rk5{box-shadow:0 0 14px #b46bff,inset 0 0 10px rgba(180,107,255,.5)}.rk5::before,.rk6::before,.rk8::before,.rk9::before,.rk10::before,.rk11::before{content:'';position:absolute;z-index:-1;left:50%;top:50%;width:260%;aspect-ratio:1;translate:-50% -50%;animation:rkSpin 4s linear infinite}
+.rk5::before{background:conic-gradient(from 0deg,transparent,rgba(180,107,255,.75),transparent 40%,rgba(120,60,255,.6),transparent 75%)}
+.rk6{box-shadow:0 0 16px #ff9a3d,0 0 4px #fff}.rk6::before{background:conic-gradient(#ff5a1a,#ffe0a8,#ff9a3d,#2a0a00,#ff5a1a);opacity:.55;animation-duration:2.4s}
+.rk7{box-shadow:0 0 18px #fff06a,0 0 36px rgba(255,240,106,.35);animation:rkNova 1.6s ease-in-out infinite}
+.rk8{box-shadow:0 0 16px #ff3d5e,0 0 30px rgba(255,61,94,.35)}.rk8::before{background:repeating-conic-gradient(rgba(255,61,94,.38) 0 8deg,transparent 8deg 24deg);animation-duration:7s}
+.rk9{box-shadow:0 0 18px #5affd0,0 0 34px rgba(90,255,208,.35)}.rk9::before{background:conic-gradient(from 90deg,transparent 0 40%,rgba(90,255,208,.95) 47%,transparent 54% 90%,rgba(90,255,208,.95) 97%,transparent);animation-duration:1.8s}
+.rk10{box-shadow:0 0 20px #ff5ad8,0 0 40px rgba(255,90,216,.35);animation:rkHue 4s linear infinite}.rk10::before{background:conic-gradient(#ff5ad8,#ffe95a,#5affd0,#5ab8ff,#ff5ad8);opacity:.6;animation-duration:3s}
+.rk11{color:#1a1030!important;background:linear-gradient(120deg,#fff,#ffe9ff 30%,#d8f6ff 60%,#fff)!important;border-color:#fff!important;box-shadow:0 0 14px #fff,0 0 34px rgba(160,200,255,.7),0 0 60px rgba(255,140,240,.35);animation:rkEternal 2.2s ease-in-out infinite}.rk11::before{background:conic-gradient(rgba(255,120,230,.55),rgba(120,220,255,.55),rgba(255,240,140,.55),rgba(255,120,230,.55));animation-duration:2.2s}.rk11 span,.aRt.rk11 span{color:#4a2a70!important}.rk11 b{color:#1a1030!important}
+@keyframes rkPulse{50%{box-shadow:0 0 16px var(--c)}}@keyframes rkSweep{from{background-position:120% 0}to{background-position:-120% 0}}@keyframes rkSpin{to{rotate:360deg}}
+@keyframes rkSpark{50%{filter:drop-shadow(0 0 6px #fff) brightness(1.35)}}@keyframes rkNova{50%{box-shadow:0 0 28px #fff06a,0 0 60px rgba(255,240,106,.55)}}@keyframes rkHue{to{filter:hue-rotate(360deg)}}
+@keyframes rkEternal{50%{box-shadow:0 0 22px #fff,0 0 50px rgba(160,200,255,.9),0 0 90px rgba(255,140,240,.5)}}
+@media(prefers-reduced-motion:reduce){.arPill,.aRt,.arPill::before,.arPill::after,.aRt::before,.aRt::after{animation:none!important}}
 .arPill{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px 0 4px;border-radius:99px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 14%,rgba(8,6,20,.7));color:var(--c);font-weight:800;font-size:12px;vertical-align:middle;line-height:1}.arPill.arTopP{pointer-events:auto;height:30px;margin-left:6px;cursor:pointer;font-size:13px}.arPill.arTopP .arB{width:20px;height:20px}@media(max-width:520px){.arPill.arTopP{height:26px;font-size:11.5px;padding:0 6px 0 3px;margin-left:4px}.arPill.arTopP .arB{width:17px;height:17px}}@media(max-width:430px){.arPill.arTopP{padding:0 3px;width:28px;justify-content:center}.arPill.arTopP b{display:none}}
 .aRules{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.aRules div{padding:8px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12px}.aRules b{display:block;font-size:13px}.aRules span{color:var(--dim)}
 .aPay{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:10px}.aPay div{text-align:center;padding:7px 2px;border-radius:9px;background:rgba(255,255,255,.04)}.aPay div.g{background:rgba(255,233,90,.1);border:1px solid rgba(255,233,90,.4)}.aPay small{display:block;color:var(--dim);font-size:11px}.aPay b{display:block;font-size:14px}.aPay span{font-size:10px;color:var(--dim)}
@@ -931,7 +950,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.0.4';
+const LF_BUILD='2.0.5';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2570,23 +2589,25 @@ const bossName=()=>G&&G.sg?G.sg.boss:G&&G.bossNm?G.bossNm:MAPS[G?G.mi:0].boss;
 /* ---- arena hangar UI + matchmaking ---- */
 const arenaTier=mi=>{const pw=power(S.ship);let t=1;for(let k=1;k<=10;k++)if(recPow(MD(mi),k)<=pw*1.05)t=k;return t};
 // Arena ranks: rating floors, name, colour. Ships can require a rank later via SHIPS[k].art (a rating floor).
-const RTN=[[1800,'Singularity','#ff9a3d'],[1600,'Void','#b46bff'],[1425,'Diamond','#7af7ff'],[1275,'Platinum','#5affd0'],[1150,'Gold','#ffc94a'],[1050,'Silver','#d4dceb'],[0,'Bronze','#d08a5a']];
+const RTN=[[3300,'Eternal','#ffffff'],[2900,'Ascendant','#ff5ad8'],[2550,'Quasar','#5affd0'],[2250,'Eclipse','#ff3d5e'],[2000,'Nova','#fff06a'],[1800,'Singularity','#ff9a3d'],[1600,'Void','#b46bff'],[1425,'Diamond','#7af7ff'],[1275,'Platinum','#5affd0'],[1150,'Gold','#ffc94a'],[1050,'Silver','#d4dceb'],[0,'Bronze','#d08a5a']];
 const rtName=r=>RTN.find(x=>r>=x[0]);
 const rtNext=r=>{const i=RTN.findIndex(x=>r>=x[0]);return i>0?RTN[i-1]:null};
 function arBadge(r,sz=18){const t=rtName(r),i=RTN.length-1-RTN.indexOf(t),c=t[2],id='ab'+i;
- const mark=i>=6?'<circle cx="12" cy="12.5" r="3.4" fill="#000" stroke="#fff" stroke-width="1.2"/><circle cx="12" cy="12.5" r="5.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>'
+ const MK={7:'<path d="M12 6l1.3 4.1 4.2-1.4-2.6 3.3 2.6 3.3-4.2-1.4L12 18l-1.3-4.1-4.2 1.4 2.6-3.3-2.6-3.3 4.2 1.4z" fill="#fff"/>',8:'<circle cx="12" cy="12.5" r="5" fill="#fff"/><circle cx="13.4" cy="11.6" r="4.2" fill="#1a0610"/>',9:'<path d="M12 6.5l2.3 6-2.3 6-2.3-6z" fill="#fff"/><path d="M6 12.5h12" stroke="#fff" stroke-width="1.1"/>',10:'<path d="M7 16l1.2-6 2.4 3 1.4-5 1.4 5 2.4-3L17 16z" fill="#fff"/>',11:'<path d="M8.6 12.5c0-1.5 1-2.4 2.1-2.4 1.9 0 2.7 4.8 4.6 4.8 1.1 0 2.1-.9 2.1-2.4s-1-2.4-2.1-2.4c-1.9 0-2.7 4.8-4.6 4.8-1.1 0-2.1-.9-2.1-2.4z" fill="none" stroke="#1a1030" stroke-width="1.8"/>'};
+ const mark=MK[i]||(i===6?'<circle cx="12" cy="12.5" r="3.4" fill="#000" stroke="#fff" stroke-width="1.2"/><circle cx="12" cy="12.5" r="5.6" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>'
   :i===5?'<path d="M12 7.5l1.6 3.4 3.6.4-2.7 2.4.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.7-2.4 3.6-.4z" fill="#fff"/>'
   :i===4?'<path d="M12 7l4 5.5-4 5.5-4-5.5z" fill="#fff"/>'
-  :Array.from({length:i+1},(_,k)=>`<path d="M8 ${15.5-k*2.6}l4-2.4 4 2.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  :Array.from({length:i+1},(_,k)=>`<path d="M8 ${15.5-k*2.6}l4-2.4 4 2.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`).join(''));
  return`<svg class="arB" width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".55"/></linearGradient></defs><path d="M12 1.8l8.6 4.2v6.4c0 5-3.6 8.6-8.6 10-5-1.4-8.6-5-8.6-10V6z" fill="url(#${id})" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>${mark}</svg>`}
-function arPill(r,cls=''){const t=rtName(r);return`<span class="arPill ${cls}" style="--c:${t[2]}" title="Arena rank: ${t[1]} · ${r}">${arBadge(r,16)}<b>${r}</b></span>`}
+const rkCls=r=>'rk'+(RTN.length-1-RTN.indexOf(rtName(r)));
+function arPill(r,cls=''){const t=rtName(r);return`<span class="arPill ${rkCls(r)} ${cls}" style="--c:${t[2]}" title="Arena rank: ${t[1]} · ${r}">${arBadge(r,16)}<b>${r}</b></span>`}
 // rating change: an Elo-style result against every rival (by final placement) plus a performance bonus
-function arenaDelta(rows){const me=rows.find(r=>r.me),R=S.ar.rt,K=R<1150?20:R<1425?16:12;let d=0;const my=rows.indexOf(me);
+function arenaDelta(rows){const me=rows.find(r=>r.me),R=S.ar.rt,K=R<1150?20:R<1425?16:R<1800?12:R<2250?8:R<2900?6:4;let d=0;const my=rows.indexOf(me);
  rows.forEach((o,j)=>{if(o.me)return;const Ro=o.rt||R,E=1/(1+Math.pow(10,(Ro-R)/400)),Sc=my<j?1:0;d+=K*(Sc-E)});
  const avg=rows.reduce((a,r)=>a+r.score,0)/rows.length,perf=Math.min(8,(G.arena.me.kills||0)*2)+(me.score>=avg*1.3?4:0);
- d+=perf;if(d<0&&R<1050)d*=.5;return Math.round(d)}
+ d+=perf*Math.min(1,K/12);if(d<0&&R<1050)d*=.5;return Math.round(d)}
 function tabArena(){const a=S.ar,open=MAPS.map((m,i)=>i).filter(mapOpen);if(S.amap==null||!mapOpen(S.amap))S.amap=open[open.length-1];const mi=S.amap,m=MAPS[mi],t=arenaTier(mi),rn=rtName(a.rt),mult=(1+.5*(t-1))*(1+.25*MD(mi));
- return`<div class="card2 aHero"><div class="aTop"><span class="gi2">${I('arena')}</span><div><small>5-PILOT FREE-FOR-ALL · 4:00</small><b>Arena</b></div><div class="aRt" style="--c:${rn[2]}">${arBadge(a.rt,34)}<div><b>${a.rt}</b><span>${rn[1]}</span></div></div></div>${(()=>{const nx=rtNext(a.rt);if(!nx)return`<div class="aRk"><span>Top rank reached · peak ${a.peak||a.rt}</span></div>`;const lo=rn[0],pc=Math.max(0,Math.min(100,(a.rt-lo)/(nx[0]-lo)*100));return`<div class="aRk" style="--c:${nx[2]}"><div class="aRkB"><i style="width:${pc}%"></i></div><span>${nx[0]-a.rt} rating to ${nx[1]} · ranks: ${RTN.slice().reverse().map(x=>arBadge(x[0],14)).join('')}</span></div>`})()}
+ return`<div class="card2 aHero"><div class="aTop"><span class="gi2">${I('arena')}</span><div><small>5-PILOT FREE-FOR-ALL · 4:00</small><b>Arena</b></div><div class="aRt ${rkCls(a.rt)}" style="--c:${rn[2]}">${arBadge(a.rt,34)}<div><b>${a.rt}</b><span>${rn[1]}</span></div></div></div>${(()=>{const nx=rtNext(a.rt);if(!nx)return`<div class="aRk"><span>Top rank reached · peak ${a.peak||a.rt}</span></div>`;const lo=rn[0],pc=Math.max(0,Math.min(100,(a.rt-lo)/(nx[0]-lo)*100));return`<div class="aRk" style="--c:${nx[2]}"><div class="aRkB"><i style="width:${pc}%"></i></div><span>${nx[0]-a.rt} rating to ${nx[1]} · ranks: ${RTN.slice().reverse().map(x=>arBadge(x[0],14)).join('')}</span></div>`})()}
  <p class="mut" style="margin:10px 0 0">You and four rival pilots warp into one sector with the normal swarm. Everyone levels up from kills, everyone can shoot everyone. Highest score when the clock hits zero takes the match. Downed pilots respawn after a few seconds and the killer takes the points.</p>
  <div class="aRules"><div><b>Score</b><span>10 × level + 30 × pilot kills</span></div><div><b>Seats</b><span>Live pilots first. Empty seats fill with combat AI.</span></div><div><b>Death</b><span>Respawn in place. The killer scores.</span></div></div></div>
  <h3 class="sh">SECTOR<span class="mut">Difficulty matched to your power</span></h3><div class="flt">${open.map(i=>`<button data-amap="${i}" class="${i===mi?'on':''}">${MAPS[i].name}</button>`).join('')}</div>
@@ -3088,7 +3109,7 @@ function betterFor(it){const cur=S.inv.find(i=>i.id===S.equip[it.slot]);return!c
 function renderTop(){
  {const v=$('verP');if(v)v.textContent='v'+LF_BUILD;document.body.classList.toggle('signedIn',!!(AUTH&&AUTH.uid))}
  $('rkL').textContent=S.lvl;$('rkN').textContent=rankName(S.lvl);$('rkX').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
- $('proT').innerHTML=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+proPill()+(S.ar&&S.ar.m?`<button class="arPill arTopP" data-tab="arena" style="--c:${rtName(S.ar.rt)[2]}" aria-label="Arena rank ${rtName(S.ar.rt)[1]} ${S.ar.rt}">${arBadge(S.ar.rt,20)}<b>${S.ar.rt}</b></button>`:'');$('crN').innerHTML=I('cred')+num(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${num(galIncome())}/h</em>`:'');$('pwN').innerHTML=I('power')+num(power(S.ship));
+ $('proT').innerHTML=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+proPill()+(S.ar&&S.ar.m?`<button class="arPill arTopP ${rkCls(S.ar.rt)}" data-tab="arena" style="--c:${rtName(S.ar.rt)[2]}" aria-label="Arena rank ${rtName(S.ar.rt)[1]} ${S.ar.rt}">${arBadge(S.ar.rt,20)}<b>${S.ar.rt}</b></button>`:'');$('crN').innerHTML=I('cred')+num(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${num(galIncome())}/h</em>`:'');$('pwN').innerHTML=I('power')+num(power(S.ship));
  const k=S.view,s=SHIPS[k],st=shipStats(k);
  $('tgC').textContent=s.cls.toUpperCase()+(S.fleet[k]?(S.ship===k?' · ACTIVE':' · OWNED'):' · NOT OWNED');
  $('tgN').textContent=s.name;$('tgN').style.color=s.col;$('tgD').textContent=s.sig;$('tgR').style.color=s.col;

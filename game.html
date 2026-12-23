@@ -132,7 +132,7 @@ html.portal [data-pro],html.portal .proAc,html.portal .refc,html.portal [data-ac
 .logo{font-weight:700;font-size:24px;line-height:1;color:#fff;text-shadow:0 0 14px var(--cy);white-space:nowrap}
 #verBar{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:min(680px,calc(100vw - 20px));padding:10px 14px;border-radius:14px;background:rgba(10,6,28,.94);border:1px solid rgba(61,240,255,.55);box-shadow:0 0 24px rgba(61,240,255,.25);color:#e8f6ff;font-size:13px;line-height:1.35}
 #verBar b{color:#3df0ff}#verBar span{flex:1;min-width:180px;color:#c9d3f0}#verBar button{border:0;border-radius:10px;padding:8px 12px;background:#3df0ff;color:#05030d;font:inherit;font-weight:700;cursor:pointer;min-height:36px}
-.lbPro{display:inline-grid;place-items:center;width:17px;height:17px;margin-right:6px;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#ffb02e);color:#2a1700;font-size:11px;box-shadow:0 0 8px #ffc94a;vertical-align:middle;position:relative;top:-1px}
+.lbN{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}.lbPro{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#ffb02e);color:#2a1700;font-size:11px;line-height:1;box-shadow:0 0 8px #ffc94a}
 .cogB{pointer-events:auto;align-self:center;display:inline-grid;place-items:center;width:34px;height:34px;margin-right:6px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,30,.6);color:#cfe9ff;cursor:pointer;transition:transform .3s,border-color .2s}.cogB svg{width:19px;height:19px}.cogB:hover{transform:rotate(45deg);border-color:#3df0ff}.cogB.on{border-color:#3df0ff;color:#3df0ff;box-shadow:0 0 12px rgba(61,240,255,.35)}
 #proT{display:inline-flex;align-items:center}
 @media(max-width:520px){.cogB{width:30px;height:30px;margin-right:4px}.cogB svg{width:17px;height:17px}}
@@ -917,7 +917,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.9.2';
+const LF_BUILD='1.9.3';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3087,7 +3087,7 @@ function renderLB(){const box=$('lbBox');if(!box)return;box.textContent='';
  lbRows.forEach((r,i)=>{const tr=document.createElement('tr');if(r.id===(AUTH.uid||myId))tr.className='me';
   const nm=r.name||(lbNames[r.id]&&lbNames[r.id].name)||'Pilot',sh=SHIPS[r.ship]?SHIPS[r.ship].name:'Unknown';
   for(const t of[String(i+1),nm,`Lv ${Number(r.lvl)||1} · ${sh}`,num(Number(r.power)||0)]){const td=document.createElement('td');td.textContent=t;tr.appendChild(td)}
-  if(lbPro.has(r.id)||(r.id===(AUTH.uid||myId)&&proOn())){const st=document.createElement('span');st.className='lbPro';st.textContent='★';st.title='Loot Fleet Pro';tr.children[1].prepend(st)}
+  if(lbPro.has(r.id)||(r.id===(AUTH.uid||myId)&&proOn())){const td=tr.children[1],w=document.createElement('span');w.className='lbN';const st=document.createElement('span');st.className='lbPro';st.textContent='★';st.title='Loot Fleet Pro';const nmS=document.createElement('span');nmS.textContent=td.textContent;td.textContent='';w.append(st,nmS);td.appendChild(w)}
   tr.children[2].className='mut';tb.appendChild(tr)});
  if(!lbRows.length){const p=document.createElement('p');p.className='mut';p.textContent='No pilots ranked yet. Finish a run to post yours.';box.appendChild(p)}else box.appendChild(tb)}
 function autoEquip(){for(const sl of SLOTS){let best=S.inv.find(i=>i.id===S.equip[sl]);for(const it of S.inv)if(it.slot===sl&&(!best||partScore(it)>partScore(best)))best=it;if(best)S.equip[sl]=best.id}}

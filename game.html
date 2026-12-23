@@ -207,6 +207,26 @@ h3.sh .mut{letter-spacing:0;font-weight:400}
 .tbar{height:6px;border-radius:9px;background:#221c44;overflow:hidden;flex:1}.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--tc),#fff)}
 .tic .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.tic::before{animation:none}}
+
+.ingI{color:#9ff3ff;font-weight:900;margin-right:2px}
+.ncC,.ncF{border-color:color-mix(in srgb,var(--rc,#9ff3ff) 45%,transparent)}
+.ncChips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ncChip{border:1px solid color-mix(in srgb,var(--rc) 60%,transparent);color:var(--rc);background:transparent;border-radius:99px;padding:4px 10px;font:700 12px/1.2 inherit;cursor:pointer}
+.ncChip.on{background:color-mix(in srgb,var(--rc) 22%,transparent)}
+.ncH{display:flex;gap:12px;align-items:center}
+.ncOrb{width:34px;height:34px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,#fff,var(--rc) 45%,#000 100%);box-shadow:0 0 16px var(--rc);animation:ncP 2.4s ease-in-out infinite}
+@keyframes ncP{50%{box-shadow:0 0 26px var(--rc)}}
+.ncLs{display:grid;gap:6px;margin-top:10px}
+.ncL{display:grid;grid-template-columns:auto 1fr auto auto;gap:8px;align-items:center;padding:7px 10px;border-radius:10px;background:#15102e;border-left:3px solid var(--gc,#3a3360);font-size:13px}
+.ncL .ncG{font:800 10.5px/1 inherit;letter-spacing:1px;text-transform:uppercase;color:var(--gc,#9a93c0);min-width:64px}
+.ncL.ncW,.ncL.ncX{grid-template-columns:auto 1fr auto}
+.ncLk{padding:4px 8px;font-size:12px}.ncLk.on{border-color:#ffd36a;color:#ffd36a}
+.ncA{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ncOdds{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:12px}
+.ncRes{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.ncRes span{border:1px solid var(--rc);color:var(--rc);border-radius:8px;padding:3px 8px;font-size:12px}.ncRes em{color:#9a93c0;font-style:normal}
+.ncDs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.ncD{display:grid;gap:4px;padding:8px;border-radius:10px;background:#15102e;border:1px solid color-mix(in srgb,var(--rc) 40%,transparent);font-size:12px}.ncD b{font-size:18px;color:var(--rc)}
+.ncSave{font-style:normal;color:#7dff6a;margin-left:4px}
 .shp{display:block;width:100%;text-align:left;cursor:pointer}
 .shp.on{border-color:var(--cy);box-shadow:0 0 14px rgba(61,240,255,.2)}
 .shp .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
@@ -543,6 +563,16 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(96px,calc(env(safe-area-ins
 @keyframes bring{from{opacity:1;transform:scale(.9)}to{opacity:0;transform:scale(1.3)}}
 .bb{flex:1;min-width:0}.bb b{display:block;font-size:15px}.bb small{font-size:12px;color:var(--dim)}
 .bdays{display:flex;gap:4px;margin-top:7px}.bdays i{flex:1;height:18px;border-radius:5px;background:rgba(255,255,255,.06);display:grid;place-items:center;position:relative}.bdays i em{font-style:normal;font-size:9.5px;color:var(--dim);font-weight:700}.bdays i.f{background:linear-gradient(180deg,#7dff6a,#2fae3a);box-shadow:0 0 6px rgba(125,255,106,.5)}.bdays i.f em{color:#06210a}.bdays i.b{outline:1px solid rgba(255,201,74,.6)}.bdays i.now{animation:rnp 1.2s infinite}
+
+.mtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 10px}
+.mtab{display:grid;gap:3px;padding:9px 6px;border-radius:12px;border:1px solid #2a2350;background:#120d28;color:#d8d3f0;cursor:pointer;text-align:center}
+.mtab b{font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:5px}.mtab small{font-size:11px;color:#8a83b0}
+.mtab i{font-style:normal;min-width:18px;height:18px;border-radius:9px;background:#ff3d8b;color:#fff;font-size:11px;line-height:18px;padding:0 5px}
+.mtab.on{border-color:var(--cy,#3df0ff);background:linear-gradient(180deg,rgba(61,240,255,.14),rgba(61,240,255,.03));box-shadow:0 0 14px rgba(61,240,255,.18)}
+.mbon{display:flex;align-items:center;gap:11px;padding:11px 12px;margin-bottom:10px;border-radius:13px;border:1px dashed #ffc94a88;background:linear-gradient(90deg,rgba(255,201,74,.08),transparent)}
+.mbon.rdy{border-style:solid;box-shadow:0 0 16px rgba(255,201,74,.25)}.mbon.got{opacity:.6}
+.mbon .ob{flex:1;min-width:0}
+.lstars{display:flex;gap:4px;margin:4px 0}.lstars i{width:16px;height:5px;border-radius:3px;background:#2a2350}.lstars i.f{background:linear-gradient(90deg,#ffc94a,#fff06a)}
 .ord{display:flex;align-items:center;gap:11px;padding:11px 12px;margin-bottom:7px;border-radius:13px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(90deg,rgba(61,240,255,.05),rgba(255,255,255,.02));position:relative;overflow:hidden}
 .ord::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cy);box-shadow:0 0 10px var(--cy)}.ord.wk::before{background:#ffc94a;box-shadow:0 0 10px #ffc94a}
 .ord.rdy{border-color:rgba(125,255,106,.5)}.ord.rdy::before{background:#7dff6a;box-shadow:0 0 10px #7dff6a}.ord.done{opacity:.45}
@@ -997,7 +1027,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.2.0';
+const LF_BUILD='2.3.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1139,6 +1169,7 @@ function shipStats(k,eq){
  for(const sl of SLOTS){const it=S.inv.find(i=>i.id===eq[sl]);if(!it)continue;for(const[a,v]of it.aff){
   if(a==='dmg')st.dmg*=1+v/100;else if(a==='rate')st.rate*=1+v/100;else if(a==='crit')st.crit+=v/100;else if(a==='hull')st.hp+=v;else if(a==='shield')st.sh+=v;else if(a==='shreg')st.shreg*=1+v/100;else if(a==='splash')st.splash*=1+v/100;else if(a==='armor')st.armor+=v/100;
   else if(a==='speed')st.spd*=1+v/100;else if(a==='mag')st.mag*=1+v/100;else if(a==='cdr')st.cdr+=v/100;else if(a==='regen')st.regen+=v;else if(a==='xp')st.xp+=v/100;else st.cred+=v/100}}
+ {const nm=ncMods(k);if(nm){const g=x=>(nm[x]||0)/100;st.dmg*=1+g('dmg');st.hp*=1+g('hp');st.spd*=1+g('spd');st.sh*=1+g('sh');st.rate*=1+g('rate');st.crit+=g('crit');st.armor+=g('armor');st.regen+=nm.regen||0;st.cdr+=g('cdr');st.splash*=1+g('splash');st.xp+=g('xp');st.cred+=g('cred')}}
  st.armor=Math.min(.65,st.armor);st.cdr=Math.min(.5,st.cdr);st.hp=Math.round(st.hp);st.sh=Math.round(st.sh);
  return st}
 function power(k,eq){k=k||S.ship;const s=shipStats(k,eq),sh=SHIPS[k];
@@ -2005,6 +2036,7 @@ function endRun(win){
   else{S.gx.retry=S.gx.retry||{};S.gx.retry[sg.id]=Date.now()+GX.RETRY_M*60000;notes.unshift([`Siege on ${t.name} failed. The warp fee is lost, and you can try this system again in ${GX.RETRY_M} minutes.`,'#ff6a8a'])}}
  if(boostOn()&&credits>0){const bb=Math.round(credits*.2);credits+=bb;notes.push([`Ally bonus · +${num(bb)} credits`,'#ff7af5'])}
  {const an=assistResult(win);if(an)notes.push(an)}ghEnd(win,notes);
+ {const ig=ingotsFor(win,AR,plc);if(ig){nanoS();S.ing+=ig;G.ingE=ig;notes.push([`◭ +${ig} Prism Ingots`,'#9ff3ff'])}}
  S.cr+=credits;S.xp+=pxp;const oldL=S.lvl;while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++}
  if(S.lvl>oldL){notes.push([`Promoted to pilot level ${S.lvl} · ${rankName(S.lvl)}`,'#ffe95a']);for(const k of W_NEW)if(WEAP[k].plv>oldL&&WEAP[k].plv<=S.lvl)notes.push([`New weapon card in your deck: ${WEAP[k].name}`,WEAP[k].col]);for(const k of SHIPK)if(SHIPS[k].rank>oldL&&SHIPS[k].rank<=S.lvl)notes.push([`${SHIPS[k].cls} ${SHIPS[k].name} can now be purchased`,SHIPS[k].col])}
  // loot
@@ -2022,7 +2054,7 @@ function endRun(win){
  if(win&&G.mode==='run'&&G.sec===2&&G.tier>mp.best){const first=mp.best===0;mp.best=G.tier;
   if(first){if(m.skill&&!S.skills[m.skill]){S.skills[m.skill]=1;notes.push([`Skill unlocked: ${SKILLS[m.skill].name}`,'#3df0ff'])}}}
  const st=S.st;st.runs++;st.kills+=G.kills;st.elites+=G.elites;st.time+=G.t;st.parts+=parts.length;if(win)st.bosses++;if(G.mode==='endless')st.best=Math.max(st.best,G.t);
- misProgress({kills:G.kills,elites:G.elites,parts:parts.length,t:G.t,win:win&&!AR,end,tier:G.tier,cr:credits,arena:!!AR,ap:plc});
+ misProgress({kills:G.kills,elites:G.elites,parts:parts.length,t:G.t,win:win&&!AR,end,tier:G.tier,cr:credits,arena:!!AR,ap:plc,ing:G.ingE||0});
  tdSweep();if(G.tutS!=null){S.tutDone=1;setTimeout(refSync,800);track('training_done',{win:win?1:0})}else if(G.mode==='run'&&win&&G.sec===2&&G.tier===1)track('planet_conquered',{planet:G.mi+1});track('run_end',{mode:G.mode||'run',win:win?1:0,level:G.lvl|0});save();pushLB();dpsReport();
  lastRun={win,mode:G.mode};arenaTeardown();
  const t=$('ovT');t.textContent=AR?(plc===1?'Arena victory':`Placed #${plc}`):G.sg?(win?(G.sg.kind==='defend'?'System defended':'System captured'):(G.sg.kind==='defend'?'System lost':'Siege failed')):win?'Sector cleared':end?'Gauntlet over':'Hull breached';t.className=win?'win':'lose';
@@ -2788,28 +2820,60 @@ function seedRng(str){let h=1779033703;for(let i=0;i<str.length;i++){h=Math.imul
 const dayKey=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 const today=()=>dayKey(new Date());
 function weekKey(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return'w'+dayKey(d)}
-const MT={kills:{d:n=>`Destroy ${num(n)} enemies`,ic:'dmg'},elites:{d:n=>`Destroy ${n} elites`,ic:'crit'},clear:{d:n=>`Clear ${n} campaign sector${n>1?'s':''}`,ic:'map'},parts:{d:n=>`Recover ${n} parts`,ic:'crate'},time:{d:n=>`Fly ${n} minutes`,ic:'clock'},boss:{d:n=>`Defeat ${n} boss${n>1?'es':''} or guardian${n>1?'s':''}`,ic:'boss'},runs:{d:n=>`Launch ${n} sorties`,ic:'fleet'},gold:{d:n=>`Earn ${num(n)} credits from runs`,ic:'cred'},capture:{d:n=>`Capture ${n} galaxy system${n>1?'s':''}`,ic:'hex'},arena:{d:n=>`Finish top 3 in ${n} arena match${n>1?'es':''}`,ic:'arena'}};
-const DAILY={kills:[300,600,1000],elites:[4,8,14],clear:[1,2,3],parts:[2,4,6],time:[6,10,15],boss:[1,2,3],runs:[2,3,5],gold:[600,1200,2000],capture:[1,2,3],arena:[1,2,3]};if(NOARENA)delete DAILY.arena;
-const WEEKLY={kills:[3000,5000],elites:[40,70],clear:[3,5],parts:[15,25],time:[45,80],boss:[6,10],gold:[6000,12000],capture:[8,15],arena:[6,12]};if(NOARENA)delete WEEKLY.arena;
-function mkMis(seed,tbl,daily){const r=seedRng(seed),ks=Object.keys(tbl),out=[];
- while(out.length<3&&ks.length){const k=ks.splice(Math.floor(r()*ks.length),1)[0],di=Math.floor(r()*tbl[k].length);
-  out.push({k,n:tbl[k][di],di,prog:0,claimed:0,rew:daily?Math.round(250*(1+di*.6)/10)*10:Math.round(1500*(1+di*.5)/10)*10,part:daily?-1:2+di})}return out}
-function ensureMis(){const d=today(),w=weekKey();if(!S.mis)S.mis={};let ch=0;
- if(S.mis.day!==d){S.mis.day=d;S.mis.daily=mkMis(d,DAILY,1);ch=1}
- if(S.mis.wk!==w){S.mis.wk=w;S.mis.weekly=mkMis(w,WEEKLY,0);ch=1}
- if(!S.sup){S.sup={day:'',streak:0};ch=1}if(ch)save()}
-function misCap(){ensureMis();for(const m of misAll())if(!m.claimed&&m.k==='capture')m.prog=Math.min(m.n,m.prog+1)}
-const misAll=()=>[...S.mis.daily,...S.mis.weekly];
+const MT={kills:{d:n=>`Destroy ${num(n)} enemies`,ic:'dmg'},elites:{d:n=>`Destroy ${n} elites`,ic:'crit'},clear:{d:n=>`Clear ${n} campaign sector${n>1?'s':''}`,ic:'map'},parts:{d:n=>`Recover ${n} parts`,ic:'crate'},time:{d:n=>`Fly ${n} minutes`,ic:'clock'},boss:{d:n=>`Defeat ${n} boss${n>1?'es':''} or guardian${n>1?'s':''}`,ic:'boss'},runs:{d:n=>`Launch ${n} sorties`,ic:'fleet'},gold:{d:n=>`Earn ${num(n)} credits from runs`,ic:'cred'},capture:{d:n=>`Capture ${n} galaxy system${n>1?'s':''}`,ic:'hex'},arena:{d:n=>`Finish top 3 in ${n} arena match${n>1?'es':''}`,ic:'arena'},ingots:{d:n=>`Earn ${n} Prism Ingots`,ic:'crate'},upgr:{d:n=>`Buy ${n} ship upgrade${n>1?'s':''}`,ic:'arrowUp'},nano:{d:n=>`Open, upgrade or reroll Nanocores ${n} time${n>1?'s':''}`,ic:'shield'},idle:{d:n=>`Let idle fly for ${n} minutes`,ic:'clock'}};
+const DAILY={kills:[300,600,1000],elites:[4,8,14],clear:[1,2,3],parts:[2,4,6],time:[6,10,15],boss:[1,2,3],runs:[2,3,5],gold:[600,1200,2000],capture:[1,2,3],arena:[1,2,3],ingots:[8,15,25],upgr:[1,2,4],nano:[1,2,3],idle:[15,30,60]};if(NOARENA)delete DAILY.arena;
+const WEEKLY={kills:[3000,5000,8000],elites:[40,70,110],clear:[3,5,8],parts:[15,25,40],time:[45,80,120],boss:[6,10,16],gold:[6000,12000,20000],capture:[8,15,22],arena:[6,12,20],ingots:[60,100,160],upgr:[6,12,20],nano:[6,12,20],idle:[120,240,480]};if(NOARENA)delete WEEKLY.arena;
+const MONTHLY={kills:[15000,25000,40000],elites:[180,300,450],clear:[12,20,30],parts:[60,100,150],time:[200,360,600],boss:[25,40,60],gold:[30000,60000,100000],capture:[30,50,80],arena:[25,45,70],ingots:[250,400,650],upgr:[25,45,70],nano:[25,45,70],idle:[600,1200,2400]};if(NOARENA)delete MONTHLY.arena;
+const MIS_N={d:5,w:5,m:6},MIS_ING={d:[3,5,8],w:[15,25,40],m:[40,60,90]},MIS_BONUS={d:{ing:20,cr:600,part:2},w:{ing:80,cr:4000,part:3},m:{ing:300,cr:25000,part:5}};
+const lvMul=()=>1+Math.pow(Math.max(1,S.lvl),1.5)/20;
+function mkMis(seed,tbl,kind){const r=seedRng(seed),ks=Object.keys(tbl),out=[],lm=lvMul(),daily=kind==='d';
+ while(out.length<MIS_N[kind]&&ks.length){const k=ks.splice(Math.floor(r()*ks.length),1)[0],di=Math.floor(r()*tbl[k].length);
+  const base=kind==='d'?250*(1+di*.6):kind==='w'?1500*(1+di*.5):8000*(1+di*.5);
+  out.push({k,n:tbl[k][di],di,prog:0,claimed:0,rew:Math.round(base*lm/10)*10,ing:MIS_ING[kind][di],part:daily?-1:kind==='w'?2+di:3+di})}return out}
+const monthKey=()=>{const d=new Date();return'm'+d.getFullYear()+'-'+(d.getMonth()+1)};
+function ensureMis(){const d=today(),w=weekKey(),mo=monthKey();if(!S.mis)S.mis={};let ch=0;
+ if(S.mis.day!==d||(S.mis.daily||[]).length<MIS_N.d){S.mis.day=d;S.mis.daily=mkMis(d,DAILY,'d');S.mis.db=0;ch=1}
+ if(S.mis.wk!==w||(S.mis.weekly||[]).length<MIS_N.w){S.mis.wk=w;S.mis.weekly=mkMis(w,WEEKLY,'w');S.mis.wb=0;ch=1}
+ if(S.mis.mo!==mo){S.mis.mo=mo;S.mis.monthly=mkMis(mo,MONTHLY,'m');S.mis.mb=0;ch=1}
+ if(!S.sup){S.sup={day:'',streak:0};ch=1}if(!S.life){S.life={};ch=1}if(!S.lifeC){S.lifeC={};ch=1}if(ch)save()}
+function misBump(k,v=1){if(!S.mis)return;ensureMis();for(const m of misAll())if(!m.claimed&&m.k===k)m.prog=Math.min(m.n,m.prog+v);if(k==='upgr')S.life.upgr=(S.life.upgr||0)+v}
+// ---- lifetime milestones: never reset, each tier pays once ----
+const LIFE=[
+ {k:'kills',n:'Enemies destroyed',ic:'dmg',t:[1e3,1e4,1e5,1e6,1e7],v:()=>S.st.kills||0},
+ {k:'bosses',n:'Bosses defeated',ic:'boss',t:[10,50,250,1000,5000],v:()=>S.st.bosses||0},
+ {k:'clear',n:'Campaign sectors cleared',ic:'map',t:[5,25,100,400,1500],v:()=>S.life.clear||0},
+ {k:'runs',n:'Sorties launched',ic:'fleet',t:[25,100,500,2000,10000],v:()=>S.st.runs||0},
+ {k:'time',n:'Hours in the cockpit',ic:'clock',t:[5,25,100,500,2000],v:()=>Math.floor((S.st.time||0)/3600)},
+ {k:'parts',n:'Parts recovered',ic:'crate',t:[50,250,1000,5000,20000],v:()=>S.st.parts||0},
+ {k:'gold',n:'Credits earned from runs',ic:'cred',t:[1e5,1e6,1e7,1e8,1e9],v:()=>S.life.gold||0},
+ {k:'capture',n:'Galaxy systems captured',ic:'hex',t:[5,25,100,400,1500],v:()=>S.life.capture||0},
+ {k:'arena',n:'Arena victories',ic:'arena',t:[5,25,100,500,2000],v:()=>(S.ar&&S.ar.w)||0},
+ {k:'lvl',n:'Pilot level',ic:'pilot',t:[10,25,50,100,140],v:()=>S.lvl},
+ {k:'ships',n:'Ships in your fleet',ic:'fleet',t:[3,6,10,15,21],v:()=>Object.keys(S.fleet).filter(k=>SHIPS[k]&&!SHIPS[k].titan).length},
+ {k:'nano',n:'Nano crates opened',ic:'shield',t:[5,25,100,500,2000],v:()=>(S.nano&&S.nano.life&&S.nano.life.opened)||0},
+ {k:'upgr',n:'Ship upgrades bought',ic:'arrowUp',t:[10,50,150,400,1000],v:()=>S.life.upgr||0},
+ {k:'titan',n:'Titans commissioned',ic:'star',t:[1,2,3],v:()=>TITANS.filter(k=>S.fleet[k]).length}];
+const LIFE_RW=[{cr:5e3,ing:20},{cr:5e4,ing:50},{cr:5e5,ing:120},{cr:5e6,ing:300},{cr:5e7,ing:700}];
+const lifeTier=L=>{const c=S.lifeC[L.k]||0;return c},lifeReady=L=>{const c=lifeTier(L);return c<L.t.length&&L.v()>=L.t[c]};
+function claimLife(L){if(!lifeReady(L))return;const c=lifeTier(L),rw=LIFE_RW[c];S.lifeC[L.k]=c+1;S.cr+=Math.round(rw.cr*lvMul()/4);nanoS();S.ing+=rw.ing;tdXP(TDX.w);if(c>=2){const it=genPart(null,Math.min(6,2+c),8+S.lvl*2);it.nw=1;S.inv.push(it)}toastMenu(`${L.n} · milestone ${c+1} claimed: +${num(Math.round(rw.cr*lvMul()/4))} credits, ◭ +${rw.ing}`)}
+const lifeN=()=>LIFE.filter(lifeReady).length;
+function misCap(){ensureMis();S.life.capture=(S.life.capture||0)+1;for(const m of misAll())if(!m.claimed&&m.k==='capture')m.prog=Math.min(m.n,m.prog+1)}
+const misAll=()=>[...S.mis.daily,...S.mis.weekly,...(S.mis.monthly||[])];
+const misKind=m=>S.mis.weekly.includes(m)?'w':(S.mis.monthly||[]).includes(m)?'m':'d';
 const misReady=m=>!m.claimed&&m.prog>=m.n;
 const supReady=()=>S.sup.day!==today();
 function addXP(x){S.xp+=x;while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++}}
-function claimMis(m){if(!misReady(m))return;m.claimed=1;tdXP(S.mis.weekly.includes(m)?TDX.w:TDX.d);S.cr+=m.rew;addXP(Math.round(m.rew*.6));if(m.part>=0){const it=genPart(null,m.part,8+S.lvl*2);it.nw=1;S.inv.push(it)}}
+function claimMis(m){if(!misReady(m))return;const kd=misKind(m);m.claimed=1;tdXP(kd==='w'?TDX.w:kd==='m'?TDX.w*2:TDX.d);S.cr+=m.rew;addXP(Math.round(m.rew*.6));if(m.ing){nanoS();S.ing+=m.ing}if(m.part>=0){const it=genPart(null,m.part,8+S.lvl*2);it.nw=1;S.inv.push(it)}}
+const misList=kd=>kd==='w'?S.mis.weekly:kd==='m'?(S.mis.monthly||[]):S.mis.daily,bonusKey={d:'db',w:'wb',m:'mb'};
+const bonusReady=kd=>!S.mis[bonusKey[kd]]&&misList(kd).every(m=>m.claimed);
+function claimBonus(kd){if(!bonusReady(kd))return;S.mis[bonusKey[kd]]=1;const b=MIS_BONUS[kd],cr=Math.round(b.cr*lvMul());S.cr+=cr;nanoS();S.ing+=b.ing;const it=genPart(null,b.part,8+S.lvl*2);it.nw=1;S.inv.push(it);tdXP(TDX.w);toastMenu(`${{d:'Daily',w:'Weekly',m:'Monthly'}[kd]} sweep bonus: +${num(cr)} credits, ◭ +${b.ing}, ${RAR[b.part]} part`)}
 function claimSup(){if(!supReady())return;tdXP(TDX.sup);const y=new Date();y.setDate(y.getDate()-1);S.sup.streak=S.sup.day===dayKey(y)?S.sup.streak+1:1;S.sup.day=today();
  const s=Math.min(7,S.sup.streak);S.cr+=(100+50*s)*(proOn()?PX.sup:1);if(S.sup.streak%3===0){const it=genPart(null,S.sup.streak%7===0?3:2,6+S.lvl*2);it.nw=1;S.inv.push(it)}}
-function misProgress(r){ensureMis();for(const m of misAll()){if(m.claimed)continue;const k=m.k;
- if(k==='kills')m.prog+=r.kills;else if(k==='elites')m.prog+=r.elites;else if(k==='parts')m.prog+=r.parts;else if(k==='time')m.prog+=r.t/60;else if(k==='boss'&&r.win)m.prog++;else if(k==='runs')m.prog++;else if(k==='arena'&&r.arena&&r.ap<=3)m.prog++;else if(k==='gold')m.prog+=r.cr;else if(k==='clear'&&r.win&&!r.end)m.prog++;
+function misProgress(r){ensureMis();S.life.gold=(S.life.gold||0)+(r.cr||0);if(r.win&&!r.end)S.life.clear=(S.life.clear||0)+1;for(const m of misAll()){if(m.claimed)continue;const k=m.k;
+ if(k==='kills')m.prog+=r.kills;else if(k==='elites')m.prog+=r.elites;else if(k==='parts')m.prog+=r.parts;else if(k==='time')m.prog+=r.t/60;else if(k==='boss'&&r.win)m.prog++;else if(k==='runs')m.prog++;else if(k==='arena'&&r.arena&&r.ap<=3)m.prog++;else if(k==='gold')m.prog+=r.cr;else if(k==='clear'&&r.win&&!r.end)m.prog++;else if(k==='ingots')m.prog+=r.ing||0;else if(k==='idle')m.prog+=r.idle||0;
  m.prog=Math.min(m.prog,m.n)}}
 const untilMid=()=>{const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n};
+const untilMonth=()=>{const n=new Date(),m=new Date(n.getFullYear(),n.getMonth()+1,1);return m-n};
 const untilWeek=()=>{const n=new Date(),m=new Date(n);m.setHours(0,0,0,0);m.setDate(m.getDate()+(7-((m.getDay()+6)%7)));return m-n};
 const dur=ms=>{const h=Math.floor(ms/3600000),d=Math.floor(h/24);return d?`${d}d ${h%24}h`:`${h}h ${Math.floor(ms/60000)%60}m`};
 
@@ -3114,7 +3178,7 @@ function idleGrant(b){S.cr+=b.cr;S.xp+=b.xp;const oldL=S.lvl;while(S.xp>=xpNeed(
 // Idle pays straight into your account every 10 seconds: closing the game or losing connection never loses anything.
 function idlePay(){const I=G&&G.idle;if(!I)return;const b=idleBank(),P=I.paid,d={cr:Math.max(0,b.cr-P.cr),xp:Math.max(0,b.xp-P.xp),parts:b.parts.slice(P.np),t:Math.max(0,b.t-P.t),mi:b.mi,ct:b.ct};
  P.cr=Math.max(P.cr,b.cr);P.xp=Math.max(P.xp,b.xp);P.np=Math.max(P.np,b.parts.length);P.t=Math.max(P.t,b.t);
- const lv=idleGrant(d);I.tot.cr+=d.cr;I.tot.xp+=d.xp;I.tot.np+=d.parts.length;I.tot.lv+=lv;if(lv)toast(`Promoted to pilot level ${S.lvl}`,'#7dff6a');if(AUTH.uid&&AUTH.dirty&&(I.push=(I.push||0)+1)%6===0)try{pushSave()}catch(_){}}
+ const lv=idleGrant(d);if(d.t)misBump('idle',d.t/60);I.tot.cr+=d.cr;I.tot.xp+=d.xp;I.tot.np+=d.parts.length;I.tot.lv+=lv;if(lv)toast(`Promoted to pilot level ${S.lvl}`,'#7dff6a');if(AUTH.uid&&AUTH.dirty&&(I.push=(I.push||0)+1)%6===0)try{pushSave()}catch(_){}}
 function idleCollect(){if(!G||G.mode!=='idle')return;idlePay();const I=G.idle,b={t:I.paid.t,k:I.k};idleWake(false);G.state='over';$('idleH').classList.add('hide');$('idleR').classList.add('hide');toHangar();
  const el=$('idleS');el.innerHTML=`<div class="pkc idc"><small>IDLE SESSION ENDED</small><h2>${fmt(b.t)} on Tier ${b.k}</h2><div class="isum"><div><b class="g">+${num(I.tot.cr)}</b><span>Credits</span></div><div><b class="x">+${num(I.tot.xp)}</b><span>Pilot XP</span></div><div><b>${I.tot.np}</b><span>Parts</span></div></div><p class="mut">All of it is already in your account. Idle pays as it goes, so closing the game never loses anything.</p><p class="mut">Flying it yourself pays several times more, and moves your campaign forward.</p><div class="mb"><button class="pri" data-idle="x">Back to hangar</button></div></div>`;el.classList.remove('hide')}
 function idleRecover(){if(G||!S.idleB)return;const b=S.idleB;idleGrant(b);toastMenu(`Idle session saved: +${num(b.cr)} credits, +${num(b.xp)} XP${b.parts.length?`, ${b.parts.length} part${b.parts.length>1?'s':''}`:''}`)}
@@ -3240,7 +3304,7 @@ function tabFleet(){
   let btn;if(act)btn=`<span class="ok" style="display:flex;gap:4px;align-items:center;font-weight:700">${I('check')}Flying</span>`;else if(o)btn=`<button class="btn p" data-fly="${k2}">Fly this</button>`;else if(lock)btn=`<span class="mut" style="display:flex;gap:4px;align-items:center">${I('lock')}${s.hero?'Conquer the Singularity':s.art&&(S.ar?S.ar.rt:0)<s.art?arBadge(s.art,15)+' '+rtName(s.art)[1]+' arena rank':'Pilot Lv '+s.rank}</span>`;else if(s.hero)btn=`<button class="btn g" data-buy="${k2}">Claim free</button>`;else btn=`<button class="btn ${S.cr>=s.cost?'g':''}" data-buy="${k2}" ${S.cr<s.cost?'disabled':''}>${I('cred')}${num(s.cost)}</button>`;
   const sp=SPEC[s.spec];
   return`<div class="card2 shp ${on?'on':''}" data-view="${k2}" role="button" tabindex="0" aria-pressed="${on}" style="--sc:${s.col}"><div class="shg"><canvas class="thumb" data-k="${k2}" width="240" height="150" aria-label="${s.name} preview"></canvas><div><div class="hd"><b style="color:${s.col}">${s.name}</b><span class="mut">${s.cls}</span></div><div class="roles" style="color:${s.col}">${s.roles.map(r=>`<span>${r}</span>`).join('')}</div><div class="sfx">${I('gear')}${s.slots} weapon slots <span>${I(sp.ic)}★ ${sp.n}</span></div></div></div>${on?`<p class="mut" style="margin:8px 0 0">${s.desc}</p>${statBars(k2)}`:''}<div class="ft"><span class="mut" style="font-size:13px">${s.sig}</span>${btn}</div></div>`}).join('');
- return`${up}${titanCards()}<h3 class="sh">SHIPYARD<span class="mut">${Object.keys(S.fleet).filter(k=>!SHIPS[k]||!SHIPS[k].titan).length}/${SHIPK.length} owned</span></h3>${list}`}
+ return`${up}${SHIPS[k].titan?'':nanoCard(k)}${titanCards()}<h3 class="sh">SHIPYARD<span class="mut">${Object.keys(S.fleet).filter(k=>!SHIPS[k]||!SHIPS[k].titan).length}/${SHIPK.length} owned</span></h3>${list}`}
 
 // ---- Titan shipyard ----
 const TI={days:0,orders:{},off:0,ok:0,arm:null,busy:0};
@@ -3299,7 +3363,66 @@ function tabLoad(){
  <h3 class="sh">INVENTORY<span class="mut">${S.inv.length}/80</span></h3><div class="flt">${flt}</div>
  <div class="tools"><button class="btn" data-srt>Sort: ${{rar:'Rarity',score:'Score',new:'Newest'}[S.srt]}</button><button class="btn" data-junk ${junk.length?'':'disabled'}>Salvage ${junk.length} weaker commons ${I('cred')}${num(junk.reduce((a,i)=>a+salv(i),0))}</button>${(()=>{const un=S.inv.filter(i=>!eqIds.includes(i.id)),v=un.reduce((a,i)=>a+salv(i),0),arm=sellArm>Date.now();return`<button class="btn ${arm?'dng':''}" data-sellall ${un.length?'':'disabled'}>${arm?`Tap again: sell ${un.length} for ${I('cred')}${num(v)}`:`Sell all unequipped (${un.length}) ${I('cred')}${num(v)}`}</button>`})()}</div>
  ${inv.length?`<div class="inv">${inv.map(tile).join('')}</div>`:`<div class="empty">${S.inv.length?'No parts for this slot yet.':'No parts yet. Elites and bosses drop them, and higher tiers drop rarer ones.'}</div>`}
+ ${nanoForge()}
  <h3 class="sh">ACTIVE SKILL</h3><div class="skg">${skills}</div>${sheet}`}
+
+/* ===================== NANOCORES (ported from Loot Fleet v1, rebalanced) =====================
+ One core per hull, equipped by the pilot. Rarity gives a guaranteed base bonus; Uncommon and up
+ also carry buff slots, unlocked with Prism Ingots (5 successful upgrades per slot, odds fall per stage,
+ every failure raises them) and then rerolled for random lines. Lock lines you like; each lock doubles
+ the reroll cost. Duplicates trade 10:1 up the ladder. Crates drop a core for any hull, owned or not. */
+const NC={
+ rar:[{n:'Common',dmg:2,hp:2,spd:2,slots:0},{n:'Uncommon',dmg:4,hp:4,spd:3,slots:2},{n:'Rare',dmg:6,hp:6,spd:4,slots:3},{n:'Epic',dmg:9,hp:9,spd:5,slots:4},{n:'Legendary',dmg:12,hp:12,spd:6,slots:5},{n:'Mythic',dmg:16,hp:16,spd:8,slots:6,cm:3},{n:'Relic',dmg:22,hp:22,spd:10,slots:7,cm:8}],
+ buffs:{dmg:['Damage',1,6,'%'],hp:['Hull',1,6,'%'],sh:['Shields',1,6,'%'],rate:['Fire rate',1,5,'%'],crit:['Crit chance',.5,3,'%'],armor:['Armor',.2,1.5,'%'],spd:['Speed',1,5,'%'],regen:['Hull regen',.1,1,'/s'],cdr:['Skill cooldown',.5,3,'%'],splash:['Splash radius',1,8,'%'],xp:['Run XP',1,8,'%'],cred:['Credits',1,8,'%']},
+ bias:3.2,up:{per:5,base:[100,80,60,40,20],fail:5,cost:8,mult:2},roll:{base:12,lock:2},crate:{one:150,ten:1350,drops:[70,17,8,3.5,1.5,.3,.06]},ex:{ratio:10,same:5}};
+const NBK=Object.keys(NC.buffs),NTOP=NC.rar.length-1;
+function nanoS(){if(!S.nano){S.nano={};S.ing=(S.ing>=0?S.ing:0)+300}const n=S.nano;n.cores=n.cores||{};n.dupes=n.dupes||NC.rar.map(()=>0);n.equip=n.equip||{};n.life=n.life||{};n.opened=n.opened||0;if(!(S.ing>=0))S.ing=0;return n}
+const ncId=(k,r)=>k+'|'+r,ncCore=(k,r)=>nanoS().cores[ncId(k,r)]||null,ncEq=k=>{const n=nanoS(),r=n.equip[k];return r!=null&&ncCore(k,r)?r:null};
+const ncLife=(k,v=1)=>{const L=nanoS().life;L[k]=(L[k]||0)+v},ncPeak=(k,v)=>{const L=nanoS().life;if((L[k]||0)<v)L[k]=v};
+const ncUpCost=(slot,stage,r)=>Math.round(NC.up.cost*stage*Math.pow(NC.up.mult,slot-1)*(NC.rar[r].cm||1));
+const ncChance=(c,slot,stage)=>Math.min(100,(NC.up.base[stage-1]||0)+((c.fail||{})[slot+':'+stage]||0)*NC.up.fail);
+const ncLocks=c=>(c.buffs||[]).filter(b=>b&&b.lock).length,ncRollCost=c=>Math.round(NC.roll.base*Math.pow(NC.roll.lock,ncLocks(c))*(NC.rar[c.r].cm||1));
+const ncWork=c=>c.slots>=NC.rar[c.r].slots?0:c.slots+1;
+function ncVal(k){const[,mn,mx]=NC.buffs[k],v=mn+(mx-mn)*Math.pow(Math.random(),NC.bias);return Math.round(v*10)/10}
+const ncPos=b=>{const[,mn,mx]=NC.buffs[b.k];return mx>mn?(b.v-mn)/(mx-mn):1},ncGrade=b=>{const p=ncPos(b);return p>=.95?6:p>=.85?5:p>=.7?4:p>=.5?3:p>=.3?2:p>=.12?1:0};
+function ncMods(k){const r=ncEq(k);if(r==null)return null;const c=ncCore(k,r),R0=NC.rar[r],m={dmg:R0.dmg,hp:R0.hp,spd:R0.spd};for(let i=0;i<c.slots;i++){const b=c.buffs[i];if(b)m[b.k]=(m[b.k]||0)+b.v}return m}
+function ncGrant(k,r){const n=nanoS(),id=ncId(k,r);if(n.cores[id]){n.dupes[r]++;return{k,r,dupe:1}}n.cores[id]={k,r,stage:0,slots:0,fail:{},buffs:[]};if(r>=4)ncLife('legend');if(r===NTOP)ncLife('top');if(ncEq(k)==null||r>ncEq(k))n.equip[k]=r;return{k,r,dupe:0}}
+function ncRollR(){const d=NC.crate.drops,t=d.reduce((a,b)=>a+b,0);let x=Math.random()*t;for(let i=0;i<d.length;i++){x-=d[i];if(x<=0)return i}return 0}
+function ncOpen(q){const n=nanoS(),cost=Math.floor(q/10)*NC.crate.ten+(q%10)*NC.crate.one;if(S.ing<cost){toastMenu(`Need ◭ ${num(cost)} Prism Ingots`);return null}S.ing-=cost;const out=[];for(let i=0;i<q;i++)out.push(ncGrant(SHIPK[Math.floor(Math.random()*SHIPK.length)],ncRollR()));n.opened+=q;ncLife('opened',q);misBump('nano',q);save();return out}
+function ncUpgrade(k,r){const c=ncCore(k,r);if(!c)return null;const slot=ncWork(c);if(!slot)return null;const stage=c.stage+1,cost=ncUpCost(slot,stage,r);if(S.ing<cost){toastMenu(`Need ◭ ${num(cost)} Prism Ingots`);return null}S.ing-=cost;
+ const ch=ncChance(c,slot,stage),win=Math.random()*100<ch,out={win,slot,stage,ch,open:0};
+ if(win){delete c.fail[slot+':'+stage];c.stage=stage;ncLife('ups');if(c.stage>=NC.up.per){c.stage=0;c.slots++;ncLife('slots');if(r>=4)ncPeak('lslots',c.slots);c.buffs[c.slots-1]={k:NBK[Math.floor(Math.random()*NBK.length)],v:0,lock:false};c.buffs[c.slots-1].v=ncVal(c.buffs[c.slots-1].k);out.open=1}}
+ else c.fail[slot+':'+stage]=(c.fail[slot+':'+stage]||0)+1;misBump('nano');save();return out}
+function ncRoll(k,r){const c=ncCore(k,r);if(!c||!c.slots)return null;const open=[];for(let i=0;i<c.slots;i++)if(!(c.buffs[i]&&c.buffs[i].lock))open.push(i);if(!open.length){toastMenu('Every line is locked. Unlock one to reroll.');return null}
+ const cost=ncRollCost(c);if(S.ing<cost){toastMenu(`Need ◭ ${num(cost)} Prism Ingots`);return null}S.ing-=cost;const taken=c.buffs.filter(b=>b&&b.lock).map(b=>b.k);let gods=0;
+ for(const i of open){const pool=NBK.filter(x=>!taken.includes(x)),kk=(pool.length?pool:NBK)[Math.floor(Math.random()*(pool.length||NBK.length))];c.buffs[i]={k:kk,v:ncVal(kk),lock:false};taken.push(kk);if(ncPos(c.buffs[i])>=.95)gods++}
+ ncLife('rolls');if(gods)ncLife('god',gods);misBump('nano');save();return{gods}}
+function ncExTarget(r){const up=r<NTOP?r+1:r;return{up,miss:SHIPK.filter(k=>!ncCore(k,up))}}
+const ncRatio=r=>r===NTOP?NC.ex.same:NC.ex.ratio,ncCanEx=r=>{const n=nanoS();return n.dupes[r]>=ncRatio(r)&&(r<NTOP||ncExTarget(r).miss.length>0)};
+function ncExchange(r){if(!ncCanEx(r))return null;const{up,miss}=ncExTarget(r),pool=miss.length?miss:SHIPK,k=pool[Math.floor(Math.random()*pool.length)];nanoS().dupes[r]-=ncRatio(r);const res=ncGrant(k,up);save();return res}
+// ingots earned per run
+function ingotsFor(win,AR,plc){if(AR)return[0,14,8,5,2,1][plc]||0;if(G.sg)return win?10:0;if(G.mode==='run')return win?Math.round((6+3*G.mi+4*(G.tier-1))*(1+.5*(G.d||0))):Math.floor(G.kills/150);if(G.mode==='endless')return Math.floor(G.t/60);return 0}
+const ING=v=>`<span class="ingI">◭</span>${num(v)}`;
+function ncLine(b,i,c,canLock){const d=NC.buffs[b.k],g=ncGrade(b);return`<div class="ncL" style="--gc:${RCOL[g]}"><span class="ncG">${RAR[g]}</span><b>+${b.v}${d[3]} ${d[0]}</b><span class="mut">${d[1]}–${d[2]}${d[3]}</span>${canLock?`<button class="btn ncLk ${b.lock?'on':''}" data-nlock="${i}" aria-label="${b.lock?'Unlock':'Lock'} line">${I(b.lock?'lock':'check')}${b.lock?'Locked':'Lock'}</button>`:''}</div>`}
+function nanoCard(k){const n=nanoS(),own=NC.rar.map((_,r)=>ncCore(k,r)?r:-1).filter(r=>r>=0),eq=ncEq(k),sn=SHIPS[k].name;
+ if(!own.length)return`<h3 class="sh">NANOCORE · ${sn.toUpperCase()}<span class="mut">${ING(S.ing)}</span></h3><div class="card2 ncC"><p class="mut" style="margin:0">No core for this hull yet. Nano crates in the Loot tab drop a core for any hull, and you bank it even before you own the ship.</p><div class="ft" style="margin-top:10px"><span class="mut" style="font-size:13px">Earn ◭ Prism Ingots by clearing sectors, winning arena matches and missions.</span><button class="btn" data-tabgo="load">Nano Forge</button></div></div>`;
+ const r=eq!=null?eq:own[own.length-1],c=ncCore(k,r),R0=NC.rar[r],ws=ncWork(c);
+ const chips=own.map(x=>`<button class="ncChip ${x===eq?'on':''}" data-neq="${x}" style="--rc:${RCOL[x]}">${NC.rar[x].n}</button>`).join('');
+ let lines='';for(let i=0;i<R0.slots;i++){const b=c.buffs[i];lines+=i<c.slots&&b?ncLine(b,i,c,true):i===c.slots?`<div class="ncL ncW"><span class="ncG">Slot ${i+1}</span><b>Unlocking · stage ${c.stage}/${NC.up.per}</b><div class="pips">${Array.from({length:NC.up.per},(_,j)=>`<i class="${j<c.stage?'f':''}"></i>`).join('')}</div></div>`:`<div class="ncL ncX"><span class="ncG">Slot ${i+1}</span><b class="mut">${I('lock')} Locked</b></div>`}
+ const st=c.stage+1,upc=ws?ncUpCost(ws,st,r):0,ch=ws?ncChance(c,ws,st):0;
+ return`<h3 class="sh">NANOCORE · ${sn.toUpperCase()}<span class="mut">${ING(S.ing)}</span></h3><div class="card2 ncC" style="--rc:${RCOL[r]}">
+ <div class="ncChips">${chips}</div>
+ <div class="ncH"><span class="ncOrb"></span><div><b style="color:${RCOL[r]}">${R0.n} Nanocore</b>${eq===r?' <span class="ok" style="font-size:12px">EQUIPPED</span>':''}<div class="mut" style="font-size:13px">+${R0.dmg}% damage · +${R0.hp}% hull · +${R0.spd}% speed${R0.slots?` · ${c.slots}/${R0.slots} buff slots`:''}</div></div></div>
+ ${R0.slots?`<div class="ncLs">${lines}</div>`:'<p class="mut" style="font-size:13px;margin:8px 0 0">Common cores carry no buff slots. Uncommon and up do.</p>'}
+ <div class="ncA">${eq!==r?`<button class="btn p" data-neq="${r}">Equip</button>`:''}${ws?`<button class="btn g" data-nup="${r}" ${S.ing<upc?'disabled':''}>Upgrade slot ${ws} · ${ING(upc)} · ${ch}%</button>`:''}${c.slots?`<button class="btn" data-nroll="${r}" ${S.ing<ncRollCost(c)?'disabled':''}>Reroll${ncLocks(c)?` (${ncLocks(c)} locked)`:''} · ${ING(ncRollCost(c))}</button>`:''}</div></div>`}
+let NC_LAST=null;
+function nanoForge(){const n=nanoS(),tot=Object.keys(n.cores).length,all=SHIPK.length*NC.rar.length;
+ const dup=NC.rar.map((R0,r)=>n.dupes[r]?`<div class="ncD" style="--rc:${RCOL[r]}"><b>${n.dupes[r]}</b><span>${R0.n}</span>${ncCanEx(r)?`<button class="btn g" data-nex="${r}">Trade ${ncRatio(r)} → ${NC.rar[Math.min(NTOP,r+1)].n}</button>`:`<small class="mut">${ncRatio(r)} trade for one ${NC.rar[Math.min(NTOP,r+1)].n}</small>`}</div>`:'').join('');
+ const last=NC_LAST?`<div class="ncRes">${NC_LAST.map(x=>`<span style="--rc:${RCOL[x.r]}">${NC.rar[x.r].n} · ${SHIPS[x.k].name}${x.dupe?' <em>dupe</em>':''}</span>`).join('')}</div>`:'';
+ return`<h3 class="sh">NANO FORGE<span class="mut">${tot}/${all} cores · ${ING(S.ing)}</span></h3><div class="card2 ncF">
+ <p class="mut" style="margin:0 0 10px;font-size:13px">Each crate holds a Nanocore for a random hull. Equip one core per ship for guaranteed damage, hull and speed, then unlock and roll its buff slots.</p>
+ <div class="ncA"><button class="btn g" data-nopen="1" ${S.ing<NC.crate.one?'disabled':''}>Open crate · ${ING(NC.crate.one)}</button><button class="btn g" data-nopen="10" ${S.ing<NC.crate.ten?'disabled':''}>Open 10 · ${ING(NC.crate.ten)} <em class="ncSave">−10%</em></button></div>
+ <div class="ncOdds">${NC.rar.map((R0,r)=>`<span style="color:${RCOL[r]}">${R0.n} ${NC.crate.drops[r]}%</span>`).join('')}</div>${last}${dup?`<div class="ncDs">${dup}</div>`:''}</div>`}
 /* ===================== COMMAND: season + orders ===================== */
 const TDX={d:50,w:150,sup:20};
 function tdXP(n,why){const t=tdState(),l0=tdLvl(t);t.xp+=n;t.ot=Math.max(t.ot,Math.floor(Math.max(0,t.xp-TD.LV*TD.XPL)/TD.XPL));const l1=tdLvl(t);if(l1>l0)toastMenu(`Tour of Duty · level ${l1} reached`)}
@@ -3308,7 +3431,7 @@ function goOrder(k){const a=MGO[k]||'launch';if(a==='gal'){S.tab='gal';return}if
 function orderRow(m,i,weekly){const T=MT[m.k],rdy=misReady(m),pct=Math.min(100,m.prog/m.n*100);
  return`<div class="ord ${rdy?'rdy':''} ${m.claimed?'done':''} ${weekly?'wk':''}"><span class="oi">${I(T.ic)}</span><div class="ob"><b>${T.d(m.n)}</b>
  <div class="orail"><i style="width:${pct}%"></i></div>
- <div class="orw"><span class="op">${num(Math.min(m.prog,m.n))}/${num(m.n)}</span><span class="ocr">${I('cred')}${num(m.rew)}</span><span class="otx">${I('xp')}+${weekly?TDX.w:TDX.d} Tour XP</span>${m.part>=0?`<span style="color:${RCOL[m.part]}">${I('crate')}${RAR[m.part]}</span>`:''}</div></div>
+ <div class="orw"><span class="op">${num(Math.floor(Math.min(m.prog,m.n)))}/${num(m.n)}</span><span class="ocr">${I('cred')}${num(m.rew)}</span>${m.ing?`<span class="ocr" style="color:#9ff3ff">◭${m.ing}</span>`:''}<span class="otx">${I('xp')}+${weekly===2?TDX.w*2:weekly?TDX.w:TDX.d} Tour XP</span>${m.part>=0?`<span style="color:${RCOL[m.part]}">${I('crate')}${RAR[m.part]}</span>`:''}</div></div>
  ${m.claimed?`<span class="ok">${I('check')}</span>`:rdy?`<button class="btn g oc" data-claim="${i}">Claim</button>`:`<button class="btn og" data-go="${m.k}">Go ${I('chev','r90')}</button>`}</div>`}
 function railHTML(t,lv){const cols=[];for(let l=1;l<=TD.LV;l++){const ms=l%10===0||l===25,reached=l<=lv;
   cols.push(`<div class="rc ${reached?'on':''} ${ms?'rms':''} ${l===lv+1?'nx':''}" data-l="${l}"><span class="rl">${l===lv+1?'NEXT':l}</span>${TRK.map(tr=>{const r=tdReward(l,tr.k),own=tdOwn(t,tr.k),cl=t.cl[l+tr.k],can=tdCanClaim(t,l,tr.k);
@@ -3334,11 +3457,20 @@ function tabMis(){ensureMis();const t=tdState(),lv=tdLvl(t),into=t.xp-lv*TD.XPL,
  <div class="beacon ${sr?'rdy':''}"><span class="bpulse">${I('crate')}</span><div class="bb"><b>${sr?`Day ${next} drop ready`:'Beacon recharging'}</b><small>${sr?`${num((100+50*shown)*(proOn()?PX.sup:1))} credits${next%3===0?' + rare part':''}`:`Next drop in ${dur(untilMid())}`}</small>
   <div class="bdays">${Array.from({length:7},(_,i)=>`<i class="${i<shown?'f':''} ${(i+1)%3===0?'b':''} ${sr&&i===shown-1?'now':''}"><em>${i+1}</em></i>`).join('')}</div></div>
   <button class="btn ${sr?'g':''}" data-sup ${sr?'':'disabled'}>${sr?'Collect':'Collected'}</button></div>
- <h3 class="sh">DAILY ORDERS<span class="mut">${I('clock')} new orders in ${dur(untilMid())}</span></h3>${S.mis.daily.map((m,i)=>orderRow(m,i,0)).join('')}
- <h3 class="sh">WEEKLY OPERATIONS<span class="mut">${I('clock')} ${dur(untilWeek())}</span></h3>${S.mis.weekly.map((m,i)=>orderRow(m,i+3,1)).join('')}
- ${nr>1?`<button class="btn g" data-claimall style="width:100%;justify-content:center;margin-top:10px">Claim all ${nr} orders</button>`:''}
+ ${misTabs()}
  <p class="mut" style="margin-top:12px;font-size:12.5px">Orders fill your Tour of Duty track. Progress counts at the end of each run, win or lose.</p>`}
 
+function misTabs(){const tb=S.misTab||'d',D=S.mis.daily,W=S.mis.weekly,M=S.mis.monthly||[],cnt=l=>l.filter(misReady).length+0;
+ const tabs=[['d','Daily',cnt(D)+(bonusReady('d')?1:0),dur(untilMid())],['w','Weekly',cnt(W)+(bonusReady('w')?1:0),dur(untilWeek())],['m','Monthly',cnt(M)+(bonusReady('m')?1:0),dur(untilMonth())],['l','Lifetime',lifeN(),'never resets']];
+ const bar=`<div class="mtabs" role="tablist">${tabs.map(([k,n,c,t])=>`<button class="mtab ${tb===k?'on':''}" role="tab" aria-selected="${tb===k}" data-mtab="${k}"><b>${n}${c?`<i>${c}</i>`:''}</b><small>${t}</small></button>`).join('')}</div>`;
+ if(tb==='l')return bar+`<div class="lifeL">${LIFE.map(L=>{const c=lifeTier(L),done=c>=L.t.length,tgt=done?L.t[L.t.length-1]:L.t[c],v=L.v(),pct=Math.min(100,v/tgt*100),rdy=lifeReady(L),rw=LIFE_RW[Math.min(c,4)];
+  return`<div class="ord life ${rdy?'rdy':''} ${done?'done':''}"><span class="oi">${I(L.ic)}</span><div class="ob"><b>${L.n}</b><div class="lstars">${L.t.map((_,i)=>`<i class="${i<c?'f':''}"></i>`).join('')}</div>
+  <div class="orail"><i style="width:${pct}%"></i></div><div class="orw"><span class="op">${num(Math.floor(Math.min(v,tgt)))}/${num(tgt)}</span>${done?'<span class="ok">All milestones complete</span>':`<span class="ocr">${I('cred')}${num(Math.round(rw.cr*lvMul()/4))}</span><span class="ocr" style="color:#9ff3ff">◭${rw.ing}</span>${c>=2?`<span style="color:${RCOL[Math.min(6,2+c)]}">${I('crate')}${RAR[Math.min(6,2+c)]}</span>`:''}`}</div></div>
+  ${done?`<span class="ok">${I('check')}</span>`:rdy?`<button class="btn g oc" data-life="${L.k}">Claim</button>`:''}</div>`}).join('')}</div><p class="mut" style="margin-top:10px;font-size:12.5px">Lifetime milestones never reset. Each tier pays once, and the rewards grow with every tier.</p>`;
+ const list=misList(tb),off=tb==='d'?0:tb==='w'?D.length:D.length+W.length,b=MIS_BONUS[tb],bk=S.mis[bonusKey[tb]],done=list.filter(m=>m.claimed).length,br=bonusReady(tb);
+ const nr=list.filter(misReady).length;
+ return bar+`<div class="mbon ${br?'rdy':''} ${bk?'got':''}"><span class="oi">${I('crate')}</span><div class="ob"><b>${{d:'Daily',w:'Weekly',m:'Monthly'}[tb]} sweep · claim all ${list.length}</b><div class="orail"><i style="width:${done/list.length*100}%"></i></div><div class="orw"><span class="op">${done}/${list.length}</span><span class="ocr">${I('cred')}${num(Math.round(b.cr*lvMul()))}</span><span class="ocr" style="color:#9ff3ff">◭${b.ing}</span><span style="color:${RCOL[b.part]}">${I('crate')}${RAR[b.part]}</span></div></div>${bk?`<span class="ok">${I('check')}</span>`:br?`<button class="btn g oc" data-mbonus="${tb}">Claim</button>`:''}</div>`+
+  list.map((m,i)=>orderRow(m,off+i,tb==='m'?2:tb==='w'?1:0)).join('')+(nr>1?`<button class="btn g" data-claimall="${tb}" style="width:100%;justify-content:center;margin-top:10px">Claim all ${nr}</button>`:'')}
 // ===== PILOT ACADEMY: deep, slow, expensive weapon specialisations =====
 // Each weapon system has 5 ranks. A rank needs a pilot level, costs credits up front, then takes real time to learn.
 // One course at a time (Pro: two). Bonuses apply to that weapon's damage in Campaign, Galaxy, idle and endless runs (not Arena).
@@ -3443,12 +3575,18 @@ $('panel').addEventListener('click',e=>{
  else if(el=q('[data-sec]')){S.sel.sec=+el.dataset.sec}
  else if(el=q('[data-ct]')){S.ctSel=clamp(tierP()+ +el.dataset.ct,1,S.ctMax);const n=campNext();selectPlanet(n?n.mi:7);if(n)S.sel.sec=n.sec}
  else if(el=q('[data-tier]')){S.sel.tier=+el.dataset.tier;S.sel.sec=2}
+ else if(el=q('[data-nopen]')){const res=ncOpen(+el.dataset.nopen);if(res){NC_LAST=res;const best=res.reduce((a,b)=>b.r>a.r?b:a);sfx(best.r>=4?'level':'loot');toastMenu(`${res.length>1?res.length+' crates opened · best: ':''}${NC.rar[best.r].n} core for the ${SHIPS[best.k].name}${best.dupe?' (duplicate)':''}`)}}
+ else if(el=q('[data-nex]')){const res=ncExchange(+el.dataset.nex);if(res){NC_LAST=[res];sfx('loot');toastMenu(`Traded up: ${NC.rar[res.r].n} core for the ${SHIPS[res.k].name}`)}}
+ else if(el=q('[data-neq]')){const n=nanoS(),r=+el.dataset.neq;if(ncCore(S.view,r)){n.equip[S.view]=r;save();sfx('pick')}}
+ else if(el=q('[data-nup]')){const o=ncUpgrade(S.view,+el.dataset.nup);if(o){sfx(o.win?(o.open?'level':'pick'):'warn');toastMenu(o.win?(o.open?`Slot ${o.slot} unlocked with a fresh buff line!`:`Upgrade succeeded · stage ${o.stage}/${NC.up.per}`):`Upgrade failed (${o.ch}%). Odds for this stage are now higher.`)}}
+ else if(el=q('[data-nroll]')){const o=ncRoll(S.view,+el.dataset.nroll);if(o){sfx(o.gods?'level':'pick');if(o.gods)toastMenu(`God roll! ${o.gods} line${o.gods>1?'s':''} in the top 5% of the range.`)}}
+ else if(el=q('[data-nlock]')){const r=ncEq(S.view),c=ncCore(S.view,r!=null?r:-1)||Object.values(nanoS().cores).filter(x=>x.k===S.view).sort((a,b)=>b.r-a.r)[0];const b=c&&c.buffs[+el.dataset.nlock];if(b){b.lock=!b.lock;save()}}
  else if(el=q('[data-pronag]')){showPro(el.dataset.pronag)}
  else if(el=q('[data-torder]')){const k=el.dataset.torder,sx=SHIPS[k];if(TI.busy||S.cr<sx.cost)return;if(TI.arm!==k){TI.arm=k;setTimeout(()=>{if(TI.arm===k){TI.arm=null;if(!G)renderMenu()}},4000)}else{TI.arm=null;TI.busy=1;(async()=>{try{const{data,error}=await AUTH.client.rpc('titan_order_v2',{p_ship:k});if(error)throw error;S.cr-=sx.cost;save();try{pushSave()}catch(_){}TI.orders[k]={at:new Date(tNow()).toISOString(),ready:data};sfx('buy');toastMenu(`${sx.name} is in the dry dock. Ready in ${fmtDur(Date.parse(data)-tNow())}.`);track('titan_order',{ship:k});titanFetch()}catch(e){toastMenu('Order failed: '+String(e.message||e).slice(0,80))}TI.busy=0;if(!G)renderMenu()})()}}
  else if(el=q('[data-tlaunch]')){const k=el.dataset.tlaunch,o=TI.orders[k];if(o&&Date.parse(o.ready)<=tNow()&&!S.fleet[k]){S.fleet[k]={up:{}};S.ship=k;S.view=k;save();try{pushSave()}catch(_){}sfx('level');banner&&0;toastMenu(`${SHIPS[k].name} has launched. Welcome to the Titan class.`);track('titan_launch',{ship:k})}}
  else if(el=q('[data-buy]')){const k=el.dataset.buy;if(!S.fleet[k]&&S.cr>=SHIPS[k].cost&&(SHIPS[k].hero?heroOpen(k):S.lvl>=SHIPS[k].rank)&&!(SHIPS[k].art&&(S.ar?S.ar.rt:0)<SHIPS[k].art)){S.cr-=SHIPS[k].cost;S.fleet[k]={up:{}};S.ship=k;S.view=k;sfx('buy');ripple(0,0,2);if(savePromptOK()&&Date.now()-(S.nagT||0)>2*60000){S.nagT=Date.now();setTimeout(()=>{save();openSignup('ship')},900)}}}
  else if(el=q('[data-fly]')){if(SHIPS[el.dataset.fly].titan&&!proOn()){showPro('titan');return}S.ship=el.dataset.fly;S.view=S.ship;ripple(0,0,1)}
- else if(el=q('[data-up]')){const k=S.view,id=el.dataset.up,u=S.fleet[k].up,l=u[id]||0,c=upCost(k,l);if(l<10&&S.cr>=c){S.cr-=c;u[id]=l+1;sfx('buy');ripple(0,0,.8)}}
+ else if(el=q('[data-up]')){const k=S.view,id=el.dataset.up,u=S.fleet[k].up,l=u[id]||0,c=upCost(k,l);if(l<10&&S.cr>=c){S.cr-=c;u[id]=l+1;misBump('upgr');sfx('buy');ripple(0,0,.8)}}
  else if(el=q('[data-view]')){if(S.view===el.dataset.view)return;S.view=el.dataset.view;ripple(0,0,1)}
  else if(el=q('[data-slot]')){const sl=el.dataset.slot;S.flt=S.flt===sl?'all':sl;selItem=null}
  else if(el=q('[data-flt]')){S.flt=el.dataset.flt;selItem=null}
@@ -3468,7 +3606,10 @@ $('panel').addEventListener('click',e=>{
  else if(q('[data-account]')){openSignup('menu');return}
  else if(q('[data-sup]')){claimSup();sfx('loot');ripple(0,0,1.5)}
  else if(el=q('[data-claim]')){claimMis(misAll()[+el.dataset.claim]);sfx('level')}
- else if(q('[data-claimall]')){for(const m of misAll())claimMis(m);sfx('level');ripple(0,0,1.5)}
+ else if(el=q('[data-claimall]')){const kd=el.dataset.claimall;for(const m of(kd?misList(kd):misAll()))claimMis(m);sfx('level');ripple(0,0,1.5)}
+ else if(el=q('[data-mtab]')){S.misTab=el.dataset.mtab}
+ else if(el=q('[data-mbonus]')){claimBonus(el.dataset.mbonus);sfx('level')}
+ else if(el=q('[data-life]')){const L=LIFE.find(x=>x.k===el.dataset.life);if(L){claimLife(L);sfx('level')}}
  else return;
  const sc=$('panel').scrollTop;save();renderMenu();if(keep)$('panel').scrollTop=sc;pushLB()});
 $('panel').addEventListener('submit',e=>{const rf=e.target.closest('[data-redeem]');if(rf){e.preventDefault();const c=($('rdIn').value||'').trim().toUpperCase().replace(/\s+/g,'');

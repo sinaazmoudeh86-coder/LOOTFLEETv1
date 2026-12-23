@@ -942,7 +942,7 @@ const SLOTP={cannon:['dmg','rate','crit','splash'],reactor:['cdr','rate','regen'
 const NOUNS={cannon:['Ion Cannon','Rail Driver','Pulse Battery','Plasma Lance'],reactor:['Fusion Core','Flux Reactor','Zero-Point Cell'],armor:['Ceramic Plating','Ablative Shell','Lattice Armor','Deflector Array'],thruster:['Ion Drive','Vector Thruster','Warp Vane'],module:['Targeting Suite','Salvage Drone','Data Core','Tactical Uplink']};
 const RAR=['Common','Uncommon','Rare','Epic','Legendary','Mythic','Relic','Exotic','Ascendant','Cosmic'],RCOL=['#c9c9d6','#7dff6a','#4da3ff','#c77dff','#ffb02e','#ff3d5e','#3dffd8','#ff7af5','#fff06a','#ffffff'],PREF=['Salvaged','Standard','Refined','Prototype','Masterwork','Mythic','Relic','Exotic','Ascendant','Cosmic'];
 // loot depth: a world's threat plus 3 per campaign tier; each tier needs a minimum depth, and the odds collapse ~5× per tier past Legendary
-const LREQ=[0,0,1,2,4,6,9,12,16,21],LW=[60,28,9,2.5,.5,.1,.02,.004,.0008,.00012];
+const LREQ=[0,0,1,2,4,6,9,12,16,21],LW=[60,28,9,2.2,.35,.05,.006,.0008,.00012,.00002];
 const lootDepth=(tier,d)=>d+3*(tier-1);
 const lootMax=L=>{let r=0;for(let i=0;i<LREQ.length;i++)if(L>=LREQ[i])r=i;return r};
 const lreqTxt=L=>{if(L<=0)return'Any world';if(L<=8)return`Threat ${L+1}+`;const k=Math.ceil((L-8)/3)+1;return`Tier ${k} · threat ${L-3*(k-1)+1}+`};
@@ -960,7 +960,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.1.0';
+const LF_BUILD='2.1.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1090,7 +1090,7 @@ function rollAff(a,rar,il){const v=AFF[a].b*(.7+.6*Math.random())*(1+il/40)*[1,1
 function genPart(slot,rar,il){slot=slot||pick(SLOTS);const n=[1,2,2,3,4,4,5,5,6,6][rar],prim=pick(SLOTP[slot]),aff=[prim],all=Object.keys(AFF).filter(a=>a!==prim);
  while(aff.length<n)aff.push(all.splice(Math.floor(Math.random()*all.length),1)[0]);
  return{id:S.nid++,slot,rar,il,name:PREF[rar]+' '+pick(NOUNS[slot]),aff:aff.map(a=>[a,rollAff(a,rar,il)])}}
-function rollRar(tier,mi,minR=0,bonus=1){const mx=lootMax(lootDepth(tier,mi)),w=LW.slice(0,mx+1).map((v,i)=>v*(1+((tier-1)*.3+mi*.15)*Math.min(i,5)*bonus));let s=w.reduce((a,b)=>a+b)*Math.random(),r=0;for(;r<mx;r++){if((s-=w[r])<=0)break}return Math.min(mx,Math.max(minR,r))}
+function rollRar(tier,mi,minR=0,bonus=1){const mx=lootMax(lootDepth(tier,mi)),g0=(tier-1)*.3+mi*.15,g=3*(1-Math.exp(-g0/3)),w=LW.slice(0,mx+1).map((v,i)=>v*(1+g*Math.min(i,4)*bonus));let s=w.reduce((a,b)=>a+b)*Math.random(),r=0;for(;r<mx;r++){if((s-=w[r])<=0)break}return Math.min(mx,Math.max(minR,r))}
 const partScore=it=>Math.round(it.aff.reduce((a,[k,v])=>a+v/AFF[k].b,0)*10);
 function ensureStarter(){if(!S.inv.length&&!S.equip.cannon){const p=genPart('cannon',0,1);S.inv.push(p);S.equip.cannon=p.id;save()}}
 ensureStarter();
@@ -3184,7 +3184,7 @@ function tabLoad(){
  const flt=[['all','gear','All',S.inv.length],...SLOTS.map(s=>[s,SLOTI[s],SLOTN[s],S.inv.filter(i=>i.slot===s).length])].map(([id,ic,n,c])=>`<button data-flt="${id}" class="${S.flt===id?'on':''}">${I(ic)}${n} <span class="mut" style="font-size:12px">${c}</span></button>`).join('');
  const nbt=S.inv.filter(i=>!eqIds.includes(i.id)&&betterFor(i)).length;
  const bestL=Math.max(0,...MAPS.map((m,i)=>{let b=-1;for(let t=S.ctMax||1;t>=1;t--)if(i===0||planetOpen(i,t)){b=lootDepth(t,m.d);break}return b})),own=r=>S.inv.filter(i=>i.rar===r).length,base=LW.reduce((a,b)=>a+b);
- const ladder=`<h3 class="sh">LOOT TIERS<span class="mut">${RAR[lootMax(bestL)]} is your best reachable tier</span></h3><div class="ltiers">${RAR.map((n,r)=>{const ok=bestL>=LREQ[r],odds=Math.max(1,Math.round(base/LW[r]));return`<div class="lti ${ok?'':'lk'}" style="--rc:${RCOL[r]}"><i>${r+1}</i><b>${n}</b><span>${lreqTxt(LREQ[r])}</span><em>${r<2?'Common drop':'~1 in '+num(odds)}</em><small>${own(r)?own(r)+' owned':ok?'':I('lock')}</small></div>`}).join('')}</div><p class="mut" style="font-size:12px;margin:6px 0 0">Deeper worlds and higher Campaign Tiers unlock better tiers and raise their odds. Bosses guarantee Rare or better.</p>`;
+ const ladder=`<h3 class="sh">LOOT TIERS<span class="mut">${RAR[lootMax(bestL)]} is your best reachable tier</span></h3><div class="ltiers">${RAR.map((n,r)=>{const ok=bestL>=LREQ[r],odds=Math.max(1,Math.round(base/LW[r]));return`<div class="lti ${ok?'':'lk'}" style="--rc:${RCOL[r]}"><i>${r+1}</i><b>${n}</b><span>${lreqTxt(LREQ[r])}</span><em>${r<2?'Common drop':'~1 in '+num(odds)}</em><small>${own(r)?own(r)+' owned':ok?'':I('lock')}</small></div>`}).join('')}</div><p class="mut" style="font-size:12px;margin:6px 0 0">Deeper worlds and higher Campaign Tiers unlock better tiers and raise their odds, up to a cap. The top tiers stay once-in-a-lifetime. Bosses guarantee Rare or better.</p>`;
  return`<h3 class="sh">SHIP SYSTEMS<button class="idleBtn autoBtn" data-auto><span class="ibI">${I('arrowUp')}<i></i></span><span class="ibT"><b>Equip best</b><small>${nbt?`Auto-fit · ${nbt} upgrade${nbt>1?'s':''}`:'Auto-fit'}</small></span></button></h3><div class="sys">${sys}</div>${ladder}
  <details class="rd"><summary>SHIP READOUT · ${num(power(S.ship))} POWER ${I('chev','chev')}</summary>${readout(shipStats(S.ship))}</details>
  <h3 class="sh">INVENTORY<span class="mut">${S.inv.length}/80</span></h3><div class="flt">${flt}</div>

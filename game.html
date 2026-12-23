@@ -901,7 +901,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.8.1';
+const LF_BUILD='1.8.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2773,7 +2773,7 @@ function idleRecover(){if(G||!S.idleB)return;const b=S.idleB;idleGrant(b);toastM
 function idleDown(){const I=G.idle,p=G.p;I.deaths++;I.alive=0;I.resp=Math.min(300,Math.pow(2,I.deaths-1));p.hp=0;G.state='respawn';G.eb=[];burst(p.x,p.y,p.col,120,520,520,18);flash(.35);sfx('warn');$('idleR').classList.remove('hide')}
 function idleResp(dt){const I=G.idle,p=G.p;I.resp-=dt;$('idleRt').textContent=I.resp>=60?fmt(Math.ceil(I.resp)):Math.ceil(I.resp)+'s';
  if(I.resp<=0){$('idleR').classList.add('hide');p.hp=p.maxHp;p.sh=p.shMax;p.inv=3;for(const e of G.en){if(e.dead||e.type==='boss')continue;const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1;if(d<420){e.x=p.x+dx/d*420;e.y=p.y+dy/d*420}}ripple(p.x,p.y,1.2);G.state='play'}}
-function idleHud(){const I=G.idle;if(!I)return;$('idleB').textContent=num(I.cr);$('idleM').textContent=G.t>30?num(I.cr/(G.t/60)):'—';$('idleW').textContent=I.wave;$('idleD').textContent=I.deaths;$('idleN').textContent=idleRate()?'':' · rewards capped'}
+function idleHud(){const I=G.idle;if(!I)return;$('idleB').textContent=num(I.cr);$('idleM').textContent=G.t>30?num(I.cr/(G.t/60)):'—';$('idleW').textContent=I.wave;$('idleD').textContent=I.deaths;$('idleN').textContent=(idleRate()?'':' · rewards capped')+(G.lvl>=IDLE_MAXLV?' · max level '+IDLE_MAXLV:'')}
 // autopilot: steer away from danger, orbit toward XP, stay off the walls
 const IDLEP={last:{x:0,y:0},at:0};
 function idleSteer(){const now=performance.now();if(now-IDLEP.at<180)return IDLEP.last;IDLEP.at=now;const p=G.p;let fx=0,fy=0;
@@ -3240,7 +3240,8 @@ function gems(dt){
   if(l.pull||d<mr*.8){l.pull=1;l.sp=(l.sp||80)+dt*900;l.x+=dx/d*l.sp*dt;l.y+=dy/d*l.sp*dt}
   if(d<p.r+14){l.dead=1;G.got.push(l.rar);if(!G.idle)toast(`${RAR[l.rar]} part recovered`,RCOL[l.rar]);sfx(l.rar>=2?'loot':'pick');ringFx(p.x,p.y,p.r+40,C(RCOL[l.rar],2),.4)}}
  G.loot=G.loot.filter(l=>!l.dead);
- while(G.xp>=G.next){G.xp-=G.next;G.lvl++;G.next=Math.floor(7+G.lvl*4.2+G.lvl*G.lvl*.22);G.pend++}}
+ while(G.xp>=G.next){if(G.idle&&G.lvl>=IDLE_MAXLV){G.xp=Math.min(G.xp,G.next-1);break}G.xp-=G.next;G.lvl++;G.next=Math.floor(7+G.lvl*4.2+G.lvl*G.lvl*.22);G.pend++}}
+const IDLE_MAXLV=15; // idle auto-farm ships never level past 15 in a run
 
 /* ===================== RENDER ===================== */
 const cam={x:0,z:0,h:720};const _v=new THREE.Vector3();

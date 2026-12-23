@@ -281,7 +281,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
  </aside>
 </div>
 <div id="galH" class="hide"><div class="gctl"><button class="btn" data-gv="in" aria-label="Zoom in">+</button><button class="btn" data-gv="out" aria-label="Zoom out">−</button><button class="btn" data-gv="rot" aria-label="Rotate">⟳</button><button class="btn" data-gv="home" aria-label="Center on home">⌂</button></div><div class="gleg"><span style="--c:#3df0ff">You</span><span style="--c:#ff2e63">Enemy pilot</span><span style="--c:#ffb02e">Natural citadel</span><span style="--c:#e8ff5a">Boss system</span><span style="--c:#a39bcc">Unclaimed</span><span style="--c:#3a3a8a">Locked ring</span><span style="--c:#7ff8ff">Income stream</span></div></div>
-<div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><div id="proM" class="hide"></div>
+<div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><div id="proM" class="hide"></div><div id="alertM" class="hide" role="dialog" aria-modal="true" aria-label="Under attack"></div>
 <div id="asb" class="hide"></div>
 <style>
 .galv #tag{display:none}
@@ -329,6 +329,10 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 @media(max-width:600px){#asb{top:auto;bottom:120px;left:8px;width:200px;font-size:11px}body:has(#lvl.live:not(.hide)) #asb{display:none}}
 </style>
 <style>
+#alertM{position:fixed;inset:0;z-index:66;display:grid;place-items:center;background:rgba(4,3,11,.8);backdrop-filter:blur(6px);padding:12px;overflow:auto}#alertM.hide{display:none}
+.alB{width:min(440px,100%);border-radius:18px;padding:18px;background:linear-gradient(180deg,#1d0b1d,#0c0718);border:1px solid rgba(255,46,99,.45);box-shadow:0 0 40px rgba(255,46,99,.25)}.alB h3{margin:0 0 4px;color:#ff2e63;letter-spacing:.12em;font-size:15px}.alB>p{margin:0 0 12px;color:var(--dim);font-size:13px}
+.alR{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:8px}.alR>div{flex:1;min-width:0}.alR b{display:block;font-size:14px}.alR span{display:block;font-size:12px;color:var(--dim)}.alR .btn{flex:none}
+.alF{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.alF .big{flex:1}
 #proM{position:fixed;inset:0;z-index:65;display:grid;place-items:center;background:rgba(4,3,11,.78);backdrop-filter:blur(6px);padding:12px;overflow:auto}#proM.hide{display:none}
 .proB{width:min(500px,100%);padding:20px 22px;border-radius:18px;background:linear-gradient(180deg,#171230,#0d0920);border:1px solid rgba(255,201,74,.45);box-shadow:0 0 40px rgba(255,201,74,.12)}
 .proH{font-size:22px;font-weight:700;letter-spacing:.12em;color:#ffc94a;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}.proH span{color:#fff}.proH em{display:block;font-style:normal;font-size:12px;letter-spacing:0;color:var(--lm);margin-top:4px}
@@ -658,6 +662,7 @@ const num=n=>Math.round(n).toLocaleString();
 
 /* ===================== DATA ===================== */
 const IC={
+ bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
  map:'<circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18" cy="6.5" r="2.5"/><circle cx="17.5" cy="18" r="1.6"/><path d="M7.6 15.8 15.9 8.3M15.8 17.8H8.1"/>',
  fleet:'<path d="M21.5 12 9 5.5 7.3 9.4H3l2.2 2.6L3 14.6h4.3L9 18.5z"/><path d="M9 9.5v5"/>',
  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
@@ -892,7 +897,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.8.2';
+const LF_BUILD='1.8.3';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1805,7 +1810,7 @@ $('ovdB').addEventListener('click',()=>{if(!proOn()){showPro();return}S.ovd=S.ov
 $('muteB2').addEventListener('click',()=>{S.mute=S.mute?0:1;save();drawBuild();initAudio()});
 $('sk').addEventListener('pointerdown',e=>{e.stopPropagation();useSkill()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&G.state==='play')togglePause()});
-function toHangar(){cloneGone();$('trLog').classList.add('hide');$('idleH').classList.add('hide');$('idleR').classList.add('hide');if(G&&G.idle&&G.state!=='over'){const b=idleBank();if(b.cr||b.xp){S.idleB=b;setTimeout(idleRecover,400)}}idleWake(false);arenaTeardown();G=null;bossG.visible=false;aegM.visible=false;wellG.visible=false;coachScope(0);show('menu');if(!needPick())nagCheck();{const sm=S.sel.map;if(MAPS[sm]&&conquered(sm,1)&&tierP()===1){const n=campNext();if(n){S.sel.map=n.mi;S.sel.sec=n.sec}}}if(needPick())setTimeout(showPick,350);else if(S.st.runs<=2)setTimeout(hintroStart,500)}
+function toHangar(){cloneGone();setTimeout(()=>{try{lossShow()}catch(_){}},1200);$('trLog').classList.add('hide');$('idleH').classList.add('hide');$('idleR').classList.add('hide');if(G&&G.idle&&G.state!=='over'){const b=idleBank();if(b.cr||b.xp){S.idleB=b;setTimeout(idleRecover,400)}}idleWake(false);arenaTeardown();G=null;bossG.visible=false;aegM.visible=false;wellG.visible=false;coachScope(0);show('menu');if(!needPick())nagCheck();{const sm=S.sel.map;if(MAPS[sm]&&conquered(sm,1)&&tierP()===1){const n=campNext();if(n){S.sel.map=n.mi;S.sel.sec=n.sec}}}if(needPick())setTimeout(showPick,350);else if(S.st.runs<=2)setTimeout(hintroStart,500)}
 
 /* ===================== GALAXY: territory war ===================== */
 const GX={AI_RAIDS:false,R:12,PR:8,SHIELD_H:6,RETRY_M:10,LOCK_H:24,CAP_H:12,SIM_MIN:4,RAID_MIN:15,HS:40,PCOL:'#ff2e63'};
@@ -1909,7 +1914,7 @@ function cloneDraw(e,dt){const m=e.model;if(!m)return;m.visible=!e.dead;if(e.dea
 function cloneDown(e){e.dead=1;G.kills++;burst(e.x,e.y,e.col,140,600,600,40);burst(e.x,e.y,'#ffffff',60,420,500,30);ripple(e.x,e.y,2.4);flash(.6);sfx('big');G.shake=20;if(e.model)e.model.visible=false;dropPart(e.x,e.y,2,1.5);
  if(!G.boss||G.boss.dead){G.winT=3.2;G.p.inv=99;banner('CLONE DESTROYED · SYSTEM TAKEN');for(const o of G.en)if(!o.dead){o.dead=1;burst(o.x,o.y,o.col,6)}G.eb=[];G.hz=[];for(const l of G.loot)l.pull=1;for(const g of G.gems)g.pull=1}
  else banner('CLONE DESTROYED · NOW THE '+bossName().toUpperCase())}
-function captureTile(id){LIVE.build=buildSnap(id);settle();const g=S.gx,o=ownerOf(id),t=TBY[id],pr=pRow(id);let cit=0;if(pr)cit=pr.citadel_lv||0;else if(o!=null&&o!=='me'){cit=g.rcit[id]||0;delete g.riv[id];delete g.rcit[id]}
+function captureTile(id){LIVE.build=buildSnap(id);if(AUTH.uid)setTimeout(()=>{try{pushOffer()}catch(_){}},3000);settle();const g=S.gx,o=ownerOf(id),t=TBY[id],pr=pRow(id);let cit=0;if(pr)cit=pr.citadel_lv||0;else if(o!=null&&o!=='me'){cit=g.rcit[id]||0;delete g.riv[id];delete g.rcit[id]}
  g.own[id]={t:Date.now(),cit};g.sh[id]=Date.now()+GX.SHIELD_H*H_MS;g.v++;g.caps++;feed(`You captured ${t.name}${o!=null&&o!=='me'?' from '+ownerName(o):''}.`,'#7dff6a');liveClaim(id)}
 function loseTile(id,f){settle();const g=S.gx,c=citRank(id),t=TBY[id];delete g.own[id];liveRelease(id);g.riv[id]=f;if(c)g.rcit[id]=c;g.sh[id]=Date.now()+GX.SHIELD_H*H_MS;g.v++;if(g.raid&&g.raid.id===id)g.raid=null;
  feed(`${FAC[f].n} seized ${t.name}. Retake it when the shield drops.`,'#ff6a8a');if(!G)toastMenu(`${FAC[f].n} seized ${t.name}!`)}
@@ -1936,12 +1941,38 @@ function galWelcome(){if(!S.gx)return;const g=S.gx,away=Date.now()-g.last,w=sett
 const liveReady=()=>AUTH.cloud&&AUTH.uid&&AUTH.client&&!SANDBOX_LIVE_OFF();
 function SANDBOX_LIVE_OFF(){return false}
 async function liveRead(){const out={};for(let a=0;a<20000;a+=1000){const{data,error}=await AUTH.client.from('territory_v2').select('*').range(a,a+999);if(error)return{error};for(const r of data||[])out[r.tile_id]=r;if(!data||data.length<1000)break}return{rows:out}}
+// ---- attack alerts: losses to other pilots pop an "under attack" sheet (and a browser notification when subscribed) ----
+function lossAdd(id,r){const g=S.gx;g.lossQ=(g.lossQ||[]).filter(x=>x.id!==id);g.lossQ.unshift({id,by:r.owner_name||'A pilot',ship:r.ship||'razor',power:r.power||0,at:Date.parse(r.captured_at||r.updated_at)||Date.now(),until:Date.parse(r.cooldown_until)||0});g.lossQ=g.lossQ.slice(0,8);track('system_lost',{ring:(TBY[id]||{}).n||0});clearTimeout(lossAdd.t);lossAdd.t=setTimeout(lossShow,700)}
+function lossShow(){const g=S.gx,q=(g&&g.lossQ||[]).filter(x=>Date.now()-x.at<7*864e5);if(!q.length||G||!$('login').classList.contains('hide')){return}
+ const ago=t=>{const m=(Date.now()-t)/6e4;return m<2?'just now':m<60?Math.round(m)+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
+ const rows=q.map(x=>{const t=TBY[x.id],sh=Math.max(0,x.until-Date.now()),mine=ownerOf(x.id)==='me';return`<div class="alR">${I('skull')}<div><b>${esc(x.by)} took ${t?t.name:x.id}</b><span>${ago(x.at)} · ${(SHIPS[x.ship]||SHIPS.razor).name} · ${I('power')}${num(x.power)}</span><span>${mine?'Back in your hands':sh?`Shield drops in ${dur2(sh)}`:'Shield is down: retake it now'}</span></div><button class="btn" data-al="go:${x.id}">${mine?'View':sh?'View':'Retake'}</button></div>`}).join('');
+ const pa=pushState();$('alertM').innerHTML=`<div class="alB"><h3>⚔ UNDER ATTACK</h3><p>${q.length>1?`Pilots took ${q.length} of your systems`:'A pilot took one of your systems'}. Beat their guardian and their clone to win it back.</p>${rows}
+ ${pa==='off'?`<div class="alR" style="border-color:rgba(61,240,255,.35)">${I('bell')}<div><b>Get alerted next time</b><span>A notification the moment a pilot attacks, even with the game closed.</span></div><button class="btn" data-al="push">Turn on</button></div>`:''}
+ <div class="alF"><button class="btn" data-al="close">Later</button><button class="big pri" data-al="go:${q[0].id}">${I('speed')} Go to ${TBY[q[0].id]?TBY[q[0].id].name:'the Galaxy'}</button></div></div>`;
+ $('alertM').classList.remove('hide');sfx('warn')}
+$('alertM').addEventListener('click',async e=>{const b=e.target.closest('[data-al]');if(!b){if(e.target.id==='alertM')lossClose();return}const a=b.dataset.al;
+ if(a==='close')lossClose();else if(a==='push'){b.disabled=true;const ok=await pushEnable();b.textContent=ok?'On':'Blocked';if(ok)toastMenu('Attack alerts on for this device')}
+ else if(a.startsWith('go:')){const id=a.slice(3);lossClose();goSystem(id)}});
+function lossClose(){$('alertM').classList.add('hide');if(S.gx){S.gx.lossQ=[];save()}}
+function goSystem(id){if(!TBY[id])return;S.tab='gal';save();galFocus(id);renderMenu();try{galTop()}catch(_){}}
+// web push (browsers only; the apps get native alerts later)
+function pushSupported(){return!NATIVE&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window}
+function pushState(){if(!pushSupported()||!AUTH.uid)return'na';if(Notification.permission==='denied')return'blocked';return S.pushOn&&Notification.permission==='granted'?'on':'off'}
+async function pushEnable(){try{if(!pushSupported()||!AUTH.uid||!AUTH.client)return false;const perm=await Notification.requestPermission();if(perm!=='granted'){track('push_denied');return false}
+ const reg=await navigator.serviceWorker.register('/push-sw.js',{scope:'/push/'});await navigator.serviceWorker.ready.catch(()=>{});
+ const{data:pub}=await AUTH.client.rpc('push_pubkey_v2');if(!pub)return false;const k=atob(pub.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-pub.length%4)%4)),key=new Uint8Array([...k].map(c=>c.charCodeAt(0)));
+ const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});const j=sub.toJSON();
+ const{error}=await AUTH.client.from('push_subs_v2').insert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,160)});
+ if(error&&!/duplicate|23505/.test(error.message+error.code))return false;S.pushOn=1;save();track('push_on');return true}catch(err){console.warn('push',err);return false}}
+async function pushDisable(){try{const reg=await navigator.serviceWorker.getRegistration('/push/');const sub=reg&&await reg.pushManager.getSubscription();if(sub){if(AUTH.client)await AUTH.client.from('push_subs_v2').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(_){}S.pushOn=0;save()}
+// first system of your own: offer alerts once
+function pushOffer(){if(pushState()!=='off'||S.pushAsk)return;S.pushAsk=1;save();setTimeout(()=>{if(G||pushState()!=='off')return;$('alertM').innerHTML=`<div class="alB" style="border-color:rgba(61,240,255,.45)"><h3 style="color:var(--cy)">${I('bell')} DEFEND YOUR TURF</h3><p>Other pilots can attack your systems while you're away. Want a notification the moment it happens?</p><div class="alF"><button class="btn" data-al="close">Not now</button><button class="big pri" data-al="push">Turn on alerts</button></div></div>`;$('alertM').classList.remove('hide')},1200)}
 function liveApply(r,del){if(!r||!r.tile_id||!TBY[r.tile_id])return;const id=r.tile_id,prev=LIVE.rows[id],t=TBY[id],g=S.gx;
  if(del){if(prev&&prev.owner_id!==AUTH.uid)feed(`${prev.owner_name||'A pilot'} let ${t.name} go.`,'#a39bcc');delete LIVE.rows[id];g.v++;return}
  LIVE.rows[id]=r;g.v++;
  if(r.owner_id===AUTH.uid)return;
  if(g.own[id]){settle(Math.min(Date.now(),Date.parse(r.captured_at||r.updated_at)||Date.now()));delete g.own[id];if(g.raid&&g.raid.id===id)g.raid=null;
-  const msg=`${r.owner_name||'A pilot'} captured ${t.name} from you. Retake it in ${dur2(Math.max(0,Date.parse(r.cooldown_until)-Date.now()))}.`;feed('⚔ '+msg,'#ff2e63');
+  const msg=`${r.owner_name||'A pilot'} captured ${t.name} from you. Retake it in ${dur2(Math.max(0,Date.parse(r.cooldown_until)-Date.now()))}.`;feed('⚔ '+msg,'#ff2e63');lossAdd(id,r);
   if(!G)toastMenu(`⚔ ${r.owner_name||'A pilot'} captured ${t.name}!`);else toast(`${t.name} was captured by ${r.owner_name||'a pilot'}`,'#ff2e63');save()}
  else if(!prev||prev.owner_id!==r.owner_id){const was=prev?prev.owner_name:null;if(Date.now()-Date.parse(r.captured_at||r.updated_at)<15*60000)feed(`${r.owner_name||'A pilot'} ${was?'took '+t.name+' from '+was:'claimed '+t.name}.`,GX.PCOL)}}
 async function liveSync(force){if(!liveReady()){LIVE.on=false;return}if(LIVE.busy)return;if(!force&&Date.now()-LIVE.t<12000)return;LIVE.busy=true;
@@ -2707,6 +2738,7 @@ function lockHTML(id){const L=LOCKS[id],[a,b]=L.prog();
 
 // ---- 10. Bring a friend ----
 const SITE_URL=(window.LOOTFLEET&&window.LOOTFLEET.siteUrl)||'https://lootfleet.com';
+(()=>{try{const sy=new URLSearchParams(location.search).get('sys');if(sy&&/^-?\d{1,2},-?\d{1,2}$/.test(sy))setTimeout(()=>{try{if(!G&&TBY[sy])goSystem(sy)}catch(_){}},2500)}catch(_){}})();
 (()=>{try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[0-9a-f-]{36}$/i.test(r))localStorage.setItem('lfRef',r)}catch(_){}})();
 const boostOn=()=>(S.boost||0)>Date.now();
 function grantAlly(days){S.paints=S.paints||{};S.paints.ally=1;S.paint='ally';try{useShip(S.ship)}catch(_){}S.boost=Math.max(Date.now(),S.boost||0)+days*864e5}

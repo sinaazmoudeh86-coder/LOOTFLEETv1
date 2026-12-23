@@ -25,3 +25,4 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 
 ## Ops notes
 - 2026-12-23 09:34 CST run: no browser tools in the cloud session (Claude in Chrome not reachable), so no reel posted and no Facebook/GA4 stats read. Supabase: 2 new accounts in the last 24h (158 total).
+- 2026-12-23 10:34 CST run: still no browser tools (Claude in Chrome not in the cloud session), so no reel posted and no Facebook/GA4 stats. Supabase: 2 new accounts in last 24h (158 total). Fix: open the task in the Claude desktop app and turn on "Require this computer" with Chrome + extension running.

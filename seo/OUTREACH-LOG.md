@@ -16,6 +16,10 @@ Rules: no "unblocked" keywords, no posting/emailing without Sina's approval, no 
 | AlternativeTo | AWAITING APPROVAL (2026-12-23) | - |
 | Lemmy c/indiegamedev | AWAITING APPROVAL (2026-12-23) | - |
 | Mastodon #ScreenshotSaturday | AWAITING APPROVAL (2026-12-23) | - |
+| Armor Games (email pitch) | AWAITING APPROVAL (2026-12-23 run 2) | - |
+| Reddit r/WebGames | AWAITING APPROVAL (2026-12-23 run 2) | - |
+| itch.io Community: Devlogs board | AWAITING APPROVAL (2026-12-23 run 2) | - |
+| Y8 | DRAFT: terms not verified, no account (2026-12-23 run 2) | - |
 
 ---
 
@@ -136,3 +140,70 @@ Still no browser in this session, so these are drafts only. Nothing posted or su
 - Alt text (boss shot): "A small glowing starfighter surrounded by a ring of neon enemy ships, facing a large boss vessel in the centre of a dark arena."
 - Alt text (combat shot): "Top-down view of a neon ship firing tracer shots into a swarm of enemies, with an XP bar and timer at the top of the screen."
 (Check the alt text matches the actual screenshots.)
+
+---
+
+## 2026-12-23 (run 2, scheduled 13:44 UTC)
+
+No browser tools in this cloud run, so no accounts were made and Gmail was not touched. GA4 referrers (property 571157020): not checked; there's no GA4 access in this session. Game Jolt and IndieDB accounts are still waiting for a run with a browser.
+
+### 8. Armor Games: AWAITING APPROVAL (email from Sina, or from rafeekiwins@gmail.com once approved)
+- How it works (https://developers.armorgames.com/docs/introduction/overview): there's no self-serve upload. You email mygame@armorgames.com with the game and how to play it. HTML5 only. Their deals are paid branding (Armor Games logo and links in the game) or a "timed site exclusivity" deal. The page doesn't give amounts or how long exclusivity lasts.
+- Watch out: don't accept exclusivity or "brand all future versions" terms that would conflict with lootfleet.com, the iPhone app or the CrazyGames plans. Ask for terms first.
+- Exact email:
+
+> **To:** mygame@armorgames.com
+> **Subject:** Loot Fleet: a neon 3D survivors-like (HTML5) for Armor Games
+>
+> Hi Armor Games team,
+>
+> I'm Sina, the solo developer of Loot Fleet, a 3D space shooter in the survivors-like style. You only steer. Your weapons aim and fire on their own, each level-up is a pick between upgrade cards, and a run lasts about two minutes and ends with a sector boss.
+>
+> - Play it now (no signup): https://lootfleet.com
+> - Portal build on itch.io: https://lootfleet.itch.io/loot-fleet
+> - HTML5 zip with index.html at the root, about 1.7 MB, runs at 1280×720 and on mobile browsers
+> - 21 ships, 19 weapons, 10 loot tiers, an 18-world campaign, a galaxy map and daily missions
+>
+> I'd be glad to put it on Armor Games. Could you tell me which options you'd consider (branding or non-exclusive hosting) and what the terms are? The game also lives on my own site and on iPhone, so I can't do long web exclusivity, but I'm happy to add your branding and links in the Armor Games build.
+>
+> Sorry, no pet photos on hand, but there are plenty of space cats in my head.
+>
+> Thanks for your time,
+> Sina
+
+### 9. Reddit r/WebGames: AWAITING APPROVAL (Sina posts himself; the browser can't reach Reddit)
+- Rules (read from a Redlib mirror of the wiki, https://axebps-redlib.hf.space/r/WebGames/wiki/index, so wording may differ from the live wiki): it must be playable in the browser with no download (ok). No more than one form of verification (ok, guest play works). The title must start with the game's name, with an optional [TAG] before it. Personal sites with only your own games can post at most once a week. The same game can't be reposted within 3 months. No referral links. itch.io is on their whitelist, but lootfleet.com may need mod approval.
+- Link: https://lootfleet.com (or the itch.io page if a lootfleet.com post gets held). After posting, add flair [ARC] and control flair [KEYB]. Stick around to reply to comments.
+- Exact title: `Loot Fleet - a neon 3D survivors-like space shooter: you steer, your guns fire themselves, pick upgrades, beat the boss`
+- Exact first comment (posted by Sina right after the link):
+
+> I'm the dev. Quick rundown: WASD or arrows to move (drag on mobile), Space for your ship's skill. Weapons fire automatically, so every level-up is about choosing the build. A run is about 2 minutes and ends with a boss. No signup needed; saves stay in your browser. I'd love to hear which ship or weapon combo carried you and where the difficulty felt off.
+
+### 10. itch.io Community, Devlogs board: AWAITING APPROVAL (posts from the "lootfleet" itch account)
+- Rules (https://itch.io/board/10021/devlogs): the board is for sharing progress, "not a place for advertising a completed product". No dumping links and leaving. Start a topic you intend to keep updating. Screenshots are required. Low-effort posts get removed. So this has to be a real ongoing devlog: one topic, updated with each patch.
+- Attach `portal-kit/shot-combat.png` and `portal-kit/shot-hangar.png` inline.
+- Exact topic:
+
+> **Title:** Loot Fleet devlog: a neon 3D survivors-like running in the browser and on iPhone
+>
+> **Body:**
+> Hi! I'm Sina, and I'm building Loot Fleet solo. It's a 3D space shooter where you only steer: weapons aim and fire on their own, and every level-up is a choice between upgrade cards. Runs are short (about 2 minutes plus a boss), and the meta side has 21 ships, 19 weapons, an 18-world campaign and a galaxy map you take from AI factions.
+>
+> [screenshot: combat]
+>
+> **What I'm working on now**
+> - Keeping hundreds of enemies, bullets and bloom smooth on phones. On iOS Safari I had flicker and stalls in big fights, and the fix was dropping MSAA and capping render resolution on mobile.
+> - Balancing weapons so no single build trivialises the campaign.
+> - Getting it onto more web portals; it's playable here on itch: https://lootfleet.itch.io/loot-fleet
+>
+> [screenshot: hangar]
+>
+> I'll post an update here with each patch: what changed, what broke, and what I learned. Questions about the tech or design are welcome, and so is blunt feedback on the first few minutes.
+
+(Sina: only approve if you're willing to add an update to this thread now and then; one-off posts get removed.)
+
+### 11. Y8: DRAFT (terms not verified, no account)
+- The old revshare page now redirects to https://developer.y8.com/. I couldn't read the upload, revenue share or exclusivity terms this run. Next run with a browser: read developer.y8.com, check for exclusivity and whether a link to lootfleet.com is allowed. If it's non-exclusive with a draft or unlisted upload, sign up with Google (rafeekiwins@gmail.com), upload `dist/lootfleet-itch.zip`, and use the Newgrounds description (run 1, item 1). Stop before "submit for review".
+
+### Blocked on CAPTCHA/password
+- None hit (no browser this run).

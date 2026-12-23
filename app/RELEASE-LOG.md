@@ -1,0 +1,26 @@
+# App release log
+
+Written by the once-a-morning app release. The newest entries go at the top. "Game" is the web build (version.json / LF_BUILD) that each app build packages.
+
+## Android (com.lootfleet.app)
+
+| Date | App version | Game | Track / status | Notes |
+|---|---|---|---|---|
+| 2026-12-23 | 2.0.3 (code 2005) | 2.0.2 | internal, draft | Production upload refused: "The caller does not have permission". The Play service account needs release access to production, or the app needs its first production release set up in Play Console. The internal release is a draft, so it has to be rolled out in Play Console. |
+| 2026-12-21 | 2.0.0 (code 2002) | 1.7.x | AAB artifact only | Built before the Play upload was set up. Not uploaded. |
+
+## iOS (App Store, app id 6785651473)
+
+| Date | App version | Game | Status | Notes |
+|---|---|---|---|---|
+| 2026-12-23 | 2.0.3 | 2.0.2 | not built | Four runs failed with "job was not acquired" because no macOS (macos-26) runner was free. This includes the one retry. The next run should use 2.0.3. |
+| 2026-12-22 | 2.0.2 | 1.7.9 | uploaded, not submitted | |
+| 2026-12-22 | 2.0.1 | — | Waiting for Review | |
+
+## What's New (2026-12-23 draft)
+
+- New Pilot Academy: train weapon specialists for big damage boosts
+- Fresh planet backdrops, Dreadnoughts and tougher enemies
+- Attack alerts when your systems are under fire
+- New Settings screen, Sell All for loot, and smarter Auto battle
+- Smoother mobile menus and a compact phone HUD

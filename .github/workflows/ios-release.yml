@@ -14,9 +14,13 @@ on:
         description: Marketing version (must be higher than the live App Store version)
         default: '2.0.0'
         required: true
+      runner:
+        description: macOS runner image (macos-15, macos-15-intel, macos-26)
+        default: 'macos-15'
+        required: false
 jobs:
   build:
-    runs-on: macos-15  # bigger runner pool than macos-26 (which kept getting cancelled for capacity); still ships Xcode 26
+    runs-on: ${{ inputs.runner || 'macos-15' }}  # bigger runner pool than macos-26 (which kept getting cancelled for capacity); still ships Xcode 26
     timeout-minutes: 45
     env:
       TEAM_ID: BH78M4P75M

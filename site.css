@@ -169,7 +169,10 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 /* docs pages */
 .doc{display:grid;grid-template-columns:230px 1fr;gap:44px;padding:48px 0 40px}
-@media(max-width:900px){.doc{grid-template-columns:1fr;gap:18px}}
+@media(max-width:900px){.doc{grid-template-columns:1fr;gap:18px}.doc .toc[aria-label="More ways to play"]{order:2;position:static}}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--dim2);margin:0 0 14px}
+.crumbs a{color:var(--dim);text-decoration:none}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
 .toc{position:sticky;top:86px;align-self:start;display:flex;flex-direction:column;gap:2px;font-size:15px}
 .toc a{text-decoration:none;color:var(--dim);padding:7px 10px;border-radius:8px;border-left:2px solid transparent}
 .toc a:hover{color:var(--ink);background:rgba(255,255,255,.04)}

@@ -81,7 +81,7 @@ def nav(active):
 
 FOOT = f'''<footer><div class="wrap">
  <div><a class="logo" href="index.html"><img src="logo.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
- <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}Play free</a></div>
@@ -111,6 +111,10 @@ def clean_links(h):
 def page(path, title, desc, active, body, extra=''):
     with open(os.path.join(OUT, path), 'w') as f:
         f.write(clean_links(head(title, desc, path, extra) + nav(active) + '<main id="main">' + body + '</main>' + FOOT))
+
+def crumbs(name):
+    """Visible breadcrumb trail; matches the BreadcrumbList JSON-LD on the same page."""
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Loot Fleet</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>'
 
 # ------------------------------------------------------------------ data
 SHIPS = [  # key, name, class, rank, cost, color, signature
@@ -143,7 +147,7 @@ ship_cards = ''.join(f'<article class="ship" style="--c:{c}"><img src="img/ship-
 
 INDEX = f'''
 <section class="hero hv" data-hero>
- <video class="hvid" id="hvid" muted loop playsinline preload="none" poster="img/hero-poster.jpg?v=3" aria-label="Loot Fleet gameplay: combat with the damage meter, an arena level-up, a boss fight and the galaxy map"><source src="media/gameplay-720.mp4?v=4" type="video/mp4" media="(max-width: 760px)"><source src="media/gameplay.mp4?v=4" type="video/mp4"></video>
+ <video class="hvid" id="hvid" muted loop playsinline preload="none" poster="img/hero-poster.webp?v=4" aria-label="Loot Fleet gameplay: combat with the damage meter, an arena level-up, a boss fight and the galaxy map"><source src="media/gameplay-720.mp4?v=4" type="video/mp4" media="(max-width: 760px)"><source src="media/gameplay.mp4?v=4" type="video/mp4"></video>
  <div class="hshade" aria-hidden="true"></div>
  <div class="wrap hcontent">
   <span class="kick"><i></i>Play online · No download · Also on iPhone</span>
@@ -323,7 +327,7 @@ ship_rows = ''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td class="m">{cl
 GUIDE = f'''<div class="wrap doc">
 <nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Command and Tour</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
 <article class="prose">
-<span class="kick">Player guide</span>
+{crumbs("Player guide")}<span class="kick">Player guide</span>
 <h1>How to play Loot Fleet</h1>
 <p>Everything you need for your first week, from the first sortie to running a galaxy empire. New players get a 2-minute training flight with step-by-step coaching, and the hangar always shows a <b>Flight Plan</b> card with your best next moves.</p>
 
@@ -439,7 +443,7 @@ page('guides.html',_GUIDE_TITLE,_GUIDE_DESC,'guide', GUIDE,'<script type="applic
 SUPPORT = f'''<div class="wrap doc">
 <nav class="toc" aria-label="On this page"><a href="#account">Account and saves</a><a href="#play">Playing</a><a href="#pro">Pro and billing</a><a href="#contact">Contact us</a></nav>
 <article class="prose">
-<span class="kick">Support</span>
+{crumbs("Support")}<span class="kick">Support</span>
 <h1>How can we help?</h1>
 <p>Most answers are below. If you're still stuck, <a href="#contact">email us</a> and a real person will reply.</p>
 
@@ -699,6 +703,18 @@ LANDS = [
   [('What is a shoot \'em up?','A shoot \'em up, or shmup, is an arcade shooter where you fly a ship through waves of enemies and bosses. Loot Fleet adds 3D graphics, level-up cards and loot.'),
    ('Is it free?','Yes. Every world, ship and mode is free to play.'),
    ('Does it work on phones?','Yes. Drag anywhere to steer; your weapons fire on their own.')]),
+ ('space-battle-game','Space battle game','Space Battle Game: Free 3D Fleet Battles Online · Loot Fleet',
+  'Play a free space battle game in 3D. Fight swarms and boss dreadnoughts, launch carrier fighter wings and claim the galaxy. Runs in your browser, no download.',
+  'A free <em>space battle game</em> with fleets, carriers and bosses',
+  'Every sector in Loot Fleet is a full space battle: waves of fighters and turrets, shielded elites, and a boss dreadnought at the end. Fly it from a browser tab on a laptop, a Chromebook or your phone.',
+  'shot-boss.webp','A sector boss dreadnought facing the player\'s battleship',
+  [('Battles that grow as you do','A sector opens with fighters, drones and turrets, and it gets crowded fast. From threat level 5, elites carry shields that soak most damage, and from threat 7 they also move faster. Each sector\'s boss arrives on a timer; glowing circles warn you where its beams will land a moment later, so read the arena and step out.'),
+   ('Bring a bigger ship to the fight','You start in a light interceptor and can buy up to 21 ships with credits you earn in battle: destroyers, cruisers, battleships, dreadnoughts with siege torpedoes, and carriers. Carriers launch wings of strike fighters that hunt on their own and, when the area is clear, fly out to collect parts and crystals for you. The biggest supercarrier fields a swarm of 12 fighters.'),
+   ('Weapons that stack into a light show','You steer; your weapons aim and fire on their own. Level up mid-battle and pick one of three cards: a new weapon, a mod for one you own, or a ship system. There are 19 weapons, from auto cannons and rail guns to arc lasers, homing needles and a vortex that drags enemies together.'),
+   ('A war for the whole galaxy','The campaign is a 3D galaxy of 18 worlds in four regions, ending at the Singularity at its centre. Past the campaign, claim systems on the live galaxy map: other pilots who attack a system you hold fight a copy of your ship. Or jump into the Arena, a four-minute, five-pilot free-for-all where AI pilots fill the empty seats.')],
+  [('Is this space battle game free?','Yes. Every world, ship and mode is free. Loot Fleet Pro is optional and speeds up progress; Arena combat stays even.'),
+   ('Do I control a whole fleet?','You fly one ship at a time. Carriers bring their own fighter wings into battle, and your best ship defends the systems you claim on the galaxy map.'),
+   ('Can I play space battles on my phone?','Yes. It runs in your mobile browser, and there is an iPhone app. Drag anywhere to steer and tap the round button for your skill.')]),
 ]
 LAND_LINKS = [(k,n) for k,n,*_ in LANDS]
 def land_html(k, name, h1, lead, img, alt, secs, faqs):
@@ -709,7 +725,7 @@ def land_html(k, name, h1, lead, img, alt, secs, faqs):
     fq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)
     cta = f'<div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0"><a class="btn pri lg" href="game.html" data-cta="land-{k}">{I("play")}Play free now</a><a class="btn ghost lg" href="guides.html">Read the guide</a></div>'
     return f'''<div class="wrap doc">{toc}<article class="prose">
-<span class="kick">{name} · Free · No download</span><h1>{h1}</h1><p class="lead">{lead}</p>{cta}
+{crumbs(name)}<span class="kick">{name} · Free · No download</span><h1>{h1}</h1><p class="lead">{lead}</p>{cta}
 <div class="shot"><img src="img/{img}" alt="{alt}" width="{_W}" height="{_H}" loading="eager" fetchpriority="high"></div>
 {body}{cta}<h2>Questions</h2><div class="faq" style="margin:14px 0 0">{fq}</div></article></div>'''
 for k,name,title,desc,h1,lead,img,alt,secs,faqs in LANDS:

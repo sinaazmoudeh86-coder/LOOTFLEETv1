@@ -134,7 +134,7 @@ html.portal [data-pro],html.portal .proAc,html.portal .refc,html.portal [data-ac
 #verBar b{color:#3df0ff}#verBar span{flex:1;min-width:180px;color:#c9d3f0}#verBar button{border:0;border-radius:10px;padding:8px 12px;background:#3df0ff;color:#05030d;font:inherit;font-weight:700;cursor:pointer;min-height:36px}
 .lbN{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}.lbPro{flex:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#ffb02e);color:#2a1700;font-size:11px;line-height:1;box-shadow:0 0 8px #ffc94a}
 .cogB{pointer-events:auto;align-self:center;display:inline-grid;place-items:center;width:34px;height:34px;margin-right:6px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,30,.6);color:#cfe9ff;cursor:pointer;transition:transform .3s,border-color .2s}.cogB svg{width:19px;height:19px}.cogB:hover{transform:rotate(45deg);border-color:#3df0ff}.cogB.on{border-color:#3df0ff;color:#3df0ff;box-shadow:0 0 12px rgba(61,240,255,.35)}
-#proT{display:inline-flex;align-items:center}
+#proT{display:inline-flex;align-items:center;gap:0;flex:none}.top .cur{margin-left:auto}
 @media(max-width:520px){.cogB{width:30px;height:30px;margin-right:4px}.cogB svg{width:17px;height:17px}}
 .setRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.setRow>div:first-child{flex:1;min-width:160px;display:flex;flex-direction:column}.setTop{display:flex;align-items:center;gap:10px;margin:2px 0 4px}.setTop h2{margin:0;font-size:20px;letter-spacing:.04em}.setTop .btn svg{transform:rotate(90deg)}
 .verP{display:none;align-self:center;padding:3px 9px;border-radius:999px;border:1px solid rgba(61,240,255,.35);background:rgba(61,240,255,.08);color:#9fefff;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.4;white-space:nowrap}
@@ -148,8 +148,8 @@ html.portal [data-pro],html.portal .proAc,html.portal .refc,html.portal [data-ac
 .cur small{display:block;font-size:11px;font-weight:400;color:var(--dim);letter-spacing:.06em}
 .cur .ic{color:var(--gd);margin-right:4px}#pwN .ic{color:var(--cy)}
 #side{position:absolute;right:0;top:0;bottom:0;width:min(480px,100%);display:flex;flex-direction:column;background:var(--pn);border-left:1px solid var(--ln);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding-top:70px}
-.tabs{display:flex;gap:4px;padding:0 10px 8px}
-.tabs button{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:10px;font-weight:600;font-size:12px;color:var(--dim);min-height:52px;border:1px solid transparent}
+.tabs{display:flex;gap:3px;padding:0 8px 8px}.tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(min-width:900px){.tabs button{font-size:11.5px;letter-spacing:-.01em}}
+.tabs button{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:10px;font-weight:600;font-size:12px;color:var(--dim);min-height:52px;border:1px solid transparent}
 .tabs button .ic{width:22px;height:22px}
 .tabs button.on{color:#fff;border-color:var(--ln);background:rgba(61,240,255,.1)}
 .tabs button.on .ic{color:var(--cy);filter:drop-shadow(0 0 4px var(--cy))}
@@ -283,7 +283,8 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
   <div class="logo">LOOT <span>FLEET</span></div>
   <span class="verP" id="verP" title="Game version"></span>
   <div class="pil"><div class="bdg" id="rkL">1</div><b id="rkN">Cadet</b><div class="xb"><i id="rkX"></i></div></div>
-  <div class="cur"><span id="proT"></span><button id="gSave" class="gsave hide" aria-label="Your progress is not saved. Create a free account"><i></i><span class="gs1">Not saved</span><b>Save</b></button><div class="syncS stop"></div><div><small>CREDITS</small><span id="crN">0</span></div><div><small>FLEET POWER</small><span id="pwN">0</span></div></div>
+  <span id="proT"></span>
+  <div class="cur"><button id="gSave" class="gsave hide" aria-label="Your progress is not saved. Create a free account"><i></i><span class="gs1">Not saved</span><b>Save</b></button><div class="syncS stop"></div><div><small>CREDITS</small><span id="crN">0</span></div><div><small>FLEET POWER</small><span id="pwN">0</span></div></div>
  </header>
  <div id="tag"><div class="cl" id="tgC"></div><h2 id="tgN"></h2><div class="roles" id="tgR"></div><p id="tgD"></p><div class="mini" id="tgS"></div></div>
  <aside id="side">
@@ -959,7 +960,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.0.8';
+const LF_BUILD='2.0.9';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');

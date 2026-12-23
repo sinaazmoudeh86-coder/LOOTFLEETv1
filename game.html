@@ -959,7 +959,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.0.6';
+const LF_BUILD='2.0.7';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2624,20 +2624,20 @@ function arenaDelta(rows){const me=rows.find(r=>r.me),R=S.ar.rt,K=R<1150?20:R<14
  rows.forEach((o,j)=>{if(o.me)return;const Ro=o.rt||R,E=1/(1+Math.pow(10,(Ro-R)/400)),Sc=my<j?1:0;d+=K*(Sc-E)});
  const avg=rows.reduce((a,r)=>a+r.score,0)/rows.length,perf=Math.min(8,(G.arena.me.kills||0)*2)+(me.score>=avg*1.3?4:0);
  d+=perf*Math.min(1,K/12);if(d<0&&R<1050)d*=.5;return Math.round(d)}
-function tabArena(){const a=S.ar,open=MAPS.map((m,i)=>i).filter(mapOpen);if(S.amap==null||!mapOpen(S.amap))S.amap=open[open.length-1];const mi=S.amap,m=MAPS[mi],t=arenaTier(mi),rn=rtName(a.rt),mult=(1+.5*(t-1))*(1+.25*MD(mi));
+function tabArena(){const a=S.ar,open=MAPS.map((m,i)=>i).filter(mapOpen);const mi=open[open.length-1],t=arenaTier(mi),rn=rtName(a.rt),mult=(1+.5*(t-1))*(1+.25*MD(mi));
  return`<div class="card2 aHero"><div class="aTop"><span class="gi2">${I('arena')}</span><div><small>5-PILOT FREE-FOR-ALL · 4:00</small><b>Arena</b></div><div class="aRt ${rkCls(a.rt)}" style="--c:${rn[2]}">${arBadge(a.rt,34)}<div><b>${a.rt}</b><span>${rn[1]}</span></div></div></div>${(()=>{const nx=rtNext(a.rt);if(!nx)return`<div class="aRk"><span>Top rank reached · peak ${a.peak||a.rt}</span></div>`;const lo=rn[0],pc=Math.max(0,Math.min(100,(a.rt-lo)/(nx[0]-lo)*100));return`<div class="aRk" style="--c:${nx[2]}"><div class="aRkB"><i style="width:${pc}%"></i></div><span>${nx[0]-a.rt} rating to ${nx[1]} · ranks: ${RTN.slice().reverse().map(x=>arBadge(x[0],14)).join('')}</span></div>`})()}
  <p class="mut" style="margin:10px 0 0">You and four rival pilots warp into one sector with the normal swarm. Everyone levels up from kills, everyone can shoot everyone. Highest score when the clock hits zero takes the match. Downed pilots respawn after a few seconds and the killer takes the points.</p>
  <div class="aRules"><div><b>Score</b><span>10 × level + 30 × pilot kills</span></div><div><b>Seats</b><span>Live pilots first. Empty seats fill with combat AI.</span></div><div><b>Death</b><span>Respawn in place. The killer scores.</span></div></div></div>
- <h3 class="sh">SECTOR<span class="mut">Difficulty matched to your power</span></h3><div class="flt">${open.map(i=>`<button data-amap="${i}" class="${i===mi?'on':''}">${MAPS[i].name}</button>`).join('')}</div>
- <div class="card2"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="color:${m.hi};font-size:18px">${m.name} · T${t}</b><span class="mut">${I('power')}${num(power(S.ship))}</span></div>
+ <h3 class="sh">REWARDS<span class="mut">Scale with your fleet power</span></h3>
+ <div class="card2"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:16px">Ranked match · random sector</b><span class="mut">${I('power')}${num(power(S.ship))}</span></div>
  <div class="aPay">${[1,2,3,4,5].map(p=>`<div class="${p===1?'g':''}"><small>#${p}</small><b>${num(Math.round([0,650,380,240,150,90][p]*mult))}</b><span>${['','win','top 2','top 3','',''][p]||'&nbsp;'}</span></div>`).join('')}</div>
  <p class="mut" style="margin:8px 0 0">Plus ${num(Math.round(40*mult))} credits per pilot you take down. Top 3 counts toward arena missions.</p></div>
- <button class="big pri" data-afind style="width:100%;margin-top:12px">${I('arena')} Find match · ${SHIPS[S.ship].name}</button>
+ <button class="big pri" data-afind style="width:100%;margin-top:12px">${I('arena')} Queue for Arena · ${SHIPS[S.ship].name}</button>
  <h3 class="sh">ARENA RECORD</h3><div class="kv"><div><b>${a.m}</b><span>Matches</span></div><div><b>${a.w}</b><span>Wins</span></div><div><b>${a.top}</b><span>Top 3</span></div><div><b>${a.k}</b><span>Pilots downed</span></div><div><b>${a.m?Math.round(a.w/a.m*100)+'%':'—'}</b><span>Win rate</span></div><div><b>${a.best||'—'}</b><span>Best match level</span></div></div>`}
 let mmT=null;
-function arenaLaunch(){const mi=S.amap!=null&&mapOpen(S.amap)?S.amap:0,t=arenaTier(mi),box=$('mm');if(G){arenaTeardown();G=null;for(const id of['hud','over','pause','lvl'])$(id).classList.add('hide')}
+function arenaLaunch(){const open=MAPS.map((m,i)=>i).filter(mapOpen),mi=open.length?open[Math.floor(Math.random()*open.length)]:0;S.amap=mi;const t=arenaTier(mi),box=$('mm');if(G){arenaTeardown();G=null;for(const id of['hud','over','pause','lvl'])$(id).classList.add('hide')}
  box.classList.remove('hide');const seats=[esc(S.callsign||'You'),'','','',''];let n=0;
- const draw=(msg)=>{box.innerHTML=`<div class="mmB"><small>ARENA · ${MAPS[mi].name.toUpperCase()} · T${t}</small><b>${msg}</b><div class="mmS">${seats.map((s,i)=>`<div class="${s?'on':''}"><i>${i===0?I('pilot'):s?I('fleet'):''}</i><span>${s||'Searching…'}</span></div>`).join('')}</div><button class="btn" id="mmX">Cancel</button></div>`;$('mmX').onclick=()=>{clearInterval(mmT);box.classList.add('hide');show('menu')}};
+ const draw=(msg)=>{box.innerHTML=`<div class="mmB"><small>RANKED ARENA · ${rtName(S.ar.rt)[1].toUpperCase()} ${S.ar.rt}</small><b>${msg}</b><div class="mmS">${seats.map((s,i)=>`<div class="${s?'on':''}"><i>${i===0?I('pilot'):s?I('fleet'):''}</i><span>${s||'Searching…'}</span></div>`).join('')}</div><button class="btn" id="mmX">Cancel</button></div>`;$('mmX').onclick=()=>{clearInterval(mmT);box.classList.add('hide');show('menu')}};
  draw('Looking for pilots');clearInterval(mmT);const bn=BOTN.slice().sort(()=>Math.random()-.5);
  mmT=setInterval(()=>{n++;if(n<=2){draw('Looking for pilots');return}const i=seats.indexOf('');if(i>0){seats[i]=bn[i]+' <em>AI</em>';draw('No live pilots in range. Filling seats with AI.');return}
   clearInterval(mmT);setTimeout(()=>{box.classList.add('hide');newGame('arena',{mi,tier:t,arena:1})},350)},450)}

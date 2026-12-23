@@ -132,6 +132,10 @@ html.portal [data-pro],html.portal .proAc,html.portal .refc,html.portal [data-ac
 .logo{font-weight:700;font-size:24px;line-height:1;color:#fff;text-shadow:0 0 14px var(--cy);white-space:nowrap}
 #verBar{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);z-index:9999;display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:min(680px,calc(100vw - 20px));padding:10px 14px;border-radius:14px;background:rgba(10,6,28,.94);border:1px solid rgba(61,240,255,.55);box-shadow:0 0 24px rgba(61,240,255,.25);color:#e8f6ff;font-size:13px;line-height:1.35}
 #verBar b{color:#3df0ff}#verBar span{flex:1;min-width:180px;color:#c9d3f0}#verBar button{border:0;border-radius:10px;padding:8px 12px;background:#3df0ff;color:#05030d;font:inherit;font-weight:700;cursor:pointer;min-height:36px}
+.cogB{pointer-events:auto;align-self:center;display:inline-grid;place-items:center;width:34px;height:34px;margin-right:6px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(10,14,30,.6);color:#cfe9ff;cursor:pointer;transition:transform .3s,border-color .2s}.cogB svg{width:19px;height:19px}.cogB:hover{transform:rotate(45deg);border-color:#3df0ff}.cogB.on{border-color:#3df0ff;color:#3df0ff;box-shadow:0 0 12px rgba(61,240,255,.35)}
+#proT{display:inline-flex;align-items:center}
+@media(max-width:520px){.cogB{width:30px;height:30px;margin-right:4px}.cogB svg{width:17px;height:17px}}
+.setRow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.setRow>div:first-child{flex:1;min-width:160px;display:flex;flex-direction:column}.setTop{display:flex;align-items:center;gap:10px;margin:2px 0 4px}.setTop h2{margin:0;font-size:20px;letter-spacing:.04em}.setTop .btn svg{transform:rotate(90deg)}
 .verP{display:none;align-self:center;padding:3px 9px;border-radius:999px;border:1px solid rgba(61,240,255,.35);background:rgba(61,240,255,.08);color:#9fefff;font-size:11px;font-weight:700;letter-spacing:.06em;line-height:1.4;white-space:nowrap}
 @media (min-width:900px) and (hover:hover) and (pointer:fine){body.signedIn .verP{display:inline-block}}
 .logo span{color:var(--mg);text-shadow:0 0 14px var(--mg)}
@@ -676,6 +680,7 @@ const num=n=>Math.round(n).toLocaleString();
 
 /* ===================== DATA ===================== */
 const IC={
+ cog:'<path d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z"/><circle cx="12" cy="12" r="3.2"/>',
  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
  map:'<circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18" cy="6.5" r="2.5"/><circle cx="17.5" cy="18" r="1.6"/><path d="M7.6 15.8 15.9 8.3M15.8 17.8H8.1"/>',
  fleet:'<path d="M21.5 12 9 5.5 7.3 9.4H3l2.2 2.6L3 14.6h4.3L9 18.5z"/><path d="M9 9.5v5"/>',
@@ -911,7 +916,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.8.9';
+const LF_BUILD='1.9.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2932,7 +2937,7 @@ function betterFor(it){const cur=S.inv.find(i=>i.id===S.equip[it.slot]);return!c
 function renderTop(){
  {const v=$('verP');if(v)v.textContent='v'+LF_BUILD;document.body.classList.toggle('signedIn',!!(AUTH&&AUTH.uid))}
  $('rkL').textContent=S.lvl;$('rkN').textContent=rankName(S.lvl);$('rkX').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
- $('proT').innerHTML=proPill();$('crN').innerHTML=I('cred')+num(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${num(galIncome())}/h</em>`:'');$('pwN').innerHTML=I('power')+num(power(S.ship));
+ $('proT').innerHTML=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+proPill();$('crN').innerHTML=I('cred')+num(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${num(galIncome())}/h</em>`:'');$('pwN').innerHTML=I('power')+num(power(S.ship));
  const k=S.view,s=SHIPS[k],st=shipStats(k);
  $('tgC').textContent=s.cls.toUpperCase()+(S.fleet[k]?(S.ship===k?' · ACTIVE':' · OWNED'):' · NOT OWNED');
  $('tgN').textContent=s.name;$('tgN').style.color=s.col;$('tgD').textContent=s.sig;$('tgR').style.color=s.col;
@@ -2947,7 +2952,7 @@ function renderTop(){
 function renderMenu(){ensureMis();tdSweep();setTimeout(renderNext,0);if(!HINTRO.on){const TT={gal:['Galaxy','Tap a system, then warp in and win a short siege to own it. Owned systems pay credits every hour.'],arena:['Arena','Five pilots, one sector. Level up and take each other down. Highest score at 4:00 wins.'],fleet:['Fleet','Upgrades stack per ship. The fleet power number in the top bar sums them up.'],load:['Loot','Green arrows mean a part beats what you have on. Auto-equip picks your best.'],mis:['Missions','Claim orders to level the Tour of Duty track. Tap Go on any order to jump straight to it.']};const tt=TT[S.tab];if(tt)tip('tab_'+S.tab,tt[0],tt[1])}renderTop();
  const P=$('panel');
  $('menu').classList.toggle('galv',S.tab==='gal'||S.tab==='map');$('galH').classList.toggle('hide',S.tab!=='gal');$('side').classList.toggle('nogo',S.tab==='gal'||S.tab==='arena');
- if(locked(S.tab)){P.innerHTML=lockHTML(S.tab);$('side').classList.add('nogo')}else if(S.tab==='gal')P.innerHTML=tabGal();else if(S.tab==='arena')P.innerHTML=tabArena();else if(S.tab==='map')P.innerHTML=tabMap();else if(S.tab==='fleet')P.innerHTML=tabFleet();else if(S.tab==='load')P.innerHTML=tabLoad();else if(S.tab==='mis'){P.innerHTML=tabMis();const r=$('tdRail'),c=r&&r.querySelector('.rc.nx,.rc:last-child');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth*.4)}else{P.innerHTML=tabPilot();renderLB();setStatus(AUTH.status);cloudLB()}
+ if(locked(S.tab)){P.innerHTML=lockHTML(S.tab);$('side').classList.add('nogo')}else if(S.tab==='gal')P.innerHTML=tabGal();else if(S.tab==='arena')P.innerHTML=tabArena();else if(S.tab==='map')P.innerHTML=tabMap();else if(S.tab==='fleet')P.innerHTML=tabFleet();else if(S.tab==='load')P.innerHTML=tabLoad();else if(S.tab==='mis'){P.innerHTML=tabMis();const r=$('tdRail'),c=r&&r.querySelector('.rc.nx,.rc:last-child');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth*.4)}else if(S.tab==='set'){P.innerHTML=tabSettings();setStatus(AUTH.status)}else{P.innerHTML=tabPilot();renderLB();setStatus(AUTH.status);cloudLB()}
  applyMap(S.sel.map)}
 function statBars(k){const s=shipStats(k),fp=s.dmg*s.rate*(s.multi+.5*s.pierce)+(s.bay*.25)+(SHIPS[k].broad?.6:0)+(SHIPS[k].payload?.9:0);
  const row=(ic,c,label,w)=>`<span style="color:${c}">${I(ic)}</span><span>${label}</span><div><i style="width:${Math.min(100,w)}%;background:${c}"></i></div>`;
@@ -3059,9 +3064,19 @@ function academyHTML(){ptTick();const P=ptS(),now=Date.now();
   <span class="mut">${r?`+${Math.round(cur*100)}% damage`:'Untrained'}${r>=5?' · Specialist: offered twice as often':''}${nx?` · next +${Math.round(nx.dmg*100)}%: Lv ${nx.lv} · ${num(nx.cost)} cr · ${nx.h<48?nx.h+'h':Math.round(nx.h/24)+' days'}`:''}</span>${!c.ok&&c.why&&c.why!=='Mastered'?`<span class="ptwhy">${esc(c.why)}</span>`:''}</div>
   ${r>=5?`<span class="ptok">${I('check')} Mastered</span>`:`<button class="btn ${c.ok?'g':'ptlk'}" data-pt="${k}" title="${esc(c.why||'')}">${c.ok?'Train':c.why==='In training'?'Training…':I('lock')+' Train'}</button>`}</div>`}).join('');
  return`<h3 class="sh">PILOT ACADEMY</h3><div class="card2 pta"><p class="mut" style="margin:0 0 8px">Specialise in a weapon system. Each rank boosts that weapon's damage for good, but you pay up front and the course takes real time to finish. ${proOn()?'Pro: two training bays.':'One course at a time · Pro adds a second training bay.'}</p>${bays}</div><div class="ptl">${rows}</div>`}
+function pilotHead(){return`<div class="card2 setRow"><div><b>${esc(S.callsign||(AUTH.uid?'Pilot':'Guest pilot'))} · ${rankName(S.lvl)}</b><span class="mut">${AUTH.uid?'Account, sound, graphics and alerts are in Settings':'Progress is saved on this device only'}</span></div>${AUTH.uid?'':`<button class="btn g" data-account>${AUTH.cloud?'Create account':'Sign in'}</button>`}<button class="btn" data-set>${I('cog')} Settings</button></div>`}
+function tabSettings(){const ps=pushState();
+ return`<div class="setTop"><button class="btn" data-setback>${I('chev')} Back</button><h2>Settings</h2></div>
+ <h3 class="sh">ACCOUNT</h3>${accountCard()}
+ <h3 class="sh">GAME</h3><div class="card2">
+ <div class="setRow"><div><b>Sound</b><span class="mut">Effects and music</span></div><button class="btn ${S.mute?'':'g'}" data-sset="mute">${S.mute?'Off':'On'}</button></div>
+ <div class="setRow" style="margin-top:10px"><div><b>Camera</b><span class="mut">How close the camera follows your ship</span></div>${['close','normal','wide'].map(c=>`<button class="btn ${S.cam===c?'g':''}" data-sset="cam:${c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join('')}</div>
+ <div class="setRow" style="margin-top:10px"><div><b>Auto battle</b><span class="mut">${proOn()?'Your ship flies and picks upgrades for your build':'Pro feature: your ship fights and upgrades itself'}</span></div><button class="btn ${S.autoF&&proOn()?'g':''}" data-sset="auto">${proOn()?(S.autoF?'On':'Off'):'★ Pro'}</button></div></div>
+ <h3 class="sh">ATTACK ALERTS</h3><div class="card2 setRow"><div><b>Notifications</b><span class="mut">${ps==='na'?(AUTH.uid?'Not supported on this browser':'Sign in to get alerts when a pilot attacks your systems'):ps==='blocked'?'Blocked: allow notifications for lootfleet.com in your browser settings':'Tells you when a pilot takes one of your systems'}</span></div>${ps==='na'||ps==='blocked'?'':`<button class="btn ${ps==='on'?'g':''}" data-sset="push">${ps==='on'?'On':'Off'}</button>`}</div>
+ <h3 class="sh">COACHING</h3><div class="card2 coachSet"><div><b>Coaching tips</b><span class="mut">One-time tips in battle and in the hangar</span></div><button class="btn ${coachOn()?'g':''}" data-coachset="tog">${coachOn()?'On':'Off'}</button><button class="btn" data-coachset="reset">Replay tips</button><button class="btn" data-coachset="train">Training flight</button></div><h3 class="sh">GRAPHICS</h3><div class="card2 coachSet"><div><b>Quality</b><span class="mut">${(S.gfx||'auto')==='auto'?`Auto adjusts on slower devices${GFX.lvl<2?' · currently reduced':''}`:S.gfx==='low'?'Lower resolution, fewer enemies on screen':'Full resolution'}</span></div>${['auto','high','low'].map(m=>`<button class="btn ${(S.gfx||'auto')===m?'g':''}" data-gfx="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><p class="mut" style="font-size:12px;margin-top:14px">Loot Fleet ${LF_BUILD} · <a href="/support" target="_blank" rel="noopener">Support</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>`}
 function tabPilot(){
  const st=S.st,hi=lbData(),hm=hi.hi?MAPS[Math.floor((hi.hi-1)/10)]:null;
- return`${academyHTML()}<h3 class="sh">ACCOUNT</h3>${accountCard()}<h3 class="sh">BRING A FRIEND</h3>${refHTML()}<h3 class="sh">COACHING</h3><div class="card2 coachSet"><div><b>Coaching tips</b><span class="mut">One-time tips in battle and in the hangar</span></div><button class="btn ${coachOn()?'g':''}" data-coachset="tog">${coachOn()?'On':'Off'}</button><button class="btn" data-coachset="reset">Replay tips</button><button class="btn" data-coachset="train">Training flight</button></div><h3 class="sh">GRAPHICS</h3><div class="card2 coachSet"><div><b>Quality</b><span class="mut">${(S.gfx||'auto')==='auto'?`Auto adjusts on slower devices${GFX.lvl<2?' · currently reduced':''}`:S.gfx==='low'?'Lower resolution, fewer enemies on screen':'Full resolution'}</span></div>${['auto','high','low'].map(m=>`<button class="btn ${(S.gfx||'auto')===m?'g':''}" data-gfx="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><h3 class="sh">PILOT RECORD</h3><div class="kv"><div><b>${S.lvl}</b><span>${rankName(S.lvl)}</span></div><div><b>${num(power(S.ship))}</b><span>Fleet power</span></div><div><b>Tier ${S.ctMax}</b><span>Campaign · ${MAPS.filter((m,i)=>conquered(i,S.ctMax)).length}/8</span></div>
+ return`${pilotHead()}${academyHTML()}<h3 class="sh">BRING A FRIEND</h3>${refHTML()}<h3 class="sh">PILOT RECORD</h3><div class="kv"><div><b>${S.lvl}</b><span>${rankName(S.lvl)}</span></div><div><b>${num(power(S.ship))}</b><span>Fleet power</span></div><div><b>Tier ${S.ctMax}</b><span>Campaign · ${MAPS.filter((m,i)=>conquered(i,S.ctMax)).length}/8</span></div>
  <div><b>${st.runs}</b><span>Sorties</span></div><div><b>${num(st.kills)}</b><span>Destroyed</span></div><div><b>${st.bosses}</b><span>Bosses</span></div><div><b>${fmt(st.idleT||0)}</b><span>Idle time</span></div><div><b>${st.parts}</b><span>Parts found</span></div><div><b>${fmt(st.time)}</b><span>Flight time</span></div></div>
  <h3 class="sh">RANK LADDER</h3><div class="card2" style="display:flex;flex-wrap:wrap;gap:6px">${RANKS.map(([l,n])=>`<span class="mut" style="padding:3px 8px;border-radius:99px;border:1px solid ${S.lvl>=l?'var(--gd)':'rgba(255,255,255,.12)'};color:${S.lvl>=l?'var(--gd)':'var(--dim)'};font-size:12px">${l} · ${n}</span>`).join('')}</div>
  <h3 class="sh">LEADERBOARD · FLEET POWER</h3><div id="lbBox"></div>`}
@@ -3074,11 +3089,14 @@ function renderLB(){const box=$('lbBox');if(!box)return;box.textContent='';
   tr.children[2].className='mut';tb.appendChild(tr)});
  if(!lbRows.length){const p=document.createElement('p');p.className='mut';p.textContent='No pilots ranked yet. Finish a run to post yours.';box.appendChild(p)}else box.appendChild(tb)}
 function autoEquip(){for(const sl of SLOTS){let best=S.inv.find(i=>i.id===S.equip[sl]);for(const it of S.inv)if(it.slot===sl&&(!best||partScore(it)>partScore(best)))best=it;if(best)S.equip[sl]=best.id}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b||G)return;if(S.tab==='set'){S.tab=S.setFrom||'pilot'}else{S.setFrom=S.tab;S.tab='set';selItem=null;if(TOUCHDEV){document.body.classList.remove('shMin');document.body.classList.add('shMax')}}save();renderMenu();$('panel').scrollTop=0});
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;selItem=null;save();renderMenu();$('panel').scrollTop=0});
 $('panel').addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let el,keep=true;
  if(S.tab==='gal'&&galClick(e))return;
  if(el=q('[data-pt]')){ptTrain(el.dataset.pt);return}
+ if(q('[data-setback]')){S.tab=S.setFrom||'pilot';save();renderMenu();$('panel').scrollTop=0;return}
+ if(el=q('[data-sset]')){const a=el.dataset.sset;if(a==='mute'){S.mute=S.mute?0:1;initAudio()}else if(a.startsWith('cam:'))S.cam=a.slice(4);else if(a==='auto'){if(!proOn()){showPro();return}S.autoF=S.autoF?0:1;toastMenu(S.autoF?'Auto battle on':'Auto battle off')}else if(a==='push'){(async()=>{if(pushState()==='on'){await pushDisable();toastMenu('Attack alerts off on this device')}else{const ok=await pushEnable();toastMenu(ok?'Attack alerts on':'Notifications are blocked. Allow them for lootfleet.com in your settings.')}renderMenu()})();return}save();renderMenu();return}
  if(el=q('[data-go]')){goOrder(el.dataset.go)}
  else if(el=q('[data-msv]')){S.msv=el.dataset.msv}else if(el=q('[data-tdc]')){const[l,k]=el.dataset.tdc.split(':');tdClaim(+l,k);sfx('loot')}else if(q('[data-tdall]')){tdClaimAll();sfx('level');ripple(0,0,1.5)}else if(q('[data-tdbuy]')){const t=tdState();if(S.cr>=TD_COST&&!t.own.co){S.cr-=TD_COST;t.own.co=1;sfx('buy');toastMenu('Commissioned track unlocked for this season')}}else if(el=q('[data-amap]')){S.amap=+el.dataset.amap}else if(q('[data-afind]')){arenaLaunch();return}else
  if(el=q('[data-map]')){const i=+el.dataset.map;if(!planetOpen(i))return;selectPlanet(i)}

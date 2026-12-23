@@ -901,7 +901,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.7.9';
+const LF_BUILD='1.8.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1539,7 +1539,7 @@ function newGame(mode,opt){
  applyMap(mi);useShip(S.ship);camera.clearViewOffset();
  const p={x:0,y:0,vx:0,vy:0,r:sh.r,ang:-Math.PI/2,bank:0,maxHp:st.hp,spd:st.spd,dmg:st.dmg,rate:st.rate,armor:st.armor,mag:st.mag,regen:st.regen,multi:st.multi,pierce:st.pierce,crit:st.crit,cdr:st.cdr,xpb:st.xp,crb:st.cred,bay:st.bay,fdm:sh.fdm||1,broad:sh.broad,payload:sh.payload,inv:1,fireT:0,skillT:0,surge:0,aegis:0,col:sh.col,hurtT:0,shMax:st.sh,sh:st.sh,shReg:st.shreg,shDelay:3.5,shT:9,shHit:0,leech:0,splash:st.splash,splashD:1,shNova:0};
  p.hp=p.maxHp;
- const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):1+.12*(tier-1))*(1+.1*md)*ease,spawn:Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:m.swarm||1,spd:(m.spd||1)*(1+.015*(tier-1)),mix:m.mix};
+ const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?TDMG(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:m.swarm||1,spd:(m.spd||1)*(1+.015*(tier-1)),mix:m.mix};
  G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?120:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(G.tutS!=null){G.dm.hp*=.75;G.dm.dmg*=.75}lastHitBy=null;if(mode==='arena')arenaSetup();
  for(const k in sh.start||{})G.weap[k]=sh.start[k];
  for(let i=0;i<p.bay;i++)G.fgt.push({x:rand(-40,40),y:rand(-40,40),vx:0,vy:0,cd:rand(0,.6),t:null});
@@ -2203,7 +2203,9 @@ const conquered=(i,T)=>progOf(MAPS[i].id,T)>=3;
 const innerDone=T=>SYSTEMS[2].p.filter(j=>conquered(j,T)).length;
 const planetOpen=(i,T)=>i===0||(i===SING?innerDone(T)>=SING_NEED:MAPS[i].adj.some(j=>conquered(j,T)));
 const outposts=()=>MAPS.filter(m=>campOf(m.id)>=1).length;
-const tierMul=(T,k)=>Math.pow(TG[k],T-1);
+const tierMul=(T,k)=>k==='dmg'?TDMG(T):Math.pow(TG[k],T-1);
+// enemy damage per difficulty tier: doubles every tier up to 6 (x2, x4, x8, x16, x32), then +50% a tier
+const TDMG=T=>T<=1?1:T<=6?Math.pow(2,T-1):32*Math.pow(1.5,T-6);
 function wUnlocked(){const s=new Set(W_BASE);for(const m of MAPS)if(W_UNLOCK[m.id]&&campOf(m.id)>=3)s.add(W_UNLOCK[m.id]);for(const k of W_NEW)if(S.lvl>=WEAP[k].plv)s.add(k);return s}
 function sUnlocked(k){for(const id in S_LOCKED)if(S_LOCKED[id]===k)return campOf(id)>=2;return true}
 const perkOn=id=>campOf(id)>=3;
@@ -2308,7 +2310,7 @@ function tabMap(){const T=tierP(),mi=S.sel.map,m=MAPS[mi],c=progOf(m.id),done=c>
  else if(sec===1&&S_LOCKED[m.id])unl.push([STATS[S_LOCKED[m.id]].ic,STATS[S_LOCKED[m.id]].name+' card','#b88cff']);
  if(t1&&sec===0&&!((S.camp[m.id]||0)>=1)&&outposts()<GX.PR)unl.push(['hex',`Galaxy ring ${outposts()+1}`,'#3df0ff']);if(t1&&sec===2&&mi===SING&&!done)unl.push(['chev','Campaign Tier 2','#ff7af5']);
  const tiers=false?`<div class="thr"><span>Threat</span><div class="tiers">${Array.from({length:10},(_,i)=>{const t=i+1,b=(S.maps[m.id]||{}).best||0;return`<button data-tier="${t}" class="${t===S.sel.tier?'on':''} ${t<=b?'cl':''}" ${t>b+1?'disabled':''}>${t}</button>`}).join('')}</div></div>`:'';
- const tp=`<div class="ctier"><button data-ct="-1" ${T<=1?'disabled':''} aria-label="Lower tier">‹</button><div><small>CAMPAIGN TIER</small><b>${T}</b><span>${tc}/${NM} worlds${T<S.ctMax?' · cleared':''}</span></div><button data-ct="1" ${T>=S.ctMax?'disabled':''} aria-label="Higher tier">›</button><div class="cmul"><span style="color:#ff3d8b">${I('skull')}×${tierMul(T,'hp').toFixed(T>4?0:1)} enemy hull</span><span style="color:var(--gd)">${I('cred')}×${tierMul(T,'rw').toFixed(T>4?0:1)} rewards</span></div></div>${T>=S.ctMax?`<p class="ctn">Conquer the Singularity at the galaxy's centre to unlock Tier ${T+1}. There's no top tier.</p>`:''}`;
+ const tp=`<div class="ctier"><button data-ct="-1" ${T<=1?'disabled':''} aria-label="Lower tier">‹</button><div><small>CAMPAIGN TIER</small><b>${T}</b><span>${tc}/${NM} worlds${T<S.ctMax?' · cleared':''}</span></div><button data-ct="1" ${T>=S.ctMax?'disabled':''} aria-label="Higher tier">›</button><div class="cmul"><span style="color:#ff3d8b">${I('skull')}×${tierMul(T,'hp').toFixed(T>4?0:1)} enemy hull</span><span style="color:#ff7a3d">${I('dmg')}×${tierMul(T,'dmg').toFixed(T>4?0:1)} enemy damage</span><span style="color:var(--gd)">${I('cred')}×${tierMul(T,'rw').toFixed(T>4?0:1)} rewards</span></div></div>${T>=S.ctMax?`<p class="ctn">Conquer the Singularity at the galaxy's centre to unlock Tier ${T+1}. There's no top tier.</p>`:''}`;
  return tp+`<div class="cph" style="--pc:${m.hi}"><small>${sy.n.toUpperCase()} · THREAT ${m.d+1} OF 9${planetOpen(mi,T)?'':' · LOCKED'}</small><div class="pt"><b>${m.name}</b><span class="pst ${done?'ok':''}">${done?I('check')+'Conquered':`${c}/3 sectors`}</span></div><p>${m.desc}</p></div>
  <div class="stepper">${steps}</div>
  <div class="goal" style="--pc:${m.hi}"><b>${sc.n}${tier>1?` · Tier ${tier}`:''}</b><p>${goal}</p>${unl.length?`<div class="unl"><small>${done?'Unlocked here':sec===2?'Conquer to unlock':'Clear to unlock'}</small>${unl.map(([ic,n,col])=>`<span style="--c:${col}">${I(ic)}${n}</span>`).join('')}</div>`:''}${done?tiers:''}</div>
@@ -2834,7 +2836,7 @@ function nextSteps(){const out=[],add=(ic,t,d,go,c)=>out.push({ic,t,d,go,c});
  if(cheap&&S.cr>=cheap.c)add('fleet',`Upgrade your ${SHIPS[k].name}`,`${UPG[cheap.id]?UPG[cheap.id].n:'Upgrade'} costs ${num(cheap.c)} credits. You have ${num(S.cr)}.`,'tab:fleet','#3df0ff');
  const buy=SHIPK.find(s=>!S.fleet[s]&&SHIPS[s].rank<=S.lvl&&S.cr>=SHIPS[s].cost);if(buy)add('fleet',`Buy the ${SHIPS[buy].name}`,`A ${SHIPS[buy].cls.toLowerCase()} for ${num(SHIPS[buy].cost)} credits.`,'ship:'+buy,SHIPS[buy].col);
  const cn=campNext();if(cn){const pm=MAPS[cn.mi],wu=W_UNLOCK[pm.id];add('map',`${pm.name}: ${SECT[cn.sec].n}`,cn.sec<2?`Sector ${cn.sec+1} of 3. ${cn.sec===1&&S_LOCKED[pm.id]?'Clearing it adds '+STATS[S_LOCKED[pm.id]].name+' to your deck.':'Clear all three to conquer the planet.'}`:`Beat ${pm.boss} to conquer the planet${wu?' and unlock '+WEAP[wu].name:''}.`,'camp:'+cn.mi+':'+cn.sec,pm.hi)}
- else{const nt=S.ctMax,nn=campNext(nt);if(nn)add('map',`Tier ${nt}: ${MAPS[nn.mi].name}`,`Enemies ×${tierMul(nt,'hp').toFixed(1)} tougher, rewards ×${tierMul(nt,'rw').toFixed(1)}.`,'ctier:'+nt,'#ff7af5')}
+ else{const nt=S.ctMax,nn=campNext(nt);if(nn)add('map',`Tier ${nt}: ${MAPS[nn.mi].name}`,`Enemies ×${tierMul(nt,'hp').toFixed(1)} tougher and hit ×${tierMul(nt,'dmg').toFixed(0)} harder, rewards ×${tierMul(nt,'rw').toFixed(1)}.`,'ctier:'+nt,'#ff7af5')}
  if(g&&!Object.keys(g.own).length&&S.st.runs>=1)add('hex','Claim your first galaxy system','Systems pay credits every hour, even while you are offline.','tab:gal','#3df0ff');
  if(!NOARENA&&S.st.runs>=2&&!S.ar.m)add('arena','Try the Arena','Four pilots, one sector, four minutes. Top score wins.','tab:arena','#ffe95a');
  const nx=SHIPK.find(s=>!S.fleet[s]&&!SHIPS[s].hero&&SHIPS[s].rank>S.lvl);if(nx)add('pilot',`Reach level ${SHIPS[nx].rank}`,`That unlocks the ${SHIPS[nx].cls.toLowerCase()} ${SHIPS[nx].name}. Every run earns pilot XP.`,'go','#a39bcc');

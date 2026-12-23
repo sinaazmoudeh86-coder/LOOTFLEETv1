@@ -801,7 +801,7 @@ function migrateFleet(s){const nf={};for(const k in s.fleet||{}){const nk=SHIPS[
 const SHIPK=Object.keys(SHIPS).sort((a,b)=>(!!SHIPS[a].hero-!!SHIPS[b].hero)||SHIPS[a].rank-SHIPS[b].rank||SHIPS[a].cost-SHIPS[b].cost);
 const heroOpen=k=>!SHIPS[k].hero||((S.camp&&S.camp[MAPS[MAPS.length-1].id])||0)>=3;
 const UPG={hull:{n:'Hull plating',d:'+8% max hull',ic:'hull'},shd:{n:'Shield generator',d:'+8% shields, +5% recharge',ic:'shield'},wpn:{n:'Weapon systems',d:'+7% damage',ic:'dmg'},rate:{n:'Fire control',d:'+5% attack rate on every weapon',ic:'rate'},eng:{n:'Engines',d:'+3% speed',ic:'speed'},rea:{n:'Reactor',d:'−4% skill cooldown, +0.15 hull/s',ic:'cdr'},spec:{n:'Specialty',d:'',ic:'crit'},bay:{n:'Flight deck',d:'+1 fighter every 2 levels',ic:'fleet',carrier:1}};
-const upCost=(k,l)=>Math.round(100*Math.pow(1.4,l)*(1+SHIPK.indexOf(k)*.4)/10)*10;
+const upCost=(k,l)=>{const v=500*Math.pow(1.6,l)*Math.pow(1+Math.max(0,SHIPK.indexOf(k)),1.7),p=Math.pow(10,Math.max(1,Math.floor(Math.log10(v))-1));return Math.round(v/p)*p};
 const SKILLS={
  emp:{name:'EMP Burst',desc:'Erase nearby enemy fire and blast everything close.',cd:15},
  surge:{name:'Overdrive',desc:'5s of double fire rate and extra thrust.',cd:18},
@@ -911,7 +911,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.8.8';
+const LF_BUILD='1.8.9';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');

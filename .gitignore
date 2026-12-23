@@ -1,2 +1,5 @@
 dist/
 /hunt/
+out_reel*.mp4
+reel_*.mp4
+*.mp4.parts/

@@ -1,0 +1,17 @@
+{
+ "note": "Rotation for the Facebook reels task. Each run takes the next entry after the last one in log.json (wraps around), and may write fresh hook/kicker/caption text in the same spirit.",
+ "scenes": [
+  {"ship":"razor","tier":3,"scene":"horde","weap":"arc:5,missile:4,cluster:3,flak:3","hook":"POV: you let autopilot fly your warship","kicker":"Arc Coil lvl 5 chaining through 100+ ships"},
+  {"ship":"wisp","tier":4,"scene":"swarm","weap":"cluster:5,mines:4,flak:4,missile:3","hook":"A ring of 180 drones vs one twin-gun fighter","kicker":"Swarm incoming. Wisp says no."},
+  {"ship":"viper","tier":3,"scene":"boss","weap":"missile:5,cluster:4,arc:3,mortar:3","hook":"This boss has no idea what's coming","kicker":"Missile salvo build vs Tier 3 boss"},
+  {"ship":"specter","tier":5,"scene":"horde","weap":"arc:5,prism:4,missile:4,flak:4","hook":"Tier 5. Enemies hit 16x harder. Watch.","kicker":"Specter pierce build melting the swarm"},
+  {"ship":"talon","tier":4,"scene":"swarm","weap":"mortar:5,comet:4,mines:4,cluster:3","hook":"Splash damage build goes brrr","kicker":"Mortar + comets = nothing survives"},
+  {"ship":"reaper","tier":4,"scene":"boss","weap":"arc:5,missile:5,prism:4,flak:3","hook":"Free browser game. No download. Just chaos.","kicker":"Reaper vs the Warden"},
+  {"ship":"onyx","tier":5,"scene":"horde","weap":"mortar:5,cluster:5,flak:4,mines:4","hook":"When your fleet power hits 6 digits","kicker":"Onyx clearing a Tier 5 sector"},
+  {"ship":"mantis","tier":3,"scene":"swarm","weap":"arc:5,flak:4,missile:4,mines:3","hook":"Survivors-like… but you're a starship","kicker":"Crit build: every 5th shot explodes"},
+  {"ship":"tempest","tier":4,"scene":"horde","weap":"rail:5,mortar:4,arc:4,missile:4","hook":"Rate this build 1-10","kicker":"Railgun lances through a full swarm"},
+  {"ship":"sabre","tier":5,"scene":"boss","weap":"arc:5,prism:5,missile:4,cluster:4","hook":"Pro auto battle picks the build for you","kicker":"Auto picks upgrades that fit your ship"},
+  {"ship":"shard","tier":4,"scene":"swarm","weap":"flak:5,cluster:4,missile:4,arc:3","hook":"Idle while you sleep, fight while you're awake","kicker":"Flak wall vs swarm ring"},
+  {"ship":"revenant","tier":5,"scene":"horde","weap":"missile:5,cluster:5,arc:4,mortar:4","hook":"21 ships. 10 loot tiers. 1 galaxy to conquer.","kicker":"Revenant missile storm"}
+ ]
+}

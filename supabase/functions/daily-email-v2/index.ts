@@ -161,7 +161,7 @@ const subject = (g: any) => { const s = g.stats; return g.stories[0] ? `🚀 ${g
 
 async function recipients() {
   const out: { id: string; email: string }[] = [];
-  for (let page = 1; page < 50; page++) { const { data, error } = await db.auth.admin.listUsers({ page, perPage: 1000 }); if (error) throw error; for (const u of data.users) if (u.email && /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(u.email.trim()) && !/privaterelay\.appleid\.com$/i.test(u.email)) out.push({ id: u.id, email: u.email }); if (data.users.length < 1000) break; }
+  for (let page = 1; page < 50; page++) { const { data, error } = await db.auth.admin.listUsers({ page, perPage: 1000 }); if (error) throw error; for (const u of data.users) if (u.email && /^[A-Za-z0-9._%+'-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(u.email.trim()) && !/privaterelay\.appleid\.com$|@(gnail|gmial|gmai|gamil|gmal|hotmial|yahooo)\.|\.(con|cmo|comm|co)$|@(acc\.gg|test\.|example\.)|^(fake|test)@/i.test(u.email.trim())) out.push({ id: u.id, email: u.email }); if (data.users.length < 1000) break; }
   const { data: pf } = await db.from('email_prefs_v2').select('user_id,unsub,token,last_sent');
   const P = new Map((pf || []).map((p: any) => [p.user_id, p]));
   const miss = out.filter(u => !P.has(u.id)).map(u => ({ user_id: u.id }));

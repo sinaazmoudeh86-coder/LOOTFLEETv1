@@ -16,7 +16,7 @@ on:
         required: true
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-15  # bigger runner pool than macos-26 (which kept getting cancelled for capacity); still ships Xcode 26
     timeout-minutes: 45
     env:
       TEAM_ID: BH78M4P75M

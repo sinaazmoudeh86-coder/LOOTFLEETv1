@@ -16,6 +16,13 @@
     "StatusBar": {
       "style": "DARK",
       "overlaysWebView": true
+    },
+    "PushNotifications": {
+      "presentationOptions": [
+        "badge",
+        "sound",
+        "alert"
+      ]
     }
   },
   "android": {

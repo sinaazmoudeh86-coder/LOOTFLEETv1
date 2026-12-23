@@ -305,6 +305,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 .gsiege{margin-top:12px;padding:10px;border-radius:11px;background:rgba(255,61,139,.06);border:1px solid rgba(255,61,139,.28);font-size:13px;color:var(--dim)}.gsiege b{display:flex;gap:6px;align-items:center;color:#ff8fae;margin-bottom:3px}.gsiege .ic{width:16px;height:16px}
 .gwhy{margin:10px 0 0;padding-left:18px;color:#ffb0c4;font-size:13px}.gwhy li{margin:3px 0}
 .gwarp{width:100%;margin-top:12px}.gsheet{margin-top:4px}.gsheet .gwhy{margin:8px 0 0}
+.gpush{width:100%;justify-content:center;margin:8px 0 2px;font-size:12.5px}.gpush.on{border-color:rgba(61,240,255,.45);color:var(--cy)}
 .gkey{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gkey>div{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);min-width:0}.gkey small{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--dim)}.gkey b{display:block;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gkey b em{font-style:normal;font-size:12px;color:var(--dim);margin-left:2px}.gk1 b{color:#7dff6a}.gkey span{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)}.gkey span .ic{width:13px;height:13px}.gwarp:disabled{opacity:.45}
 .gdoors{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gdoors b{width:100%;font-size:13px}
 .graid{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #ff3d5e;background:rgba(255,61,94,.12);animation:rp 1.4s infinite}.graid>.ic{width:26px;height:26px;color:#ff6a8a}.graid>div{flex:1}.graid b{display:block}.graid span{font-size:12px;color:var(--dim)}
@@ -897,7 +898,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.8.3';
+const LF_BUILD='1.8.4';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1956,13 +1957,19 @@ $('alertM').addEventListener('click',async e=>{const b=e.target.closest('[data-a
 function lossClose(){$('alertM').classList.add('hide');if(S.gx){S.gx.lossQ=[];save()}}
 function goSystem(id){if(!TBY[id])return;S.tab='gal';save();galFocus(id);renderMenu();try{galTop()}catch(_){}}
 // web push (browsers only; the apps get native alerts later)
-function pushSupported(){return!NATIVE&&'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window}
-function pushState(){if(!pushSupported()||!AUTH.uid)return'na';if(Notification.permission==='denied')return'blocked';return S.pushOn&&Notification.permission==='granted'?'on':'off'}
-async function pushEnable(){try{if(!pushSupported()||!AUTH.uid||!AUTH.client)return false;const perm=await Notification.requestPermission();if(perm!=='granted'){track('push_denied');return false}
+const NPUSH=()=>{const c=window.LOOTFLEET||{},P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PushNotifications;return NATIVE&&P&&(PLAT==='ios'?c.pushIOS:c.pushAndroid)?P:null};
+function pushSupported(){return NATIVE?!!NPUSH():'serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window}
+async function nativePushEnable(){const P=NPUSH();if(!P||!AUTH.uid||!AUTH.client)return false;try{let st=await P.checkPermissions();if(st.receive!=='granted')st=await P.requestPermissions();if(st.receive!=='granted'){track('push_denied');return false}
+ const tok=await new Promise((res,rej)=>{let done=0;P.addListener('registration',t=>{if(!done){done=1;res(t.value)}});P.addListener('registrationError',e=>{if(!done){done=1;rej(e)}});P.register();setTimeout(()=>{if(!done){done=1;rej('timeout')}},15000)});
+ const kind=PLAT==='ios'?'apns':'fcm',{error}=await AUTH.client.from('push_subs_v2').upsert({endpoint:kind+':'+tok,kind,tz_off:-new Date().getTimezoneOffset(),ua:PLAT},{onConflict:'endpoint'});
+ if(error&&!/duplicate|23505/.test(error.message+error.code))return false;S.pushOn=1;save();track('push_on',{native:1});return true}catch(err){console.warn('npush',err);return false}}
+if(NATIVE)try{const P=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.PushNotifications;P&&P.addListener('pushNotificationActionPerformed',a=>{try{const u=new URL((a.notification.data&&a.notification.data.url)||'/game','https://lootfleet.com'),sy=u.searchParams.get('sys');if(sy&&TBY[sy])setTimeout(()=>{if(!G)goSystem(sy)},800)}catch(_){}})}catch(_){}
+function pushState(){if(!pushSupported()||!AUTH.uid)return'na';if(NATIVE)return S.pushOn?'on':'off';if(Notification.permission==='denied')return'blocked';return S.pushOn&&Notification.permission==='granted'?'on':'off'}
+async function pushEnable(){if(NATIVE)return nativePushEnable();try{if(!pushSupported()||!AUTH.uid||!AUTH.client)return false;const perm=await Notification.requestPermission();if(perm!=='granted'){track('push_denied');return false}
  const reg=await navigator.serviceWorker.register('/push-sw.js',{scope:'/push/'});await navigator.serviceWorker.ready.catch(()=>{});
  const{data:pub}=await AUTH.client.rpc('push_pubkey_v2');if(!pub)return false;const k=atob(pub.replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-pub.length%4)%4)),key=new Uint8Array([...k].map(c=>c.charCodeAt(0)));
  const sub=(await reg.pushManager.getSubscription())||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});const j=sub.toJSON();
- const{error}=await AUTH.client.from('push_subs_v2').insert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,160)});
+ const{error}=await AUTH.client.from('push_subs_v2').insert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,kind:'web',tz_off:-new Date().getTimezoneOffset(),ua:navigator.userAgent.slice(0,160)});
  if(error&&!/duplicate|23505/.test(error.message+error.code))return false;S.pushOn=1;save();track('push_on');return true}catch(err){console.warn('push',err);return false}}
 async function pushDisable(){try{const reg=await navigator.serviceWorker.getRegistration('/push/');const sub=reg&&await reg.pushManager.getSubscription();if(sub){if(AUTH.client)await AUTH.client.from('push_subs_v2').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}}catch(_){}S.pushOn=0;save()}
 // first system of your own: offer alerts once
@@ -2173,7 +2180,7 @@ let galConfirm=null,galList='mine';
 function tabGal(){galInit();if(liveReady()&&Date.now()-LIVE.t>15000)liveSync();const g=S.gx,ids=ownedIds(),inc=galIncome(),bm=blocks(),big=Math.max(0,...Object.values(bm),0),bt=blkTier(big),nx=[...BLK].reverse().find(b=>big<b[0]);
  const np=new Set(Object.values(LIVE.rows).filter(r=>r.owner_id!==AUTH.uid).map(r=>r.owner_id)).size;
  let h=galSel?tileSheet(galSel):'';h+=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
- <div class="glg"><span style="--c:#3df0ff">Yours</span><span style="--c:${GX.PCOL}">Enemy pilots</span><span style="--c:#b46bff">AI factions</span><span style="--c:#a39bcc">Unclaimed</span><span class="sd">Shielded ${GX.SHIELD_H}h after capture</span></div>`;
+ <div class="glg"><span style="--c:#3df0ff">Yours</span><span style="--c:${GX.PCOL}">Enemy pilots</span><span style="--c:#b46bff">AI factions</span><span style="--c:#a39bcc">Unclaimed</span><span class="sd">Shielded ${GX.SHIELD_H}h after capture</span></div>`;{const ps=pushState();if(ps!=='na'&&LIVE.on)h+=`<button class="btn gpush ${ps==='on'?'on':''}" data-gx="push">${I('bell')} Attack alerts: ${ps==='on'?'On':ps==='blocked'?'Blocked':'Off'}</button>`};
  if(g.raid&&g.own[g.raid.id])h+=`<div class="graid big2">${I('skull')}<div><b>${TBY[g.raid.id].name} is under attack</b><span>${FAC[g.raid.f].n} · ${dur2(g.raid.until-Date.now())} to respond</span></div><button class="btn g" data-gsel="${g.raid.id}">View</button></div>`;
  h+=`<div class="gsum"><div><small>INCOME</small><b>+${num(inc)}<em>/h</em></b></div><div><small>SYSTEMS</small><b class="${ids.length>=galCap()?'bad':''}">${ids.length}/${galCap()}</b></div><div><small>BLOCK</small><b>${bt?bt[1]:'—'}</b><em>${bt?`${big} systems · +${bt[2]}/system`:'4 touching = Cluster'}${nx&&big?` · ${nx[0]-big} to ${nx[1]}`:''}</em></div></div>`;
  h+=galSel?'':`<div class="empty" style="margin-top:12px">Tap a system on the map. Drag to pan, scroll or pinch to zoom, right-drag to rotate.</div>`;
@@ -2192,6 +2199,7 @@ function galClick(e){const q=s=>e.target.closest(s);let el;
  else if(el=q('[data-gx]')){const a=el.dataset.gx,id=galSel;
   if(a==='camp'){S.tab='map';const nx=campNext();if(nx)selectPlanet(nx.mi)}
   else if(a==='signup'){openSignup('galaxy');return true}
+  else if(a==='push'){(async()=>{if(pushState()==='on'){await pushDisable();toastMenu('Attack alerts off on this device')}else{const ok=await pushEnable();toastMenu(ok?'Attack alerts on: we\'ll tell you when a pilot attacks':'Notifications are blocked. Allow them for lootfleet.com in your settings.')}renderMenu()})();return true}
   else if(a==='close'){galSel=null}else if(a==='warp'){if(isP(ownerOf(id))&&liveReady()){liveSync(true).then(()=>{if(!attackCheck(id).why.length)startSiege(id,false);else{toastMenu('That system changed hands or raised a shield. Check it again.');renderMenu()}});return true}startSiege(id,false);return true}else if(a==='defend'){startSiege(S.gx.raid.id,true);return true}
   else if(a==='cit'){const t=TBY[id],c=citRank(id),cost=citCost(t,c||1);if(c<5&&S.cr>=cost){settle();S.cr-=cost;S.gx.own[id].cit=c+1;S.gx.v++;feed(`${c?'Ranked up':'Built'} a citadel on ${t.name} (rank ${c+1}).`,'#ffe95a');sfx('buy')}}
   else if(a==='abandon'){if(galConfirm===id){abandonTile(id);galConfirm=null;galSel=null}else{galConfirm=id}}}

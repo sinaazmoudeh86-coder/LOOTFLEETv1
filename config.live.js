@@ -13,5 +13,8 @@ window.LOOTFLEET = {
   proPrice:  '$19.99',
   siteUrl:   'https://lootfleet.com',   // used for bring-a-friend invite links
   privacy:   '/privacy.html',
-  terms:     '/terms.html'
+  terms:     '/terms.html',
+  // App push notifications. Turn on once the platform is set up (iOS: APNs key + Push capability; Android: Firebase google-services.json).
+  pushIOS:     false,
+  pushAndroid: false
 };

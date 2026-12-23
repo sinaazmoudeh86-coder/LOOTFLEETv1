@@ -315,7 +315,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 .pta{padding:12px}.ptq{display:flex;gap:10px;align-items:center;margin-top:8px}.ptq>div{flex:1;min-width:0}.ptq b{display:block;font-size:13.5px}.ptq span{font-size:12px;color:var(--dim)}.ptq i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}.ptq i em{display:block;height:100%;background:linear-gradient(90deg,#3df0ff,#b46bff)}
 .ptl{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}.ptr{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}.ptr.max{border-color:rgba(255,210,61,.35)}.ptm{flex:1;min-width:0}.ptm b{font-size:14px;margin-right:8px}.ptm .mut{display:block;font-size:11.5px;margin-top:2px}
 .pti{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}.pti .ic{width:18px;height:18px}
-.ptp{display:inline-flex;gap:3px;vertical-align:middle}.ptp i{width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}.ptp i.on{background:var(--c);box-shadow:0 0 6px var(--c)}.ptlk{opacity:.6}.ptwhy{display:block;color:#ffb648;font-size:12px;margin-top:2px}.ptok{display:flex;align-items:center;gap:4px;color:#ffd23d;font-size:12px;font-weight:700}.ptr .btn{flex:none;min-width:64px;justify-content:center}
+.ptp{display:inline-flex;gap:3px;vertical-align:middle}.ptp i{width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}.ptp i.on{background:var(--c);box-shadow:0 0 6px var(--c)}.btn.dng{background:#ff3d5e;color:#fff;border-color:#ff3d5e}.ptlk{opacity:.6}.ptwhy{display:block;color:#ffb648;font-size:12px;margin-top:2px}.ptok{display:flex;align-items:center;gap:4px;color:#ffd23d;font-size:12px;font-weight:700}.ptr .btn{flex:none;min-width:64px;justify-content:center}
 .gpush{width:100%;justify-content:center;margin:8px 0 2px;font-size:12.5px}.gpush.on{border-color:rgba(61,240,255,.45);color:var(--cy)}
 .gkey{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gkey>div{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);min-width:0}.gkey small{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--dim)}.gkey b{display:block;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gkey b em{font-style:normal;font-size:12px;color:var(--dim);margin-left:2px}.gk1 b{color:#7dff6a}.gkey span{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)}.gkey span .ic{width:13px;height:13px}.gwarp:disabled{opacity:.45}
 .gdoors{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gdoors b{width:100%;font-size:13px}
@@ -911,7 +911,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.8.7';
+const LF_BUILD='1.8.8';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2961,7 +2961,7 @@ function tabFleet(){
   const sp=SPEC[s.spec];
   return`<div class="card2 shp ${on?'on':''}" data-view="${k2}" role="button" tabindex="0" aria-pressed="${on}" style="--sc:${s.col}"><div class="shg"><canvas class="thumb" data-k="${k2}" width="240" height="150" aria-label="${s.name} preview"></canvas><div><div class="hd"><b style="color:${s.col}">${s.name}</b><span class="mut">${s.cls}</span></div><div class="roles" style="color:${s.col}">${s.roles.map(r=>`<span>${r}</span>`).join('')}</div><div class="sfx">${I('gear')}${s.slots} weapon slots <span>${I(sp.ic)}★ ${sp.n}</span></div></div></div>${on?`<p class="mut" style="margin:8px 0 0">${s.desc}</p>${statBars(k2)}`:''}<div class="ft"><span class="mut" style="font-size:13px">${s.sig}</span>${btn}</div></div>`}).join('');
  return`${up}<h3 class="sh">SHIPYARD<span class="mut">${Object.keys(S.fleet).length}/${SHIPK.length} owned</span></h3>${list}`}
-let selItem=null;
+let selItem=null,sellArm=0;
 function affLine(it){return it.aff.slice(0,2).map(([k,v])=>`${AFF[k].neg?'−':'+'}${v}${AFF[k].u} ${AFF[k].n}`).join(' · ')}
 function tile(it){const eq=Object.values(S.equip).includes(it.id),bt=!eq&&betterFor(it);
  return`<button class="it r${it.rar} ${selItem===it.id?'sel':''}" data-item="${it.id}" style="--rc:${RCOL[it.rar]}" aria-label="${RAR[it.rar]} ${it.name}, score ${partScore(it)}${bt?', upgrade':''}">${I(SLOTI[it.slot])}${it.nw?'<span class="nw"></span>':''}${eq?'<span class="eq">EQ</span>':bt?`<span class="bt">${I('arrowUp')}</span>`:''}<small>${partScore(it)}</small></button>`}
@@ -2992,7 +2992,7 @@ function tabLoad(){
  return`<h3 class="sh">SHIP SYSTEMS<button class="idleBtn autoBtn" data-auto><span class="ibI">${I('arrowUp')}<i></i></span><span class="ibT"><b>Equip best</b><small>${nbt?`Auto-fit · ${nbt} upgrade${nbt>1?'s':''}`:'Auto-fit'}</small></span></button></h3><div class="sys">${sys}</div>${ladder}
  <details class="rd"><summary>SHIP READOUT · ${num(power(S.ship))} POWER ${I('chev','chev')}</summary>${readout(shipStats(S.ship))}</details>
  <h3 class="sh">INVENTORY<span class="mut">${S.inv.length}/80</span></h3><div class="flt">${flt}</div>
- <div class="tools"><button class="btn" data-srt>Sort: ${{rar:'Rarity',score:'Score',new:'Newest'}[S.srt]}</button><button class="btn" data-junk ${junk.length?'':'disabled'}>Salvage ${junk.length} weaker commons ${I('cred')}${num(junk.reduce((a,i)=>a+salv(i),0))}</button></div>
+ <div class="tools"><button class="btn" data-srt>Sort: ${{rar:'Rarity',score:'Score',new:'Newest'}[S.srt]}</button><button class="btn" data-junk ${junk.length?'':'disabled'}>Salvage ${junk.length} weaker commons ${I('cred')}${num(junk.reduce((a,i)=>a+salv(i),0))}</button>${(()=>{const un=S.inv.filter(i=>!eqIds.includes(i.id)),v=un.reduce((a,i)=>a+salv(i),0),arm=sellArm>Date.now();return`<button class="btn ${arm?'dng':''}" data-sellall ${un.length?'':'disabled'}>${arm?`Tap again: sell ${un.length} for ${I('cred')}${num(v)}`:`Sell all unequipped (${un.length}) ${I('cred')}${num(v)}`}</button>`})()}</div>
  ${inv.length?`<div class="inv">${inv.map(tile).join('')}</div>`:`<div class="empty">${S.inv.length?'No parts for this slot yet.':'No parts yet. Elites and bosses drop them, and higher tiers drop rarer ones.'}</div>`}
  <h3 class="sh">ACTIVE SKILL</h3><div class="skg">${skills}</div>${sheet}`}
 /* ===================== COMMAND: season + orders ===================== */
@@ -3097,6 +3097,7 @@ $('panel').addEventListener('click',e=>{
  else if(el=q('[data-equip]')){const it=S.inv.find(i=>i.id===+el.dataset.equip);if(it){S.equip[it.slot]=it.id;sfx('buy');ripple(0,0,.8)}}
  else if(el=q('[data-unequip]')){delete S.equip[el.dataset.unequip]}
  else if(el=q('[data-salv]')){const i=S.inv.findIndex(x=>x.id===+el.dataset.salv);if(i>=0){S.cr+=salv(S.inv[i]);S.inv.splice(i,1);selItem=null;sfx('pick')}}
+ else if(q('[data-sellall]')){if(sellArm<Date.now()){sellArm=Date.now()+4000;setTimeout(()=>{if(S.tab==='load')renderMenu()},4100)}else{sellArm=0;const eqIds=Object.values(S.equip),un=S.inv.filter(i=>!eqIds.includes(i.id));let v=0;for(const j of un){v+=salv(j);S.inv.splice(S.inv.indexOf(j),1)}S.cr+=v;selItem=null;sfx('buy');save();track('sell_all',{n:un.length,cr:v});toastMenu(`Sold ${un.length} parts for ${num(v)} credits`)}}
  else if(q('[data-junk]')){const eqIds=Object.values(S.equip);const junk=S.inv.filter(i=>i.rar<=1&&!eqIds.includes(i.id)&&!betterFor(i));for(const j of junk){S.cr+=salv(j);S.inv.splice(S.inv.indexOf(j),1)}selItem=null;sfx('pick')}
  else if(q('[data-auto]')){autoEquip();sfx('buy');ripple(0,0,1)}
  else if(el=q('[data-skill]')){if(S.skills[el.dataset.skill])S.skill=el.dataset.skill}

@@ -1,0 +1,19 @@
+{
+  "project_info": {
+    "project_number": "456959997848",
+    "project_id": "loot-fleet",
+    "storage_bucket": "loot-fleet.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:456959997848:android:5b0e10596d40ad5b5d5ded",
+        "android_client_info": { "package_name": "com.lootfleet.app" }
+      },
+      "oauth_client": [],
+      "api_key": [ { "current_key": "AIzaSyAS3VGAQqxuisLwajks7BI12dcpmCI7dDU" } ],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -33,6 +33,12 @@ jobs:
           xcodebuild -version
       - uses: actions/setup-node@v4
         with: { node-version: 20, cache: npm, cache-dependency-path: app/package-lock.json }
+      - name: Push notifications ready? (the provisioning profile carries the aps-environment entitlement)
+        run: |
+          PP=app/ios-build/LootFleet_App_Store_CI.mobileprovision
+          if security cms -D -i $PP | plutil -extract Entitlements.aps-environment raw - >/dev/null 2>&1; then
+            echo "PUSH_IOS=1" >> $GITHUB_ENV; echo "Push: on (profile has aps-environment)"
+          else echo "PUSH_IOS=0" >> $GITHUB_ENV; echo "Push: off (regenerate the profile with Push Notifications to enable)"; fi
       - name: Install and copy the web game into the app
         working-directory: app
         run: |
@@ -66,6 +72,7 @@ jobs:
           xcodebuild -project App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath $RUNNER_TEMP/App.xcarchive \
             MARKETING_VERSION=${{ inputs.version }} CURRENT_PROJECT_VERSION=$BUILD \
+            $( [ "$PUSH_IOS" = 1 ] && echo CODE_SIGN_ENTITLEMENTS=App/App.entitlements ) \
             archive | tail -n 60
           test -d $RUNNER_TEMP/App.xcarchive
       - name: Export the .ipa

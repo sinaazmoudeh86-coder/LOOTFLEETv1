@@ -123,7 +123,7 @@ function html(g: any, me: any, unsubUrl: string, pro = false) {
 <div style="font:11.5px/1.5 ${F};color:#7d77a3;margin-top:8px">Cancel any time. Also available in the iPhone and Android apps.</div>
 </td></tr></table>`;
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>Loot Fleet daily report</title></head>
-<body style="margin:0;padding:0;background:#07050f"><div style="display:none;max-height:0;overflow:hidden">${esc(headline.replace(/<[^>]+>/g, ''))} · Your galaxy map and rankings inside.</div>
+<body style="margin:0;padding:0;background:#07050f"><div style="display:none;max-height:0;overflow:hidden">Live galaxy map, today's battles and what's new in the game inside.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#07050f"><tr><td align="center" style="padding:22px 10px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#0e0a22;background-image:linear-gradient(180deg,#140d30,#0b0819);border:1px solid #2a2350;border-radius:20px">
 <tr><td align="center" style="padding:22px 24px 4px"><a href="${SITE}/?${utm('report')}"><img src="${SITE}/img/logo-email.png" width="104" height="104" alt="Loot Fleet" style="display:block;border:0"></a>
@@ -157,7 +157,30 @@ ${proCard}
 <div style="max-width:560px;font:11.5px/1.6 ${F};color:#6c6690;padding:16px 10px">You're getting this because you have a Loot Fleet account. <a href="${unsubUrl}" style="color:#9a93c0">Unsubscribe from daily reports</a> · <a href="${SITE}/privacy" style="color:#9a93c0">Privacy</a></div>
 </td></tr></table></body></html>`;
 }
-const subject = (g: any) => { const s = g.stats; return g.stories[0] ? `🚀 ${g.stories[0].replace(/<[^>]+>/g, '').replace(/\.$/, '')}` : `🚀 Loot Fleet daily: ${s.caps} systems taken, ${s.lv} level ups`; };
+const subject = (g: any) => {
+  const s = g.stats, free = g.terr ? g.terr.total - g.terr.T.length : 0, topAr = Math.max(0, ...g.L.map((r: any) => r.arena || 0));
+  const day = Math.floor(Date.parse(g.d) / 864e5);
+  const pool: string[] = [
+    `🚨 ${num(free)} star systems have no owner right now`,
+    `Your hangar is piling up with uncollected credits`,
+    `The rarest drop in Loot Fleet is 1 in a million 👀`,
+    `💀 Dreadnought tanks don't go down easy`,
+    `The galaxy map changed while you were asleep`,
+    `Can your ship survive Tier 5? 💥`,
+    `🎁 Your free supply drop is waiting`,
+    `12 arena ranks. How far can you climb?`,
+    `This build melts an entire swarm in seconds`,
+    `⚔️ Rival pilots are carving up the galaxy`,
+    `The last 10 ships take months to unlock. Start now.`,
+    `🔥 Gunship squadrons just entered your sector`,
+    `You're one run away from your next ship`,
+    `What's hiding at the edge of the galaxy?`,
+    `${num(s.caps)} systems changed hands in 24 hours ⚡`,
+  ];
+  if (topAr && topAr < 3300) pool.push(`Nobody has reached Eternal rank. Yet. 🏆`);
+  if (g.news[0] && day % 3 === 0) return `🆕 ${g.news[0].title}`;
+  return pool[day % pool.length];
+};
 
 async function recipients() {
   const out: { id: string; email: string }[] = [];

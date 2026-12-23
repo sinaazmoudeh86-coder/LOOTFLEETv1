@@ -305,6 +305,10 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 .gsiege{margin-top:12px;padding:10px;border-radius:11px;background:rgba(255,61,139,.06);border:1px solid rgba(255,61,139,.28);font-size:13px;color:var(--dim)}.gsiege b{display:flex;gap:6px;align-items:center;color:#ff8fae;margin-bottom:3px}.gsiege .ic{width:16px;height:16px}
 .gwhy{margin:10px 0 0;padding-left:18px;color:#ffb0c4;font-size:13px}.gwhy li{margin:3px 0}
 .gwarp{width:100%;margin-top:12px}.gsheet{margin-top:4px}.gsheet .gwhy{margin:8px 0 0}
+.pta{padding:12px}.ptq{display:flex;gap:10px;align-items:center;margin-top:8px}.ptq>div{flex:1;min-width:0}.ptq b{display:block;font-size:13.5px}.ptq span{font-size:12px;color:var(--dim)}.ptq i{display:block;height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-top:5px;overflow:hidden}.ptq i em{display:block;height:100%;background:linear-gradient(90deg,#3df0ff,#b46bff)}
+.ptl{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}.ptr{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}.ptr.max{border-color:rgba(255,210,61,.35)}.ptm{flex:1;min-width:0}.ptm b{font-size:14px;margin-right:8px}.ptm .mut{display:block;font-size:11.5px;margin-top:2px}
+.pti{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent)}.pti .ic{width:18px;height:18px}
+.ptp{display:inline-flex;gap:3px;vertical-align:middle}.ptp i{width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}.ptp i.on{background:var(--c);box-shadow:0 0 6px var(--c)}.ptok{display:flex;align-items:center;gap:4px;color:#ffd23d;font-size:12px;font-weight:700}.ptr .btn{flex:none;min-width:64px;justify-content:center}
 .gpush{width:100%;justify-content:center;margin:8px 0 2px;font-size:12.5px}.gpush.on{border-color:rgba(61,240,255,.45);color:var(--cy)}
 .gkey{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gkey>div{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);min-width:0}.gkey small{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--dim)}.gkey b{display:block;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gkey b em{font-style:normal;font-size:12px;color:var(--dim);margin-left:2px}.gk1 b{color:#7dff6a}.gkey span{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)}.gkey span .ic{width:13px;height:13px}.gwarp:disabled{opacity:.45}
 .gdoors{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gdoors b{width:100%;font-size:13px}
@@ -898,7 +902,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.8.4';
+const LF_BUILD='1.8.5';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1561,7 +1565,7 @@ function spawn(type,x,y,elite){
 function pickType(t){const mx=G.dm.mix,w=[['drone',10*(mx.drone||1)]],ro=rosterOf(G.d,G.tier),fx=FXE(),st=G.mode==='run'&&G.sec!=null?25+(2-G.sec)*15:25;if(t>st)w.push(['spitter',4*(mx.spitter||1)*fx*fx]);if(ro.lancer&&(t>55||mx.lancer))w.push(['lancer',3.5*(mx.lancer||1)*(t>55?1:.4)]);if(ro.brute&&(t>85||mx.brute))w.push(['brute',(2+t/120)*(mx.brute||1)*(t>85?1:.4)]);
  let s=w.reduce((a,b)=>a+b[1],0)*Math.random();for(const[k,v]of w){if((s-=v)<=0)return k}return'drone'}
 let SRC='cannon';
-function hitE(e,d,cc){if(e.dead)return;if(e.slT>0&&G.mod.crS)d*=1+.12*G.mod.crS;if(e.bnT>0&&G.mast.napalm)d*=1.25;if(cc&&Math.random()<G.p.crit){d*=2;popNum(e,d)}if(e.type==='pilot')d=pilotAbsorb(e,d);if(e.esh>0){e.esh-=d;d*=.3;if(e.esh<=0){burst(e.x,e.y,'#3df0ff',14,260,200,e.r);ringFx(e.x,e.y,e.r+30,C('#3df0ff',2),.3)}}const dl=Math.max(0,Math.min(d,e.hp));G.dt[SRC]=(G.dt[SRC]||0)+dl;G.db[SRC]=(G.db[SRC]||0)+dl;e.hp-=d;e.hit=.07;const pp=G.p;if(pp.leech&&pp.sh<pp.shMax&&G.lb>0){const gn=Math.min(d*pp.leech,G.lb,pp.shMax-pp.sh);G.lb-=gn;pp.sh+=gn}if(e.hp<=0)kill(e)}
+function hitE(e,d,cc){if(e.dead)return;{const pm=(G.ptm||(G.ptm=ptMul()))[SRC];if(pm)d*=pm}if(e.slT>0&&G.mod.crS)d*=1+.12*G.mod.crS;if(e.bnT>0&&G.mast.napalm)d*=1.25;if(cc&&Math.random()<G.p.crit){d*=2;popNum(e,d)}if(e.type==='pilot')d=pilotAbsorb(e,d);if(e.esh>0){e.esh-=d;d*=.3;if(e.esh<=0){burst(e.x,e.y,'#3df0ff',14,260,200,e.r);ringFx(e.x,e.y,e.r+30,C('#3df0ff',2),.3)}}const dl=Math.max(0,Math.min(d,e.hp));G.dt[SRC]=(G.dt[SRC]||0)+dl;G.db[SRC]=(G.db[SRC]||0)+dl;e.hp-=d;e.hit=.07;const pp=G.p;if(pp.leech&&pp.sh<pp.shMax&&G.lb>0){const gn=Math.min(d*pp.leech,G.lb,pp.shMax-pp.sh);G.lb-=gn;pp.sh+=gn}if(e.hp<=0)kill(e)}
 function popNum(e,d){if(G.nums.length>26)G.nums.shift();G.nums.push({x:e.x+rand(-8,8),y:e.y,h:e.r*2+20,t:0,v:Math.round(d)});sfx('crit')}
 function knock(e,fx,fy,s){if(e.type==='boss')return;const d=Math.hypot(e.x-fx,e.y-fy)||1;e.kb=.15;e.kbx=(e.x-fx)/d*s;e.kby=(e.y-fy)/d*s}
 function burst(x,y,c,n,sp=240,up=220,h=12){const cc=C(c,1.3);for(let i=0;i<n&&G.fx.length<PMAX;i++){const a=rand(0,TAU),s=rand(40,sp);G.fx.push({k:'p',x,y,h:h+rand(0,6),vx:Math.cos(a)*s,vy:Math.sin(a)*s,vh:rand(up*.2,up),g:1,life:rand(.35,.8),max:.8,c:cc})}}
@@ -1645,7 +1649,7 @@ const MODMAX=3;
 function sysOwned(){const p=G.p,o=['cannon',...Object.keys(G.weap)];if(p.bay)o.push('fighters');if(p.payload)o.push('payload');if(p.broad)o.push('broad');return o}
 function rollCards(){
  const pool=[],owned=Object.keys(G.weap).length,wu=wUnlocked();
- for(const k in WEAP){const l=G.weap[k]||0;if(!l&&!wu.has(k))continue;if(l>0&&l<5)pool.push({kind:'w',k,w:3});else if(!l&&owned<G.cap)pool.push({kind:'w',k,w:2.2})}
+ for(const k in WEAP){const l=G.weap[k]||0,sp=ptRank(k)>=5?2:1;if(!l&&!wu.has(k))continue;if(l>0&&l<5)pool.push({kind:'w',k,w:3*sp});else if(!l&&owned<G.cap)pool.push({kind:'w',k,w:2.2*sp})}
  for(const w of sysOwned())for(const[id]of WMOD[w].m){const l=G.mod[id]||0,mx=MODMAX+(G.spec===w?1:0);if(l<mx)pool.push({kind:'m',k:id,w:G.spec===w?3:2.2})}
  for(const k in G.weap)if(XM[k]&&G.weap[k]>=5&&!G.mast[k])pool.push({kind:'x',k,w:4});
  for(const k in STATS){const l=G.stat[k]||0;if(!sUnlocked(k))continue;if(l<STATS[k].max)pool.push({kind:'s',k,w:STATS[k].risky?.5:1.3})}
@@ -2448,7 +2452,7 @@ const PRO={until:0,local:0,iapPrice:'',busy:false,polling:null,cfg:()=>window.LO
 const proEnd=()=>Math.max(PRO.until,PRO.local||0);const proOn=()=>Date.now()<proEnd();
 const PX={xp:2,cr:1.5,loot:1.5,cap:10,offH:24,reroll:1,sup:2,speed:1.5};
 const PL=()=>proOn()?PX.loot:1;
-const PERKS=[['xp','Experience',`${PX.xp}× pilot XP from every run, siege and match`],['cred','Credits',`${PX.cr}× credits from runs, sieges and the arena`],['crate','Loot',`+${Math.round((PX.loot-1)*100)}% part drop chance on every wreck`],['speed','Overdrive',`${PX.speed}× battle speed in sectors, Pro only`],['power','Auto battle','Your ship flies, fires its skill and picks upgrades by itself in Campaign and Galaxy fights. One tap to toggle'],['hex','Empire',`+${PX.cap} galaxy systems and ${PX.offH}h offline income (instead of ${GX.CAP_H}h)`],['chev','Rerolls',`+${PX.reroll} upgrade reroll every run`],['crate','Supply drop',`${PX.sup}× daily supply credits`],['arena','Fair arena','Arena combat stays even. Pro only boosts the payout']];
+const PERKS=[['xp','Experience',`${PX.xp}× pilot XP from every run, siege and match`],['cred','Credits',`${PX.cr}× credits from runs, sieges and the arena`],['crate','Loot',`+${Math.round((PX.loot-1)*100)}% part drop chance on every wreck`],['speed','Overdrive',`${PX.speed}× battle speed in sectors, Pro only`],['up','Second training bay','Learn two Pilot Academy ranks at the same time'],['power','Auto battle','Your ship flies, fires its skill and picks upgrades by itself in Campaign and Galaxy fights. One tap to toggle'],['hex','Empire',`+${PX.cap} galaxy systems and ${PX.offH}h offline income (instead of ${GX.CAP_H}h)`],['chev','Rerolls',`+${PX.reroll} upgrade reroll every run`],['crate','Supply drop',`${PX.sup}× daily supply credits`],['arena','Fair arena','Arena combat stays even. Pro only boosts the payout']];
 async function fetchPro(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.from('pro_v2').select('pro_until').eq('user_id',AUTH.uid).maybeSingle();if(error)throw error;const was=proOn();PRO.until=data&&data.pro_until?Date.parse(data.pro_until):0;
  if(!was&&proOn()){clearInterval(PRO.polling);PRO.polling=null;hidePro();toastMenu('Loot Fleet Pro is active. Welcome aboard.');sfx('level')}if(!G)renderMenu()}catch(e){}}
 function proSheet(){const c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||'$19.99',on=proOn(),until=on?new Date(proEnd()).toLocaleDateString():'';
@@ -2996,9 +3000,34 @@ function tabMis(){ensureMis();const t=tdState(),lv=tdLvl(t),into=t.xp-lv*TD.XPL,
  ${nr>1?`<button class="btn g" data-claimall style="width:100%;justify-content:center;margin-top:10px">Claim all ${nr} orders</button>`:''}
  <p class="mut" style="margin-top:12px;font-size:12.5px">Orders fill your Tour of Duty track. Progress counts at the end of each run, win or lose.</p>`}
 
+// ===== PILOT ACADEMY: deep, slow, expensive weapon specialisations =====
+// Each weapon system has 5 ranks. A rank needs a pilot level, costs credits up front, then takes real time to learn.
+// One course at a time (Pro: two). Bonuses apply to that weapon's damage in Campaign, Galaxy, idle and endless runs (not Arena).
+const PT_RANKS=[
+ {lv:10,cost:250e3,h:2,dmg:.08},{lv:20,cost:1e6,h:8,dmg:.16},{lv:30,cost:4e6,h:24,dmg:.26},{lv:45,cost:16e6,h:72,dmg:.38},{lv:60,cost:64e6,h:168,dmg:.55}];
+const ptW=()=>['cannon',...Object.keys(WEAP)];
+const ptName=k=>k==='cannon'?'Auto Cannon':WEAP[k]?WEAP[k].name:k,ptCol=k=>k==='cannon'?'#3df0ff':WEAP[k]?WEAP[k].col:'#fff';
+const ptS=()=>S.pt||(S.pt={r:{},q:[]});
+const ptRank=k=>(S.pt&&S.pt.r[k])||0;
+const ptSlots=()=>proOn()?2:1;
+function ptMul(){if(G&&G.arena)return{};const o={};for(const k in (S.pt&&S.pt.r)||{}){const r=S.pt.r[k];if(r>0)o[k]=1+PT_RANKS[r-1].dmg}return o}
+function ptTick(){const P=ptS(),now=Date.now();let done=[];P.q=P.q.filter(c=>{if(c.end<=now){P.r[c.k]=Math.max(P.r[c.k]||0,c.r);done.push(c);return false}return true});
+ if(done.length){save();for(const c of done){track('academy_done',{w:c.k,rank:c.r});if(!G)toastMenu(`🎓 ${ptName(c.k)} rank ${c.r} learned: +${Math.round(PT_RANKS[c.r-1].dmg*100)}% damage`)}if(!G&&S.tab==='pilot')renderMenu()}}
+setInterval(()=>{try{ptTick()}catch(_){}},15000);
+function ptCheck(k){const P=ptS(),r=ptRank(k),nx=PT_RANKS[r];if(!nx)return{why:'Mastered'};const busy=P.q.find(c=>c.k===k);if(busy)return{why:'In training'};
+ if(k!=='cannon'&&!wUnlocked().has(k))return{why:'Unlock this weapon first',nx};if(S.lvl<nx.lv)return{why:`Needs pilot level ${nx.lv}`,nx};
+ if(P.q.length>=ptSlots())return{why:proOn()?'Both training bays busy':'Training bay busy · Pro adds a second bay',nx};if(S.cr<nx.cost)return{why:`Needs ${num(nx.cost)} credits`,nx};return{ok:1,nx}}
+function ptTrain(k){const c=ptCheck(k);if(!c.ok){toastMenu(c.why);return}const r=ptRank(k)+1,nx=PT_RANKS[r-1];S.cr-=nx.cost;ptS().q.push({k,r,end:Date.now()+nx.h*36e5,start:Date.now()});save();sfx('buy');track('academy_train',{w:k,rank:r,cost:nx.cost});renderMenu();toastMenu(`🎓 Training ${ptName(k)} rank ${r} · ready in ${dur2(nx.h*36e5)}`)}
+function academyHTML(){ptTick();const P=ptS(),now=Date.now();
+ const bays=P.q.map(c=>{const pct=Math.min(100,(now-c.start)/(c.end-c.start)*100);return`<div class="ptq"><span class="pti" style="--c:${ptCol(c.k)}">${I(c.k==='cannon'?'cannon':c.k)}</span><div><b>${ptName(c.k)} · rank ${c.r}</b><span>${dur2(Math.max(0,c.end-now))} left</span><i><em style="width:${pct.toFixed(1)}%"></em></i></div></div>`}).join('')||`<p class="mut" style="margin:4px 0 0">No course in training. Pick a weapon below.</p>`;
+ const rows=ptW().map(k=>{const r=ptRank(k),c=ptCheck(k),nx=PT_RANKS[r],cur=r?PT_RANKS[r-1].dmg:0;
+  return`<div class="ptr ${r>=5?'max':''}"><span class="pti" style="--c:${ptCol(k)}">${I(k==='cannon'?'cannon':k)}</span><div class="ptm"><b>${ptName(k)}</b><span class="ptp">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'on':''}" style="--c:${ptCol(k)}"></i>`).join('')}</span>
+  <span class="mut">${r?`+${Math.round(cur*100)}% damage`:'Untrained'}${r>=5?' · Specialist: offered twice as often':''}${nx?` · next +${Math.round(nx.dmg*100)}%: Lv ${nx.lv} · ${num(nx.cost)} cr · ${nx.h<48?nx.h+'h':Math.round(nx.h/24)+' days'}`:''}</span></div>
+  ${r>=5?`<span class="ptok">${I('check')} Mastered</span>`:`<button class="btn ${c.ok?'g':''}" data-pt="${k}" ${c.ok?'':'disabled'} title="${esc(c.why||'')}">${c.ok?'Train':c.why==='In training'?'Training…':I('lock')}</button>`}</div>`}).join('');
+ return`<h3 class="sh">PILOT ACADEMY</h3><div class="card2 pta"><p class="mut" style="margin:0 0 8px">Specialise in a weapon system. Each rank boosts that weapon's damage for good, but you pay up front and the course takes real time to finish. ${proOn()?'Pro: two training bays.':'One course at a time · Pro adds a second training bay.'}</p>${bays}</div><div class="ptl">${rows}</div>`}
 function tabPilot(){
  const st=S.st,hi=lbData(),hm=hi.hi?MAPS[Math.floor((hi.hi-1)/10)]:null;
- return`<h3 class="sh">ACCOUNT</h3>${accountCard()}<h3 class="sh">BRING A FRIEND</h3>${refHTML()}<h3 class="sh">COACHING</h3><div class="card2 coachSet"><div><b>Coaching tips</b><span class="mut">One-time tips in battle and in the hangar</span></div><button class="btn ${coachOn()?'g':''}" data-coachset="tog">${coachOn()?'On':'Off'}</button><button class="btn" data-coachset="reset">Replay tips</button><button class="btn" data-coachset="train">Training flight</button></div><h3 class="sh">GRAPHICS</h3><div class="card2 coachSet"><div><b>Quality</b><span class="mut">${(S.gfx||'auto')==='auto'?`Auto adjusts on slower devices${GFX.lvl<2?' · currently reduced':''}`:S.gfx==='low'?'Lower resolution, fewer enemies on screen':'Full resolution'}</span></div>${['auto','high','low'].map(m=>`<button class="btn ${(S.gfx||'auto')===m?'g':''}" data-gfx="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><h3 class="sh">PILOT RECORD</h3><div class="kv"><div><b>${S.lvl}</b><span>${rankName(S.lvl)}</span></div><div><b>${num(power(S.ship))}</b><span>Fleet power</span></div><div><b>Tier ${S.ctMax}</b><span>Campaign · ${MAPS.filter((m,i)=>conquered(i,S.ctMax)).length}/8</span></div>
+ return`${academyHTML()}<h3 class="sh">ACCOUNT</h3>${accountCard()}<h3 class="sh">BRING A FRIEND</h3>${refHTML()}<h3 class="sh">COACHING</h3><div class="card2 coachSet"><div><b>Coaching tips</b><span class="mut">One-time tips in battle and in the hangar</span></div><button class="btn ${coachOn()?'g':''}" data-coachset="tog">${coachOn()?'On':'Off'}</button><button class="btn" data-coachset="reset">Replay tips</button><button class="btn" data-coachset="train">Training flight</button></div><h3 class="sh">GRAPHICS</h3><div class="card2 coachSet"><div><b>Quality</b><span class="mut">${(S.gfx||'auto')==='auto'?`Auto adjusts on slower devices${GFX.lvl<2?' · currently reduced':''}`:S.gfx==='low'?'Lower resolution, fewer enemies on screen':'Full resolution'}</span></div>${['auto','high','low'].map(m=>`<button class="btn ${(S.gfx||'auto')===m?'g':''}" data-gfx="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><h3 class="sh">PILOT RECORD</h3><div class="kv"><div><b>${S.lvl}</b><span>${rankName(S.lvl)}</span></div><div><b>${num(power(S.ship))}</b><span>Fleet power</span></div><div><b>Tier ${S.ctMax}</b><span>Campaign · ${MAPS.filter((m,i)=>conquered(i,S.ctMax)).length}/8</span></div>
  <div><b>${st.runs}</b><span>Sorties</span></div><div><b>${num(st.kills)}</b><span>Destroyed</span></div><div><b>${st.bosses}</b><span>Bosses</span></div><div><b>${fmt(st.idleT||0)}</b><span>Idle time</span></div><div><b>${st.parts}</b><span>Parts found</span></div><div><b>${fmt(st.time)}</b><span>Flight time</span></div></div>
  <h3 class="sh">RANK LADDER</h3><div class="card2" style="display:flex;flex-wrap:wrap;gap:6px">${RANKS.map(([l,n])=>`<span class="mut" style="padding:3px 8px;border-radius:99px;border:1px solid ${S.lvl>=l?'var(--gd)':'rgba(255,255,255,.12)'};color:${S.lvl>=l?'var(--gd)':'var(--dim)'};font-size:12px">${l} · ${n}</span>`).join('')}</div>
  <h3 class="sh">LEADERBOARD · FLEET POWER</h3><div id="lbBox"></div>`}
@@ -3015,6 +3044,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if
 $('panel').addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let el,keep=true;
  if(S.tab==='gal'&&galClick(e))return;
+ if(el=q('[data-pt]')){ptTrain(el.dataset.pt);return}
  if(el=q('[data-go]')){goOrder(el.dataset.go)}
  else if(el=q('[data-msv]')){S.msv=el.dataset.msv}else if(el=q('[data-tdc]')){const[l,k]=el.dataset.tdc.split(':');tdClaim(+l,k);sfx('loot')}else if(q('[data-tdall]')){tdClaimAll();sfx('level');ripple(0,0,1.5)}else if(q('[data-tdbuy]')){const t=tdState();if(S.cr>=TD_COST&&!t.own.co){S.cr-=TD_COST;t.own.co=1;sfx('buy');toastMenu('Commissioned track unlocked for this season')}}else if(el=q('[data-amap]')){S.amap=+el.dataset.amap}else if(q('[data-afind]')){arenaLaunch();return}else
  if(el=q('[data-map]')){const i=+el.dataset.map;if(!planetOpen(i))return;selectPlanet(i)}

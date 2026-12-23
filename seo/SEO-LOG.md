@@ -91,3 +91,22 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
   - Sitemap lastmod moved only for /, /support and /game (game.html changed in 1.8.x), as designed.
 - Watch: homepage bandwidth/LCP on mobile; /support for "loot fleet login/save/pro" queries.
 - Next: first real GSC/GA4 pull; visible breadcrumb trail on /guides and /support; image weight audit (img/*.webp).
+
+## 2026-12-23 (daily routine run, 13:10)
+- Data: NOT AVAILABLE. No Chrome in this cloud run (no browser tools at all), so no Search Console or GA4.
+  Latest real data is still the 2026-12-21 baseline (GA4 28d: 18 sessions, 100% Direct, 0 Organic).
+- Shipped (commit "SEO: /space-battle-game landing page, ..."):
+  - New landing page /space-battle-game, title "Space Battle Game: Free 3D Fleet Battles Online · Loot Fleet".
+    The SERP for "space battle game free online" is all game-portal pages (CrazyGames, itch.io, html5games), so a
+    playable-game landing page fits intent. Copy checked against the game (21 ships, 19 weapons, 18 worlds, carrier
+    fighter wings, shielded elites from threat 5, boss beam telegraphs, Arena with AI pilots — no multiplayer claim).
+    Footer + "More ways to play" links; sitemap 18 → 19 URLs. NEEDS a sitemap resubmit in GSC next run with Chrome.
+  - Visible breadcrumb trail ("Loot Fleet / Page") on /guides, /support and all 13 landing pages, matching the
+    BreadcrumbList JSON-LD (`crumbs()` in site_build.py, `.crumbs` in site.css).
+  - Mobile: landing pages pushed the H1 ~550px down behind the "More ways to play" chip list. Chips now sit below the
+    article on ≤900px (CSS order), so H1 + Play button are above the fold. Desktop unchanged.
+  - Homepage hero poster (LCP image) jpg → WebP q82: 181 → 103 KB (-43%). The jpg stays for og/schema use.
+  - Footer change moved sitemap lastmod on every page that carries the footer (expected).
+- Watch: /space-battle-game indexing + impressions for "space battle game"; landing-page engagement on mobile.
+- Next: first real GSC/GA4 pull (sitemap resubmit owed); more query clusters the game honestly fits
+  (e.g. "spaceship upgrade game", "space arena game"); img/shot-*.webp weight (galaxy 180 KB, galaxy-map 144 KB).

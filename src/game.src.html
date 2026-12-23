@@ -878,10 +878,12 @@ const STATS={
  glass:{name:'Glass reactor',ic:'nova',d:'+40% damage, but lose 30% max hull.',max:1,risky:1,f:p=>{p.dmg*=1.4;p.maxHp=Math.round(p.maxHp*.7);p.hp=Math.min(p.hp,p.maxHp)}}
 };
 const EDEF={
- drone:{r:11,hp:12,spd:125,dmg:10,xp:1,col:'#ff3d8b'},
- spitter:{r:13,hp:22,spd:95,dmg:10,xp:2,col:'#ffb02e'},
- lancer:{r:12,hp:28,spd:105,dmg:16,xp:3,col:'#ff6a3d'},
- brute:{r:24,hp:95,spd:58,dmg:22,xp:6,col:'#b14dff'},
+ drone:{r:11,hp:15,spd:130,dmg:11,xp:1,col:'#ff3d8b'},
+ spitter:{r:13,hp:28,spd:98,dmg:12,xp:2,col:'#ffb02e'},
+ lancer:{r:12,hp:34,spd:110,dmg:19,xp:3,col:'#ff6a3d'},
+ brute:{r:24,hp:125,spd:60,dmg:25,xp:6,col:'#b14dff'},
+ tank:{r:36,hp:900,spd:32,dmg:34,xp:22,col:'#3dffb8'},
+ gunship:{r:14,hp:46,spd:165,dmg:13,xp:4,col:'#5ab8ff'},
  boss:{r:70,hp:8500,spd:46,dmg:30,xp:0,col:'#ff2e63'}
 };
 const SLOTS=['cannon','reactor','armor','thruster','module'];
@@ -909,7 +911,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.9.6';
+const LF_BUILD='2.0.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1078,8 +1080,8 @@ if(THEME&&THEME.data)THEME.data({SHIPS,SKILLS,MAPS,WEAP,XM,STATS,UPG,RANKS,EDEF,
 const cv=$('cv');
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
 renderer.toneMapping=THREE.NoToneMapping;
-const scene=new THREE.Scene();scene.background=new THREE.Color('#05030d');scene.fog=new THREE.Fog(0x05030d,1100,3200);
-const camera=new THREE.PerspectiveCamera(48,1,10,8000);
+const scene=new THREE.Scene();scene.background=new THREE.Color('#05030d');scene.fog=new THREE.Fog(0x05030d,1900,5200);
+const camera=new THREE.PerspectiveCamera(48,1,10,24000);
 const TOUCHDEV=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform||''));
 const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:0}));const rpass=new RenderPass(scene,camera);composer.addPass(rpass);
 const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.9,.45,.2);composer.addPass(bloom);composer.addPass(new OutputPass());
@@ -1124,7 +1126,90 @@ const bhMat=new THREE.ShaderMaterial({transparent:true,blending:THREE.AdditiveBl
 const bhG=new THREE.Group();bhG.visible=false;scene.add(bhG);{const d=new THREE.Mesh(new THREE.CircleGeometry(1,128).rotateX(-Math.PI/2),bhMat);d.scale.setScalar(1100);d.position.y=-.5;bhG.add(d);
  const v=new THREE.Mesh(new THREE.CircleGeometry(150,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x000000}));v.position.y=.2;bhG.add(v);
  const ph=new THREE.Mesh(new THREE.RingGeometry(150,162,96).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(3,2.2,1.2)}));ph.position.y=.4;bhG.add(ph);bhG.userData.ph=ph}
-function applyMap(i){if(curMap===i)return;curMap=i;const m=MAPS[i];bhG.visible=!!m.bh;gridMat.uniforms.uC.value.set(m.grid);gridMat.uniforms.uH.value.set(m.hi);for(const w of wallMats)w.color.copy(C(m.wall,w.userData.k));scene.background.set(m.fog);scene.fog.color.set(m.fog);floorMat.color.set(m.floor)}
+function applyMap(i){if(curMap===i)return;curMap=i;const m=MAPS[i];bhG.visible=!!m.bh;gridMat.uniforms.uC.value.set(m.grid);gridMat.uniforms.uH.value.set(m.hi);for(const w of wallMats)w.color.copy(C(m.wall,w.userData.k));scene.background.set(m.fog);scene.fog.color.set(m.fog);floorMat.color.set(m.floor);if(typeof spaceMap==='function')spaceMap(m)}
+// ===================== SPACE BACKDROP =====================
+// You fly in low orbit: a lit planet surface far below (one look per sector), a drifting cloud deck that catches the
+// shadows of every ship and the glow of explosions, and slow asteroids in between for depth.
+const SPACE_Y=-1500,CLOUD_Y=-230,ROCK_Y0=-520,ROCK_Y1=-1100;
+// planet look per sector: 0 tech world, 1 lava, 2 ice/crystal, 3 gas giant, 4 rocky, 5 ocean, 6 void
+const PLT={verge:0,ember:1,glass:2,rift:3,static:3,crimson:4,spire:0,core:0,frost:2,coral:5,rust:4,forge:1,azure:5,obsidian:4,prism:2,eclipse:1,maelstrom:3,singularity:6};
+const NOISE=`float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p,int o){float a=.5,s=0.;for(int i=0;i<6;i++){if(i>=o)break;s+=a*vn(p);p=p*2.03+vec2(17.1,9.7);a*=.5;}return s;}`;
+const SUND=new THREE.Vector3(-.36,.86,.36).normalize();
+const surfMat=new THREE.ShaderMaterial({fog:false,depthWrite:false,uniforms:{uT:{value:0},uType:{value:0},uA:{value:new THREE.Color()},uB:{value:new THREE.Color()},uC:{value:new THREE.Color()},uFog:{value:new THREE.Color()},uCam:{value:new THREE.Vector3()},uSun:{value:SUND},uOct:{value:5}},
+ vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform float uT,uType;uniform vec3 uA,uB,uC,uFog,uCam,uSun;uniform int uOct;varying vec3 vW;${NOISE}
+ float ht(vec2 q,int ty){
+  if(ty==3)return .5+.5*sin(q.y*2.2+fbm(q*vec2(.6,2.2)+vec2(uT*.01,0.),uOct)*5.5);
+  float h=fbm(q,uOct);
+  if(ty==2||ty==4){vec2 g=floor(q*1.3),f=fract(q*1.3);float c=0.;for(int j=-1;j<=1;j++)for(int i=-1;i<=1;i++){vec2 o=vec2(i,j),r=vec2(h21(g+o),h21(g+o+7.3));float d=length(o+r-f);float rr=.18+.25*h21(g+o+3.1);c+=smoothstep(rr,rr*.55,d)*-.35+smoothstep(rr*1.15,rr,d)*smoothstep(rr*.8,rr,d)*.25;}h+=c*(ty==4?1.:.6);}
+  return h;}
+ void main(){int ty=int(uType+.5);vec2 q=vW.xz/2400.;
+  float h=ht(q,ty);
+  // bump from screen-space derivatives: one terrain sample per pixel (cheap enough for phones)
+  vec3 dpx=dFdx(vW),dpy=dFdy(vW);float hx=dFdx(h),hy=dFdy(h);vec3 tn=normalize(cross(dpx,dpy));if(tn.y<0.)tn=-tn;
+  vec3 r1=cross(dpy,tn),r2=cross(tn,dpx);float det=dot(dpx,r1);vec3 grad=(hx*r1+hy*r2)/max(abs(det),1e-4)*sign(det);vec3 n=normalize(tn-grad*260.);
+  float dif=clamp(dot(n,uSun),0.,1.),amb=.35;vec3 col;vec3 em=vec3(0.);
+  if(ty==0){float land=smoothstep(.47,.52,h);col=mix(uA*.55+vec3(.01,.02,.05),uA*1.4+uB*.08,land);
+   vec2 g=floor(vW.xz/22.);float city=step(.9,h21(g))*land*smoothstep(.55,.7,fbm(q*3.,3));
+   float road=land*smoothstep(.985,1.,max(abs(sin(vW.x/90.)),abs(sin(vW.z/90.))))*smoothstep(.55,.66,h)*.4;em=uC*(city*.9+road*.25);}
+  else if(ty==1){col=uA*.9+vec3(.03,.012,.008);float cr=1.-smoothstep(0.,.009,abs(fbm(q*2.4+vec2(0.,uT*.004),uOct)-.5));float pool=smoothstep(.62,.7,h);em=(uB*.42+vec3(.1,.025,0.))*(cr*.75+pool*.25)*(.75+.25*sin(uT*1.7+h*20.));col*=.6+.6*h;}
+  else if(ty==2){col=mix(uA*1.1,uC*.16+uA,smoothstep(.3,.8,h));float glint=pow(max(0.,dot(reflect(-uSun,n),normalize(uCam-vW))),60.);em=uC*glint*.18;}
+  else if(ty==3){col=mix(mix(uA*1.1,uB*.22,smoothstep(.2,.6,h)),uC*.16,smoothstep(.7,1.,h));amb=.6;}
+  else if(ty==4){col=mix(uA*.9,uB*.28+uA*.6,h);col*=.75+.5*h;}
+  else if(ty==5){float land=smoothstep(.62,.66,h);vec3 sea=uB*.22+vec3(.0,.02,.05);col=mix(sea*(.7+.4*h),uA*1.5+uC*.08,land);
+   float wv=pow(max(0.,dot(reflect(-uSun,normalize(n+vec3(sin(vW.x/40.+uT)*.04,0.,cos(vW.z/37.-uT)*.04))),normalize(uCam-vW))),60.)*(1.-land);em=uC*wv*.6;}
+  else {col=uA*.4*h;em=uC*.04*smoothstep(.75,.9,fbm(q*4.,3));}
+  float L=dot(col,vec3(.3,.59,.11));col*=min(1.,.11/max(L,.001));vec3 c=(col*(amb+dif*.9))*.55+em;
+  float d=length(vW-uCam);float haze=smoothstep(1800.,9000.,d);c=mix(c,uFog*1.3,haze*.8);
+  gl_FragColor=vec4(c,1.);}`});
+const surf=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),surfMat);surf.scale.set(60000,1,60000);surf.position.y=SPACE_Y;surf.renderOrder=-10;surf.frustumCulled=false;scene.add(surf);
+const cloudMat=new THREE.ShaderMaterial({fog:false,transparent:true,depthWrite:false,uniforms:{uT:{value:0},uTint:{value:new THREE.Color()},uSun:{value:SUND},uAmt:{value:.5},uCam:{value:new THREE.Vector3()},uOct:{value:4}},
+ vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform float uT,uAmt;uniform vec3 uTint,uSun,uCam;uniform int uOct;varying vec3 vW;${NOISE}
+ void main(){vec2 q=vW.xz/700.+vec2(uT*.012,uT*.005);float c=fbm(q,uOct);float c2=fbm(q*2.3-vec2(uT*.02,0.),3);float a=smoothstep(.5,.85,c*.8+c2*.3)*uAmt;
+  float lit=.55+.45*smoothstep(.4,.9,fbm(q+uSun.xz*.06,3));float d=length(vW-uCam);a*=1.-smoothstep(2600.,5200.,d);
+  gl_FragColor=vec4(uTint*lit,a);}`});
+const clouds=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),cloudMat);clouds.scale.set(14000,1,14000);clouds.position.y=CLOUD_Y;clouds.renderOrder=-9;clouds.frustumCulled=false;scene.add(clouds);
+// soft shadows of ships on the cloud deck (offset along the sun), and coloured light pools from explosions
+const spBlob=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.55,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);const t=new THREE.CanvasTexture(c);return t})();
+const spShGeo=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2);
+const spShM=new THREE.InstancedMesh(spShGeo,new THREE.MeshBasicMaterial({map:spBlob,color:0x000000,transparent:true,opacity:.8,depthWrite:false,fog:false}),720);spShM.frustumCulled=false;spShM.count=0;spShM.renderOrder=-8;spShM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(spShM);
+const spGlM=new THREE.InstancedMesh(spShGeo,new THREE.MeshBasicMaterial({map:spBlob,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}),160);spGlM.frustumCulled=false;spGlM.count=0;spGlM.renderOrder=-7;spGlM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);spGlM.setColorAt(0,new THREE.Color());spGlM.instanceColor.setUsage(THREE.DynamicDrawUsage);scene.add(spGlM);
+// asteroids drifting between you and the planet
+const rockGeo=(()=>{const g=new THREE.IcosahedronGeometry(1,1);const p=g.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i);v.multiplyScalar(.75+Math.random()*.5);p.setXYZ(i,v.x,v.y*.8,v.z)}g.computeVertexNormals();return g})();
+const spRockM=new THREE.InstancedMesh(rockGeo,new THREE.MeshStandardMaterial({color:0x6a6070,roughness:.95,metalness:.05,flatShading:true}),90);spRockM.frustumCulled=false;spRockM.count=0;scene.add(spRockM);
+const ROCKS=[...Array(90)].map(()=>({x:rand(-5000,5000),z:rand(-5000,5000),y:rand(ROCK_Y1,ROCK_Y0),s:rand(14,70),rx:rand(0,TAU),ry:rand(0,TAU),w:rand(-.25,.25),vx:rand(-6,6),vz:rand(-6,6)}));
+let rockN=24;
+function spaceMap(m){const ty=PLT[m.id]??0;surfMat.uniforms.uType.value=ty;
+ const a=new THREE.Color(m.floor).multiplyScalar(1.25),b=new THREE.Color(m.grid),c=new THREE.Color(m.hi);
+ surfMat.uniforms.uA.value.copy(a);surfMat.uniforms.uB.value.copy(b);surfMat.uniforms.uC.value.copy(c);surfMat.uniforms.uFog.value.set(m.fog);
+ {const t=new THREE.Color(m.grid).lerp(new THREE.Color(0xffffff),.55);const L=t.r*.3+t.g*.59+t.b*.11;t.multiplyScalar((ty===1?.1:ty===6?.05:.15)/Math.max(.3,L)*.5);cloudMat.uniforms.uTint.value.copy(t)}
+ cloudMat.uniforms.uAmt.value=ty===3?.38:ty===6?.2:ty===1?.3:.36;
+ rockN=ty===4?90:ty===6?40:ty===1?50:24;spRockM.material.color.set(new THREE.Color(m.floor).lerp(new THREE.Color(0x4a4450),.6));
+ floor.visible=false;
+ // the grid becomes a faint holographic overlay on top of the scenery
+ gridMat.transparent=true;gridMat.depthWrite=false;gridMat.blending=THREE.AdditiveBlending}
+function spaceOct(){const l=GFX.lv();surfMat.uniforms.uOct.value=l>=2?5:l===1?4:3;cloudMat.uniforms.uOct.value=l>=2?4:3}
+const _sv=new THREE.Vector3();
+function spaceTick(dt,fx,fz){surfMat.uniforms.uT.value=clock;cloudMat.uniforms.uT.value=clock;surfMat.uniforms.uCam.value.copy(camera.position);cloudMat.uniforms.uCam.value.copy(camera.position);
+ surf.position.x=fx;surf.position.z=fz;clouds.position.x=fx;clouds.position.z=fz;spaceOct();
+ let n=0;for(let i=0;i<rockN;i++){const r=ROCKS[i];r.x+=r.vx*dt;r.z+=r.vz*dt;r.ry+=r.w*dt;
+  // keep them around the camera (wrap a 10000 box)
+  if(r.x-fx>5000)r.x-=10000;else if(r.x-fx<-5000)r.x+=10000;if(r.z-fz>5000)r.z-=10000;else if(r.z-fz<-5000)r.z+=10000;
+  setI(spRockM,n++,r.x,r.y,r.z,r.rx,r.ry,0,r.s,r.s,r.s)}spRockM.count=n;spRockM.instanceMatrix.needsUpdate=true;
+ // shadows: project each ship down to the cloud deck along the sun
+ let s=0;const ox=-SUND.x/SUND.y,oz=-SUND.z/SUND.y;
+ const cast=(x,y,h,r)=>{if(s>=720)return;const d=h-CLOUD_Y;setI(spShM,s++,x+ox*d,CLOUD_Y+1,y+oz*d,0,0,0,r*3.2,1,r*2.6)};
+ if(G&&G.p){const p=G.p;cast(p.x,p.y,20,p.r||14);if(G.boss&&!G.boss.dead)cast(G.boss.x,G.boss.y,30,G.boss.r||60);for(const e of G.en){if(!e.dead)cast(e.x,e.y,14,e.r||12)}
+  if(G.arena&&G.arena.bots)for(const b of G.arena.bots)if(b&&!b.dead)cast(b.x,b.y,20,b.r||14)}
+ else{const k=S.view,sh=SHIPS[k];if(sh){const sc=22+sh.r*1.5;cast(0,0,sc*.55,sc*.9)}}
+ spShM.count=s;spShM.instanceMatrix.needsUpdate=true;
+ // explosions light the clouds below them
+ let g=0;if(G&&G.fx){for(const f of G.fx){if(f.k!=='r'||g>=160)continue;const a=f.life/f.max,d=(f.h||3)-CLOUD_Y,r=f.r1*2.6;setI(spGlM,g,f.x+ox*d*.3,CLOUD_Y+2,f.y+oz*d*.3,0,0,0,r,1,r);_sv.set(f.c.r,f.c.g,f.c.b).multiplyScalar(.55*a);spGlM.setColorAt(g,new THREE.Color(_sv.x,_sv.y,_sv.z));g++}}
+ spGlM.count=g;spGlM.instanceMatrix.needsUpdate=true;if(spGlM.instanceColor)spGlM.instanceColor.needsUpdate=true}
+
 if(THEME&&THEME.scene)THEME.scene({THREE,scene,floor,floorMat,gridMat,wallMats,sun,ARENA,C});
 applyMap(S.sel.map);
 const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(0,0,0,'YXZ'),_s=new THREE.Vector3(),_p=new THREE.Vector3();
@@ -1160,7 +1245,17 @@ const ENEMY={
   const b=[X(hx,.42,-.22,.02),X(tp,.2,.2),T(gConeX(.12,.6),1.05,.05,.33,1,1,1,0,-.35,0),T(gConeX(.12,.6),1.05,.05,-.33,1,1,1,0,.35,0),T(new THREE.CylinderGeometry(.1,.13,.55,6),-.15,.48,0,1,1,1,0,0,-.5),T(gB,-.1,-.3,.36,.8,.16,.18),T(gB,-.1,-.3,-.36,.8,.16,.18)];
   for(const[x,z]of[[-.25,.74],[.3,.6],[-.7,.6]])for(const s of[1,-1])b.push(T(new THREE.ConeGeometry(.09,.45,4),x,0,z*s+.18*s,1,1,1,s*Math.PI/2,0,0));
   const g=[T(gB,.84,.1,0,.05,.05,.42),T(gB,-.94,0,.3,.05,.18,.22),T(gB,-.94,0,-.3,.05,.18,.22),T(gO,.0,.76,0,.07,.07,.07)];for(let i=0;i<4;i++)for(const s of[1,-1])g.push(T(gB,.25-i*.22,.05,(.62+i*.03)*s,.1,.04,.02));
-  return{body:b,glow:g}}
+  return{body:b,glow:g}},
+ // Dreadnought tank: wide armoured hull, twin tracks of plating, a turret with a long barrel
+ tank:()=>{const hull=[[1.05,0],[.8,.62],[-.85,.78],[-1.1,.5],[-1.1,-.5],[-.85,-.78],[.8,-.62]],deck=[[.7,0],[.45,.42],[-.6,.5],[-.78,0],[-.6,-.5],[.45,-.42]];
+  const b=[X(hull,.36,-.2,.03),X(deck,.22,.16),T(new THREE.CylinderGeometry(.34,.4,.22,8),-.05,.44,0),T(gB,.62,.5,0,.95,.11,.11),T(gB,1.12,.5,0,.18,.15,.15)];
+  for(const s of[1,-1]){b.push(T(gB,-.05,-.12,.8*s,1.95,.26,.22));for(let i=0;i<6;i++)b.push(T(gB,.78-i*.32,.03,.93*s,.2,.08,.06))}
+  const g=[T(gB,1.24,.5,0,.03,.09,.09),T(gB,-.05,.56,0,.25,.02,.25),T(gB,-1.12,-.02,.32,.04,.16,.2),T(gB,-1.12,-.02,-.32,.04,.16,.2)];for(const s of[1,-1])g.push(strip(.8,.62*s,-.85,.78*s,.2));
+  return{body:b,glow:g}},
+ // squadron gunship: forward-swept wings, twin booms, a weapon pod under the nose
+ gunship:()=>{const w=[[.2,.1],[-.2,.95],[-.55,.95],[-.35,.1]];
+  return{body:[T(gO,.1,0,0,.85,.22,.24),X(w,.05,-.02),X(MZ(w),.05,-.02),T(gB,-.45,0,.42,.7,.08,.08),T(gB,-.45,0,-.42,.7,.08,.08),T(gConeX(.1,.5),.95,-.1,0),T(new THREE.TetrahedronGeometry(.18),-.1,.18,0,1.4,1,.5)],
+   glow:[T(gO,1.22,-.1,0,.07,.07,.07),T(gB,-.82,0,.42,.04,.07,.07),T(gB,-.82,0,-.42,.04,.07,.07),strip(-.2,.95,-.55,.95,.02),strip(-.2,-.95,-.55,-.95,.02),T(gB,.35,.15,0,.2,.02,.1)]}}
 };
 if(THEME&&THEME.enemies)THEME.enemies(ENEMY,{THREE,T,X,MZ,V,gO,gB,gConeX,strip});
 const enemyBodyMat=addRim(new THREE.MeshStandardMaterial({color:0xffffff,metalness:.55,roughness:.38,flatShading:true,envMapIntensity:.9}),'#ffffff',2.4,2.2,true);
@@ -1567,7 +1662,7 @@ function spawn(type,x,y,elite){
  const d=EDEF[type],p=G.p;
  if(x===undefined){const a=rand(0,TAU),r=viewR();x=clamp(p.x+Math.cos(a)*r,-ARENA,ARENA);y=clamp(p.y+Math.sin(a)*r,-ARENA,ARENA)}
  const cm=G.mode==='run'||G.mode==='idle',tt=G.mode==='idle'?G.t%IDLE.W:G.t,hm=type==='boss'?G.dm.hp:(1+tt/(cm?72:50)*(G.mode==='endless'?.6:cm?.45*(G.d<5?.7:1):.5))*G.dm.hp;
- if(elite===undefined)elite=type!=='boss'&&G.t>50&&Math.random()<.045*G.dm.elite*FXE();if(elite&&type!=='boss')tip('elite','Elite spotted','Gold-ringed elites hit hard but often drop parts and healing.');
+ if(elite===undefined)elite=type!=='boss'&&type!=='tank'&&G.t>45&&Math.random()<.06*G.dm.elite*FXE();if(elite&&type!=='boss')tip('elite','Elite spotted','Gold-ringed elites hit hard but often drop parts and healing.');
  const e={type,x,y,r:d.r*(elite?1.45:1),hp:d.hp*hm*(elite?7:1),spd:d.spd*(elite?.9:1)*G.dm.spd,dmg:d.dmg*G.dm.dmg*(elite?1.4:1),xp:d.xp*(elite?6:1)*(G.mode==='run'||G.mode==='idle'?.62:1),col:type==='boss'?MAPS[G.mi].bcol:d.col,elite,hit:0,oh:0,cd:rand(.6,2.5),st:'walk',stT:0,rot:rand(0,TAU),kb:0,kbx:0,kby:0,pat:0,r2:0,sp:rand(.7,1.4)};
  if(elite&&G.mode!=='arena'){const af=affixOf(G.d);if(af.shield){e.esh=e.hp*.4;tip('eshield','Shielded elite','A cyan ring means its shield soaks most damage. Focus it down to break the shield.')}if(af.haste)e.spd*=1.35}
  e.max=e.hp;G.en.push(e);return e}
@@ -3268,6 +3363,9 @@ function director(dt){
  const cm=G.mode==='run'||G.mode==='idle',t=G.mode==='idle'?G.t%IDLE.W:G.t,bossOn=G.boss&&!G.boss.dead;
  let rate=(cm?2.4+t*.05:1.1+t*.032)*G.dm.spawn;if(bossOn)rate*=.3;if(G.mode==='endless')rate*=1+t/420;if(G.winT>0)rate=0;
  G.spawnAcc+=rate*dt;while(G.spawnAcc>=1){G.spawnAcc--;if(G.en.length<Math.round((cm||G.mode==='siege'?(G.tier>1&&!TOUCHDEV?480:360):260)*GFX.cap()))spawn(pickType(t))}
+ if(G.mode!=='arena'&&G.winT<=0&&!bossOn&&(cm||G.mode==='siege'||G.mode==='endless')){const T=G.tier||1;
+  G.tkT=(G.tkT??(42-Math.min(20,T*3)))-dt;if(G.tkT<=0&&t>35){G.tkT=Math.max(14,46-T*4)*rand(.8,1.2);const n=T>=4?2:1;for(let i=0;i<n;i++)spawn('tank');banner('DREADNOUGHT INBOUND');tip('tank','Dreadnought','Huge armour, slow guns. Keep moving and pour damage in, or it walls you in with mines.')}
+  G.sqT=(G.sqT??(28-Math.min(14,T*2)))-dt;if(G.sqT<=0&&t>20){G.sqT=Math.max(12,34-T*3)*rand(.8,1.2);spawnSquad()}}
  G.swarmT-=dt;
  if(G.swarmT<=0&&!bossOn&&G.winT<=0){G.swarmT=cm?28:40;const n=cm||G.mode==='siege'?Math.min(G.tier>1?180:110,Math.round((34+Math.floor(t/5))*G.dm.swarm)):Math.min(56,Math.round((16+Math.floor(t/9))*G.dm.swarm)),R=viewR()-40,p=G.p;
   for(let i=0;i<n;i++){const a=i*TAU/n;spawn('drone',clamp(p.x+Math.cos(a)*R,-ARENA,ARENA),clamp(p.y+Math.sin(a)*R,-ARENA,ARENA),false)}banner('SWARM INCOMING');tip('swarm','Swarm incoming','A ring of drones closes in. Break out through the thinnest side, don\'t wait in the middle.');sfx('warn')}
@@ -3299,9 +3397,34 @@ function enemies(dt0){
     if(e.st==='walk'){mv(e.spd);e.cd-=dt;if(e.cd<=0&&d<340+p.r){tip('lancer','Lancer charge','A red line means a lancer is about to dash. Step sideways.');e.st='aim';e.stT=.7;e.ax=dx/d;e.ay=dy/d}}
     else if(e.st==='aim'){e.stT-=dt;if(e.stT<=0){e.st='dash';e.stT=.42}}
     else{e.x+=e.ax*760*dt;e.y+=e.ay*760*dt;e.stT-=dt;if(Math.random()<.5)G.fx.push({k:'p',x:e.x,y:e.y,h:e.r,vx:0,vy:0,vh:0,g:0,life:.25,max:.25,c:C(e.col,1.4)});if(e.stT<=0){e.st='walk';e.cd=rand(2,3)}}break;
+   case'tank':tankAI(e,dt,dx,dy,d,mv);break;
+   case'gunship':gunshipAI(e,dt,dx,dy,d);break;
    case'boss':boss(e,dt,dx,dy,d);break}
   e.x=clamp(e.x,-ARENA,ARENA);e.y=clamp(e.y,-ARENA,ARENA);
   if(tg!==p){if(d<e.r+tg.r*.8)botHit(tg,e.dmg*dt*1.6,null)}else if(d<e.r+p.r*.8)hurt(e.dmg)}}
+// Dreadnought: crawls in, plants its tracks and fires heavy shell volleys, then lays a ring of mines when hurt
+function tankAI(e,dt,dx,dy,d,mv){const p=G.p;if(d>360+p.r)mv(e.spd);e.cd-=dt;
+ if(e.cd<=0&&d<900){e.cd=(e.elite?2.4:3.2)/FXE();const a0=Math.atan2(dy,dx),n=3+Math.min(3,Math.floor((G.tier-1)/2));
+  for(let i=0;i<n;i++){const a=a0+(i-(n-1)/2)*.16;G.eb.push({x:e.x+Math.cos(a)*e.r,y:e.y+Math.sin(a)*e.r,vx:Math.cos(a)*190,vy:Math.sin(a)*190,r:12,life:6,dmg:e.dmg*1.2,c:new THREE.Color().setHSL((clock*.2+i*.08)%1,1,.6).multiplyScalar(2.2),shell:1})}
+  ringFx(e.x,e.y,e.r+26,C('#3dffb8',2),.3);sfx('zap')}
+ if(!e.mined&&e.hp<e.max*.45){e.mined=1;for(let i=0;i<8;i++){const a=i*TAU/8;G.hz.push({k:'c',x:e.x+Math.cos(a)*190,y:e.y+Math.sin(a)*190,r:62,delay:1.4,t:0,dmg:e.dmg,c:'#3dffb8'})}sfx('warn')}}
+// squadrons: a leader flies at you, wingmen hold a V around it; the whole squadron shares one weapon
+const SQW={laser:{c:'#ff4d6d',cd:1.6},spread:{c:'#ffb02e',cd:2.4},missile:{c:'#b88cff',cd:3.2},beam:{c:'#3df0ff',cd:4.2}};
+function spawnSquad(){const p=G.p,ks=Object.keys(SQW),w=ks[Math.floor(Math.random()*ks.length)],n=4+Math.min(4,Math.floor(G.tier/2))+(Math.random()<.35?1:0);
+ const a=rand(0,TAU),r=viewR()+60,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r,sq={w,ld:null,id:Math.random()};
+ for(let i=0;i<n;i++){const e=spawn('gunship',clamp(x+rand(-30,30),-ARENA,ARENA),clamp(y+rand(-30,30),-ARENA,ARENA),i===0&&G.t>60&&Math.random()<.4);e.sq=sq;e.slot=i;e.sqc=SQW[w].c;e.cd=rand(.5,1.5)+i*.15;if(!i)sq.ld=e}
+ banner('SQUADRON INBOUND · '+w.toUpperCase());tip('squad','Enemy squadron','Gunships fly in formation and share one weapon. Break the formation by killing the leader.')}
+function gunshipAI(e,dt,dx,dy,d){const p=G.p,sq=e.sq;if(!sq){e.x+=dx/d*e.spd*dt;e.y+=dy/d*e.spd*dt;return}
+ if(!sq.ld||sq.ld.dead){sq.ld=G.en.find(o=>o.sq===sq&&!o.dead)||null;if(sq.ld)sq.ld.slot=0}
+ const L=sq.ld;let tx,ty;
+ if(L===e){const orb=Math.atan2(e.y-p.y,e.x-p.x)+dt*.6,R=Math.max(260,d-e.spd*dt);tx=p.x+Math.cos(orb)*Math.min(R,420);ty=p.y+Math.sin(orb)*Math.min(R,420)}
+ else{const h=Math.atan2(p.y-L.y,p.x-L.x),k=Math.ceil(e.slot/2),sd=e.slot%2?1:-1;tx=L.x-Math.cos(h)*k*46+Math.cos(h+Math.PI/2)*sd*k*52;ty=L.y-Math.sin(h)*k*46+Math.sin(h+Math.PI/2)*sd*k*52}
+ const mx=tx-e.x,my=ty-e.y,md=Math.hypot(mx,my)||1,sp=Math.min(e.spd*1.4,md*3);e.x+=mx/md*sp*dt;e.y+=my/md*sp*dt;
+ e.cd-=dt;if(e.cd>0||d>620)return;const W=SQW[sq.w];e.cd=W.cd*rand(.85,1.15)/FXE();const a=Math.atan2(dy,dx),col=C(W.c,2);
+ if(sq.w==='laser'){for(let i=0;i<3;i++)G.eb.push({x:e.x,y:e.y,vx:Math.cos(a)*(420+i*40),vy:Math.sin(a)*(420+i*40),r:4,life:2.4,dmg:e.dmg*.7,c:col})}
+ else if(sq.w==='spread'){for(let i=0;i<5;i++){const aa=a+(i-2)*.2;G.eb.push({x:e.x,y:e.y,vx:Math.cos(aa)*260,vy:Math.sin(aa)*260,r:6,life:3,dmg:e.dmg*.8,c:col})}}
+ else if(sq.w==='missile'){G.eb.push({x:e.x,y:e.y,vx:Math.cos(a)*150,vy:Math.sin(a)*150,r:7,life:5,dmg:e.dmg*1.4,c:col,home:1})}
+ else{G.hz.push({k:'b',x:e.x,y:e.y,x2:e.x+Math.cos(a)*900,y2:e.y+Math.sin(a)*900,w:22,delay:.9,dur:.25,t:0,dmg:e.dmg*1.6,c:W.c})}}
 function boss(b,dt,dx,dy,d){
  const p=G.p,low=b.hp/b.max<.5,tf=1+.03*(G.tier-1);
  if(b.rise>0)b.rise=Math.max(0,b.rise-dt*.6);
@@ -3344,7 +3467,7 @@ function projectiles(dt){
    const n=c.b>0?nearest(c.x,c.y,440,new Set([e])):null;if(n){const dx=n.x-c.x,dy=n.y-c.y,d=Math.hypot(dx,dy)||1;c.vx=dx/d*700;c.vy=dy/d*700}else c.dead=1;break}}
   if(c.life<=0)c.dead=1}
  G.com=G.com.filter(c=>!c.dead);
- for(const b of G.eb){b.life-=edt;b.x+=b.vx*edt;b.y+=b.vy*edt;if(b.life<=0){b.dead=1;continue}
+ for(const b of G.eb){b.life-=edt;if(b.home){const dx=p.x-b.x,dy=p.y-b.y,d=Math.hypot(dx,dy)||1,v=Math.hypot(b.vx,b.vy),k=Math.min(1,edt*1.6);b.vx+=(dx/d*v-b.vx)*k;b.vy+=(dy/d*v-b.vy)*k;if(Math.random()<.4)G.fx.push({k:'p',x:b.x,y:b.y,h:13,vx:0,vy:0,vh:0,g:0,life:.3,max:.3,c:b.c})}if(b.shell)b.c.offsetHSL(edt*.6,0,0);b.x+=b.vx*edt;b.y+=b.vy*edt;if(b.life<=0){b.dead=1;continue}
   if((b.x-p.x)**2+(b.y-p.y)**2<(b.r+p.r*.7)**2){b.dead=1;hurt(b.dmg)}}
  G.eb=G.eb.filter(b=>!b.dead)}
 function segD(px,py,x1,y1,x2,y2){const vx=x2-x1,vy=y2-y1,t=clamp(((px-x1)*vx+(py-y1)*vy)/(vx*vx+vy*vy),0,1);return Math.hypot(px-x1-vx*t,py-y1-vy*t)}
@@ -3389,14 +3512,14 @@ function render(dt){
   shipLight.position.set(0,sc*2,0);shipLight.intensity=5000;shipLight.distance=900;key.intensity=2.2;rim.intensity=1.6;bloom.strength=.42;bloom.threshold=.55;bloom.radius=.3;
   const sdT=$('side').getBoundingClientRect().top,va=H>W&&sdT>0?W/Math.max(1,sdT):9,dist=(sc*5.2+120)*Math.max(1,1.35/va);camera.position.set(Math.sin(.6)*dist,dist*.62,Math.cos(.6)*dist);camera.lookAt(0,sc*.4,0);
   viewOff(camera);
-  gridMat.uniforms.uP.value.set(0,0);
+  gridMat.uniforms.uP.value.set(0,0);spaceTick(dt,0,0);
   if(Math.random()<.015)ripple(rand(-700,700),rand(-500,500),rand(.3,.8));
   composer.render();return}
  const p=G.p,t=G.t;
  const h=camH(p.r),k=Math.min(1,dt*5);cam.h+=(h-cam.h)*Math.min(1,dt*2);cam.x+=(p.x+p.vx*.22-cam.x)*k;cam.z+=(p.y+p.vy*.22-cam.z)*k;
  const sx=G.shake?rand(-1,1)*G.shake:0,sz=G.shake?rand(-1,1)*G.shake:0;
  camera.position.set(cam.x+sx,cam.h,cam.z+cam.h*.6+sz);camera.lookAt(cam.x+sx*.5,0,cam.z+sz*.5);
- gridMat.uniforms.uP.value.set(p.x,p.y);
+ gridMat.uniforms.uP.value.set(p.x,p.y);spaceTick(dt,cam.x,cam.z);
  // ship
  activeShip.visible=(G.state==='over'||G.state==='respawn')&&p.hp<=0?false:!(p.inv>0&&p.inv<5&&Math.floor(t*20)%2);
  activeShip.scale.setScalar(p.r*1.1*VZ(.32));activeShip.position.set(p.x,12+p.r*.35+Math.sin(clock*3)*2,p.y);ghDraw();locDraw(p);activeShip.rotation.set(p.bank,-p.ang,(p.pitch||0)+Math.sin(clock*1.7)*.025,'YXZ');
@@ -3404,7 +3527,9 @@ function render(dt){
  key.intensity=1.5;rim.intensity=1.9;key.position.set(p.x+500,420,p.y+600);key.target.position.set(p.x,0,p.y);key.target.updateMatrixWorld();bloom.strength=.62;bloom.threshold=.38;bloom.radius=.22;shipLight.position.set(p.x,40+p.r,p.y);shipLight.intensity=3600;shipLight.distance=420+p.r*4;
  aegM.visible=p.aegis>0;if(aegM.visible){aegM.position.copy(activeShip.position);aegM.scale.setScalar(p.r*1.9+14);aegM.rotation.y=clock;aegM.material.uniforms.uT.value=clock;aegM.material.color.copy(C('#3df0ff',1.2+Math.sin(clock*20)*.3))}
  // enemies
- const c={drone:0,spitter:0,brute:0,lancer:0};let hc=0,ac=0,b=null;const slowC=G.slow>0;
+ // tanks cycle their plating colours; squadrons glow in their weapon colour with a shimmer
+const _hg=new THREE.Color();function hueGlow(e){if(e.type==='tank'){_hg.setHSL((clock*.12+e.rot*.05)%1,.95,.55).multiplyScalar(2.2+(e.hp/e.max<.35?Math.sin(clock*14)*.8:0));return _hg}_hg.set(e.sqc||'#5ab8ff').offsetHSL(Math.sin(clock*3+e.rot)*.06,0,0).multiplyScalar(2.4);return _hg}
+const c={drone:0,spitter:0,brute:0,lancer:0,tank:0,gunship:0};let hc=0,ac=0,b=null;const slowC=G.slow>0;
  for(const e of G.en){if(e.type==='pilot')continue;if(e.type==='clone'){cloneDraw(e,dt);continue}if(e.type==='boss'){b=e;continue}
   const M=EM[e.type],i=c[e.type]++,y=e.r*.55+8+Math.sin(clock*3+e.rot)*3;
   const a=(e.type==='lancer'&&e.st!=='walk')?Math.atan2(e.ay,e.ax):Math.atan2(p.y-e.y,p.x-e.x);
@@ -3413,7 +3538,7 @@ function render(dt){
   if(e.type==='lancer'&&e.st==='aim'&&ac<60){const pr=1-e.stT/.7;setI(aimM,ac++,e.x+e.ax*170,2,e.y+e.ay*170,0,-Math.atan2(e.ay,e.ax),0,340,1,3+pr*5,C(e.col,.6+pr*1.4))}
   const s=e.r*1.05*VZ(.22),ec=slowC?'#9ff3ff':e.col;
   setI(M.body,i,e.x,y,e.y,roll,-e.ya,0,s,s,s,e.hit>0?C('#ffffff',1):C(ec,(e.elite?.5:.36)*EBK));
-  setI(M.glow,i,e.x,y,e.y,roll,-e.ya,0,s,s,s,e.hit>0?WHITE:e.elite?GOLD:C(ec,2.5));
+  setI(M.glow,i,e.x,y,e.y,e.type==='tank'?0:roll,-e.ya,0,s,s,s,e.hit>0?WHITE:e.elite?GOLD:(e.type==='tank'||e.type==='gunship')&&!slowC?hueGlow(e):C(ec,2.5));
   if(e.elite&&hc<80)setI(halo,hc++,e.x,y,e.y,Math.PI/2,clock*2,0,e.r+9,e.r+9,e.r+9,e.esh>0?C('#3df0ff',2.2):GOLD)}
  for(const k2 in EM){fin(EM[k2].body,c[k2]);fin(EM[k2].glow,c[k2])}fin(halo,hc);fin(aimM,ac);
  bossG.visible=!!b;

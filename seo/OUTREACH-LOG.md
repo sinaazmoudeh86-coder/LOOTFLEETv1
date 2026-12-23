@@ -12,6 +12,10 @@ Rules: no "unblocked" keywords, no posting/emailing without Sina's approval, no 
 | Newgrounds | AWAITING APPROVAL (2026-12-22) | - |
 | Game Jolt | DRAFT copy ready; account not made yet (2026-12-22) | - |
 | Hacker News (Show HN) | AWAITING APPROVAL (2026-12-22) | - |
+| IndieDB | DRAFT copy ready; account not made (2026-12-23) | - |
+| AlternativeTo | AWAITING APPROVAL (2026-12-23) | - |
+| Lemmy c/indiegamedev | AWAITING APPROVAL (2026-12-23) | - |
+| Mastodon #ScreenshotSaturday | AWAITING APPROVAL (2026-12-23) | - |
 
 ---
 
@@ -79,3 +83,56 @@ Browser: this run had no browser tools (cloud run, not linked to Sina's computer
 
 ### Blocked on CAPTCHA/password
 - None hit this run (no browser).
+
+---
+
+## 2026-12-23 (run 1, extra places at Sina's request: "more")
+
+Still no browser in this session, so these are drafts only. Nothing posted or submitted.
+
+### 4. IndieDB — DRAFT (account not made)
+- Why: long-running indie profile site (news posts, image gallery, file hosting up to 8 GB) that ranks well in search and gives a backlink (https://www.indiedb.com/how-to). Games appear to go through staff "authorization" before showing publicly; HTML5 embedding is not confirmed, so the profile links out to play.
+- Next run with a browser: sign up (rafeekiwins@gmail.com), Add Game → platforms Web + iOS, genre Shooter/Arcade, theme Sci-Fi, players Single, engine "Custom built". Images: `portal-kit/cg-cover-1920x1080.jpg` header, `portal-kit/shot-*.png` gallery. Links: https://lootfleet.com, App Store, itch.io. Stop before any "submit for authorization" button: AWAITING APPROVAL.
+- Profile summary text:
+
+> Loot Fleet is a neon 3D survivors-like space shooter you can play free in the browser or on iPhone. You steer; your weapons aim and fire on their own. Every level-up is a choice between upgrade cards, and every run ends with a sector boss.
+
+- Description: same as the Newgrounds description (run 1, item 1), minus the comment-feedback line.
+
+### 5. AlternativeTo — AWAITING APPROVAL (adding the app sends it to their review queue)
+- Rules (https://alternativeto.net/faq): developers may add their own app via "Suggest new application"; it waits in an admin review queue, visible only to the submitter until approved; higher bar for web games; English only; **no links in the description**; don't use the profile to advertise. Paid priority review exists; do not pay.
+- Fields: Name "Loot Fleet"; platforms Online/Web, iPhone; license Free (with in-app purchases); category Games; tags space-shooter, roguelite, survivors-like, bullet-heaven, browser-game, idle. Suggest as alternative to: Vampire Survivors, 20 Minutes Till Dawn, Brotato (only where genuinely similar). Website field: https://lootfleet.com.
+- Exact description:
+
+> Loot Fleet is a 3D space shooter in the survivors-like (bullet heaven) style. You only steer: your weapons aim and fire automatically while enemy swarms close in. Each level-up offers a choice of upgrade cards, so weapons, crits, shields and drones stack into a build. Runs last about two minutes and end with a boss fight.
+>
+> Includes 21 ships with their own skills, 19 weapons, 10 loot tiers, an 18-world campaign, a galaxy map to take from AI factions, daily missions and an idle auto-farm. Plays in the browser with no install or signup; also available on iPhone.
+
+### 6. Lemmy, c/indiegamedev@lemmy.world — AWAITING APPROVAL (Sina posts himself)
+- Rules (https://old.lemmy.sdf.org/c/indiegamedev@lemmy.world): "Sharing your work is encouraged, but don't treat this place as an ad space." Developer-focused, so lead with a dev lesson, not an ad. Small community (~57 readers); low effort, low risk. games@lemmy.world rules could not be read (bot block); skip it until checked.
+- Exact post:
+
+> **Title:** Fixing flicker and stalls on iOS Safari in my WebGL survivors-like
+>
+> **Body:**
+> I'm making Loot Fleet, a neon 3D survivors-like space shooter that runs in the browser (and on iPhone from the same code). The latest update had a nasty problem: on iPhones and iPads the screen would flicker and sometimes stall for a second during big fights.
+>
+> What fixed it for me: skipping MSAA on phones and tablets and capping the render resolution there, while desktop keeps the sharper settings. Fights with hundreds of enemies, bullets and bloom now hold steady on the devices I tested.
+>
+> Has anyone else found a cleaner way to handle mobile WebGL limits than device detection? Happy to answer questions about the setup.
+>
+> If you want to see it running: https://lootfleet.com
+
+(Sina: adjust the technical details to match what you actually did.)
+
+### 7. Mastodon (#gamedev / #indiegames / #ScreenshotSaturday) — AWAITING APPROVAL (Sina posts from his own account)
+- No account exists for Loot Fleet yet. Suggest Sina posts from a personal or game account on mastodon.gamedev.place (gamedev-focused instance). Attach `portal-kit/shot-boss.png` and `portal-kit/shot-combat.png` with alt text. Best on a Saturday for #ScreenshotSaturday.
+- Exact post:
+
+> A sector boss in Loot Fleet, my neon 3D survivors-like. You only steer; your guns fire on their own and every level-up is a pick between upgrade cards. Free in the browser: https://lootfleet.com
+>
+> #ScreenshotSaturday #gamedev #indiegames #webgl
+
+- Alt text (boss shot): "A small glowing starfighter surrounded by a ring of neon enemy ships, facing a large boss vessel in the centre of a dark arena."
+- Alt text (combat shot): "Top-down view of a neon ship firing tracer shots into a swarm of enemies, with an XP bar and timer at the top of the screen."
+(Check the alt text matches the actual screenshots.)

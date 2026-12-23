@@ -959,7 +959,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.0.5';
+const LF_BUILD='2.0.6';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2526,17 +2526,19 @@ function tabMap(){const T=tierP(),mi=S.sel.map,m=MAPS[mi],c=progOf(m.id),done=c>
 /* ===================== ARENA: 5-pilot free-for-all ===================== */
 const ARENA_T=240,BOTN=['Vanta','Rook','Nyra','Kade','Sable','Orin','Juno','Talon','Hexa','Ember','Corvid','Lyra'],BOTC=['#ff5e7a','#ffd84a','#7dff6a','#c77dff','#ff9a3d','#5ec8ff'];
 let lastHitBy=null;
-function arenaSetup(){const names=BOTN.slice().sort(()=>Math.random()-.5),cols=BOTC.slice().sort(()=>Math.random()-.5),pi=SHIPK.indexOf(S.ship);
- const pool=SHIPK.filter((k,i)=>Math.abs(i-pi)<=1),st=shipStats(S.ship);
+// rival quality climbs with your arena rank: better ships, tougher hulls, harder hitting, sharper flying, extra weapons
+const arSkill=()=>{const r=S.ar?S.ar.rt:1000;return RTN.length-1-RTN.indexOf(rtName(r))};
+function arenaSetup(){const names=BOTN.slice().sort(()=>Math.random()-.5),cols=BOTC.slice().sort(()=>Math.random()-.5),pi=SHIPK.indexOf(S.ship),ri=arSkill(),SK=ri/11;
+ const nh=SHIPK.filter(k=>!SHIPS[k].hero),lo=Math.min(nh.length-1,Math.max(0,pi-1+Math.floor(ri*.6))),hi=Math.min(nh.length-1,pi+1+Math.round(ri*1.3)),pool=nh.slice(Math.min(lo,hi),hi+1),st=shipStats(S.ship);
  // DPS of the player's own ship as it launches: auto cannon (11 dmg / 0.3s) times its multi-barrel, plus its starting weapon if any
  const pDps=36.7*st.dmg*st.rate*(st.multi||1)*(1+.6*Object.keys(SHIPS[S.ship].start||{}).length);
  G.arena={t:ARENA_T,me:{kills:0,deaths:0},bots:[],feed:[],st,pDps};
- for(let i=0;i<4;i++){const k=pick(pool),s=SHIPS[k],a=i/4*TAU+.4,v=rand(.95,1.1),diff=Math.pow(G.dm.hp,.15);
+ for(let i=0;i<4;i++){const k=pick(pool),s=SHIPS[k],a=i/4*TAU+.4,v=rand(.95,1.1)*(1+.13*ri),diff=Math.pow(G.dm.hp,.15);
   const hp0=st.hp*v*diff,sh0=st.sh*v*diff;
   const b={type:'pilot',name:names[i],ship:k,col:cols[i],r:s.r,x:Math.cos(a)*650,y:Math.sin(a)*650,vx:0,vy:0,
-   hp0,sh0,max:hp0,shMax:sh0,sh:sh0,shT:9,armor:Math.min(.5,st.armor+.04),spd:st.spd*rand(.9,1),dps0:pDps*rand(.82,.95)*diff,
-   rt:Math.max(800,Math.round((S.ar?S.ar.rt:1000)+rand(-90,90))),lvl:1,xp:0,next:7,kills:0,deaths:0,down:0,fireT:rand(0,1),volT:rand(2,4),ag:rand(.45,.85),wp:null,wpT:0,jk:rand(0,TAU),jd:Math.random()<.5?1:-1,
-   hit:0,oh:0,rot:0,kb:0,kbx:0,kby:0,elite:false,sp:1,st:'walk',cd:0,dead:0};b.hp=b.max;
+   hp0,sh0,max:hp0,shMax:sh0,sh:sh0,shT:9,armor:Math.min(.5,st.armor+.04),spd:st.spd*rand(.9,1)*(1+.025*ri),dps0:pDps*rand(.82,.95)*(1+.11*ri)*diff,sk:SK,ri,
+   rt:Math.max(800,Math.round((S.ar?S.ar.rt:1000)+rand(-90,90))),lvl:1+Math.floor(ri/2),xp:0,next:7,kills:0,deaths:0,down:0,fireT:rand(0,1),volT:rand(3,6),ag:Math.min(.98,rand(.45,.85)+ri*.035),wp:null,wpT:0,jk:rand(0,TAU),jd:Math.random()<.5?1:-1,
+   hit:0,oh:0,rot:0,kb:0,kbx:0,kby:0,elite:false,sp:1,st:'walk',cd:0,dead:0};if(b.lvl>1){b.next=Math.floor(7+b.lvl*4.2+b.lvl*b.lvl*.22);botStats(b)}b.hp=b.max;
   const m=buildShip(k);m.userData.lm.color.copy(C(b.col,1.1));m.userData.em.color.copy(C(b.col,1.6));for(const f of m.userData.flames)f.material.color.copy(C(b.col,1));scene.add(m);b.model=m;G.arena.bots.push(b);G.en.push(b)}}
 // bots grow on the same curve a pilot does from level-up cards: about +30% damage and +16% durability per level
 const botShots=l=>l>=10?3:l>=5?2:1;
@@ -2569,12 +2571,19 @@ function botAI(b,dt){const p=G.p;b.fireT-=dt;b.wpT-=dt;b.shT+=dt;b.jk+=dt*rand(1
  for(const e of G.en){if(e===b||e.dead||e.type==='pilot')continue;const dx=b.x-e.x,dy=b.y-e.y,d2=dx*dx+dy*dy;if(d2<150*150){const d=Math.sqrt(d2)||1;tx+=dx/d*130;ty+=dy/d*130}}
  // dodge: jink sideways and swerve off incoming player shots
  let jx=0,jy=0;if(want===p){const ax=b.x-p.x,ay=b.y-p.y,al=Math.hypot(ax,ay)||1;const s2=Math.sin(b.jk)*b.spd*.55;jx=-ay/al*s2;jy=ax/al*s2}
- for(const q of G.pb){const rx=b.x-q.x,ry=b.y-q.y;if(rx*rx+ry*ry>140*140)continue;const vl=Math.hypot(q.vx,q.vy)||1;if((rx*q.vx+ry*q.vy)/vl<0)continue;jx+=-q.vy/vl*b.spd*.5*b.jd;jy+=q.vx/vl*b.spd*.5*b.jd;break}
+ {const DR=140+(b.sk||0)*90,DS=.5+(b.sk||0)*.45;for(const q of G.pb){const rx=b.x-q.x,ry=b.y-q.y;if(rx*rx+ry*ry>DR*DR)continue;const vl=Math.hypot(q.vx,q.vy)||1;if((rx*q.vx+ry*q.vy)/vl<0)continue;jx+=-q.vy/vl*b.spd*DS*b.jd;jy+=q.vx/vl*b.spd*DS*b.jd;break}}
  const dx=tx-b.x,dy=ty-b.y,d=Math.hypot(dx,dy)||1,sp=Math.min(b.spd,d*3),k=Math.min(1,dt*6);b.vx+=(dx/d*sp+jx-b.vx)*k;b.vy+=(dy/d*sp+jy-b.vy)*k;b.x+=b.vx*dt;b.y+=b.vy*dt;
  const aimT=want||spawnT||P;if(aimT){const r2=(aimT.x-b.x)**2+(aimT.y-b.y)**2,tt=Math.sqrt(r2)/820,ax=aimT.x+(aimT.vx||0)*tt,ay=aimT.y+(aimT.vy||0)*tt,a=Math.atan2(ay-b.y,ax-b.x);b.ya=-a;
-  if(b.fireT<=0&&r2<560*560){b.fireT=.3;const n=botShots(b.lvl),dm=botDps(b)*.3/n,er=aimT===p?rand(-.05,.05):0;
+  if(b.fireT<=0&&r2<560*560){b.fireT=.3*(1-(b.sk||0)*.3);const n=botShots(b.lvl)+((b.ri||0)>=6?1:0),dm=botDps(b)*.3/n,er=aimT===p?rand(-.05,.05)*(1-(b.sk||0)*.85):0;
    for(let i=0;i<n;i++){const aa=a+er+(i-(n-1)/2)*.09;G.bb.push({x:b.x+Math.cos(aa)*b.r*1.2,y:b.y+Math.sin(aa)*b.r*1.2,vx:Math.cos(aa)*820,vy:Math.sin(aa)*820,life:.8,dmg:dm,by:b,c:C(b.col,2.2)})}}}
- else if(Math.hypot(b.vx,b.vy)>20)b.ya=-Math.atan2(b.vy,b.vx)}
+ else if(Math.hypot(b.vx,b.vy)>20)b.ya=-Math.atan2(b.vy,b.vx);
+ botSpecial(b,dt,want===p)}
+// higher ranks bring heavier kit: homing missile racks from Gold, a lance beam from Diamond, a shock nova from Nova
+function botSpecial(b,dt,onMe){const ri=b.ri||0;if(ri<2||!onMe)return;b.volT-=dt;if(b.volT>0)return;const p=G.p,a=Math.atan2(p.y-b.y,p.x-b.x),dm=botDps(b);
+ b.volT=Math.max(2.2,6-ri*.32)*rand(.85,1.15);const roll=Math.random();
+ if(ri>=7&&roll<.25){G.hz.push({k:'c',x:b.x,y:b.y,r:190,delay:.9,t:0,dmg:dm*.9,c:b.col,big:1});afeed(`${b.name} charges a shock nova`)}
+ else if(ri>=4&&roll<.55){G.hz.push({k:'b',x:b.x,y:b.y,x2:b.x+Math.cos(a)*1400,y2:b.y+Math.sin(a)*1400,w:26,delay:.75,dur:.3,t:0,dmg:dm*.8,c:b.col})}
+ else{const n=2+Math.min(4,Math.floor(ri/2));for(let i=0;i<n;i++){const aa=a+(i-(n-1)/2)*.35;G.eb.push({x:b.x,y:b.y,vx:Math.cos(aa)*170,vy:Math.sin(aa)*170,r:6,life:4.5,dmg:dm*.35,c:C(b.col,2.2),home:1})}}}
 function arenaTick(dt){const A=G.arena;if(!A)return;A.t-=dt;
  for(const b of A.bots){if(b.dead){b.down-=dt;if(b.down<=0){const a=rand(0,TAU);b.x=clamp(G.p.x+Math.cos(a)*800,-ARENA+100,ARENA-100);b.y=clamp(G.p.y+Math.sin(a)*800,-ARENA+100,ARENA-100);b.hp=b.max;b.sh=b.shMax;b.dead=0;b.vx=b.vy=0;G.en.push(b)}}}
  for(const q of G.bb){q.life-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.life<=0){q.dead=1;continue}const p=G.p;

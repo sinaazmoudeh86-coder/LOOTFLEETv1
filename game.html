@@ -351,6 +351,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 .alR{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:8px}.alR>div{flex:1;min-width:0}.alR b{display:block;font-size:14px}.alR span{display:block;font-size:12px;color:var(--dim)}.alR .btn{flex:none}
 .alF{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.alF .big{flex:1}
 #proM{position:fixed;inset:0;z-index:65;display:grid;place-items:center;background:rgba(4,3,11,.78);backdrop-filter:blur(6px);padding:12px;overflow:auto}#proM.hide{display:none}
+.proLk{display:flex;gap:12px;align-items:center;margin:-4px 0 14px;padding:12px 14px;border-radius:14px;background:linear-gradient(90deg,rgba(255,201,74,.16),rgba(255,201,74,.04));border:1px solid rgba(255,201,74,.45)}.proLk svg{width:26px;height:26px;color:#ffc94a;flex:none}.proLk b{display:block;color:#fff;font-size:15px}.proLk span{display:block;color:#d9cfae;font-size:13px;margin-top:2px}
 .proB{width:min(500px,100%);padding:20px 22px;border-radius:18px;background:linear-gradient(180deg,#171230,#0d0920);border:1px solid rgba(255,201,74,.45);box-shadow:0 0 40px rgba(255,201,74,.12)}
 .proH{font-size:22px;font-weight:700;letter-spacing:.12em;color:#ffc94a;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:10px}.proH span{color:#fff}.proH em{display:block;font-style:normal;font-size:12px;letter-spacing:0;color:var(--lm);margin-top:4px}
 .proR{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}.proR span{color:var(--dim)}
@@ -537,8 +538,9 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(96px,calc(env(safe-area-ins
 #obj{font-size:13px;color:var(--dim);margin-top:3px;white-space:nowrap}
 .tr{position:absolute;right:12px;top:14px;display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
 #pz{pointer-events:auto;width:44px;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-weight:700}
-#autoB{pointer-events:auto;height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-weight:800;font-size:12px;letter-spacing:.08em;color:var(--dim)}#autoB.on{color:#04121a;background:linear-gradient(180deg,#9ff3ff,#3df0ff);border-color:#3df0ff;box-shadow:0 0 14px rgba(61,240,255,.55)}#autoB.lk::after{content:' ★';color:#ffc94a}#autoB.hide{display:none}
-#ovdHB{pointer-events:auto;height:44px;padding:0 10px;margin-right:6px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-weight:800;font-size:13px;color:var(--dim)}#ovdHB.on{color:#2a1700;background:linear-gradient(180deg,#ffe9a8,#ffc94a);border-color:#ffc94a;box-shadow:0 0 14px rgba(255,201,74,.55)}#ovdHB.lk::after{content:' ★';color:#ffc94a}#ovdHB.hide{display:none}#autoB2.on{color:#04121a;background:linear-gradient(180deg,#9ff3ff,#3df0ff)}#ovdB.on{color:#2a1700;background:linear-gradient(180deg,#ffe9a8,#ffc94a)}
+#autoB{pointer-events:auto;height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-weight:800;font-size:12px;letter-spacing:.08em;color:var(--dim)}#autoB.on{color:#04121a;background:linear-gradient(180deg,#9ff3ff,#3df0ff);border-color:#3df0ff;box-shadow:0 0 14px rgba(61,240,255,.55)}#autoB.lk,#ovdHB.lk{color:#7d7896;background:rgba(20,18,34,.72);border-color:rgba(255,255,255,.1);filter:grayscale(.6)}#autoB.lk::after,#ovdHB.lk::after{content:'PRO';display:inline-block;margin-left:5px;padding:1px 4px;border-radius:4px;background:#ffc94a;color:#2a1700;font-size:8.5px;letter-spacing:.06em;vertical-align:2px;filter:none}#autoB.hide{display:none}
+#ovdHB{pointer-events:auto;height:44px;padding:0 10px;margin-right:6px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);font-weight:800;font-size:13px;color:var(--dim)}#ovdHB.on{color:#2a1700;background:linear-gradient(180deg,#ffe9a8,#ffc94a);border-color:#ffc94a;box-shadow:0 0 14px rgba(255,201,74,.55)}#ovdHB.hide{display:none}#autoB2.lk,#ovdB.lk{color:#8d88a6;border-style:dashed}#autoB2.lk svg,#ovdB.lk svg{width:14px;height:14px;vertical-align:-2px;color:#ffc94a}.proTag{font-style:normal;margin-left:4px;padding:1px 5px;border-radius:5px;background:#ffc94a;color:#2a1700;font-size:10px;font-weight:800;letter-spacing:.06em}
+#autoB2.on{color:#04121a;background:linear-gradient(180deg,#9ff3ff,#3df0ff)}#ovdB.on{color:#2a1700;background:linear-gradient(180deg,#ffe9a8,#ffc94a)}
 #boss{position:absolute;left:50%;top:76px;transform:translateX(-50%);width:min(520px,84vw);text-align:center;font-size:13px;letter-spacing:.08em;color:#ff8fae}
 #boss div{height:10px;margin-top:4px;border:1px solid #ff2e63;border-radius:4px;overflow:hidden}
 #bf{display:block;height:100%;width:100%;background:#ff2e63;box-shadow:0 0 12px #ff2e63}
@@ -920,7 +922,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.0.1';
+const LF_BUILD='2.0.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1619,10 +1621,10 @@ let padPrev={};
 function autoOn(){return!!(G&&S.autoF&&proOn()&&!G.idle&&!G.arena&&G.tutS==null)}
 function inputVec(){const v=inputVecRaw();if(G&&G.state==='play'&&(G.idle||autoOn())){const now=performance.now(),o=G.idle||G;if(Math.hypot(v.x,v.y)>.15)o.man=now;if(now-(o.man||0)>2500)return idleSteer()}return v}
 function autoTick(){const p=G.p;if(p.skillT>0)return;let n=0;for(const e of G.en)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<260*260)n++;const b=G.boss&&!G.boss.dead&&(G.boss.x-p.x)**2+(G.boss.y-p.y)**2<420*420;if(n>=7||b)useSkill()}
-function autoSet(on){if(on&&!proOn()){showPro();return}S.autoF=on?1:0;save();autoUI();toast(on?'Auto battle on · your ship flies and upgrades itself. Steer any time to take over.':'Auto battle off','#3df0ff');track('auto_battle',{on:on?1:0})}
-function autoUI(){const b=$('autoB'),b2=$('autoB2'),ok=!!(G&&!G.idle&&!G.arena&&G.tutS==null),on=ok&&!!S.autoF&&proOn();if(b){b.classList.toggle('hide',!ok);b.classList.toggle('on',on);b.classList.toggle('lk',!proOn());b.setAttribute('aria-pressed',on?'true':'false')}if(b2){b2.classList.toggle('hide',!ok);b2.textContent='Auto battle: '+(on?'On':'Off')+(proOn()?'':' ★ Pro');b2.classList.toggle('on',on)}ovdUI()}
-function ovdUI(){const ok=!!(G&&G.mode!=='arena'&&G.mode!=='idle'&&G.tutS==null),on=ok&&!!S.ovd&&proOn(),h=$('ovdHB'),p=$('ovdB');if(h){h.classList.toggle('hide',!ok);h.classList.toggle('on',on);h.classList.toggle('lk',!proOn());h.setAttribute('aria-pressed',on?'true':'false')}if(p){p.classList.toggle('hide',!ok);p.textContent='Overdrive 1.5×: '+(on?'On':'Off')+(proOn()?'':' ★ Pro');p.classList.toggle('on',on)}}
-function ovdSet(){if(!proOn()){showPro();return}S.ovd=S.ovd?0:1;save();ovdUI();drawBuild();toast(S.ovd?'Overdrive on · 1.5× battle speed':'Overdrive off','#ffc94a')}
+function autoSet(on){if(on&&!proOn()){showPro('auto');return}S.autoF=on?1:0;save();autoUI();toast(on?'Auto battle on · your ship flies and upgrades itself. Steer any time to take over.':'Auto battle off','#3df0ff');track('auto_battle',{on:on?1:0})}
+function autoUI(){const b=$('autoB'),b2=$('autoB2'),ok=!!(G&&!G.idle&&!G.arena&&G.tutS==null),on=ok&&!!S.autoF&&proOn();if(b){b.classList.toggle('hide',!ok);b.classList.toggle('on',on);b.classList.toggle('lk',!proOn());b.setAttribute('aria-pressed',on?'true':'false')}if(b2){b2.classList.toggle('hide',!ok);b2.innerHTML=proOn()?'Auto battle: '+(on?'On':'Off'):I('lock')+' Auto battle <em class="proTag">PRO</em>';b2.classList.toggle('lk',!proOn());b2.classList.toggle('on',on)}ovdUI()}
+function ovdUI(){const ok=!!(G&&G.mode!=='arena'&&G.mode!=='idle'&&G.tutS==null),on=ok&&!!S.ovd&&proOn(),h=$('ovdHB'),p=$('ovdB');if(h){h.classList.toggle('hide',!ok);h.classList.toggle('on',on);h.classList.toggle('lk',!proOn());h.setAttribute('aria-pressed',on?'true':'false')}if(p){p.classList.toggle('hide',!ok);p.innerHTML=proOn()?'Overdrive 1.5×: '+(on?'On':'Off'):I('lock')+' Overdrive 1.5× <em class="proTag">PRO</em>';p.classList.toggle('lk',!proOn());p.classList.toggle('on',on)}}
+function ovdSet(){if(!proOn()){showPro('ovd');return}S.ovd=S.ovd?0:1;save();ovdUI();drawBuild();toast(S.ovd?'Overdrive on · 1.5× battle speed':'Overdrive off','#ffc94a')}
 $('autoB').addEventListener('pointerdown',e=>e.stopPropagation());$('autoB').addEventListener('click',e=>{e.stopPropagation();autoSet(!(S.autoF&&proOn()))});
 $('autoB2').addEventListener('click',()=>autoSet(!(S.autoF&&proOn())));
 function inputVecRaw(){
@@ -2583,7 +2585,7 @@ const PRO={until:0,local:0,iapPrice:'',busy:false,polling:null,cfg:()=>window.LO
 const proEnd=()=>Math.max(PRO.until,PRO.local||0);const proOn=()=>Date.now()<proEnd();
 const PX={xp:2,cr:1.5,loot:1.5,cap:10,offH:24,reroll:1,sup:2,speed:1.5};
 const PL=()=>proOn()?PX.loot:1;
-const PERKS=[['xp','Experience',`${PX.xp}× pilot XP from every run, siege and match`],['cred','Credits',`${PX.cr}× credits from runs, sieges and the arena`],['crate','Loot',`+${Math.round((PX.loot-1)*100)}% part drop chance on every wreck`],['speed','Overdrive',`${PX.speed}× battle speed in sectors, Pro only`],['up','Second training bay','Learn two Pilot Academy ranks at the same time'],['power','Auto battle','Your ship flies, fires its skill and picks upgrades by itself in Campaign and Galaxy fights. One tap to toggle'],['hex','Empire',`+${PX.cap} galaxy systems and ${PX.offH}h offline income (instead of ${GX.CAP_H}h)`],['chev','Rerolls',`+${PX.reroll} upgrade reroll every run`],['crate','Supply drop',`${PX.sup}× daily supply credits`],['arena','Fair arena','Arena combat stays even. Pro only boosts the payout']];
+const PERKS=[['xp','Experience',`${PX.xp}× pilot XP from every run, siege and match`],['cred','Credits',`${PX.cr}× credits from runs, sieges and the arena`],['crate','Loot',`+${Math.round((PX.loot-1)*100)}% part drop chance on every wreck`],['speed','Overdrive',`${PX.speed}× battle speed in sectors, Pro only`],['arrowUp','Second training bay','Learn two Pilot Academy ranks at the same time'],['power','Auto battle','Your ship flies, fires its skill and picks upgrades by itself in Campaign and Galaxy fights. One tap to toggle'],['hex','Empire',`+${PX.cap} galaxy systems and ${PX.offH}h offline income (instead of ${GX.CAP_H}h)`],['chev','Rerolls',`+${PX.reroll} upgrade reroll every run`],['crate','Supply drop',`${PX.sup}× daily supply credits`],['arena','Fair arena','Arena combat stays even. Pro only boosts the payout']];
 async function fetchPro(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.from('pro_v2').select('pro_until').eq('user_id',AUTH.uid).maybeSingle();if(error)throw error;const was=proOn();PRO.until=data&&data.pro_until?Date.parse(data.pro_until):0;
  if(!was&&proOn()){clearInterval(PRO.polling);PRO.polling=null;hidePro();toastMenu('Loot Fleet Pro is active. Welcome aboard.');sfx('level')}if(!G)renderMenu()}catch(e){}}
 function proSheet(){const c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||'$19.99',on=proOn(),until=on?new Date(proEnd()).toLocaleDateString():'';
@@ -2595,14 +2597,18 @@ function proSheet(){const c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||
  else if(!AUTH.uid)foot=`<button class="btn" data-pro="close">Close</button><button class="big pri" data-pro="signin">Sign in to subscribe</button>`;
  else if(!c.proLink)foot=`<button class="btn" data-pro="close">Close</button><button class="big pri" disabled>Checkout not configured</button>`;
  else foot=`<button class="btn" data-pro="close">Close</button><button class="big pri" data-pro="buy">★ Subscribe · ${esc(price)}/mo</button>`;
- return`<div class="proB"><div class="proH">★ LOOT FLEET <span>PRO</span>${on?`<em>Active · renews or ends ${until}</em>`:''}</div>
+ const ft=!on&&PRO.feat&&PRO_FEAT[PRO.feat];
+ return`<div class="proB">${ft?`<div class="proLk">${I('lock')}<div><b>${ft[0]} is a Pro feature</b><span>${ft[1]}</span></div></div>`:''}<div class="proH">★ LOOT FLEET <span>PRO</span>${on?`<em>Active · renews or ends ${until}</em>`:''}</div>
  <div class="proR"><span>Plan</span><b>Monthly · auto-renews</b></div><div class="proR"><span>Price</span><b>${esc(price)} / month</b></div>
  <h4>WHAT YOU GET</h4>${PERKS.map(([ic,n,d])=>`<div class="proP">${I(ic)}<span>${n}</span><b>${d}</b></div>`).join('')}
  <p class="mut">Pro never touches ship stats, so arena fights stay fair. ${NATIVE&&!AUTH.uid?'Bonuses start right after purchase. Sign in any time to carry Pro to your other devices.':'Bonuses apply as soon as checkout finishes, on every device you sign in to.'}</p>
  <p class="mut proL">${NATIVE?`Loot Fleet Pro, 1 month, auto-renewing. ${ANDROID?`Payment is charged to your Google Play account when you confirm the purchase. It renews each month at ${esc(price)} until you cancel. Manage or cancel any time in Google Play → Payments & subscriptions.`:`Payment is charged to your Apple ID when you confirm the purchase. It renews each month at ${esc(price)} unless auto-renew is turned off at least 24 hours before the period ends. Manage or cancel in your App Store account settings.`}`:`You're charged when you confirm the purchase. The subscription renews each month at ${esc(price)} unless you cancel at least 24 hours before the period ends. Manage or cancel anytime from Pilot → Account.`}${priv||terms?`<br>${priv?`<a href="${esc(priv)}" target="_blank" rel="noopener">Privacy Policy</a>`:''}${priv&&terms?' · ':''}${terms?`<a href="${esc(terms)}" target="_blank" rel="noopener">Terms of Use</a>`:''}`:''}</p>
  ${NATIVE&&!on&&!PRO.busy?`<div class="proRs">Already subscribed? <button data-pro="restore">Restore purchases</button></div>`:''}<div class="proF">${foot}</div></div>`}
-function showPro(){const b=$('proM');b.innerHTML=proSheet();b.classList.remove('hide')}
-function hidePro(){$('proM').classList.add('hide')}
+const PRO_FEAT={auto:['Auto battle','Your ship flies, dodges and picks upgrades that fit your build while you watch.'],ovd:['Overdrive 1.5×','Play every sector 50% faster to farm credits and XP quicker.'],bay:['Second training bay','Train two Pilot Academy weapons at once.']};
+function showPro(feat){const b=$('proM');PRO.feat=PRO_FEAT[feat]?feat:null;b.innerHTML=proSheet();b.classList.remove('hide');
+ // never let a run tick on behind the sheet
+ if(G&&G.state==='play'&&!G.arena){G.state='pause';PRO.pz=1}try{track('pro_nag',{feat:feat||'menu',inrun:G?1:0})}catch(_){}}
+function hidePro(){$('proM').classList.add('hide');PRO.feat=null;if(PRO.pz){PRO.pz=0;if(G&&G.state==='pause'&&$('pause').classList.contains('hide'))G.state='play'}}
 /* ---- Apple in-app purchase (iOS app only; the website keeps Stripe) ---- */
 const PLAT=NATIVE&&window.Capacitor.getPlatform?window.Capacitor.getPlatform():'web';const ANDROID=PLAT==='android';
 const IAP_ID=ANDROID?'pro_monthly_v2':'com.lootfleet.pro_monthly_v2';
@@ -3173,7 +3179,7 @@ setInterval(()=>{try{ptTick()}catch(_){}},15000);
 function ptCheck(k){const P=ptS(),r=ptRank(k),nx=PT_RANKS[r];if(!nx)return{why:'Mastered'};const busy=P.q.find(c=>c.k===k);if(busy)return{why:'In training'};
  if(k!=='cannon'&&!wUnlocked().has(k))return{why:'Unlock this weapon first',nx};if(S.lvl<nx.lv)return{why:`Needs pilot level ${nx.lv}`,nx};
  if(P.q.length>=ptSlots())return{why:proOn()?'Both training bays busy':'Training bay busy · Pro adds a second bay',nx};if(S.cr<nx.cost)return{why:`Needs ${num(nx.cost)} credits`,nx};return{ok:1,nx}}
-function ptTrain(k){const c=ptCheck(k);if(!c.ok){toastMenu(c.why);return}const r=ptRank(k)+1,nx=PT_RANKS[r-1];S.cr-=nx.cost;ptS().q.push({k,r,end:Date.now()+nx.h*36e5,start:Date.now()});save();sfx('buy');track('academy_train',{w:k,rank:r,cost:nx.cost});renderMenu();toastMenu(`🎓 Training ${ptName(k)} rank ${r} · ready in ${dur2(nx.h*36e5)}`)}
+function ptTrain(k){const c=ptCheck(k);if(!c.ok){if(!proOn()&&/Pro adds/.test(c.why)){showPro('bay');return}toastMenu(c.why);return}const r=ptRank(k)+1,nx=PT_RANKS[r-1];S.cr-=nx.cost;ptS().q.push({k,r,end:Date.now()+nx.h*36e5,start:Date.now()});save();sfx('buy');track('academy_train',{w:k,rank:r,cost:nx.cost});renderMenu();toastMenu(`🎓 Training ${ptName(k)} rank ${r} · ready in ${dur2(nx.h*36e5)}`)}
 function academyHTML(){ptTick();const P=ptS(),now=Date.now();
  const bays=P.q.map(c=>{const pct=Math.min(100,(now-c.start)/(c.end-c.start)*100);return`<div class="ptq"><span class="pti" style="--c:${ptCol(c.k)}">${I(c.k==='cannon'?'cannon':c.k)}</span><div><b>${ptName(c.k)} · rank ${c.r}</b><span>${dur2(Math.max(0,c.end-now))} left</span><i><em style="width:${pct.toFixed(1)}%"></em></i></div></div>`}).join('')||`<p class="mut" style="margin:4px 0 0">No course in training. Pick a weapon below.</p>`;
  const rows=ptW().map(k=>{const r=ptRank(k),c=ptCheck(k),nx=PT_RANKS[r],cur=r?PT_RANKS[r-1].dmg:0;
@@ -3214,7 +3220,7 @@ $('panel').addEventListener('click',e=>{
  if(S.tab==='gal'&&galClick(e))return;
  if(el=q('[data-pt]')){ptTrain(el.dataset.pt);return}
  if(q('[data-setback]')){S.tab=S.setFrom||'pilot';save();renderMenu();$('panel').scrollTop=0;return}
- if(el=q('[data-sset]')){const a=el.dataset.sset;if(a==='mute'){S.mute=S.mute?0:1;initAudio()}else if(a.startsWith('cam:'))S.cam=a.slice(4);else if(a==='auto'){if(!proOn()){showPro();return}S.autoF=S.autoF?0:1;toastMenu(S.autoF?'Auto battle on':'Auto battle off')}else if(a==='push'){(async()=>{if(pushState()==='on'){await pushDisable();toastMenu('Attack alerts off on this device')}else{const ok=await pushEnable();toastMenu(ok?'Attack alerts on':'Notifications are blocked. Allow them for lootfleet.com in your settings.')}renderMenu()})();return}save();renderMenu();return}
+ if(el=q('[data-sset]')){const a=el.dataset.sset;if(a==='mute'){S.mute=S.mute?0:1;initAudio()}else if(a.startsWith('cam:'))S.cam=a.slice(4);else if(a==='auto'){if(!proOn()){showPro('auto');return}S.autoF=S.autoF?0:1;toastMenu(S.autoF?'Auto battle on':'Auto battle off')}else if(a==='push'){(async()=>{if(pushState()==='on'){await pushDisable();toastMenu('Attack alerts off on this device')}else{const ok=await pushEnable();toastMenu(ok?'Attack alerts on':'Notifications are blocked. Allow them for lootfleet.com in your settings.')}renderMenu()})();return}save();renderMenu();return}
  if(el=q('[data-go]')){goOrder(el.dataset.go)}
  else if(el=q('[data-msv]')){S.msv=el.dataset.msv}else if(el=q('[data-tdc]')){const[l,k]=el.dataset.tdc.split(':');tdClaim(+l,k);sfx('loot')}else if(q('[data-tdall]')){tdClaimAll();sfx('level');ripple(0,0,1.5)}else if(q('[data-tdbuy]')){const t=tdState();if(S.cr>=TD_COST&&!t.own.co){S.cr-=TD_COST;t.own.co=1;sfx('buy');toastMenu('Commissioned track unlocked for this season')}}else if(el=q('[data-amap]')){S.amap=+el.dataset.amap}else if(q('[data-afind]')){arenaLaunch();return}else
  if(el=q('[data-map]')){const i=+el.dataset.map;if(!planetOpen(i))return;selectPlanet(i)}
@@ -3892,6 +3898,8 @@ h3.sh .autoBtn .ibT b{font-size:15px;text-shadow:0 0 10px rgba(125,255,106,.6)}h
  .tl{width:40vw}
  .tr:has(#autoB:not(.hide)) #kc,.tr:has(#ovdHB:not(.hide)) #kc{display:none}
  #autoB{height:40px;padding:0 9px;font-size:11px}#ovdHB{height:40px;padding:0 8px;font-size:12px;margin-right:4px}
+ #autoB.lk,#ovdHB.lk{padding:0 6px}
+ @media(max-width:440px){#ovdHB,#autoB{position:relative}#ovdHB{padding:0 6px!important;font-size:11.5px}#autoB{padding:0 7px!important;font-size:10.5px}#pz{width:40px}#autoB.lk::after,#ovdHB.lk::after{position:absolute;top:-6px;right:-6px;margin:0;font-size:7px;padding:1px 3px}}#autoB.lk::after,#ovdHB.lk::after{font-size:7.5px;padding:0 3px;margin-left:3px}
  .tc{top:max(10px,env(safe-area-inset-top))}
  #obj{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 30px);max-width:none;width:max-content;max-width:78vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;line-height:1;padding:5px 11px;border-radius:99px;background:rgba(8,5,20,.72);border:1px solid rgba(61,240,255,.18);color:#cfc8ee}
  #obj:empty{display:none}

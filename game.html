@@ -960,7 +960,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.1.1';
+const LF_BUILD='2.1.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2979,6 +2979,7 @@ function lockHTML(id){const L=LOCKS[id],[a,b]=L.prog();
 
 // ---- 10. Bring a friend ----
 const SITE_URL=(window.LOOTFLEET&&window.LOOTFLEET.siteUrl)||'https://lootfleet.com';
+(()=>{try{const q=new URLSearchParams(location.search),tg=q.get('tab');if(q.get('pro')==='1')setTimeout(()=>{try{if(!G&&!proOn())showPro()}catch(_){}},2800);if(tg&&['gal','arena','rank','map','fleet','load'].includes(tg))setTimeout(()=>{try{if(!G){S.tab=tg;save();renderMenu()}}catch(_){}},2500)}catch(_){}})();
 (()=>{try{const sy=new URLSearchParams(location.search).get('sys');if(sy&&/^-?\d{1,2},-?\d{1,2}$/.test(sy))setTimeout(()=>{try{if(!G&&TBY[sy])goSystem(sy)}catch(_){}},2500)}catch(_){}})();
 (()=>{try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[0-9a-f-]{36}$/i.test(r))localStorage.setItem('lfRef',r)}catch(_){}})();
 const boostOn=()=>(S.boost||0)>Date.now();

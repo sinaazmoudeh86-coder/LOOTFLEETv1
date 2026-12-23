@@ -901,7 +901,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='1.8.0';
+const LF_BUILD='1.8.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1156,7 +1156,7 @@ const ENEMY={
 };
 if(THEME&&THEME.enemies)THEME.enemies(ENEMY,{THREE,T,X,MZ,V,gO,gB,gConeX,strip});
 const enemyBodyMat=addRim(new THREE.MeshStandardMaterial({color:0xffffff,metalness:.55,roughness:.38,flatShading:true,envMapIntensity:.9}),'#ffffff',2.4,2.2,true);
-const EM={};for(const k in ENEMY){const d=ENEMY[k]();EM[k]={body:inst(MG(d.body),enemyBodyMat,320),glow:inst(MG(d.glow),new THREE.MeshBasicMaterial(),320)}}
+const EM={};for(const k in ENEMY){const d=ENEMY[k]();EM[k]={body:inst(MG(d.body),enemyBodyMat,520),glow:inst(MG(d.glow),new THREE.MeshBasicMaterial(),520)}}
 
 const halo=inst(new THREE.TorusGeometry(1,.05,6,28),add(),80);
 const aimM=inst(new THREE.BoxGeometry(1,1,1),new THREE.MeshBasicMaterial({transparent:true,opacity:.45,depthWrite:false,blending:THREE.AdditiveBlending}),60);
@@ -1539,7 +1539,7 @@ function newGame(mode,opt){
  applyMap(mi);useShip(S.ship);camera.clearViewOffset();
  const p={x:0,y:0,vx:0,vy:0,r:sh.r,ang:-Math.PI/2,bank:0,maxHp:st.hp,spd:st.spd,dmg:st.dmg,rate:st.rate,armor:st.armor,mag:st.mag,regen:st.regen,multi:st.multi,pierce:st.pierce,crit:st.crit,cdr:st.cdr,xpb:st.xp,crb:st.cred,bay:st.bay,fdm:sh.fdm||1,broad:sh.broad,payload:sh.payload,inv:1,fireT:0,skillT:0,surge:0,aegis:0,col:sh.col,hurtT:0,shMax:st.sh,sh:st.sh,shReg:st.shreg,shDelay:3.5,shT:9,shHit:0,leech:0,splash:st.splash,splashD:1,shNova:0};
  p.hp=p.maxHp;
- const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?TDMG(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:m.swarm||1,spd:(m.spd||1)*(1+.015*(tier-1)),mix:m.mix};
+ const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?TDMG(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:ex||mode==='siege'?Math.min(8,tier):Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:(m.swarm||1)*(ex||mode==='siege'?Math.min(4,1+.5*(tier-1)):1),spd:(m.spd||1)*(1+.015*(tier-1)),mix:m.mix};
  G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?120:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(G.tutS!=null){G.dm.hp*=.75;G.dm.dmg*=.75}lastHitBy=null;if(mode==='arena')arenaSetup();
  for(const k in sh.start||{})G.weap[k]=sh.start[k];
  for(let i=0;i<p.bay;i++)G.fgt.push({x:rand(-40,40),y:rand(-40,40),vx:0,vy:0,cd:rand(0,.6),t:null});
@@ -3139,9 +3139,9 @@ function skillsTick(dt){
 function director(dt){
  const cm=G.mode==='run'||G.mode==='idle',t=G.mode==='idle'?G.t%IDLE.W:G.t,bossOn=G.boss&&!G.boss.dead;
  let rate=(cm?2.4+t*.05:1.1+t*.032)*G.dm.spawn;if(bossOn)rate*=.3;if(G.mode==='endless')rate*=1+t/420;if(G.winT>0)rate=0;
- G.spawnAcc+=rate*dt;while(G.spawnAcc>=1){G.spawnAcc--;if(G.en.length<Math.round((cm?360:260)*GFX.cap()))spawn(pickType(t))}
+ G.spawnAcc+=rate*dt;while(G.spawnAcc>=1){G.spawnAcc--;if(G.en.length<Math.round((cm||G.mode==='siege'?(G.tier>1&&!TOUCHDEV?480:360):260)*GFX.cap()))spawn(pickType(t))}
  G.swarmT-=dt;
- if(G.swarmT<=0&&!bossOn&&G.winT<=0){G.swarmT=cm?28:40;const n=cm?Math.min(110,Math.round((34+Math.floor(t/5))*G.dm.swarm)):Math.min(56,Math.round((16+Math.floor(t/9))*G.dm.swarm)),R=viewR()-40,p=G.p;
+ if(G.swarmT<=0&&!bossOn&&G.winT<=0){G.swarmT=cm?28:40;const n=cm||G.mode==='siege'?Math.min(G.tier>1?180:110,Math.round((34+Math.floor(t/5))*G.dm.swarm)):Math.min(56,Math.round((16+Math.floor(t/9))*G.dm.swarm)),R=viewR()-40,p=G.p;
   for(let i=0;i<n;i++){const a=i*TAU/n;spawn('drone',clamp(p.x+Math.cos(a)*R,-ARENA,ARENA),clamp(p.y+Math.sin(a)*R,-ARENA,ARENA),false)}banner('SWARM INCOMING');tip('swarm','Swarm incoming','A ring of drones closes in. Break out through the thinnest side, don\'t wait in the middle.');sfx('warn')}
  if((G.mode==='run'||G.mode==='siege')&&!G.boss&&t>=(G.sg?G.sg.bt:G.bossT||BOSS_T)){tip('boss','Boss incoming','Glowing circles and beams are warnings. Step out of them before they fire.');G.boss=spawn('boss',G.p.x,clamp(G.p.y-460-G.p.r*3,-ARENA+80,ARENA-80),false);if(G.sg){G.boss.hp*=G.sg.hp;G.boss.max=G.boss.hp;if(G.sg.col)G.boss.col=G.sg.col}if(G.bossHp&&!G.sg){G.boss.hp*=G.bossHp;G.boss.max=G.boss.hp;G.boss.r*=G.bossR}G.boss.cd=2.8;G.boss.rise=1;banner(bossName().toUpperCase()+' APPROACHES');if(G.sg&&G.sg.clone)setTimeout(()=>{if(G&&G.state!=='over'&&!G.clone)spawnClone()},1600);sfx('big');G.shake=16;ripple(G.boss.x,G.boss.y,2.5)}}
 function enemies(dt0){

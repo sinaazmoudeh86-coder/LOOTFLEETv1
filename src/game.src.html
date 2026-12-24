@@ -1069,7 +1069,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.6.0';
+const LF_BUILD='2.6.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1327,10 +1327,14 @@ const surfMat=new THREE.ShaderMaterial({fog:false,depthWrite:false,uniforms:{uT:
    vec2 cq=q*1.6+vec2(uT*.004,uT*.0015);vec2 cw=cq+vec2(fbm(cq*1.3+5.,3),fbm(cq*1.3-2.,3))*1.2;float cl=smoothstep(.5,.78,fbm(cw,uOct));
    float cls=smoothstep(.5,.78,fbm(cw+uSun.xz*.035,uOct));col*=1.-cls*.45;em=vec3(.55,.75,1.)*sp*.35;amb=.42;
    col=mix(col,vec3(.4,.44,.5),cl*.85);}
-  else {col=uA*.4*h;em=uC*.04*smoothstep(.75,.9,fbm(q*4.,3));}
+  else {vec2 g=(vW.xz-uCam.xz*.2)/5200.+uOff*.05;float r=length(g),a=atan(g.y,g.x);float arm=pow(.5+.5*sin(a*2.-log(r+.02)*5.2+uT*.01),3.)*smoothstep(1.6,.1,r);
+   float dust=fbm(g*6.+vec2(arm*2.),uOct);float neb=arm*(.35+.9*dust);vec2 sg=floor(vW.xz/7.);float st=step(.9965,h21(sg))*(.6+.4*sin(uT*2.+h21(sg+3.)*40.));
+   float core=exp(-r*r*60.)*.45;col=vec3(0.);em=mix(uB,uC,dust)*neb*.42+vec3(1.,.85,.6)*core*.9+vec3(.9,.95,1.)*st*(.5+arm)+uB*.05*fbm(g*2.,3);amb=0.;dif=0.;}
   float L=dot(col,vec3(.3,.59,.11));if(ty!=7)col*=min(1.,.11/max(L,.001));vec3 c=(col*(amb+dif*.9))*(ty==7?.62:.55)+em;
   float d=length(vW-uCam);float haze=smoothstep(1800.,9000.,d);
-  if(ty==7){float hz=smoothstep(3800.,14000.,d);c=mix(c,vec3(.25,.55,.95)*.55,hz*.85);c+=vec3(.15,.4,.9)*pow(hz,3.)*.35;}else c=mix(c,uFog*1.3,haze*.8);
+  float hz=smoothstep(3800.,14000.,d);if(ty==7){c=mix(c,vec3(.25,.55,.95)*.55,hz*.85);c+=vec3(.15,.4,.9)*pow(hz,3.)*.35;}
+  else if(ty==6){c*=1.-hz*.6;}
+  else{vec3 atm=normalize(uB+uC*.5+vec3(.02))*.55;c=mix(c,atm*.5+uFog*.4,hz*.8);c+=atm*pow(hz,3.)*.32;}
   gl_FragColor=vec4(c,1.);}`});
 const surf=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),surfMat);surf.scale.set(60000,1,60000);surf.position.y=SPACE_Y;surf.renderOrder=-10;surf.frustumCulled=false;scene.add(surf);
 const cloudMat=new THREE.ShaderMaterial({fog:false,transparent:true,depthWrite:false,uniforms:{uT:{value:0},uTint:{value:new THREE.Color()},uSun:{value:SUND},uAmt:{value:.5},uCam:{value:new THREE.Vector3()},uOct:{value:4}},
@@ -1355,7 +1359,7 @@ for(const r of ROCKS)if(r.band===1){const k=Math.floor(Math.random()*3),a=k*2.1+
 let rockN=24;
 // orbital megastructures far below the battle: rings, spokes and lit habitat modules drifting with the planet
 function buildStation(seed){const g=new THREE.Group(),rr=(a,b)=>a+(b-a)*((Math.sin(seed*91.7+a*13.1+b*7.3)*43758.5)%1+1)%1;
- const hull=new THREE.MeshStandardMaterial({color:0x5a6270,roughness:.55,metalness:.6,fog:true}),dark=new THREE.MeshStandardMaterial({color:0x22262e,roughness:.7,metalness:.5}),
+ const hull=new THREE.MeshStandardMaterial({color:0x5a6270,roughness:.55,metalness:.6,fog:true});g.userData.hull=hull;const dark=new THREE.MeshStandardMaterial({color:0x22262e,roughness:.7,metalness:.5}),
   win=new THREE.MeshBasicMaterial({color:new THREE.Color(1,.82,.55).multiplyScalar(.9),toneMapped:false}),grn=new THREE.MeshBasicMaterial({color:new THREE.Color(.3,1,.6).multiplyScalar(.8),toneMapped:false});
  const R0=150+rr(0,60),ring=new THREE.Mesh(new THREE.TorusGeometry(R0,16,8,48),hull);ring.rotation.x=Math.PI/2;g.add(ring);
  const ring2=new THREE.Mesh(new THREE.TorusGeometry(R0*.55,9,6,36),dark);ring2.rotation.x=Math.PI/2;g.add(ring2);
@@ -1375,9 +1379,9 @@ function spaceMap(m){const ty=PLT[m.id]??0;surfMat.uniforms.uType.value=ty;
  {const t=new THREE.Color(m.grid).lerp(new THREE.Color(0xffffff),.55);const L=t.r*.3+t.g*.59+t.b*.11;t.multiplyScalar((ty===1?.1:ty===6?.05:.15)/Math.max(.3,L)*.5);cloudMat.uniforms.uTint.value.copy(t)}
  cloudMat.uniforms.uAmt.value=ty===3?.38:ty===6?.2:ty===1?.3:.36;
  rockN=ty===7?260:ty===4?200:ty===6?80:ty===1?120:ty===3?70:110;spRockM.material.color.set(ty===7?new THREE.Color(0x4a4038):new THREE.Color(m.floor).lerp(new THREE.Color(0x4a4450),.6));
- surfMat.uniforms.uOff.value.set((m.id.charCodeAt(0)%7)*3.7,(m.id.charCodeAt(1)%5)*2.9);gridMat.uniforms.uK.value=ty===7?.4:1;
- stationN=ty===7?3:ty===0?2:ty===5?1:0;STATIONS.forEach((st,i)=>st.g.visible=i<stationN);
- surf.position.y=ty===7?-2100:SPACE_Y;cloudMat.uniforms.uAmt.value=ty===7?.3:cloudMat.uniforms.uAmt.value;
+ surfMat.uniforms.uOff.value.set((m.id.charCodeAt(0)%7)*3.7,(m.id.charCodeAt(1)%5)*2.9);gridMat.uniforms.uK.value=.42;
+ stationN=ty===7||ty===0?3:ty===6?1:2;{const tint=[0x5a6270,0x5a4a44,0x7a8a9a,0x6a5a7a,0x5e5850,0x50707a,0x5a6270,0x3a3448][ty];STATIONS.forEach(st=>st.g.userData.hull.color.set(tint))}STATIONS.forEach((st,i)=>st.g.visible=i<stationN);
+ surf.position.y=ty===6?-2600:-2100;cloudMat.uniforms.uAmt.value=ty===7?.3:cloudMat.uniforms.uAmt.value;
  floor.visible=false;
  // the grid becomes a faint holographic overlay on top of the scenery
  gridMat.transparent=true;gridMat.depthWrite=false;gridMat.blending=THREE.AdditiveBlending}
@@ -1870,7 +1874,7 @@ function newGame(mode,opt){
  applyMap(mi);useShip(S.ship);camera.clearViewOffset();
  const p={x:0,y:0,vx:0,vy:0,r:sh.r,ang:-Math.PI/2,bank:0,maxHp:st.hp,spd:st.spd,dmg:st.dmg,rate:st.rate,armor:st.armor,mag:st.mag,regen:st.regen,multi:st.multi,pierce:st.pierce,crit:st.crit,cdr:st.cdr,xpb:st.xp,crb:st.cred,bay:st.bay,fdm:sh.fdm||1,broad:sh.broad,payload:sh.payload,inv:1,fireT:0,skillT:0,surge:0,aegis:0,col:sh.col,hurtT:0,shMax:st.sh,sh:st.sh,shReg:st.shreg,shDelay:3.5,shT:9,shHit:0,leech:0,splash:st.splash,splashD:1,shNova:0};if(sh.titan){p.crb+=.2;p.titan=sh}
  p.hp=p.maxHp;
- const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?TDMG(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:ex||mode==='siege'?Math.min(8,tier):Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:(m.swarm||1)*(ex||mode==='siege'?Math.min(4,1+.5*(tier-1)):1),spd:(m.spd||1)*(1+.015*(tier-1)),mix:m.mix};
+ const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?TDMG(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:ex||mode==='siege'?Math.min(8,tier):Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:(m.swarm||1)*(ex||mode==='siege'?Math.min(4,1+.5*(tier-1)):1),spd:(m.spd||1)*(ex||mode==='siege'?TSPD(tier):1+.015*(tier-1)),mix:m.mix};
  G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?120:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(G.tutS!=null){G.dm.hp*=.75;G.dm.dmg*=.75}lastHitBy=null;if(mode==='arena')arenaSetup();if(mode==='breach'){G.br={ph:'waves',wave:0,gap:0,next:1,waveT:0,last:0,dmg:0,tT:BR.TT,hp0:G.dm.hp,dmg0:G.dm.dmg};G.bossT=1e9}
  for(const k in sh.start||{})G.weap[k]=sh.start[k];
  for(let i=0;i<p.bay;i++)G.fgt.push({x:rand(-40,40),y:rand(-40,40),vx:0,vy:0,cd:rand(0,.6),t:null});
@@ -2124,7 +2128,7 @@ function endRun(win){
    if(G.sec<2){notes.unshift([`${SECT[G.sec].n} cleared on ${m.name}${T>1?' · Tier '+T:''} · ${SECT[G.sec+1].n} unlocked`,'#7dff6a']);S.sel.sec=G.sec+1;
     if(t1&&G.sec===1&&S_LOCKED[m.id])notes.push([`New system card in your deck: ${STATS[S_LOCKED[m.id]].name}`,'#b88cff'])}
    else{notes.unshift([`${m.name} conquered${T>1?' on Tier '+T:''}`,'#ffe95a']);if(t1&&m===MAPS[MAPS.length-1]&&!S.fleet.vesper)notes.push(['Hero ship unlocked: Vesper. Claim it free in the Shipyard.','#c9a6ff']);if(t1&&W_UNLOCK[m.id])notes.push([`New weapon card in your deck: ${WEAP[W_UNLOCK[m.id]].name}`,WEAP[W_UNLOCK[m.id]].col]);if(t1&&PERK[m.id])notes.push([`${PERK[m.id].n}: ${PERK[m.id].d}`,'#ffc94a']);
-    if(G.mi===SING){if(T>=S.ctMax){S.ctMax=T+1;S.ctSel=T+1;S.sel.map=0;S.sel.sec=0;notes.unshift([`Galaxy cleared! Campaign Tier ${T+1} unlocked · enemies ×${TG.hp} tougher, rewards ×${TG.rw}`,'#ff7af5'])}}
+    if(G.mi===SING){if(T>=S.ctMax){S.ctMax=T+1;S.ctSel=T+1;S.sel.map=0;S.sel.sec=0;notes.unshift([`Galaxy cleared! Campaign Tier ${T+1} unlocked · enemies ×${TSCL(T+1)/TSCL(T)} tougher, rewards ×${TG.rw}`,'#ff7af5'])}}
     else{const nw=MAPS.map((x,i)=>i).filter(i=>i!==G.mi&&planetOpen(i,T)&&!progOf(MAPS[i].id,T)&&(MAPS[i].adj.includes(G.mi)||i===SING));if(nw.length)notes.push([`Hyperlanes open: ${nw.map(i=>MAPS[i].name).join(', ')}`,'#3df0ff']);if(nw.includes(SING))notes.push(['The Singularity is open. The black hole at the centre awaits.','#ff9a3d']);const nx=campNext(T);if(nx){S.sel.map=nx.mi;S.sel.sec=nx.sec}}}}}
  if(win&&G.mode==='run'&&G.sec===2&&G.tier>mp.best){const first=mp.best===0;mp.best=G.tier;
   if(first){if(m.skill&&!S.skills[m.skill]){S.skills[m.skill]=1;notes.push([`Skill unlocked: ${SKILLS[m.skill].name}`,'#3df0ff'])}}}
@@ -2371,7 +2375,19 @@ function liveBoard(){const m={};for(const id in LIVE.rows){const r=LIVE.rows[id]
 // ---- 3D galaxy view · neon grid ----
 const galScene=new THREE.Scene();galScene.background=new THREE.Color('#010108');galScene.fog=new THREE.FogExp2(0x010108,.00034);galScene.environment=envTex;
 const galCam=new THREE.PerspectiveCamera(42,1,1,9000);
-galScene.add(new THREE.AmbientLight(0x2a3a6a,.5));{const l=new THREE.DirectionalLight(0x9fdfff,.9);l.position.set(300,900,500);galScene.add(l)}
+galScene.add(new THREE.AmbientLight(0x2a3a6a,.5));
+// the live galaxy sits above a spiral galaxy and its central black hole, with drifting rock layers in between for depth
+const galBgMat=new THREE.ShaderMaterial({fog:false,depthWrite:false,uniforms:{uT:{value:0}},vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:`uniform float uT;varying vec3 vW;${NOISE}
+ void main(){vec2 g=vW.xz/2600.;float r=length(g),a=atan(g.y,g.x);float arm=pow(.5+.5*sin(a*2.-log(r+.02)*5.+uT*.03),3.)*smoothstep(2.2,.15,r);
+  float dust=fbm(g*5.+arm*1.5,5),neb=arm*(.3+.9*dust);vec2 sg=floor(vW.xz/6.);float st=step(.996,h21(sg))*(.55+.45*sin(uT*2.+h21(sg+3.)*40.));
+  float disk=smoothstep(.34,.2,r)*smoothstep(.07,.12,r)*(.6+.4*sin(a*9.-uT*1.4+r*40.));float hole=smoothstep(.075,.06,r);
+  vec3 c=mix(vec3(.25,.35,1.),vec3(1.,.4,.85),dust)*neb*.5+vec3(1.,.6,.25)*disk*1.2+vec3(.9,.95,1.)*st*(.55+arm)+vec3(.05,.07,.18)*fbm(g*2.,3);
+  c*=1.-hole;c+=vec3(1.,.75,.4)*exp(-pow((r-.075)*60.,2.))*1.4;gl_FragColor=vec4(c,1.);}`});
+const galBg=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),galBgMat);galBg.scale.set(26000,1,26000);galBg.position.y=-1400;galBg.renderOrder=-10;galBg.frustumCulled=false;galScene.add(galBg);
+const galRocks=new THREE.InstancedMesh(rockGeo,new THREE.MeshStandardMaterial({color:0x4a4458,roughness:.9,metalness:.1,flatShading:true}),140);galRocks.frustumCulled=false;galScene.add(galRocks);
+{const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),sc=new THREE.Vector3();for(let i=0;i<140;i++){const a=Math.random()*TAU,d=rand(300,3400),y=i<50?rand(-220,-90):rand(-900,-320),s2=i<50?rand(6,18):rand(20,80);
+ e.set(rand(0,TAU),rand(0,TAU),0);q.setFromEuler(e);m.compose(v.set(Math.cos(a)*d,y,Math.sin(a)*d),q,sc.set(s2,s2*.8,s2));galRocks.setMatrixAt(i,m)}galRocks.instanceMatrix.needsUpdate=true}{const l=new THREE.DirectionalLight(0x9fdfff,.9);l.position.set(300,900,500);galScene.add(l)}
 const hxy=t=>[GX.HS*Math.sqrt(3)*(t.q+t.r/2),GX.HS*1.5*t.r];
 const gInst=(geo,mat,n)=>{const m=new THREE.InstancedMesh(geo,mat,n);m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.setColorAt(0,new THREE.Color());m.count=0;m.frustumCulled=false;galScene.add(m);return m};
 const ADD={transparent:true,blending:THREE.AdditiveBlending,depthWrite:false};
@@ -2487,7 +2503,7 @@ function renderGalaxy(dt){if(!S.gx)return;if(galV!==S.gx.v)galRebuild();
  const s=galSel&&TBY[galSel];selM.visible=selCol.visible=!!s;if(s){const[x,z]=hxy(s),h=tileH(s);selM.position.set(x,h+.8,z);selM.scale.setScalar(1+Math.sin(clock*5)*.03);selCol.setMatrixAt(0,new THREE.Matrix4().compose(new THREE.Vector3(x,h,z),new THREE.Quaternion(),new THREE.Vector3(1,70+Math.sin(clock*3)*6,1)));selCol.instanceMatrix.needsUpdate=true}
  const rd=S.gx.raid&&TBY[S.gx.raid.id];raidM.visible=!!rd;if(rd){const[x,z]=hxy(rd),f=(clock*1.5)%1;raidM.position.set(x,tileH(rd)+1,z);raidM.scale.setScalar(1+f*.6);raidM.material.color.setRGB(3,.3,.5).multiplyScalar(1-f)}
  const hu=homeG.userData;hu.rings.forEach((r,i)=>r.rotation.z=clock*(i%2?-.6:.4)*(1+i*.3));hu.orb.rotation.y=clock*1.5;hu.orb.scale.setScalar(1+Math.sin(clock*3)*.12);
- rpass.scene=galScene;rpass.camera=galCam;bloom.strength=.62;bloom.threshold=.32;bloom.radius=.35;composer.render();rpass.scene=scene;rpass.camera=camera}
+ galBgMat.uniforms.uT.value=clock;rpass.scene=galScene;rpass.camera=galCam;bloom.strength=.62;bloom.threshold=.32;bloom.radius=.35;composer.render();rpass.scene=scene;rpass.camera=camera}
 // pointer controls
 const gp={ptrs:new Map(),moved:0,pd:0};
 const galActive=()=>!G&&S.tab==='gal'&&$('login').classList.contains('hide');
@@ -2594,9 +2610,12 @@ const conquered=(i,T)=>progOf(MAPS[i].id,T)>=3;
 const innerDone=T=>SYSTEMS[2].p.filter(j=>conquered(j,T)).length;
 const planetOpen=(i,T)=>i===0||(i===SING?innerDone(T)>=SING_NEED:MAPS[i].adj.some(j=>conquered(j,T)));
 const outposts=()=>MAPS.filter(m=>campOf(m.id)>=1).length;
-const tierMul=(T,k)=>k==='dmg'?TDMG(T):Math.pow(TG[k],T-1);
-// enemy damage per difficulty tier: doubles every tier up to 6 (x2, x4, x8, x16, x32), then +50% a tier
-const TDMG=T=>T<=1?1:T<=6?Math.pow(2,T-1):32*Math.pow(1.5,T-6);
+// difficulty per campaign tier: Tier 2 doubles enemy hull and damage, every tier after that is 5x the one before (x2, x10, x50, x250...)
+const TSCL=T=>T<=1?1:2*Math.pow(5,T-2);
+const tierMul=(T,k)=>k==='rw'?Math.pow(TG.rw,T-1):TSCL(T);
+const TDMG=T=>TSCL(T);
+// enemy speed rises too, but gently: x1.35 at Tier 2, +15% a tier after, capped at x2 so the swarm stays dodgeable
+const TSPD=T=>T<=1?1:Math.min(2,1.35*Math.pow(1.15,T-2));
 function wUnlocked(){const s=new Set(W_BASE);for(const m of MAPS)if(W_UNLOCK[m.id]&&campOf(m.id)>=3)s.add(W_UNLOCK[m.id]);for(const k of W_NEW)if(S.lvl>=WEAP[k].plv)s.add(k);return s}
 function sUnlocked(k){for(const id in S_LOCKED)if(S_LOCKED[id]===k)return campOf(id)>=2;return true}
 const perkOn=id=>campOf(id)>=3;

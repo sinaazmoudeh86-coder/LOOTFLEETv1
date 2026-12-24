@@ -6,7 +6,7 @@ import argparse,os,subprocess,glob,textwrap
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 ap=argparse.ArgumentParser();ap.add_argument('frames');ap.add_argument('out')
 ap.add_argument('--hook',required=True);ap.add_argument('--kicker',default='');ap.add_argument('--cta',default='Play free · lootfleet.com')
-ap.add_argument('--sub',default='Make a free account to keep your fleet');ap.add_argument('--root',default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+ap.add_argument('--sub',default='Make a free account to keep your fleet');ap.add_argument('--thumb',default='',help='homepage carousel thumbnail; default <root>/img/fb/<out name>.webp');ap.add_argument('--root',default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 a=ap.parse_args();W,H=1080,1920
 FB='/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf';FM='/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf'
 tmp=a.out+'.parts';os.makedirs(tmp,exist_ok=True)
@@ -29,7 +29,12 @@ def overlay(path,top,bottom):
   im.save(path)
 overlay(tmp+'/hook.png',a.hook,'');overlay(tmp+'/kick.png','',a.kicker)
 # end card from the last frame, blurred
-frames=sorted(glob.glob(a.frames+'/f*.jpg'));last=Image.open(frames[-1]).convert('RGB').resize((W,H)).filter(ImageFilter.GaussianBlur(18))
+frames=sorted(glob.glob(a.frames+'/f*.jpg'));
+# homepage carousel thumbnail (540x960 WebP): a frame from the hook moment with the hook text on it
+_th=a.thumb or os.path.join(a.root,'img','fb',os.path.splitext(os.path.basename(a.out))[0]+'.webp');os.makedirs(os.path.dirname(_th),exist_ok=True)
+_f=Image.open(frames[min(len(frames)-1,len(frames)//8)]).convert('RGBA').resize((W,H));_f.alpha_composite(Image.open(tmp+'/hook.png').convert('RGBA'))
+_f.convert('RGB').resize((540,960),Image.LANCZOS).save(_th,'WEBP',quality=74,method=6);print('thumb',_th)
+last=Image.open(frames[-1]).convert('RGB').resize((W,H)).filter(ImageFilter.GaussianBlur(18))
 card=Image.alpha_composite(last.convert('RGBA'),Image.new('RGBA',(W,H),(4,6,18,170)));d=ImageDraw.Draw(card)
 try:
   lg=Image.open(a.root+'/logo.webp').convert('RGBA');lg.thumbnail((900,520));card.alpha_composite(lg,((W-lg.width)//2,430))

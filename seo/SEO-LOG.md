@@ -110,3 +110,14 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
 - Watch: /space-battle-game indexing + impressions for "space battle game"; landing-page engagement on mobile.
 - Next: first real GSC/GA4 pull (sitemap resubmit owed); more query clusters the game honestly fits
   (e.g. "spaceship upgrade game", "space arena game"); img/shot-*.webp weight (galaxy 180 KB, galaxy-map 144 KB).
+
+## 2026-12-24 — Facebook reels carousel (Sina's request)
+- Homepage: new "Watch the fleet in action" section (#social) right after Features. Apple-style full-bleed card
+  carousel (scroll-snap, starts on the page grid and runs off the right edge, arrow buttons, mouse drag, arrow keys),
+  9:16 reel cards that open the post on Facebook, a Follow card at the end, and Follow / All reels buttons.
+- Automatic updates: cards are built from tools/reel/log.json (the reel routine now saves img/fb/reel_N.webp
+  thumbnails via compose.py and should log each post's "url"). On load the page also asks the new `fb-feed`
+  Supabase edge function (deployed, verify_jwt off, read-only) for the Page's live posts and reels; that turns on once
+  secrets FB_PAGE_ID + FB_PAGE_TOKEN are set. Until then it returns nothing and the built-in cards stay.
+- Backlinks: Facebook link in the site-wide footer; facebook.com/lootfleet added to VideoGame + Organization sameAs.
+- GA4: cta_click where=fb-follow / fb-reels / fb-card / fb-card-live / fb-follow-card / fb-footer.

@@ -8,6 +8,15 @@ Makes vertical 1080x1920 gameplay Reels from the real game, then posts them.
 3. `python3 tools/reel/compose.py /tmp/reelN /home/claude/lootfleetv1/reel_N.mp4 --hook "..." --kicker "..."`
    Output stays under ~3.6 MB so the browser upload tool accepts it. Keep the mp4 under /home/claude (not /tmp) for uploading.
 4. Post on Facebook as the LootFleet.com page: facebook.com/reels/create → upload to the hidden file input → caption → Next → Post.
-5. Append to log.json and commit (only log.json/plan.json; never commit mp4s).
+   compose.py also writes the homepage thumbnail `img/fb/reel_N.webp` (540x960, ~40 KB).
+5. After posting, copy the reel's link (Share → Copy link, or the reel's address, e.g. https://www.facebook.com/reel/123…)
+   and append to log.json with `"url"` and `"thumb": "img/fb/reel_N.webp"` next to the hook/kicker/ship.
+6. `python3 tools/site_build.py` (the homepage "Watch the fleet in action" carousel is built from log.json, newest
+   first), then commit log.json, plan.json, img/fb/reel_N.webp and the rebuilt index.html. Never commit mp4s.
+
+Homepage carousel: built from log.json at build time; on top of that, the page asks the `fb-feed` Supabase edge
+function for the Page's live posts and reels and shows them first. That part turns on when the edge function has the
+secrets FB_PAGE_ID and FB_PAGE_TOKEN (a long-lived Page token with pages_read_engagement); until then it returns
+nothing and the built-in cards stay.
 
 plan.json holds the scene rotation.

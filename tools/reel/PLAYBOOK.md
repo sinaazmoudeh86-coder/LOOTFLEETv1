@@ -18,6 +18,13 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
   - C (maker): #indiedev #gamedev #indiegame #spaceshooter #idlegame
 - Caption angles: "free in browser, no download", build showcase, challenge/brag, idle/auto-battle convenience.
 
+## Strategy change 2026-12-24 (Sina: "post more, more click-bait, show features")
+- Every reel now leads with a curiosity/payoff hook AND names one real feature (plan.json "feature" field): auto-aim, free in browser, bosses, loot tiers, upgrade cards, idle farm, galaxy conquest, 21 ships, 19 weapons, new low-orbit zones, phone+PC saves, builds.
+- Cadence: hourly task now posts 2 reels per run 9am-11pm CST (1 overnight). The scheduler's minimum is hourly. If Facebook shows any reach warning, drop back to 1.
+- Still no engagement bait ("comment YES", "tag a friend", giveaways): Facebook demotes it, which would undo the extra volume.
+- Root blocker: the cloud runs have no Chrome. Fix = turn on "Require this computer" for the reel task in the Claude desktop app, with Chrome + the Claude extension running.
+- Fixed capture.py: after 2.6.1 tier scaling, the ship died in 2 s at tier 5 (reels were a "Hull breached" screen). Capture now gives the ship 400x HP and heals below 90%.
+
 ## Next ideas
 - Show a boss kill finish in the last 2 seconds (strong payoff ending).
 - Weapon builds not yet in plan: cryo + prism, blade + orbs melee, needle + siphon sustain, ring + comet.

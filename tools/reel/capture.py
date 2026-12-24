@@ -27,10 +27,10 @@ try:
    document.querySelectorAll('#pickS,.ov.modal').forEach(m=>m.classList.add('hide'))}""",[a.ship,a.cam])
   pg.evaluate("()=>__step(10,33.3)")
   pg.evaluate("([t,mp])=>__A.ng('run',{mi:(mp>=0?mp:Math.min(7,t+1)),tier:t})",[a.tier,a.map]);pg.evaluate("()=>__step(5,33.3)")
-  pg.evaluate("([z])=>{__A.sz(z);const G=__A.G();G.p.maxHp*=8;G.p.hp=G.p.maxHp}",[a.zoom])
+  pg.evaluate("([z])=>{__A.sz(z);const G=__A.G();G.p.maxHp*=400;G.p.hp=G.p.maxHp}",[a.zoom])
   w=dict(x.split(':') for x in a.weap.split(',') if x)
   pg.evaluate("([w])=>{const G=__A.G();for(const k in w)G.weap[k]=+w[k];const st=document.createElement('style');st.textContent='#dpsW,#zm,#sk{display:none!important}';document.head.appendChild(st)}",[w])
-  heal="const G=__A.G();if(G&&G.p){if(G.p.hp<G.p.maxHp*.6)G.p.hp=G.p.maxHp;if(G.state==='level'){G.pend=1;__A.ol()}}document.querySelectorAll('.tipB,.coach,#toastM,#coachB').forEach(e=>e.remove());"
+  heal="const G=__A.G();if(G&&G.p){if(G.p.hp<G.p.maxHp*.9)G.p.hp=G.p.maxHp;if(G.state==='level'){G.pend=1;__A.ol()}}document.querySelectorAll('.tipB,.coach,#toastM,#coachB').forEach(e=>e.remove());"
   for _ in range(int(a.warm*30)):pg.evaluate("()=>{__step(1,33.3);"+heal+"}")
   if a.scene=='swarm':pg.evaluate("()=>{const G=__A.G();G.swarmT=0.05}")
   elif a.scene=='boss':pg.evaluate("()=>{const G=__A.G();G.bossT=G.t+0.1;__A.sp('drone',50,260,600)}")

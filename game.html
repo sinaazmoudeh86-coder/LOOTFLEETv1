@@ -673,7 +673,7 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
 .cmul{display:flex;flex-direction:column;gap:2px;margin-left:auto;font-size:12px;font-weight:600}.cmul span{display:flex;align-items:center;gap:4px}.cmul .ic{width:13px;height:13px}
 .ctn{font-size:12px;color:var(--dim);margin:-6px 2px 12px}
 </style>
-<p id="loadMsg" style="position:fixed;left:0;right:0;top:45%;text-align:center;color:var(--gd)">Loading the 3D engine…</p>
+<div id="loadMsg" class="boot"><img src="logo.webp" alt="" width="150" height="150"><div class="bootBar"><i></i></div><p>Warming up the engines…</p><small>You only steer. Your guns aim and fire on their own.</small></div>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
@@ -757,15 +757,16 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
 #nums b{position:fixed;left:0;top:0;pointer-events:none;font-weight:700;font-size:20px;color:var(--gd);text-shadow:0 0 8px rgba(255,233,90,.9),0 2px 0 #3a2a00;white-space:nowrap}
 </style>
 <div id="hurt"></div><div id="lowv" aria-hidden="true"></div><div id="flash"></div>
-<div id="jb" class="jb hide"></div><div id="jk" class="jb hide"></div>
+<div id="steerH" aria-hidden="true"><div class="shT"><i></i><b></b></div><div class="shK"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span></span></div><div id="jb" class="jb hide"></div><div id="jk" class="jb hide"></div>
 <div id="bar" class="hide"></div><div id="nums"></div>
 <div id="hud" class="hide">
  <button id="trLog" class="hide">Have an account? <b>Log in</b></button>
  <div id="xpbar"><i id="xpf"></i></div>
- <div class="tl"><div class="hp sb"><i id="sbf"></i><span id="sbt"></span></div><div class="hp"><i id="hpf"></i><span id="hpt"></span></div><div id="lv">LV 1</div></div>
- <div class="tc"><div id="tm">0:00</div><div id="obj"></div><div id="ghR" class="gh hide"></div><div id="idleH" class="hide"><span class="ib">IDLE</span><span>Wave <b id="idleW">1</b></span><span>Earned <b id="idleB" class="g">0</b> cr</span><span><b id="idleM">—</b>/min</span><span>Deaths <b id="idleD">0</b><em id="idleN"></em></span><button id="idleC" class="btn p">End idle</button></div></div>
- <div class="tr"><span id="kc">0</span><button id="ovdHB" class="hide" aria-pressed="false" aria-label="Overdrive 1.5x speed (Pro)">1.5×</button><button id="autoB" class="hide" aria-pressed="false" aria-label="Auto battle (Pro)">AUTO</button><button id="pz" aria-label="Pause">II</button></div>
- <div id="boss" class="hide"><span id="bnm">THE LATTICE</span><div><i id="bf"></i></div></div>
+ <div class="tl"><div id="lvR"><b id="lv">1</b></div><div class="vb"><div class="hp sb"><i id="sbf"></i><span id="sbt"></span></div><div class="hp"><i id="hpl"></i><i id="hpf"></i><span id="hpt"></span></div></div></div>
+ <div class="tc"><div id="tm">0:00</div><div id="obj"><span id="objI"></span><small id="objS"></small><span id="objL"></span><b id="objT"></b><i id="objP"></i></div><div id="ghR" class="gh hide"></div><div id="idleH" class="hide"><span class="ib">IDLE</span><span>Wave <b id="idleW">1</b></span><span>Earned <b id="idleB" class="g">0</b> cr</span><span><b id="idleM">—</b>/min</span><span>Deaths <b id="idleD">0</b><em id="idleN"></em></span><button id="idleC" class="btn p">End idle</button></div></div>
+ <div class="tr"><span id="kc">0</span><button id="ovdHB" class="hide" aria-pressed="false" aria-label="Overdrive 1.5x speed (Pro)">1.5×</button><button id="autoB" class="hide" aria-pressed="false" aria-label="Auto battle (Pro)">AUTO</button><button id="pz" aria-label="Pause"><i></i></button></div>
+ <div id="boss" class="hide"><div class="bh"><span id="bnI"></span><span id="bnm">THE LATTICE</span><b id="bpc"></b></div><div class="bbar"><i id="bfl"></i><i id="bf"></i></div></div>
+ <div id="bossIn" aria-hidden="true"></div><div id="inds" aria-hidden="true"></div>
  <div id="tb"></div>
  <div id="dps"><div class="dh"><button id="dpsT" aria-expanded="true" aria-label="Collapse damage meter"><span class="dl"></span><span><small>DPS</small><b id="dpsN">0</b></span><span class="dsub"><small>PEAK</small><b id="dpsP">0</b></span><span class="dsub"><small>TOTAL</small><b id="dpsA">0</b></span><span class="chev"></span></button><button id="dpsX" aria-label="Hide damage meter">×</button></div>
   <div id="dpsB"><canvas id="dpsC" width="520" height="84"></canvas><div class="dsec"><span>WEAPONS</span><span>DPS · TOTAL</span></div><div id="dpsW"></div><div class="dsec"><span>SKILLS &amp; EFFECTS</span><span></span></div><div id="dpsS"></div><div class="dhint">T toggles the meter</div></div></div>
@@ -802,11 +803,17 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
 #ovX div{padding:8px 12px;border-radius:10px;background:var(--pn);border:1px solid var(--rc,var(--ln));color:var(--rc,var(--ink));font-weight:600;font-size:15px}
 </style>
 <div id="lvl" class="ov modal hide"><h2>Level up</h2><p id="lvlH" class="mut" style="margin:-8px 0 0"></p><div id="cards"></div><div id="lvlTB" class="tb2"></div><div class="mb"><button id="rrB">Reroll</button></div></div>
-<div id="pause" class="ov modal hide"><h2 id="pzH">Paused</h2><p class="mut arnote">Arena matches never pause. Your ship keeps flying while this menu is open.</p><div id="build" class="mb" style="max-width:640px"></div><div class="mb"><button id="resB">Resume</button><button id="camB">Camera</button><button id="dpsB2">Damage meter</button><button id="muteB2">Sound on</button><button id="ovdB">Overdrive</button><button id="autoB2">Auto battle</button><button id="quitB">Abandon run</button></div></div>
+<div id="pause" class="ov modal hide"><h2 id="pzH">Paused</h2><p class="mut arnote">Arena matches never pause. Your ship keeps flying while this menu is open.</p><div id="build" class="mb" style="max-width:640px"></div><div class="mb pzG"><button id="resB" class="pri">Resume</button><button id="camB" class="opt"></button><button id="dpsB2" class="opt"></button><button id="muteB2" class="opt"></button><button id="ovdB" class="opt"></button><button id="autoB2" class="opt"></button><button id="quitB" class="dng">Abandon run</button></div></div>
 <div id="rev" class="ov modal hide" role="dialog" aria-modal="true" aria-labelledby="revH"><div class="rvc"><h2 id="revH">Second chance</h2><p>Revive with half hull and full shields, right where you fell.</p><p id="revN" class="mut" style="margin-top:-8px;font-size:13px"></p><div class="rvb"><i id="revB"></i></div><div class="mb"><button id="revY" class="pri" style="color:#04121a;background:#7dff6a;border-color:#7dff6a">Revive</button><button id="revX">End run</button></div></div></div>
 <div id="idleS" class="hide" role="dialog" aria-modal="true" aria-label="Idle endless"></div><div id="idleR" class="hide" role="status"><small>SHIP DOWN</small><b>Respawning in <span id="idleRt">1s</span></b></div>
 <div id="pickS" class="hide" role="dialog" aria-modal="true" aria-label="Choose your first ship"></div>
-<div id="over" class="ov modal hide"><h2 id="ovT">Hull breached</h2><div id="ovP" class="hide"></div><div class="stats"><div><b id="oTime">0:00</b><span>Survived</span></div><div><b id="oKill">0</b><span>Destroyed</span></div><div><b id="oCr">0</b><span>Credits</span></div><div><b id="oXp">0</b><span>Pilot XP</span></div><div><b id="oPt">0</b><span>Parts found</span></div><div><b id="oLvl">1</b><span>Run level</span></div></div><div id="ovD" class="dmr"></div><div id="ovR" class="hide"></div><div id="ovX"></div><div id="ovSave" class="hide"></div><div class="mb"><button id="againB" class="pri" style="color:#04121a">Fly again</button><button id="nextB">Next tier</button><button id="hangB">Hangar</button></div></div>
+<div id="over" class="ov modal hide"><h2 id="ovT">Hull breached</h2><div id="ovP" class="hide"></div>
+ <div id="ovRw"><div class="rwC"><span class="rwI"></span><div><b id="oCr">0</b><span>Credits</span></div></div><div class="rwX"><div class="rwXh"><span class="rwI"></span><div><b id="oXp">0</b><span>Pilot XP</span></div><em id="oXl"></em></div><div class="rwXb"><i id="oXf"></i></div></div><div id="ovL"></div></div>
+ <div class="stats"><div><b id="oTime">0:00</b><span>Survived</span></div><div><b id="oKill">0</b><span>Destroyed</span></div><div><b id="oPt">0</b><span>Parts</span></div><div><b id="oLvl">1</b><span>Run level</span></div></div>
+ <div id="ovR" class="hide"></div><div id="ovX"></div>
+ <details id="ovDd"><summary><span>Damage report</span><i></i></summary><div id="ovD" class="dmr"></div></details>
+ <div id="ovSave" class="hide"></div>
+ <div class="mb ovF"><button id="againB" class="pri" style="color:#04121a">Fly again</button><button id="nextB">Next tier</button><button id="hangB">Hangar</button></div></div>
 
 <script>setTimeout(()=>{if(!window.__ps){document.getElementById('loadMsg').textContent='The 3D engine could not load. Check your connection and reload the page.'}},12000)</script>
 <script src="vendor/supabase/supabase.js"></script>
@@ -1097,7 +1104,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.7.0';
+const LF_BUILD='2.8.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1871,8 +1878,8 @@ function autoOn(){return!!(G&&S.autoF&&proOn()&&!G.idle&&!G.arena&&G.tutS==null)
 function inputVec(){const v=inputVecRaw();if(G&&G.state==='play'&&(G.idle||autoOn())){const now=performance.now(),o=G.idle||G;if(Math.hypot(v.x,v.y)>.15)o.man=now;if(now-(o.man||0)>2500)return idleSteer()}return v}
 function autoTick(){const p=G.p;if(p.skillT>0)return;let n=0;for(const e of G.en)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<260*260)n++;const b=G.boss&&!G.boss.dead&&(G.boss.x-p.x)**2+(G.boss.y-p.y)**2<420*420;if(n>=7||b)useSkill()}
 function autoSet(on){if(on&&!proOn()){showPro('auto');return}S.autoF=on?1:0;save();autoUI();toast(on?'Auto battle on · your ship flies and upgrades itself. Steer any time to take over.':'Auto battle off','#3df0ff');track('auto_battle',{on:on?1:0})}
-function autoUI(){const b=$('autoB'),b2=$('autoB2'),ok=!!(G&&!G.idle&&!G.arena&&G.tutS==null),on=ok&&!!S.autoF&&proOn();if(b){b.classList.toggle('hide',!ok);b.classList.toggle('on',on);b.classList.toggle('lk',!proOn());b.setAttribute('aria-pressed',on?'true':'false')}if(b2){b2.classList.toggle('hide',!ok);b2.innerHTML=proOn()?'Auto battle: '+(on?'On':'Off'):I('lock')+' Auto battle <em class="proTag">PRO</em>';b2.classList.toggle('lk',!proOn());b2.classList.toggle('on',on)}ovdUI()}
-function ovdUI(){const ok=!!(G&&G.mode!=='arena'&&G.mode!=='idle'&&G.tutS==null),on=ok&&!!S.ovd&&proOn(),h=$('ovdHB'),p=$('ovdB');if(h){h.classList.toggle('hide',!ok);h.classList.toggle('on',on);h.classList.toggle('lk',!proOn());h.setAttribute('aria-pressed',on?'true':'false')}if(p){p.classList.toggle('hide',!ok);p.innerHTML=proOn()?'Overdrive 1.5×: '+(on?'On':'Off'):I('lock')+' Overdrive 1.5× <em class="proTag">PRO</em>';p.classList.toggle('lk',!proOn());p.classList.toggle('on',on)}}
+function autoUI(){const b=$('autoB'),b2=$('autoB2'),ok=!!(G&&!G.idle&&!G.arena&&G.tutS==null),on=ok&&!!S.autoF&&proOn();if(b){b.classList.toggle('hide',!ok);b.classList.toggle('on',on);b.classList.toggle('lk',!proOn());b.setAttribute('aria-pressed',on?'true':'false')}if(b2){b2.classList.toggle('hide',!ok);b2.innerHTML=proOn()?'<small>Auto battle</small><b>'+(on?'On':'Off')+'</b>':'<small>Auto battle</small><b>'+I('lock')+'<em class="proTag">PRO</em></b>';b2.classList.toggle('lk',!proOn());b2.classList.toggle('on',on)}ovdUI()}
+function ovdUI(){const ok=!!(G&&G.mode!=='arena'&&G.mode!=='idle'&&G.tutS==null),on=ok&&!!S.ovd&&proOn(),h=$('ovdHB'),p=$('ovdB');if(h){h.classList.toggle('hide',!ok);h.classList.toggle('on',on);h.classList.toggle('lk',!proOn());h.setAttribute('aria-pressed',on?'true':'false')}if(p){p.classList.toggle('hide',!ok);p.innerHTML=proOn()?'<small>Overdrive 1.5×</small><b>'+(on?'On':'Off')+'</b>':'<small>Overdrive 1.5×</small><b>'+I('lock')+'<em class="proTag">PRO</em></b>';p.classList.toggle('lk',!proOn());p.classList.toggle('on',on)}}
 function ovdSet(){if(!proOn()){showPro('ovd');return}S.ovd=S.ovd?0:1;save();ovdUI();drawBuild();toast(S.ovd?'Overdrive on · 1.5× battle speed':'Overdrive off','#ffc94a')}
 $('autoB').addEventListener('pointerdown',e=>e.stopPropagation());$('autoB').addEventListener('click',e=>{e.stopPropagation();autoSet(!(S.autoF&&proOn()))});
 $('autoB2').addEventListener('click',()=>autoSet(!(S.autoF&&proOn())));
@@ -2073,7 +2080,7 @@ function dpsAll(){if(!G.hist.length)return 0;let t=0;for(const h of G.hist)for(c
 const dRows={};
 function dRow(k,parent){let r=dRows[k];if(!r){const[n,ic,c]=srcInfo(k);r=document.createElement('div');r.className='dr';r.style.setProperty('--c',c);r.innerHTML=`<span>${I(ic)}</span><div class="dn"><b></b><i></i></div><span class="dv"></span><span class="dtt"></span>`;r.querySelector('b').textContent=n;dRows[k]=r}if(r.parentNode!==parent)parent.appendChild(r);return r}
 function dpsMode(m){S.dps=m;save();applyDps()}
-function applyDps(){const m=S.dps||(innerWidth<700||innerHeight<520?'min':'open'),d=$('dps'),fresh=!S.dps&&G&&(G.tutS!=null||S.st.runs<2);d.classList.toggle('hide',m==='off'||!!fresh);d.classList.toggle('min',m==='min');$('dpsShow').classList.toggle('hide',m!=='off');$('dpsT').setAttribute('aria-expanded',m==='open');$('dpsB2').textContent='Damage meter: '+({open:'Open',min:'Compact',off:'Hidden'})[m]}
+function applyDps(){const m=S.dps||(innerWidth<700||innerHeight<520?'min':'open'),d=$('dps'),fresh=!S.dps&&G&&(G.tutS!=null||S.st.runs<2);d.classList.toggle('hide',m==='off'||!!fresh);d.classList.toggle('min',m==='min');$('dpsShow').classList.toggle('hide',m!=='off');$('dpsT').setAttribute('aria-expanded',m==='open');$('dpsB2').innerHTML='<small>Damage meter</small><b>'+({open:'Open',min:'Compact',off:'Hidden'})[m]+'</b>'}
 $('dpsT').addEventListener('click',()=>dpsMode((S.dps||(innerWidth<700||innerHeight<520?'min':'open'))==='open'?'min':'open'));
 $('dpsX').addEventListener('click',()=>dpsMode('off'));$('dpsShow').addEventListener('click',()=>dpsMode('open'));
 $('dpsB2').addEventListener('click',()=>{const m=S.dps||'open';dpsMode(m==='open'?'min':m==='min'?'off':'open')});
@@ -2083,10 +2090,11 @@ addEventListener('keydown',e=>{if(e.code==='KeyT'&&G){const m=S.dps||'open';dpsM
  const L=['min','mid','max'],ph=()=>matchMedia('(max-width:640px) and (orientation:portrait)').matches;
  const vars=()=>requestAnimationFrame(()=>{document.documentElement.style.setProperty('--shPx',ph()?sd.offsetHeight+'px':'')});
  const set=m=>{document.body.classList.toggle('shMin',m==='min');document.body.classList.toggle('shMax',m==='max');try{S.sheet=m;save()}catch(_){}setTimeout(vars,240);vars()};
+ window.__shV=vars;
  const cur=()=>document.body.classList.contains('shMin')?'min':document.body.classList.contains('shMax')?'max':'mid';
  // live drag: the sheet follows the finger from the handle or the tab bar, then snaps (velocity-aware)
  const vh=()=>window.innerHeight,minPx=()=>{let h=0;for(const c of sd.children)if(c.id!=='panel'&&c.offsetParent!==null)h+=c.offsetHeight;return Math.max(120,h+12)},
-  snaps=()=>[minPx(),vh()*.46,vh()*.84];
+  snaps=()=>[minPx(),vh()*(document.body.classList.contains('tabC')?.7:.46),vh()*.86];
  let d=null;const tabs=$('tabs');
  const start=(e,src)=>{if(!ph())return;d={y0:e.clientY,h0:sd.offsetHeight,src,moved:false,id:e.pointerId,t:performance.now(),yl:e.clientY,tl:performance.now(),v:0}};
  const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(!d.moved){if(Math.abs(dy)<(d.src==='tabs'?10:3))return;d.moved=true;sd.classList.add('drag');if(document.body.classList.contains('shMin')){document.body.classList.remove('shMin');sd.style.height=d.h0+'px'}try{(d.src==='tabs'?tabs:g).setPointerCapture(e.pointerId)}catch(_){}}
@@ -2125,7 +2133,7 @@ function dpsReport(){const tot=Object.values(G.dt).reduce((a,b)=>a+b,0),ks=Objec
 function togglePause(){if(!G)return;if(G.arena){if(G.state!=='play')return;const pz=$('pause');$('pzH').textContent='Match menu';if(pz.classList.contains('hide')){drawBuild();pz.classList.add('live');pz.classList.remove('hide')}else{pz.classList.add('hide');pz.classList.remove('live')}return}
  $('pzH').textContent='Paused';if(G.state==='play'){G.state='pause';drawBuild();show('pause')}else if(G.state==='pause'){G.state='play';show('hud')}}
 function drawBuild(){const p=G.p;$('build').innerHTML=`<div class="tb2">${tbHTML()}</div><div class="kv" style="max-width:560px;width:100%">${[['hull','Hull',`${Math.ceil(p.hp)}/${p.maxHp}`],['shield','Shields',`${Math.ceil(p.sh)}/${Math.round(p.shMax)}`],['dmg','Damage','×'+p.dmg.toFixed(2)],['rate','Fire rate','×'+p.rate.toFixed(2)],['crit','Crit',Math.round(p.crit*100)+'%'],['speed','Speed',Math.round(p.spd)]].map(([i,n,v])=>`<div><b>${I(i)} ${v}</b><span>${n}</span></div>`).join('')}</div>`;
- autoUI();$('camB').textContent='Camera: '+S.cam[0].toUpperCase()+S.cam.slice(1);$('muteB2').textContent=S.mute?'Sound off':'Sound on'}
+ autoUI();$('camB').innerHTML='<small>Camera</small><b>'+S.cam[0].toUpperCase()+S.cam.slice(1)+'</b>';$('muteB2').innerHTML='<small>Sound</small><b>'+(S.mute?'Off':'On')+'</b>'}
 let lastRun=null;
 function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.cur&&COACH.cur.step){COACH.cur=null;coachDraw(null)}
  if(G.state==='over')return;G.state='over';
@@ -2149,11 +2157,11 @@ function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.
  if(boostOn()&&credits>0){const bb=Math.round(credits*.2);credits+=bb;notes.push([`Ally bonus · +${num(bb)} credits`,'#ff7af5'])}
  {const an=assistResult(win);if(an)notes.push(an)}ghEnd(win,notes);
  {const ig=ingotsFor(win,AR,plc);if(ig){nanoS();S.ing+=ig;G.ingE=ig;notes.push([`◭ +${ig} Prism Ingots`,'#9ff3ff'])}}
- S.cr+=credits;S.xp+=pxp;const oldL=S.lvl;while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++}
+ const labX0=S.xp/xpNeed(S.lvl);S.cr+=credits;S.xp+=pxp;const oldL=S.lvl;while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++}
  if(S.lvl>oldL){notes.push([`Promoted to pilot level ${S.lvl} · ${rankName(S.lvl)}`,'#ffe95a']);for(const k of W_NEW)if(WEAP[k].plv>oldL&&WEAP[k].plv<=S.lvl)notes.push([`New weapon card in your deck: ${WEAP[k].name}`,WEAP[k].col]);for(const k of SHIPK)if(SHIPS[k].rank>oldL&&SHIPS[k].rank<=S.lvl)notes.push([`${SHIPS[k].cls} ${SHIPS[k].name} can now be purchased`,SHIPS[k].col])}
  // loot
  const parts=G.got.map(r=>Object.assign(genPart(null,r,1+G.d*8+G.tier*(G.mode==='run'?7:4)),{nw:1}));
- for(const it of parts){S.inv.push(it);notes.push([`${RAR[it.rar]} · ${it.name} (${SLOTN[it.slot]})`,RCOL[it.rar]])}
+ for(const it of parts){S.inv.push(it)}
  while(S.inv.length>80){const eqIds=Object.values(S.equip);const worst=S.inv.filter(i=>!eqIds.includes(i.id)).sort((a,b)=>a.rar-b.rar||partScore(a)-partScore(b))[0];if(!worst)break;S.inv.splice(S.inv.indexOf(worst),1);S.cr+=salv(worst)}
  // progress
  const mp=S.maps[m.id]||(S.maps[m.id]={best:0});
@@ -2170,7 +2178,7 @@ function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.
  tdSweep();if(G.tutS!=null){S.tutDone=1;setTimeout(refSync,800);track('training_done',{win:win?1:0})}else if(G.mode==='run'&&win&&G.sec===2&&G.tier===1)track('planet_conquered',{planet:G.mi+1});track('run_end',{mode:G.mode||'run',win:win?1:0,level:G.lvl|0});save();pushLB();dpsReport();
  lastRun={win,mode:G.mode};arenaTeardown();
  const t=$('ovT');t.textContent=AR?(plc===1?'Arena victory':`Placed #${plc}`):G.sg?(win?(G.sg.kind==='defend'?'System defended':'System captured'):(G.sg.kind==='defend'?'System lost':'Siege failed')):G.br?(win?'Breach sealed':'Breach overrun'):win?'Sector cleared':end?'Gauntlet over':'Hull breached';t.className=win?'win':'lose';
- $('oTime').textContent=fmt(G.t);$('oKill').textContent=G.kills;countUp($('oCr'),credits,'+');countUp($('oXp'),pxp,'+');$('oPt').textContent=parts.length;$('oLvl').textContent=G.lvl;
+ $('oTime').textContent=fmt(G.t);$('oKill').textContent=G.kills;countUp($('oCr'),credits,'+');countUp($('oXp'),pxp,'+');$('oPt').textContent=parts.length;$('oLvl').textContent=G.lvl;labOver(win,parts,labX0,oldL);
  {const rv=$('ovR');if(!win&&G.mode==='run'&&!AR&&G.tutS==null){rv.innerHTML=recapHTML(recap());rv.classList.remove('hide')}else{rv.innerHTML='';rv.classList.add('hide')}}
  const ox=$('ovX');ox.textContent='';for(const[n,c]of notes){const d=document.createElement('div');d.textContent=n;d.style.setProperty('--rc',c);if(n.startsWith('Submitting to the server'))d.className='brRes';ox.appendChild(d)}
  {const os=$('ovSave'),gst=AUTH.cloud&&!AUTH.uid&&G.tutS==null&&(credits>0||pxp>0);os.classList.toggle('hide',!gst);if(gst)os.innerHTML=`<div><b>Not saved</b><span>+${num(credits)} credits and +${num(pxp)} XP are only on this device.</span></div><button class="big pri" data-save="results">Save my fleet · free</button>`}
@@ -2697,7 +2705,7 @@ function chLanes(){const p=[],sv=[],vv=[],c=[];const T=tierP();
   p.push(x1+nx2,y,z1+nz,x2+nx2,y,z2+nz,x2-nx2,y,z2-nz, x1+nx2,y,z1+nz,x2-nx2,y,z2-nz,x1-nx2,y,z1-nz);sv.push(s1,s2,s2,s1,s2,s1);vv.push(0,0,1,0,1,1);for(let k=0;k<6;k++)c.push(col.r,col.g,col.b)}
  laneL.geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('aS',new THREE.Float32BufferAttribute(sv,1));g.setAttribute('aV',new THREE.Float32BufferAttribute(vv,1));g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));laneL.geometry=g}
 const CH={x:0,z:600,dist:1250,yaw:0,tx:0,tz:0,tdist:1250,tyaw:0,v:'',warp:null,lbl:[],slbl:[]};
-function chFocus(mi,near){const p=PLN[mi],k=near?1:W<900?.8:.55;CH.tx=p.x*k+(near||W<900?0:120);CH.tz=p.z*k+(near?20:W<900?60:120);CH.tdist=near?Math.max(420,p.r*9):(W<900?2000:2500);if(!near)CH.tyaw=0}
+function chFocus(mi,near){const p=PLN[mi],ph=W<700&&H>W,k=near||ph?1:W<900?.8:.55;CH.tx=p.x*k+(near||W<900?0:120);CH.tz=p.z*k+(near?20:ph?90:W<900?60:120);CH.tdist=near?Math.max(420,p.r*9):(ph?1650:W<900?2000:2500);if(!near)CH.tyaw=0}
 function chSync(){const key=JSON.stringify(S.camp)+JSON.stringify(S.campT)+S.sel.map+'/'+tierP();if(CH.v===key)return;CH.v=key;chLanes();
  for(const p of PLN){const open=planetOpen(p.mi),done=conquered(p.mi);if(p.bh){p.rim.material.uniforms.uC.value.copy(new THREE.Color(open?'#ffb347':'#5a3a2a'));continue}
   p.body.material.color.set(open?new THREE.Color(p.m.floor).multiplyScalar(2.4):new THREE.Color('#1a1a2e'));p.body.material.emissive.set(open?new THREE.Color(p.m.grid).multiplyScalar(done?.12:.05):new THREE.Color(0));
@@ -2719,7 +2727,7 @@ const _cv=new THREE.Vector3();
 function viewOff(c){const sd=$('side'),r=sd&&sd.offsetParent?sd.getBoundingClientRect():null;if(!r||!r.width){c.clearViewOffset();return}
  if(r.left>W*.3&&r.top<H*.2)c.setViewOffset(W,H,Math.round((W-r.left)*.5),0,W,H);else c.setViewOffset(W,H,0,Math.round(Math.max(0,H-r.top)*.4),W,H)}
 function chLabels(){const show=!G&&S.tab==='map'&&!CH.warp,nx=campNext(),tp=document.querySelector('.top'),sd=$('side').getBoundingClientRect(),top=(tp?tp.getBoundingClientRect().bottom:60)+36;
- const place=(el,x,y,z)=>{_cv.set(x,y,z).project(chCam);const sy=(-_cv.y*.5+.5)*H,sx=(_cv.x*.5+.5)*W;if(_cv.z>1||sy<top||(sx>sd.left-70&&sy>sd.top-6)){el.style.display='none';return}el.style.display='block';el.style.transform=`translate(${(_cv.x*.5+.5)*W}px,${sy}px) translate(-50%,-100%)`};
+ const place=(el,x,y,z)=>{_cv.set(x,y,z).project(chCam);const sy=(-_cv.y*.5+.5)*H,sx=(_cv.x*.5+.5)*W;if(_cv.z>1||sy<top||(sx>sd.left-70&&sy>sd.top-6)){el.style.display='none';return}if(sx<6||sx>W-6){el.style.display='none';return}el.style.display='block';const hw=(el.offsetWidth||0)/2+8;el.style.transform=`translate(${clamp(sx,hw,Math.max(hw,W-hw))}px,${sy}px) translate(-50%,-100%)`};
  PLN.forEach((p,i)=>{let el=CH.lbl[i];if(!el){el=document.createElement('div');el.className='chl';document.body.appendChild(el);CH.lbl[i]=el}
   if(!show){el.style.display='none';return}
   const open=planetOpen(i),c=progOf(p.m.id),isNext=nx&&nx.mi===i,sel=i===S.sel.map,key=`${open}${c}${sel}${isNext}`;
@@ -2754,13 +2762,13 @@ function tabMap(){const T=tierP(),mi=S.sel.map,m=MAPS[mi],c=progOf(m.id),done=c>
  if(t1&&sec===0&&!((S.camp[m.id]||0)>=1)&&outposts()<GX.PR)unl.push(['hex',`Galaxy ring ${outposts()+1}`,'#3df0ff']);if(t1&&sec===2&&mi===SING&&!done)unl.push(['chev','Campaign Tier 2','#ff7af5']);
  const tiers=false?`<div class="thr"><span>Threat</span><div class="tiers">${Array.from({length:10},(_,i)=>{const t=i+1,b=(S.maps[m.id]||{}).best||0;return`<button data-tier="${t}" class="${t===S.sel.tier?'on':''} ${t<=b?'cl':''}" ${t>b+1?'disabled':''}>${t}</button>`}).join('')}</div></div>`:'';
  const tp=`<div class="ctier"><button data-ct="-1" ${T<=1?'disabled':''} aria-label="Lower tier">‹</button><div><small>CAMPAIGN TIER</small><b>${T}</b><span>${tc}/${NM} worlds${T<S.ctMax?' · cleared':''}</span></div><button data-ct="1" ${T>=S.ctMax?'disabled':''} aria-label="Higher tier">›</button><div class="cmul"><span style="color:#ff3d8b">${I('skull')}×${tierMul(T,'hp').toFixed(T>4?0:1)} enemy hull</span><span style="color:#ff7a3d">${I('dmg')}×${tierMul(T,'dmg').toFixed(T>4?0:1)} enemy damage</span><span style="color:var(--gd)">${I('cred')}×${tierMul(T,'rw').toFixed(T>4?0:1)} rewards</span></div></div>${T>=S.ctMax?`<p class="ctn">Conquer the Singularity at the galaxy's centre to unlock Tier ${T+1}. There's no top tier.</p>`:''}`;
- return tp+`<div class="cph" style="--pc:${m.hi}"><small>${sy.n.toUpperCase()} · THREAT ${m.d+1} OF 9${planetOpen(mi,T)?'':' · LOCKED'}</small><div class="pt"><b>${m.name}</b><span class="pst ${done?'ok':''}">${done?I('check')+'Conquered':`${c}/3 sectors`}</span></div><p>${m.desc}</p></div>
+ return (S.ctMax>1?tp:'')+`<div class="cph" style="--pc:${m.hi}"><small>${sy.n.toUpperCase()} · THREAT ${m.d+1} OF 9${planetOpen(mi,T)?'':' · LOCKED'}</small><div class="pt"><b>${m.name}</b><span class="pst ${done?'ok':''}">${done?I('check')+'Conquered':`${c}/3 sectors`}</span></div><p>${m.desc}</p></div>
  <div class="stepper">${steps}</div>
  <div class="goal" style="--pc:${m.hi}"><b>${sc.n}${tier>1?` · Tier ${tier}`:''}</b><p>${goal}</p>${unl.length?`<div class="unl"><small>${done?'Unlocked here':sec===2?'Conquer to unlock':'Clear to unlock'}</small>${unl.map(([ic,n,col])=>`<span style="--c:${col}">${I(ic)}${n}</span>`).join('')}</div>`:''}${done?tiers:''}</div>
  <details class="more"><summary>Enemy intel and arsenal</summary>
   <div class="intel">${ROSTER.map(([k,n])=>`<span class="${ros[k]?'':'off'}" style="--c:${EDEF[k].col}"><i></i>${n}</span>`).join('')}${af.shield?`<span style="--c:#3df0ff"><i></i>Shielded elites</span>`:''}${af.haste?`<span style="--c:#ffe95a"><i></i>Haste elites</span>`:''}${m.tags.map(t=>`<span style="--c:#a39bcc"><i></i>${t}</span>`).join('')}</div>
   <div class="arsenal" style="margin-top:10px">${Object.keys(WEAP).map(k=>{const on=wu.has(k),src=Object.keys(W_UNLOCK).find(id=>W_UNLOCK[id]===k),pl=WEAP[k].plv,req=pl?`Lv ${pl}`:src?MAPS.find(x=>x.id===src).name.split(' ').pop():'';return`<span class="${on?'on':''}" style="--c:${WEAP[k].col}" title="${WEAP[k].name}${on?'':pl?` · reach pilot level ${pl}`:` · conquer ${MAPS.find(x=>x.id===src).name}`}">${I(k)}<small>${on?WEAP[k].name.split(' ')[0]:req}</small></span>`}).join('')}</div>
-  <p class="mut" style="font-size:12px;margin:8px 0 0">${wu.size}/${Object.keys(WEAP).length} weapon cards in your deck · ${tot}/${NM} worlds conquered</p></details>`}
+  <p class="mut" style="font-size:12px;margin:8px 0 0">${wu.size}/${Object.keys(WEAP).length} weapon cards in your deck · ${tot}/${NM} worlds conquered</p></details>`+(S.ctMax>1?'':`<div class="ctLine">${I('chev')}<b>Campaign Tier 1</b><span>${tc}/${NM} worlds</span><i><u style="width:${tc/NM*100}%"></u></i><em>Tier 2 unlocks at the Singularity</em></div>`)}
 
 /* ===================== ARENA: 5-pilot free-for-all ===================== */
 const ARENA_T=240,BOTN=['Vanta','Rook','Nyra','Kade','Sable','Orin','Juno','Talon','Hexa','Ember','Corvid','Lyra'],BOTC=['#ff5e7a','#ffd84a','#7dff6a','#c77dff','#ff9a3d','#5ec8ff'];
@@ -3086,6 +3094,7 @@ function coachDraw(c){const el=$('coach');if(!c){el.classList.add('hide');return
  el.classList.toggle('step',!!c.step);el.classList.remove('hide')}
 const TUT_MAX=[9,14,99,12,8,99,99];
 function coachTick(dt){
+ {const sh=!!(G&&G.tutS===0&&G.state==='play'&&G.tutD<420);if(coachTick.sh!==sh){coachTick.sh=sh;document.body.classList.toggle('steer',sh);if(sh)$('steerH').lastChild.textContent=('ontouchstart' in window)?'Drag anywhere to steer':'Move with WASD or the arrow keys'}}
  if(G&&G.tutS!=null&&G.tutS<TUT.length&&G.state==='play'&&G.tutS<TUT.length){const s=TUT[G.tutS];if(COACH.cur!==s){COACH.cur=s;COACH.t=0;coachDraw({step:`${G.tutS+1}/${TUT.length}`,title:s.t,text:typeof s.x==='function'?s.x():s.x})}COACH.t+=dt;
   if(s.done(dt)||(COACH.t>TUT_MAX[G.tutS]&&!(G.tutS===2&&G.pend>0))){G.tutS++;sfx('pick');if(G.tutS>=TUT.length){S.tutDone=1;save();COACH.cur=null;coachDraw(null)}}return}
  if(HINTRO.on){return}
@@ -3458,13 +3467,13 @@ function renderTop(){
  $('tgS').innerHTML=[['hull',st.hp],['shield',st.sh],['armor',Math.round(st.armor*100)+'%'],['speed',Math.round(st.spd)],['power',cnum(power(k))]].map(([i,v])=>`<span title="${STN[i]}">${I(i)}${v}</span>`).join('');
  const m=MAPS[S.sel.map],cq=progOf(m.id),gsec=Math.min(S.sel.sec||0,cq>=3?2:cq),gt=tierP(),rp=Math.round(recPow(S.sel.map,gt)*(.75+.125*gsec)),pw=power(S.ship),cl=pw>=rp?'ok':pw>=rp*.75?'warn':'bad';
  $('goI').innerHTML=`<b>${I('map')} ${m.name} · ${SECT[gsec].n}${gt>1?' · Tier '+gt:''}</b><span class="${cl}" title="Your power vs recommended">${I('power')}${num(pw)} / ${num(rp)} ${cl==='ok'?'ready':cl==='warn'?'risky':'underpowered'}</span>`;
- $('goRun').textContent=`Launch ${SHIPS[S.ship].name}`;{const ge=$('goEnd');if(!ge.dataset.r){ge.dataset.r=1;ge.classList.add('idleBtn');ge.innerHTML=`<span class="ibI">${I('clock')}<i></i></span><span class="ibT"><b>Idle</b><small>Auto-farm</small></span>`}ge.classList.toggle('isNew',!S.idleUsed);if(!S.idleUsed&&S.hintro&&S.st.runs>=2&&!HINTRO.on)tip('idle','Idle Endless','Stepping away? Tap Idle next to Launch. Your ship flies itself, fights waves and banks credits until you come back.',10)}
+ $('goRun').innerHTML=`Launch<span class="gsn"> ${SHIPS[S.ship].name}</span>`;{const ge=$('goEnd');if(!ge.dataset.r){ge.dataset.r=1;ge.classList.add('idleBtn');ge.innerHTML=`<span class="ibI">${I('clock')}<i></i></span><span class="ibT"><b>Idle</b><small>Auto-farm</small></span>`}ge.classList.toggle('isNew',!S.idleUsed);if(!S.idleUsed&&S.hintro&&S.st.runs>=2&&!HINTRO.on)tip('idle','Idle Endless','Stepping away? Tap Idle next to Launch. Your ship flies itself, fights waves and banks credits until you come back.',10)}
  const dots={mis:misCount()+tdReady()+(spReady()?1:0),load:newCount(),gal:S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id]?'!':0},ups={load:betterCount()>0,fleet:!!bestUp(S.ship)};
  dots.cmd=dots.gal;const isOn=id=>id==='cmd'?CMD.includes(S.tab):S.tab===id;$('tabs').innerHTML=TABS.map(([id,ic,n])=>`<button data-tab="${id}" class="${isOn(id)?'on':''} ${locked(id)?'lk':''}" ${isOn(id)?'aria-current="page"':''}>${I(ic)}${n}${locked(id)?I('lock','lki'):dots[id]?`<span class="dot">${dots[id]}</span>`:ups[id]?`<span class="dot up" aria-label="upgrade available">▲</span>`:''}</button>`).join('');
 }
 function renderMenu(){ensureMis();tdSweep();setTimeout(renderNext,0);if(!HINTRO.on){const TT={gal:['Galaxy','Tap a system, then warp in and win a short siege to own it. Owned systems pay credits every hour.'],arena:['Arena','Five pilots, one sector. Level up and take each other down. Highest score at 4:00 wins.'],fleet:['Fleet','Upgrades stack per ship. The fleet power number in the top bar sums them up.'],load:['Loot','Green arrows mean a part beats what you have on. Auto-equip picks your best.'],mis:['Missions','Claim orders to level the Tour of Duty track. Tap Go on any order to jump straight to it.']};const tt=TT[S.tab];if(tt)tip('tab_'+S.tab,tt[0],tt[1])}renderTop();
  const P=$('panel');
- $('menu').classList.toggle('galv',S.tab==='gal'||S.tab==='map');$('galH').classList.toggle('hide',S.tab!=='gal');$('side').classList.toggle('nogo',S.tab==='gal'||S.tab==='arena'||S.tab==='event');
+ $('menu').classList.toggle('galv',S.tab==='gal'||S.tab==='map');$('galH').classList.toggle('hide',S.tab!=='gal');$('side').classList.toggle('nogo',S.tab==='gal'||S.tab==='arena'||S.tab==='event');document.body.classList.toggle('tabC',!CMD.includes(S.tab));if(window.__shV){window.__shV();setTimeout(window.__shV,260)}
  if(CMD.includes(S.tab))S.cmdSub=S.tab;
  if(locked(S.tab)){P.innerHTML=lockHTML(S.tab);$('side').classList.add('nogo')}else if(S.tab==='gal')P.innerHTML=tabGal();else if(S.tab==='arena')P.innerHTML=tabArena();else if(S.tab==='event')P.innerHTML=tabEvent();else if(S.tab==='map')P.innerHTML=tabMap();else if(S.tab==='fleet')P.innerHTML=tabFleet();else if(S.tab==='load')P.innerHTML=tabLoad();else if(S.tab==='mis'){P.innerHTML=tabMis();const r=$('tdRail'),c=r&&r.querySelector('.rc.nx,.rc:last-child');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth*.4)}else if(S.tab==='set'){P.innerHTML=tabSettings();setStatus(AUTH.status)}else if(S.tab==='rank'){P.innerHTML=tabRank()}else{P.innerHTML=tabPilot();renderLB();setStatus(AUTH.status);cloudLB()}
  if(CMD.includes(S.tab)){const d=document.createElement('div');d.className='cmdSub';d.setAttribute('role','tablist');d.innerHTML=CMD.map(t=>`<button role="tab" class="${S.tab===t?'on':''} ${locked(t)?'lk':''}" aria-selected="${S.tab===t}" data-tabgo="${t}">${I(CMDN[t][0])}${CMDN[t][1]}${locked(t)?I('lock','lki'):t==='gal'&&dots_gal()?'<span class="dot">!</span>':''}</button>`).join('');P.prepend(d)}
@@ -3963,7 +3972,7 @@ function director(dt){if(G.br){brDirector(dt);return}
  G.swarmT-=dt;
  if(G.swarmT<=0&&!bossOn&&G.winT<=0){G.swarmT=cm?28:40;const n=cm||G.mode==='siege'?Math.min(G.tier>1?180:cz<1?Math.round(30+90*(cz-.38)):110,Math.round((34+Math.floor(t/5))*G.dm.swarm*(cz<1?.45+.55*cz:1))):Math.min(56,Math.round((16+Math.floor(t/9))*G.dm.swarm)),R=viewR()-40,p=G.p;
   for(let i=0;i<n;i++){const a=i*TAU/n;spawn('drone',clamp(p.x+Math.cos(a)*R,-ARENA,ARENA),clamp(p.y+Math.sin(a)*R,-ARENA,ARENA),false)}banner('SWARM INCOMING');tip('swarm','Swarm incoming','A ring of drones closes in. Break out through the thinnest side, don\'t wait in the middle.');sfx('warn')}
- if((G.mode==='run'||G.mode==='siege')&&!G.boss&&t>=(G.sg?G.sg.bt:G.bossT||BOSS_T)){tip('boss','Boss incoming','Glowing circles and beams are warnings. Step out of them before they fire.');G.boss=spawn('boss',G.p.x,clamp(G.p.y-460-G.p.r*3,-ARENA+80,ARENA-80),false);if(G.sg){G.boss.hp*=G.sg.hp;G.boss.max=G.boss.hp;if(G.sg.col)G.boss.col=G.sg.col}if(G.bossHp&&!G.sg){G.boss.hp*=G.bossHp;G.boss.max=G.boss.hp;G.boss.r*=G.bossR}G.boss.cd=2.8;G.boss.rise=1;banner(bossName().toUpperCase()+' APPROACHES');if(G.sg&&G.sg.clone)setTimeout(()=>{if(G&&G.state!=='over'&&!G.clone)spawnClone()},1600);sfx('big');G.shake=16;ripple(G.boss.x,G.boss.y,2.5)}}
+ if((G.mode==='run'||G.mode==='siege')&&!G.boss&&t>=(G.sg?G.sg.bt:G.bossT||BOSS_T)){tip('boss','Boss incoming','Glowing circles and beams are warnings. Step out of them before they fire.');G.boss=spawn('boss',G.p.x,clamp(G.p.y-460-G.p.r*3,-ARENA+80,ARENA-80),false);if(G.sg){G.boss.hp*=G.sg.hp;G.boss.max=G.boss.hp;if(G.sg.col)G.boss.col=G.sg.col}if(G.bossHp&&!G.sg){G.boss.hp*=G.bossHp;G.boss.max=G.boss.hp;G.boss.r*=G.bossR}G.boss.cd=2.8;G.boss.rise=1;bossIntro(bossName());if(G.sg&&G.sg.clone)setTimeout(()=>{if(G&&G.state!=='over'&&!G.clone)spawnClone()},1600);sfx('big');G.shake=16;ripple(G.boss.x,G.boss.y,2.5)}}
 function enemies(dt0){
  const p=G.p,dt=dt0*(G.slow>0?.3:1);
  const cs=56,grid=new Map();
@@ -4104,7 +4113,7 @@ function render(dt){
   const sc=(22+s.r*1.5)*(s.titan?1.15:1);hangT+=dt;
   sm.scale.setScalar(sc);sm.position.set(0,sc*.55+Math.sin(clock*1.6)*4,0);sm.rotation.set(Math.sin(clock*.8)*.06,clock*.35,0,'YXZ');animShip(sm,.45,dt);
   shipLight.position.set(0,sc*2,0);shipLight.intensity=5000;shipLight.distance=900;key.intensity=2.2;rim.intensity=1.6;bloom.strength=.42;bloom.threshold=.55;bloom.radius=.3;
-  const sdT=$('side').getBoundingClientRect().top,va=H>W&&sdT>0?W/Math.max(1,sdT):9,dist=(sc*5.2+120)*Math.max(1,1.35/va);camera.position.set(Math.sin(.6)*dist,dist*.62,Math.cos(.6)*dist);camera.lookAt(0,sc*.4,0);
+  const sdT=$('side').getBoundingClientRect().top,va=H>W&&sdT>0?W/Math.max(1,sdT):9,dist=(sc*5.2+120)*Math.max(1,1.35/va)*(H>W&&sdT>0?Math.max(1,(W*.66)/Math.max(60,sdT-70)):1);camera.position.set(Math.sin(.6)*dist,dist*.62,Math.cos(.6)*dist);camera.lookAt(0,sc*.4,0);
   viewOff(camera);
   gridMat.uniforms.uP.value.set(0,0);spaceTick(dt,0,0);
   if(Math.random()<.015)ripple(rand(-700,700),rand(-500,500),rand(.3,.8));
@@ -4177,18 +4186,18 @@ const c={drone:0,spitter:0,brute:0,lancer:0,tank:0,gunship:0};let hc=0,ac=0,b=nu
  if(joy.on&&G.state==='play'){jb.classList.remove('hide');jk.classList.remove('hide');const dx=joy.x-joy.ox,dy=joy.y-joy.oy,d=Math.hypot(dx,dy),m=Math.min(d,60)/(d||1);jb.style.left=joy.ox+'px';jb.style.top=joy.oy+'px';jk.style.left=joy.ox+dx*m+'px';jk.style.top=joy.oy+dy*m+'px'}else{jb.classList.add('hide');jk.classList.add('hide')}
  const ba=$('bar');
  if(b&&!b.dead){const s=project(b.x,b.r*.5,b.y);if(!s.in){const a=Math.atan2(s.y-H/2,s.x-W/2);ba.classList.remove('hide');ba.style.left=clamp(s.x,30,W-30)+'px';ba.style.top=clamp(s.y,100,H-30)+'px';ba.style.transform=`translate(-50%,-50%) rotate(${a}rad)`}else ba.classList.add('hide')}else ba.classList.add('hide');
- arenaRender();
+ arenaRender();labInd();
  while(numEls.length<G.nums.length){const el=document.createElement('b');$('nums').appendChild(el);numEls.push(el)}
  numEls.forEach((el,i)=>{const q=G.nums[i];if(!q){el.style.display='none';return}const s=project(q.x,q.h+q.t*50,q.y);el.style.display='block';el.textContent=q.v;el.style.opacity=1-Math.max(0,q.t-.45)/.35;el.style.transform=`translate(${s.x}px,${s.y}px) translate(-50%,-50%) scale(${1.4-Math.min(q.t*3,.4)})`})}
 function hud(){if(G&&G.p){const lw=G.state==='play'&&G.p.hp>0&&G.p.hp<G.p.maxHp*.3;if(lw!==hud.lw){hud.lw=lw;document.body.classList.toggle('lowhp',lw);if(lw&&G.mode!=='arena')tip('lowhull','Hull critical','Back away from the swarm and let your shields recharge. Green repair orbs restore hull.')}}else if(hud.lw){hud.lw=false;document.body.classList.remove('lowhp')}
- if(!G){arenaHud();$('hurt').style.opacity=0;$('flash').style.opacity=0;$('bar').classList.add('hide');for(const el of numEls)el.style.display='none';return}
+ if(!G){document.body.classList.remove('bossOn');arenaHud();$('hurt').style.opacity=0;$('flash').style.opacity=0;$('bar').classList.add('hide');for(const el of numEls)el.style.display='none';return}
  const p=G.p;
- $('hpf').style.width=(p.hp/p.maxHp*100)+'%';$('hpt').textContent=Math.ceil(p.hp)+' / '+p.maxHp;$('sbf').style.width=(p.sh/p.shMax*100)+'%';$('sbt').textContent=Math.ceil(p.sh)+' / '+Math.round(p.shMax);
- $('lv').textContent='LV '+G.lvl;$('xpf').style.width=(G.xp/G.next*100)+'%';
+ {const hw=(p.hp/p.maxHp*100)+'%';$('hpf').style.width=hw;$('hpl').style.width=hw;const ht=Math.ceil(p.hp)+' / '+p.maxHp;if(hud.ht!==ht){hud.ht=ht;$('hpt').innerHTML=Math.ceil(p.hp)+'<small> / '+p.maxHp+'</small>'}$('sbf').style.width=(p.sh/p.shMax*100)+'%';$('sbt').textContent=Math.ceil(p.sh);$('hud').classList.toggle('shDown',p.shMax>0&&p.sh<=0)}
+ {const xp=clamp(G.xp/G.next*100,0,100);$('lv').textContent=G.lvl;$('lvR').style.setProperty('--xp',xp.toFixed(1));$('xpf').style.width=xp+'%';if(hud.lvl!==G.lvl||hud.g!==G){if(hud.g===G&&G.lvl>hud.lvl){const r=$('lvR');r.classList.remove('up');void r.offsetWidth;r.classList.add('up')}hud.lvl=G.lvl;hud.g=G}}
  $('tm').textContent=fmt(G.t);$('kc').textContent=num(G.kills)+' kills';
  const b=G.boss,m=MAPS[G.mi],bn=bossName(),bt=G.sg?G.sg.bt:G.bossT||BOSS_T;arenaHud();ghHud();if(G.idle)idleHud();autoUI();
- $('obj').textContent=G.br?brObj():G.tutS!=null&&!G.boss?`Training flight · ${bn} in ${fmt(bt-G.t)}`:G.arena?`Arena · ${m.name} · ${fmt(Math.max(0,G.arena.t))} left`:(G.mode==='idle'?`Idle · Tier ${G.idle?G.idle.k:1} · ${m.name}`:G.mode==='endless'?`Gauntlet · ${m.name}`:`${G.sg?G.sg.title:m.name+' T'+G.tier} · `+(b?(b.dead?(G.clone&&!G.clone.dead?'Destroy '+G.clone.name:'Target destroyed'):'Destroy '+bn+(G.clone&&!G.clone.dead?' and the clone':'')):bn+' in '+fmt(bt-G.t)))+(G.assist?' · Assist':'');
- {const cl=G.clone&&!G.clone.dead?G.clone:null,bb=b&&!b.dead?b:cl;$('boss').classList.toggle('hide',!bb);if(bb){$('bf').style.width=(bb.hp/bb.max*100)+'%';$('bnm').textContent=(bb===cl?cl.name+' · clone':bn+(cl?' + clone':'')).toUpperCase()}}
+ labObj(b,m,bn,bt);
+ {const cl=G.clone&&!G.clone.dead?G.clone:null,bb=b&&!b.dead?b:cl;$('boss').classList.toggle('hide',!bb);document.body.classList.toggle('bossOn',!!bb);if(bb){const bw=clamp(bb.hp/bb.max*100,0,100);$('bf').style.width=bw+'%';$('bfl').style.width=bw+'%';$('bpc').textContent=Math.ceil(bw)+'%';if(!hud.bi){hud.bi=1;$('bnI').innerHTML=I('skull')}$('bnm').textContent=(bb===cl?cl.name+' · clone':bn+(cl?' + clone':'')).toUpperCase()}}
  const sk=skDef(curSk()),cd=sk.cd*(1-p.cdr),fr=clamp(p.skillT/cd,0,1),el=$('sk');
  const sh2=fr>0?`<b style="font-size:20px">${Math.ceil(p.skillT)}s</b>`:I(SKILLS[curSk()]?curSk():'nova')+sk.name;if(el.dataset.h!==sh2){el.innerHTML=sh2;el.dataset.h=sh2}
  el.style.background=`conic-gradient(rgba(5,3,13,.82) ${fr*360}deg,rgba(61,240,255,.22) 0)`;el.style.opacity=fr>0?.75:1}
@@ -4196,6 +4205,52 @@ let lastT=performance.now(),hudT=0,dpsT2=0;
 function frame(now){const dt=Math.min(.033,(now-lastT)/1000);GFX.tick(dt);lastT=now;
  try{coachTick(Math.min(.05,(now-lastT)/1000||.016));galTick();update(G&&G.mode!=='arena'&&G.mode!=='idle'&&S.ovd&&proOn()?dt*PX.speed:dt);render(dt);if(!G&&(S.tab==='fleet'||!$('pickS').classList.contains('hide')))drawThumbs(dt);hudT-=dt;if(hudT<=0){hud();hudT=.05;dpsT2+=1;if(dpsT2>=5){dpsT2=0;dpsUI()}}}catch(err){console.error(err)}
  requestAnimationFrame(frame)}
+
+/* ===================== UI 2.8 LAYER: HUD 2.0, results, hangar sheet ===================== */
+// ---- HUD 2.0 ----
+// Mission pill: what you are waiting for, how long, and a progress line toward the boss.
+function labObj(b,m,bn,bt){
+ let L='',T='',P=null,K='',ic='',Sx='';
+ if(G.br){const b=G.br;ic='boss';Sx='Titan Breach';if(b.ph==='titan'){L=cnum(Math.round(b.dmg))+' dmg · '+(b.fz?'FRENZY ×'+2**b.fz:'frenzy in '+Math.ceil(b.fzT)+'s');T=fmt(Math.max(0,b.tT));P=clamp(1-b.tT/BR.TT,0,1);if(b.fz)K='fz'}else{L='Breach wave '+b.wave+'/'+(BR.W-1);T='titan at '+BR.W;P=clamp((b.wave-1)/(BR.W-1),0,1)}}
+ else if(G.arena){L='Arena · '+m.name;T=fmt(Math.max(0,G.arena.t));ic='arena'}
+ else if(G.mode==='idle'){L=`Idle · Tier ${G.idle?G.idle.k:1} · ${m.name}`;ic='clock'}
+ else if(G.mode==='endless'){L='Gauntlet · '+m.name;ic='skull'}
+ else{Sx=G.tutS!=null?'Training':G.sg?G.sg.title:m.name+' T'+G.tier;
+  const cl=G.clone&&!G.clone.dead?G.clone:null,cap=x=>x.replace(/^./,c=>c.toUpperCase());
+  if(b){if(b.dead){L=cl?'Destroy '+cl.name:'Target destroyed';K=cl?'boss':'done';ic=cl?'skull':'check'}else{L='Destroy '+bn+(cl?' and the clone':'');K='boss';ic='skull'}}
+  else{const left=bt-G.t;L=cap(bn);T=fmt(left);P=clamp(G.t/bt,0,1);ic='skull';if(left<=10)K='warn'}
+  if(G.assist)L+=' · Assist'}
+ const o=$('obj'),key=L+'|'+K+'|'+ic+'|'+Sx;
+ if(o.dataset.k!==key){o.dataset.k=key;$('objL').textContent=L;$('objS').textContent=Sx;$('objI').innerHTML=ic?I(ic):'';o.className=K}
+ if(o.dataset.t!==T){o.dataset.t=T;$('objT').textContent=T}
+ $('objP').style.width=P==null?'0':(P*100).toFixed(1)+'%'}
+// Boss arrival: letterbox, name plate, a beat of slow motion.
+function bossIntro(nm){const el=$('bossIn');if(!el){banner(nm.toUpperCase()+' APPROACHES');return}
+ el.innerHTML=`<i class="lb t"></i><i class="lb b"></i><div class="bint"><small>WARNING · BOSS APPROACHING</small><b>${esc(nm).toUpperCase()}</b><span></span></div>`;
+ el.classList.remove('go');void el.offsetWidth;el.classList.add('go');if(!RM&&G)G.slow=Math.max(G.slow||0,.5)}
+// Off-screen indicators: Dreadnoughts (threat) and rare loot you have not collected yet.
+const INDS=[];
+function labInd(){const box=$('inds');if(!box)return;let n=0;
+ const put=(x,h,y,c,cls,html)=>{const s=project(x,h,y);if(s.in)return;if(n>=6)return;let el=INDS[n];if(!el){el=document.createElement('div');box.appendChild(el);INDS.push(el)}
+  const cy=clamp(s.y,118,H-150),cx=clamp(s.x,26,W-(cy>H-250?78:26)),a=Math.atan2(s.y-H/2,s.x-W/2);
+  if(el.dataset.k!==cls+c){el.dataset.k=cls+c;el.className='ind '+cls;el.style.setProperty('--c',c);el.innerHTML='<i></i>'+html}
+  el.style.display='block';el.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;el.firstChild.style.transform=`rotate(${a}rad)`;n++};
+ if(G&&G.state==='play'&&!G.arena){
+  for(const e of G.en){if(e.dead)continue;if(e.type==='tank')put(e.x,e.r*.5,e.y,'#ff9a3d','thr',I('skull'))}
+  for(const l of G.loot){if(l.rar>=2)put(l.x,10,l.y,RCOL[l.rar],'lt',I('crate'))}}
+ for(let i=n;i<INDS.length;i++)INDS[i].style.display='none'}
+
+// ---- Results 2.0 ----
+function labOver(win,parts,x0,oldL){
+ const up=S.lvl>oldL,x1=clamp(S.xp/xpNeed(S.lvl),0,1),f=$('oXf'),rw=$('ovRw');
+ rw.querySelector('.rwC .rwI').innerHTML=I('cred');rw.querySelector('.rwX .rwI').innerHTML=I('xp');
+ $('oXl').innerHTML=`${up?'<i>LEVEL UP</i>':''}Pilot level <b>${S.lvl}</b>`;
+ f.style.transition='none';f.style.width=(up?0:clamp(x0,0,1)*100)+'%';void f.offsetWidth;f.style.transition='';requestAnimationFrame(()=>{f.style.width=(x1*100)+'%'});
+ rw.classList.toggle('up',up);
+ $('ovL').innerHTML=parts.length?`<small>LOOT RECOVERED<b>${parts.length}</b></small><div>`+parts.slice().sort((a,b)=>b.rar-a.rar).map((it,i)=>`<span class="lc" style="--rc:${RCOL[it.rar]};--i:${i}">${I(SLOTI[it.slot])}<span><b>${esc(it.name)}</b><i>${RAR[it.rar]} · ${SLOTN[it.slot]}</i></span></span>`).join('')+'</div>':'';
+ $('ovDd').open=innerWidth>=700&&innerHeight>=760;
+ const o=$('over');o.scrollTop=0;o.classList.toggle('won',!!win);o.classList.remove('in');void o.offsetWidth;o.classList.add('in')}
+
 
 requestAnimationFrame(frame);authStart();glbPreload();window.__lfOK=1;
 </script>
@@ -4511,6 +4566,315 @@ h3.sh .autoBtn .ibT b{font-size:15px;text-shadow:0 0 10px rgba(125,255,106,.6)}h
  .top{gap:7px}
  .pil b{font-size:13.5px}
 }
+</style>
+<style id="ui28">
+/* ============ LAB · shared tokens ============ */
+:root{--g1:rgba(9,7,22,.76);--g2:rgba(13,10,30,.92);--hair:rgba(255,255,255,.11);--hairc:rgba(61,240,255,.3);--ease:cubic-bezier(.2,.8,.2,1);--hudT:max(12px,calc(env(safe-area-inset-top) + 4px))}
+
+/* ============ HUD 2.0 ============ */
+#xpbar{height:3px;background:rgba(125,255,106,.1)}
+#xpf{background:linear-gradient(90deg,#39e6a0,#b6ff6a);box-shadow:0 0 10px #7dff6a,0 0 2px #fff;border-radius:0 3px 3px 0;transition:width .3s var(--ease)}
+/* vitals: level ring + shield over hull, on one backing plate so it reads over any scenery */
+.tl{display:flex;align-items:center;gap:9px;left:max(10px,env(safe-area-inset-left));top:var(--hudT);width:min(300px,52vw);padding:5px 12px 5px 5px;border-radius:26px 14px 14px 26px;background:var(--g1);border:1px solid var(--hair);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#lvR{--xp:0;position:relative;flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#8dff6a calc(var(--xp)*1%),rgba(125,255,106,.2) 0);box-shadow:0 0 10px rgba(125,255,106,.25)}
+#lvR::before{content:'';position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 50% 30%,#1c1a3a,#0a0918)}
+#lvR::after{content:'LV';position:absolute;top:7px;left:0;right:0;text-align:center;font-size:7.5px;font-weight:700;letter-spacing:.16em;color:#8dff6a}
+#lv{position:relative;margin:9px 0 0;font-size:17px;font-weight:700;line-height:1;color:#fff;text-shadow:none}
+#lvR.up{animation:lvUp .75s var(--ease)}
+@keyframes lvUp{0%{transform:scale(1)}30%{transform:scale(1.3);box-shadow:0 0 0 6px rgba(141,255,106,.35),0 0 28px #8dff6a}100%{transform:scale(1)}}
+.vb{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.tl .hp{height:15px;border-radius:5px;border:0;background:rgba(255,61,139,.16);box-shadow:inset 0 0 0 1px rgba(255,61,139,.5)}
+.tl .sb{height:8px;margin:0;border-radius:4px;background:rgba(61,240,255,.14);box-shadow:inset 0 0 0 1px rgba(61,240,255,.5)}
+#hpl{position:absolute;inset:0 auto 0 0;background:#fff;opacity:.9;transition:width .55s ease .18s}
+#hpf{background:linear-gradient(90deg,#ff2e7e,#ff7ab0)}
+#hpt{position:relative;display:block;text-align:right;padding-right:6px;font-size:12px;line-height:15px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 1px 2px rgba(60,0,24,.9)}
+#hpt small{font-size:10px;font-weight:600;opacity:.78}
+.tl .sb span{display:none}
+#hud.shDown .tl .sb{animation:shD 1s ease-in-out infinite}
+@keyframes shD{50%{box-shadow:inset 0 0 0 1px #ff3d8b,0 0 8px rgba(255,61,139,.7)}}
+/* centre: run clock + mission pill */
+.tc{top:max(10px,env(safe-area-inset-top))}
+#tm{font-variant-numeric:tabular-nums;text-shadow:0 0 14px rgba(61,240,255,.85),0 2px 3px rgba(0,0,0,.6)}
+#obj{position:relative;display:inline-flex;align-items:center;gap:7px;max-width:min(560px,80vw);margin-top:6px;padding:6px 13px 7px;border-radius:99px;background:var(--g1);border:1px solid var(--hair);color:#ece7ff;font-size:13px;line-height:1;white-space:nowrap;overflow:hidden;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#obj:empty{display:inline-flex}
+#objI{display:inline-flex}#objI .ic{width:14px;height:14px;color:#ff8fae}
+#objS{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}#objS:empty{display:none}#objS::after{content:'·';margin-left:7px;opacity:.6}
+#objL{overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#objT{font-weight:700;color:#fff;font-variant-numeric:tabular-nums}#objT:empty{display:none}
+#objP{position:absolute;left:0;bottom:0;height:2px;border-radius:0 2px 2px 0;background:linear-gradient(90deg,#3df0ff,#ff3d8b);box-shadow:0 0 8px rgba(255,61,139,.8);transition:width .3s linear}
+#obj.warn{border-color:rgba(255,61,139,.75);animation:objW .8s ease-in-out infinite}#obj.warn #objT{color:#ff8fae}
+@keyframes objW{50%{box-shadow:0 0 0 3px rgba(255,61,139,.22),0 6px 16px rgba(0,0,0,.3)}}
+#obj.boss{display:none}
+#obj.done{border-color:rgba(125,255,106,.6);color:#c9ffd0}#obj.done #objI .ic{color:#7dff6a}
+/* right: kills + controls on matching plates */
+.tr{gap:6px;right:max(10px,env(safe-area-inset-right));top:var(--hudT)}
+#pz,#autoB,#ovdHB{height:42px;border-radius:12px;background:var(--g1);border:1px solid var(--hair);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+#pz{width:42px;display:grid;place-items:center;font-size:0}
+#pz i{display:block;width:13px;height:15px;border-left:4px solid #fff;border-right:4px solid #fff;border-radius:1px}
+#ovdHB{margin-right:0}
+#kc{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:99px;background:var(--g1);border:1px solid var(--hair);font-size:12.5px;font-weight:700;opacity:1;font-variant-numeric:tabular-nums}
+/* boss bar: name, percent, quarter ticks, damage lag */
+#boss{top:92px;width:min(560px,92vw);padding:7px 11px 9px;border-radius:13px;text-align:left;font-size:12px;letter-spacing:.1em;color:#ffd0dc;background:linear-gradient(180deg,rgba(44,7,20,.86),rgba(22,5,13,.86));border:1px solid rgba(255,46,99,.55);box-shadow:0 0 26px rgba(255,46,99,.28),0 8px 20px rgba(0,0,0,.4)}
+#boss div.bh{display:flex;align-items:center;gap:7px;height:auto;margin:0;border:0;border-radius:0;overflow:visible}
+#bnI{display:inline-flex}#bnI .ic{width:15px;height:15px;color:#ff5c85;filter:drop-shadow(0 0 4px #ff2e63)}
+#bnm{flex:1;min-width:0;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bpc{font-variant-numeric:tabular-nums;color:#fff;letter-spacing:0;font-size:12.5px}
+#boss div.bbar{position:relative;height:11px;margin-top:6px;border:0;border-radius:6px;background:rgba(255,46,99,.16);overflow:hidden}
+#boss div.bbar::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),rgba(8,3,10,.85) calc(25% - 2px) 25%)}
+#bfl{position:absolute;inset:0 auto 0 0;background:#fff;opacity:.9;transition:width .5s ease .2s}
+#bf{position:absolute;inset:0 auto 0 0;height:auto;background:linear-gradient(90deg,#ff2e63,#ff7a59);box-shadow:0 0 12px #ff2e63}
+body.bossOn:has(#obj.boss) #boss{top:50px}
+@media (max-width:1199px){body.bossOn #dps,body.bossOn #dpsShow{top:158px}}
+/* boss arrival */
+#bossIn{position:fixed;inset:0;pointer-events:none;opacity:0}
+#bossIn.go{animation:biF 2.7s ease both}
+#bossIn .lb{position:absolute;left:0;right:0;height:16vh}
+#bossIn .lb.t{top:0;background:linear-gradient(180deg,rgba(5,3,13,.92),rgba(5,3,13,0))}
+#bossIn .lb.b{bottom:0;background:linear-gradient(0deg,rgba(5,3,13,.92),rgba(5,3,13,0))}
+#bossIn .bint{position:absolute;left:0;right:0;top:31%;padding:16px 12px 14px;text-align:center;background:linear-gradient(90deg,rgba(255,46,99,0),rgba(120,10,40,.55) 22%,rgba(120,10,40,.55) 78%,rgba(255,46,99,0))}
+#bossIn.go .bint{animation:biS 2.7s var(--ease) both}
+#bossIn .bint small{display:block;font-size:11px;font-weight:700;letter-spacing:.36em;color:#ffb3c6}
+#bossIn .bint b{display:block;margin-top:4px;font-size:clamp(28px,7vw,58px);line-height:1.02;letter-spacing:.05em;color:#fff;text-shadow:0 0 24px #ff2e63,0 0 3px #ff2e63}
+#bossIn .bint span{display:block;height:2px;margin:10px auto 0;width:min(460px,72vw);background:linear-gradient(90deg,transparent,#ff2e63,transparent)}
+@keyframes biF{0%{opacity:0}7%{opacity:1}84%{opacity:1}100%{opacity:0}}
+@keyframes biS{0%{transform:scaleX(1.3) scaleY(.6);opacity:0}9%{transform:none;opacity:1}100%{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#bossIn.go .bint{animation:none}}
+/* off-screen indicators */
+#inds{position:fixed;inset:0;pointer-events:none}
+.ind{position:absolute;left:0;top:0;width:34px;height:34px;display:none;color:var(--c)}
+.ind::before{content:'';position:absolute;inset:0;border-radius:50%;background:rgba(9,7,22,.82);box-shadow:inset 0 0 0 1.5px var(--c),0 0 10px color-mix(in srgb,var(--c) 55%,transparent)}
+.ind i{position:absolute;inset:0}
+.ind i::before{content:'';position:absolute;right:-10px;top:50%;margin-top:-6px;border-left:9px solid var(--c);border-top:6px solid transparent;border-bottom:6px solid transparent;filter:drop-shadow(0 0 4px var(--c))}
+.ind .ic{position:absolute;left:8px;top:8px;width:18px;height:18px}
+.ind.thr{animation:indP 1s ease-in-out infinite}
+@keyframes indP{50%{opacity:.55}}
+/* skill + zoom */
+#sk{width:86px;height:86px;border:0;color:#fff;box-shadow:0 0 0 2px #3df0ff,0 0 0 7px rgba(61,240,255,.14),0 0 28px rgba(61,240,255,.5);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@media (hover:hover) and (pointer:fine){#sk::after{content:'SPACE';position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);padding:2px 7px;border-radius:6px;background:#0b0a1c;border:1px solid var(--hairc);font-size:9px;letter-spacing:.14em;color:var(--cy)}}
+#zm{padding:3px;gap:1px;border-radius:13px;background:var(--g1);border:1px solid var(--hair);opacity:.85}
+#zm button{width:36px;height:32px;border:0;background:none;font-size:19px}
+#zm #zmV{height:16px;font-size:9.5px}
+@media (pointer:coarse){#zm{opacity:.6}#zm button{width:32px;height:30px}}
+/* phones, portrait: row 1 vitals + controls, row 2 clock + mission (or the boss bar) */
+@media (max-width:640px) and (orientation:portrait){
+ .tl{width:auto;min-width:46vw;max-width:56vw}
+ #ovdHB.lk{display:none}
+ .tc{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;left:0;right:0;transform:none;top:calc(var(--hudT) + 60px);padding:0 10px}
+ #tm{font-size:14px;line-height:1;padding:7px 10px;border-radius:99px;background:var(--g1);border:1px solid var(--hair);text-shadow:none;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+ #obj{position:relative;left:auto;top:auto;transform:none;width:auto;margin:0;max-width:calc(100vw - 96px);font-size:12px;padding:7px 12px 8px}
+ #objS{display:none}
+ .tc::after{content:'';flex-basis:100%;height:0;order:2}
+ #ghR{order:3;flex:0 0 auto;margin:0;max-width:92vw}
+ #idleH{order:4}
+ body.bossOn #ghR{display:none}
+ body.bossOn:has(#obj.boss) #tm{display:none}
+ #boss{top:calc(var(--hudT) + 98px)}
+ body.bossOn:has(#obj.boss) #boss{top:calc(var(--hudT) + 58px)}
+ #dps,#dpsShow{top:calc(var(--hudT) + 100px)}
+ body.bossOn #dps,body.bossOn #dpsShow{top:calc(var(--hudT) + 118px)}
+ body:has(#ghR:not(.hide)) #dps,body:has(#ghR:not(.hide)) #dpsShow{top:calc(var(--hudT) + 130px)}
+ body:has(#idleH:not(.hide)) #dps,body:has(#idleH:not(.hide)) #dpsShow{top:calc(var(--hudT) + 196px)}
+ body:has(#hud:not(.hide)) #coach{top:calc(var(--hudT) + 148px)}
+ #toast{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 104px)}
+ #sk{width:80px;height:80px}
+}
+@media (max-height:540px) and (orientation:landscape){
+ .tl{width:min(250px,30vw)}
+ #boss,body.bossOn:has(#obj.boss) #boss{top:calc(var(--hudT) + 58px);width:min(480px,58vw);padding:5px 10px 7px}
+ #boss div.bbar{height:8px;margin-top:4px}
+ body.bossOn #dps,body.bossOn #dpsShow{top:calc(var(--hudT) + 112px)}
+}
+/* compact damage meter on phones: a small pill, tap to expand */
+@media (max-width:640px){
+ #dps.min{border-radius:99px;background:var(--g1);border:1px solid var(--hair);box-shadow:0 6px 16px rgba(0,0,0,.3);-webkit-backdrop-filter:none;backdrop-filter:none}
+ #dps.min::before{display:none}
+ #dps.min #dpsT{min-height:32px;padding:4px 11px 4px 5px;gap:7px}
+ #dps.min .dl{width:24px;height:24px;border-radius:50%}#dps.min .dl .ic{width:14px;height:14px}
+ #dps.min #dpsT>span:nth-child(2){display:flex;align-items:baseline;gap:5px}
+ #dps.min #dpsT small{font-size:8.5px}#dps.min #dpsT b{font-size:14px;text-shadow:none}
+ #dps.min .chev,#dps.min #dpsX{display:none}
+}
+/* arena scoreboard steps aside for the match menu, and for the results screen where it would overlap */
+body:has(#pause.live:not(.hide)) #asb{display:none}
+@media (max-width:1099px){body:has(#over:not(.hide)) #asb{display:none}}
+#obj.fz{border-color:rgba(255,154,61,.8)}#obj.fz #objL{color:#ffcf9a}
+
+/* ============ Pause ============ */
+#pause{gap:14px}
+#pause .pzG{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:min(460px,100%)}
+#pause .pzG button{min-width:0}
+#pause .pzG #resB{grid-column:1/-1;min-height:56px;font-size:19px;font-weight:700;border-radius:15px;background:var(--cy);border-color:var(--cy);color:#04121a;box-shadow:0 0 26px rgba(61,240,255,.38)}
+#pause .pzG .opt{grid-column:span 2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:8px 12px;min-height:54px;border-radius:13px;text-align:left;background:var(--g2);border:1px solid var(--hair);color:#fff}
+#pause .pzG .opt small{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--dim);font-weight:600;white-space:nowrap}
+#pause .pzG .opt b{display:flex;align-items:center;gap:5px;font-size:14.5px;line-height:1.1}
+#pause .pzG .opt b .ic{width:13px;height:13px;color:#ffc94a}
+#pause .pzG #ovdB,#pause .pzG #autoB2{grid-column:span 3}
+#pause .pzG .opt.lk{border-style:dashed;border-color:rgba(255,201,74,.35);color:#fff}
+#pause .pzG .opt.on{background:linear-gradient(180deg,rgba(61,240,255,.22),rgba(61,240,255,.08));border-color:rgba(61,240,255,.6);color:#fff}
+#pause .pzG .opt.hide{display:none}
+#pause .pzG .dng{grid-column:1/-1;min-height:40px;background:none;border-color:transparent;color:#ff8fae;font-size:14px;font-weight:600}
+#pause .pzG .dng:hover{background:rgba(255,61,139,.1)}
+#pause .kv{gap:6px}
+/* the build strip: systems are hidden in the flight HUD on phones, but always listed in menus */
+@media (max-width:640px){#tb .tbg:has(.tbp){display:none}.tb2 .tbp{display:flex}}
+
+/* ============ Level-up cards ============ */
+#lvl:not(.live) .card{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;border-radius:16px;border-width:1px;background:linear-gradient(180deg,color-mix(in srgb,var(--c,#3df0ff) 9%,#0d0a20),#0d0a20 62%);box-shadow:0 0 0 1px color-mix(in srgb,var(--c,#3df0ff) 18%,transparent),0 10px 26px rgba(0,0,0,.45);animation:cardIn .42s var(--ease) both}
+#lvl:not(.live) .card:nth-child(2){animation-delay:.07s}#lvl:not(.live) .card:nth-child(3){animation-delay:.14s}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+#lvl:not(.live) .card .ci{grid-row:1/3;display:grid;place-items:center;width:48px;height:48px;margin:0;border-radius:13px;background:color-mix(in srgb,var(--c) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent)}
+#lvl:not(.live) .card .ci .ic{width:27px;height:27px}
+#lvl:not(.live) .card .tg{grid-column:2;font-size:11px;letter-spacing:.08em;padding-right:22px}
+#lvl:not(.live) .card h3{grid-column:2;margin:1px 0 0;font-size:19px}
+#lvl:not(.live) .card p{grid-column:1/-1;margin-top:9px}
+#lvl:not(.live) .card .lp{grid-column:1/-1}
+#lvl:not(.live) .card .why{grid-column:1/-1;margin-top:9px}
+#lvl:not(.live) .card.isrec{box-shadow:0 0 0 1.5px #7dff6a,0 0 26px rgba(125,255,106,.3),0 10px 26px rgba(0,0,0,.45)}
+#lvl:not(.live) .card:active{transform:scale(.985)}
+.card kbd{padding:1px 6px;border-radius:6px;border:1px solid var(--hair);background:rgba(255,255,255,.05)}
+@media (pointer:coarse){.card kbd{display:none}}
+#lvl h2{animation:lvlT .5s var(--ease) both}
+@keyframes lvlT{from{opacity:0;transform:scale(1.25);letter-spacing:.2em}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#lvl:not(.live) .card,#lvl h2{animation:none}}
+@media (max-width:640px) and (orientation:portrait){#lvl:not(.live) .card{padding:12px 13px}#lvl:not(.live) .card h3{font-size:17px}#lvl:not(.live) .card .ci{width:44px;height:44px}}
+
+/* ============ Results 2.0 ============ */
+#over{gap:12px;padding-bottom:0}
+#over>*{width:100%;max-width:540px;flex:none}
+#over h2{margin-top:6px}
+#over.in h2{animation:lvlT .5s var(--ease) both}
+#ovRw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px}
+.rwC,.rwX{padding:11px 13px;border-radius:15px;background:var(--g2);border:1px solid var(--hair)}
+.rwC{display:flex;align-items:center;gap:10px;border-color:rgba(255,233,90,.45);background:linear-gradient(180deg,rgba(255,233,90,.1),rgba(13,10,30,.92))}
+.rwI{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px}
+.rwC .rwI{background:rgba(255,233,90,.14);color:#ffe95a}.rwX .rwI{background:rgba(125,255,106,.14);color:#7dff6a}
+.rwI .ic{width:20px;height:20px}
+#ovRw b{display:block;font-size:24px;line-height:1.05;font-variant-numeric:tabular-nums}
+#ovRw .rwC b{color:#ffe95a}#ovRw .rwX #oXp{color:#7dff6a}
+#ovRw span{font-size:12px;color:var(--dim)}
+.rwX{border-color:rgba(125,255,106,.4);background:linear-gradient(180deg,rgba(125,255,106,.09),rgba(13,10,30,.92))}
+.rwXh{display:flex;align-items:center;gap:10px}
+#oXl{margin-left:auto;text-align:right;font-style:normal;font-size:11.5px;color:var(--dim);line-height:1.25}#oXl b{display:inline!important;font-size:13px!important;color:#fff}
+#oXl i{display:block;font-style:normal;font-weight:700;font-size:10px;letter-spacing:.14em;color:#04121a;background:#7dff6a;border-radius:99px;padding:1px 7px;margin-bottom:3px;animation:lvUp .8s var(--ease)}
+.rwXb{height:6px;margin-top:9px;border-radius:4px;background:rgba(125,255,106,.14);overflow:hidden}
+#oXf{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,#39e6a0,#b6ff6a);box-shadow:0 0 10px #7dff6a;transition:width 1.1s var(--ease) .25s}
+#ovL{grid-column:1/-1}#ovL:empty{display:none}
+#ovL small{display:flex;align-items:center;gap:7px;margin:4px 2px 6px;font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--dim)}#ovL small b{display:inline!important;font-size:10.5px!important;padding:0 6px;border-radius:99px;background:rgba(255,255,255,.1);color:#fff}
+#ovL>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+.lc{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 9px;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 14%,transparent),rgba(13,10,30,.9));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--rc) 55%,transparent);animation:cardIn .4s var(--ease) both;animation-delay:calc(.25s + var(--i)*.06s)}
+.lc .ic{flex:none;width:20px;height:20px;color:var(--rc);filter:drop-shadow(0 0 4px var(--rc))}
+.lc>span{min-width:0;display:block}.lc b{display:block!important;font-size:12.5px!important;line-height:1.15!important;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc i{display:block;font-style:normal;font-size:10.5px;color:var(--rc)}
+#over .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px}
+#over .stats div{padding:8px 10px;border-radius:12px;background:var(--g2);border:1px solid var(--hair);text-align:center}
+#over .stats b{font-size:18px}#over .stats span{font-size:11px}
+#ovX{gap:5px;max-width:540px}
+#ovX div{padding:8px 12px 8px 14px;border-radius:11px;background:var(--g2);border:1px solid var(--hair);box-shadow:inset 3px 0 0 var(--rc,var(--cy));color:#ece7ff;font-weight:600;font-size:13.5px;line-height:1.3}
+#ovX:empty{display:none}
+#ovDd{border-radius:13px;background:var(--g2);border:1px solid var(--hair);overflow:hidden}
+#ovDd summary{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;cursor:pointer;list-style:none;font-size:11.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--dim)}
+#ovDd summary::-webkit-details-marker{display:none}
+#ovDd summary i{width:8px;height:8px;border-right:2px solid var(--dim);border-bottom:2px solid var(--dim);transform:rotate(45deg);transition:transform .2s;margin-right:3px}
+#ovDd[open] summary i{transform:rotate(-135deg)}
+#ovDd .dmr{max-width:none;border:0;border-radius:0;background:none;padding:0 13px 12px}
+#ovDd .dmr h4 span:first-child{display:none}#ovDd .dmr h4{justify-content:flex-end}
+#ovSave{margin:0;padding:9px 11px;gap:10px;border-radius:13px}
+#ovSave .big{min-height:40px;padding:8px 14px;font-size:14px;white-space:nowrap;flex:none}
+@media (max-width:560px){#ovSave{flex-direction:row;align-items:center}#ovSave .big{width:auto}#ovSave span{font-size:11.5px}}
+#over .ovF{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:none;width:calc(100% + 32px);margin:auto -16px 0;padding:12px max(16px,calc(50% - 254px)) max(14px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(5,3,13,0),rgba(5,3,13,.94) 26%)}
+#over .ovF button{min-height:48px;border-radius:13px;font-size:15.5px;font-weight:700;padding:8px 10px}
+#over .ovF button.pri{grid-column:1/-1;grid-row:1;min-height:54px;font-size:18px;box-shadow:0 0 26px rgba(61,240,255,.4)}
+#over .ovF button.hide{display:none}
+#over.in #ovRw,#over.in .stats,#over.in #ovX,#over.in #ovDd,#over.in #ovR{animation:cardIn .45s var(--ease) both}
+#over.in .stats{animation-delay:.08s}#over.in #ovR{animation-delay:.12s}#over.in #ovX{animation-delay:.16s}#over.in #ovDd{animation-delay:.2s}
+@media (prefers-reduced-motion:reduce){#over.in *{animation:none!important}}
+@media (max-height:540px) and (orientation:landscape){#over>*{max-width:760px}#over .ovF{grid-template-columns:repeat(3,minmax(0,1fr));padding-left:max(16px,calc(50% - 364px));padding-right:max(16px,calc(50% - 364px))}#over .ovF button.pri{grid-column:auto;grid-row:auto;min-height:44px}#over .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+#over .ovF:has(#nextB.hide) #hangB,#over .ovF:has(#againB.hide) #hangB,#over .ovF:has(#againB.hide) #nextB{grid-column:1/-1}
+@media (max-height:540px) and (orientation:landscape){
+ #pause{gap:8px}#pause .kv{grid-template-columns:repeat(6,minmax(0,1fr))!important;max-width:760px!important}#pause .kv div{padding:6px 8px}#pause .kv b{font-size:14px}
+ #pause .pzG{grid-template-columns:repeat(10,minmax(0,1fr));width:min(760px,100%);gap:6px}
+ #pause .pzG #resB{min-height:44px;font-size:17px}
+ #pause .pzG .opt,#pause .pzG #ovdB,#pause .pzG #autoB2{grid-column:span 2;min-height:46px;padding:6px 10px}
+ #pause .pzG .dng{min-height:32px}
+}
+/* when Hangar is the only action on the results screen, it is the primary one */
+#over .ovF:has(#againB.hide):has(#nextB.hide) #hangB{min-height:54px;font-size:18px;background:var(--cy);border-color:var(--cy);color:#04121a;box-shadow:0 0 26px rgba(61,240,255,.4)}
+/* arena pilot name tags never float over a menu or the results */
+body:has(#over:not(.hide)) .blbl,body:has(#pause:not(.hide)) .blbl{display:none!important}
+
+/* ============ Hangar on phones ============ */
+.ctLine{display:grid;grid-template-columns:auto auto 1fr;align-items:center;gap:4px 8px;margin:14px 0 2px;padding:10px 12px;border-radius:13px;background:var(--g2);border:1px solid var(--hair);font-size:12.5px}
+.ctLine .ic{width:15px;height:15px;color:#ff7af5}.ctLine b{font-size:13px}.ctLine span{color:var(--dim);text-align:right}
+.ctLine i{grid-column:1/-1;height:4px;border-radius:3px;background:rgba(255,122,245,.15);overflow:hidden}.ctLine u{display:block;height:100%;min-width:4px;border-radius:3px;background:linear-gradient(90deg,#ff7af5,#3df0ff)}
+.ctLine em{grid-column:1/-1;font-style:normal;font-size:11.5px;color:var(--dim)}
+@media (max-width:640px) and (orientation:portrait){
+ /* content tabs get a tall sheet; Command keeps the map in view */
+ body.tabC:not(.shMin):not(.shMax) #side{height:70%}
+ body.shMax #side{height:86%}
+ /* launch dock: one slim row instead of two */
+ .go{flex-direction:row;align-items:center;gap:10px;padding:8px 12px max(10px,env(safe-area-inset-bottom))}
+ .gi{flex:1;min-width:0;flex-direction:column;flex-wrap:nowrap;justify-content:center;gap:3px;font-size:11.5px}
+ .gi b{display:flex;align-items:center;gap:5px;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .gi b .ic{flex:none;width:14px;height:14px}
+ .gi span{font-size:11.5px;white-space:nowrap}
+ .gb{flex:none;gap:8px;align-items:center}
+ .gb .pri{flex:none;order:2;min-width:0;max-width:46vw;min-height:48px!important;padding:8px 18px!important;font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #goEnd.idleBtn{order:1;min-width:0;width:50px;height:48px;min-height:48px;padding:0;gap:0;flex-direction:column;border-radius:13px}
+ #goEnd.idleBtn .ibT{display:block;line-height:1}#goEnd.idleBtn .ibT b{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}#goEnd.idleBtn .ibT small{display:none}
+ #goEnd.idleBtn .ibI{margin:0 0 2px}
+ #side.nogo .go{display:none}
+ /* sticky sub-tabs sit flush under the tab bar */
+ .cmdSub{margin-bottom:10px}
+ .cph .pt b{font-size:23px}
+}
+@media (max-width:640px) and (orientation:portrait){
+ .gsn{display:none}
+ /* compact Idle button beside Launch */
+ #goEnd.idleBtn{order:1;min-width:0;width:54px;height:48px;min-height:48px;padding:0;gap:1px;flex-direction:column;border-radius:13px}
+ #goEnd.idleBtn .ibI{width:22px;height:22px;margin:0}#goEnd.idleBtn .ibI .ic{width:16px;height:16px}
+ #goEnd.idleBtn .ibT{display:flex;align-items:center}
+ #goEnd.idleBtn .ibT b{font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;text-shadow:none}
+ #goEnd.idleBtn .ibT small{display:none}
+ #goEnd.isNew .ibT b::after{content:'';position:absolute;top:6px;right:6px;width:7px;height:7px;margin:0;padding:0;border-radius:50%;background:#ff3d8b;box-shadow:0 0 8px #ff3d8b}
+ /* tall sheet: the strip above shows only the ship */
+ body.tabC:not(.shMin) #tag,body.tabC:not(.shMin) #nextS{display:none}
+}
+
+/* ============ Loading screen ============ */
+.boot{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(120% 80% at 50% 40%,#151033 0%,#05030d 62%);color:#efeaff;font-family:'Chakra Petch',system-ui,sans-serif}
+.boot img{width:150px;height:150px;filter:drop-shadow(0 0 26px rgba(61,240,255,.35));animation:bootF 2.6s ease-in-out infinite}
+.bootBar{width:min(240px,60vw);height:4px;border-radius:4px;background:rgba(61,240,255,.14);overflow:hidden}
+.bootBar i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,#3df0ff,#ff3d8b);animation:bootB 1.15s cubic-bezier(.4,0,.2,1) infinite}
+.boot p{margin:2px 0 0;font-size:15px;font-weight:600;letter-spacing:.04em}
+.boot small{max-width:300px;font-size:12.5px;line-height:1.4;color:#a39bcc}
+@keyframes bootB{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes bootF{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.boot img,.bootBar i{animation:none}.bootBar i{width:100%}}
+/* ============ Steering hint (training flight, first seconds) ============ */
+#steerH{position:fixed;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:10px;pointer-events:none;z-index:3}
+body.steer #steerH{display:flex}
+#steerH span{padding:6px 13px;border-radius:99px;background:var(--g1);border:1px solid var(--hairc);font-size:13px;font-weight:600;color:#e9fbff;white-space:nowrap}
+.shT{position:relative;width:132px;height:132px;border-radius:50%;border:2px dashed rgba(61,240,255,.5);display:none}
+.shT i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(61,240,255,.4);box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 20px rgba(61,240,255,.8);animation:shM 2.4s var(--ease) infinite}
+.shT b{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(255,255,255,.5)}
+@keyframes shM{0%,12%{transform:translate(0,0) scale(1.15);opacity:0}20%{transform:translate(0,0) scale(1);opacity:1}45%{transform:translate(38px,-26px)}70%{transform:translate(-30px,-34px)}88%{transform:translate(0,0);opacity:1}100%{transform:translate(0,0);opacity:0}}
+.shK{display:none;grid-template-columns:repeat(3,38px);grid-template-rows:38px 38px;gap:5px}
+.shK kbd{display:grid;place-items:center;border-radius:9px;background:var(--g1);border:1px solid var(--hairc);box-shadow:0 3px 0 rgba(61,240,255,.35);font:700 15px 'Chakra Petch',sans-serif;color:#fff;animation:shK 2.4s ease-in-out infinite}
+.shK kbd:nth-child(1){grid-column:2;animation-delay:0s}.shK kbd:nth-child(2){grid-column:1;grid-row:2;animation-delay:.6s}.shK kbd:nth-child(3){grid-column:2;grid-row:2;animation-delay:1.2s}.shK kbd:nth-child(4){grid-column:3;grid-row:2;animation-delay:1.8s}
+@keyframes shK{0%,18%,100%{transform:none;background:var(--g1)}8%{transform:translateY(3px);background:rgba(61,240,255,.35);box-shadow:0 0 0 rgba(61,240,255,.35)}}
+@media (pointer:coarse){.shT{display:block}}
+@media (hover:hover) and (pointer:fine){.shK{display:grid}}
+@media (prefers-reduced-motion:reduce){.shT i,.shK kbd{animation:none}}
+/* the coach card already says it in words; while the hint is up, keep the two apart */
+body.steer:has(#hud:not(.hide)) #coach{opacity:.96}
+
+/* ============ Toasts: one style in the hangar and in flight ============ */
+#mts .mtoast{padding:10px 14px 10px 17px;border-radius:12px;background:var(--g2);border:1px solid var(--hair);box-shadow:inset 3px 0 0 var(--gd),0 10px 24px rgba(0,0,0,.45);color:#fff;font-weight:600;font-size:14px;line-height:1.3}
+#toast div{padding:7px 13px 7px 15px;border-radius:11px;background:var(--g1);border:1px solid var(--hair);box-shadow:inset 3px 0 0 var(--rc),0 8px 18px rgba(0,0,0,.35);color:#fff;font-weight:600;white-space:normal;max-width:min(520px,86vw);text-align:left}
+/* pressed and focus states that match everywhere */
+.btn:active,.big:active,.mb button:active,.tabs button:active,.cmdSub button:active{transform:translateY(1px) scale(.985)}
+.btn:focus-visible,.big:focus-visible,.mb button:focus-visible,.card:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
 </style>
 </body>
 </html>

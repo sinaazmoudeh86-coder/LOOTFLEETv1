@@ -1078,7 +1078,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.5.2';
+const LF_BUILD='2.5.4';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2084,7 +2084,7 @@ function endRun(win){
  if(G.sg){const sg=G.sg,t=TBY[sg.id];
   if(sg.kind==='defend'){if(win&&S.gx.own[sg.id]){S.gx.raid=null;S.gx.sh[sg.id]=Date.now()+GX.SHIELD_H*H_MS;const bonus=tileOut(sg.id)*6;S.cr+=bonus;credits+=bonus;feed(`You defended ${t.name}.`,'#7dff6a');notes.unshift([`${t.name} held · shielded ${GX.SHIELD_H}h · +${num(bonus)} defense bonus`,'#7dff6a'])}
    else if(S.gx.own[sg.id]){const f=S.gx.raid?S.gx.raid.f:0;loseTile(sg.id,f);notes.unshift([`${t.name} fell to ${FAC[f].n}`,'#ff6a8a'])}}
-  else if(win){captureTile(sg.id);misCap();notes.unshift([`${t.name} is yours · +${num(tileOut(sg.id))} credits/hour`,'#7dff6a'])}
+  else if(win){captureTile(sg.id);misCap();notes.unshift([`${t.name} is yours · +${cnum(tileOut(sg.id))} credits/hour`,'#7dff6a'])}
   else{S.gx.retry=S.gx.retry||{};S.gx.retry[sg.id]=Date.now()+GX.RETRY_M*60000;try{if(AUTH.uid&&sg.clone)AUTH.client.rpc('gx_defend_v2',{p_tile:sg.id,p_name:(S.callsign||'Pilot').slice(0,24)}).then(()=>{},()=>{})}catch(_){}notes.unshift([`Siege on ${t.name} failed. The warp fee is lost, and you can try this system again in ${GX.RETRY_M} minutes.`,'#ff6a8a'])}}
  if(boostOn()&&credits>0){const bb=Math.round(credits*.2);credits+=bb;notes.push([`Ally bonus · +${num(bb)} credits`,'#ff7af5'])}
  {const an=assistResult(win);if(an)notes.push(an)}ghEnd(win,notes);
@@ -2502,7 +2502,7 @@ function tileSheet(id){if(id==='home')return sheetHome();const t=TBY[id],o=owner
   if(t.n<=GX.PR&&(!ringOpen(t.n)||(t.type==='cit'&&conqCount()<t.n)))h+=`<button class="btn" data-gx="camp" style="width:100%;margin-top:8px;justify-content:center">${I('map')} Open the Campaign</button>`}
  // 3) worth + owner + status
  const st=shL?`${I('shield')}${me?'Shielded':'Shield'} ${dur2(shL)}`:riv?`${I('dmg')}Open to attack`:me?`${I('check')}Yours`:`${I('check')}Free to claim`;
- h+=`<div class="gkey"><div class="gk1"><small>WORTH</small><b>+${num(out)}<em>/h</em></b><span>${me?'credits per hour':'credits per hour once yours'}</span></div><div class="gk2"><small>OWNER</small><b style="color:${col}">${esc(ownerName(o))}</b><span>${st}</span></div></div>`;
+ h+=`<div class="gkey"><div class="gk1"><small>WORTH</small><b>+${cnum(out)}<em>/h</em></b><span>${me?'credits per hour':'credits per hour once yours'}</span></div><div class="gk2"><small>OWNER</small><b style="color:${col}">${esc(ownerName(o))}</b><span>${st}</span></div></div>`;
  // 4) details
  if(pr)h+=`<div class="gpil">${I('skull')}<div><b>Held by ${esc(pr.owner_name||'Pilot')}</b><span>Flagship ${(SHIPS[pr.ship]||SHIPS.razor).name} · ${I('power')}${num(pr.power||0)} · captured ${dur2(Date.now()-Date.parse(pr.captured_at||pr.updated_at))} ago. You fight a copy of their flagship; they don't need to be online.</span></div></div>`;
  if(sc){const rp=recPow(sc.mi,sc.tier),pw=power(S.ship);h+=`<div class="gsiege"><b>${I('dmg')} Siege</b><span>Survive ${sc.bt}s, then destroy ${sc.kind==='pilot'?'':'the '}${esc(sc.boss)}. ${MAPS[sc.mi].name} T${sc.tier} · ${I('power')}${num(rp)} recommended (you ${num(pw)}).</span></div>`}
@@ -2520,12 +2520,12 @@ function tabGal(){galInit();if(liveReady()&&Date.now()-LIVE.t>15000)liveSync();c
  let h=galSel?tileSheet(galSel):'';h+=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
  <div class="glg"><span style="--c:#3df0ff">Yours</span><span style="--c:${GX.PCOL}">Enemy pilots</span><span style="--c:#b46bff">AI factions</span><span style="--c:#a39bcc">Unclaimed</span><span class="sd">Shielded ${GX.SHIELD_H}h after capture</span></div>`;{const ps=pushState();if(ps!=='na'&&LIVE.on)h+=`<button class="btn gpush ${ps==='on'?'on':''}" data-gx="push">${I('bell')} Attack alerts: ${ps==='on'?'On':ps==='blocked'?'Blocked':'Off'}</button>`};
  if(g.raid&&g.own[g.raid.id])h+=`<div class="graid big2">${I('skull')}<div><b>${TBY[g.raid.id].name} is under attack</b><span>${FAC[g.raid.f].n} · ${dur2(g.raid.until-Date.now())} to respond</span></div><button class="btn g" data-gsel="${g.raid.id}">View</button></div>`;
- h+=`<div class="gsum"><div><small>INCOME</small><b>+${num(inc)}<em>/h</em></b></div><div><small>SYSTEMS</small><b class="${ids.length>=galCap()?'bad':''}">${ids.length}/${galCap()}</b></div><div><small>BLOCK</small><b>${bt?bt[1]:'—'}</b><em>${bt?`${big} systems · +${bt[2]}/system`:'4 touching = Cluster'}${nx&&big?` · ${nx[0]-big} to ${nx[1]}`:''}</em></div></div>`;
+ h+=`<div class="gsum"><div><small>INCOME</small><b>+${cnum(inc)}<em>/h</em></b></div><div><small>SYSTEMS</small><b class="${ids.length>=galCap()?'bad':''}">${ids.length}/${galCap()}</b></div><div><small>BLOCK</small><b>${bt?bt[1]:'—'}</b><em>${bt?`${big} systems · +${bt[2]}/system`:'4 touching = Cluster'}${nx&&big?` · ${nx[0]-big} to ${nx[1]}`:''}</em></div></div>`;
  h+=galSel?'':`<div class="empty" style="margin-top:12px">Tap a system on the map. Drag to pan, scroll or pinch to zoom, right-drag to rotate.</div>`;
  const F={mine:['Mine',t=>ownerOf(t.id)==='me'],pvp:['Pilots',t=>isP(ownerOf(t.id))],open:['Available',t=>ownerOf(t.id)!=='me'&&!attackCheck(t.id).why.filter(w=>!/Warp fee/.test(w)).length],riv:['Rivals',t=>{const o=ownerOf(t.id);return o!=null&&o!=='me'}],cit:['Citadels',t=>t.type==='cit'||!!citRank(t.id)]};
  const list=TILES.filter(F[galList][1]).map(t=>({t,o:ownerOf(t.id),v:ownerOf(t.id)==='me'?tileOut(t.id):baseRate(t)})).sort((a,b)=>b.v-a.v).slice(0,30);
  h+=`<h3 class="sh">SYSTEMS<span class="mut">${list.length} shown</span></h3><div class="flt">${Object.entries(F).map(([k,[n]])=>`<button data-glist="${k}" class="${galList===k?'on':''}">${n}</button>`).join('')}</div>
- <div class="glist">${list.map(({t,o,v})=>`<button class="grow ${galSel===t.id?'on':''}" data-gsel="${t.id}" style="--oc:${ownerCol(o)}"><span class="gi3">${I(TTYPE[t.type].ic)}</span><span><b>${t.name}</b><small>Ring ${t.n} · ${esc(ownerName(o))}${shieldLeft(t.id)?' · shield '+dur2(shieldLeft(t.id)):''}</small></span><em>+${num(v)}/h</em></button>`).join('')||'<div class="empty">Nothing here yet.</div>'}</div>`;
+ <div class="glist">${list.map(({t,o,v})=>`<button class="grow ${galSel===t.id?'on':''}" data-gsel="${t.id}" style="--oc:${ownerCol(o)}"><span class="gi3">${I(TTYPE[t.type].ic)}</span><span><b>${t.name}</b><small>Ring ${t.n} · ${esc(ownerName(o))}${shieldLeft(t.id)?' · shield '+dur2(shieldLeft(t.id)):''}</small></span><em>+${cnum(v)}/h</em></button>`).join('')||'<div class="empty">Nothing here yet.</div>'}</div>`;
  h+=`<h3 class="sh">CONTESTED SPACE</h3><div class="gfeed">${g.feed.slice(0,8).map(f=>`<div style="--fc:${f.c}"><i></i><span>${esc(f.txt)}</span><small>${dur2(Date.now()-f.t)} ago</small></div>`).join('')}</div>`;
  const st=FAC.map((f,i)=>({f,n:factionTiles(i).filter(id=>!pRow(id)).length})).sort((a,b)=>b.n-a.n),mx=Math.max(ids.length,...st.map(x=>x.n),...liveBoard().map(x=>x.c),1);
  const pb=liveBoard().map(x=>({f:{n:esc(x.n),c:GX.PCOL},n:x.c}));
@@ -2797,7 +2797,7 @@ function tabArena(){const a=S.ar,open=MAPS.map((m,i)=>i).filter(mapOpen);const m
  <p class="mut aIntro">Five pilots, one sector, the normal swarm. Level up from kills and shoot anyone. Highest score at 0:00 wins. Downed pilots respawn and the killer scores.</p>
  <div class="aRules"><div><b>Score</b><span>10 × level + 30 × kills</span></div><div><b>Rivals</b><span>Scale with your rank</span></div><div><b>Death</b><span>Respawn, killer scores</span></div></div></div>
  <h3 class="sh">REWARDS<span class="mut">Scale with your fleet power</span></h3>
- <div class="card2"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:16px">Ranked match · random sector</b><span class="mut">${I('power')}${num(power(S.ship))}</span></div>
+ <div class="card2"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:16px">Ranked match · random sector</b><span class="mut">${I('power')}${cnum(power(S.ship))}</span></div>
  <div class="aPay">${[1,2,3,4,5].map(p=>`<div class="${p===1?'g':''}"><small>#${p}</small><b>${num(Math.round([0,650,380,240,150,90][p]*mult))}</b><span>${['','Win','Top 2','Top 3','—','—'][p]}</span></div>`).join('')}</div>
  <p class="mut" style="margin:8px 0 0">Plus ${num(Math.round(40*mult))} credits per pilot you take down. Top 3 counts toward arena missions.</p></div>
  <button class="big pri" data-afind style="width:100%;margin-top:12px">${I('arena')} Queue for Arena · ${SHIPS[S.ship].name}</button>
@@ -3370,12 +3370,12 @@ function betterFor(it){const cur=S.inv.find(i=>i.id===S.equip[it.slot]);return!c
 function renderTop(){
  {const v=$('verP');if(v)v.textContent='v'+LF_BUILD;document.body.classList.toggle('signedIn',!!(AUTH&&AUTH.uid))}
  $('rkL').textContent=S.lvl;$('rkN').textContent=rankName(S.lvl);$('rkX').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
- {const mu=mailUnread();const h=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+(AUTH.uid?`<button class="cogB mailB" data-mail aria-label="Fleet Mail${mu?', '+mu+' unread':''}">${I('mail')}${mu?`<span class="mailN">${mu>9?'9+':mu}</span>`:''}</button>`:'')+proPill()+(S.ar&&S.ar.m?`<button class="arPill arTopP ${rkCls(S.ar.rt)}" data-tab="arena" style="--c:${rtName(S.ar.rt)[2]}" aria-label="Arena rank ${rtName(S.ar.rt)[1]} ${S.ar.rt}">${arBadge(S.ar.rt,20)}<b>${S.ar.rt}</b></button>`:'');const pt=$('proT');if(pt.__h!==h){pt.__h=h;pt.innerHTML=h}}$('crN').innerHTML=I('cred')+cnum(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${cnum(galIncome())}/h</em>`:'');$('crN').title=num(S.cr)+' credits';$('pwN').innerHTML=I('power')+cnum(power(S.ship));
+ {const mu=mailUnread();const h=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+(AUTH.uid?`<button class="cogB mailB" data-mail aria-label="Fleet Mail${mu?', '+mu+' unread':''}">${I('mail')}${mu?`<span class="mailN">${mu>9?'9+':mu}</span>`:''}</button>`:'')+proPill();const pt=$('proT');if(pt.__h!==h){pt.__h=h;pt.innerHTML=h}}$('crN').innerHTML=I('cred')+cnum(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${cnum(galIncome())}/h</em>`:'');$('crN').title=num(S.cr)+' credits';$('pwN').innerHTML=I('power')+cnum(power(S.ship));
  const k=S.view,s=SHIPS[k],st=shipStats(k);
  $('tgC').textContent=s.cls.toUpperCase()+(S.fleet[k]?(S.ship===k?' · ACTIVE':' · OWNED'):' · NOT OWNED');
  $('tgN').textContent=s.name;$('tgN').style.color=s.col;$('tgD').textContent=s.sig;$('tgR').style.color=s.col;
  $('tgR').innerHTML=s.roles.map(r=>`<span>${r}</span>`).join('');
- $('tgS').innerHTML=[['hull',st.hp],['shield',st.sh],['armor',Math.round(st.armor*100)+'%'],['speed',Math.round(st.spd)],['power',num(power(k))]].map(([i,v])=>`<span title="${STN[i]}">${I(i)}${v}</span>`).join('');
+ $('tgS').innerHTML=[['hull',st.hp],['shield',st.sh],['armor',Math.round(st.armor*100)+'%'],['speed',Math.round(st.spd)],['power',cnum(power(k))]].map(([i,v])=>`<span title="${STN[i]}">${I(i)}${v}</span>`).join('');
  const m=MAPS[S.sel.map],cq=progOf(m.id),gsec=Math.min(S.sel.sec||0,cq>=3?2:cq),gt=tierP(),rp=Math.round(recPow(S.sel.map,gt)*(.75+.125*gsec)),pw=power(S.ship),cl=pw>=rp?'ok':pw>=rp*.75?'warn':'bad';
  $('goI').innerHTML=`<b>${I('map')} ${m.name} · ${SECT[gsec].n}${gt>1?' · Tier '+gt:''}</b><span class="${cl}" title="Your power vs recommended">${I('power')}${num(pw)} / ${num(rp)} ${cl==='ok'?'ready':cl==='warn'?'risky':'underpowered'}</span>`;
  $('goRun').textContent=`Launch ${SHIPS[S.ship].name}`;{const ge=$('goEnd');if(!ge.dataset.r){ge.dataset.r=1;ge.classList.add('idleBtn');ge.innerHTML=`<span class="ibI">${I('clock')}<i></i></span><span class="ibT"><b>Idle</b><small>Auto-farm</small></span>`}ge.classList.toggle('isNew',!S.idleUsed);if(!S.idleUsed&&S.hintro&&S.st.runs>=2&&!HINTRO.on)tip('idle','Idle Endless','Stepping away? Tap Idle next to Launch. Your ship flies itself, fights waves and banks credits until you come back.',10)}
@@ -3456,7 +3456,7 @@ function tabLoad(){
  const bestL=Math.max(0,...MAPS.map((m,i)=>{let b=-1;for(let t=S.ctMax||1;t>=1;t--)if(i===0||planetOpen(i,t)){b=lootDepth(t,m.d);break}return b})),own=r=>S.inv.filter(i=>i.rar===r).length,base=LW.reduce((a,b)=>a+b);
  const ladder=`<h3 class="sh">LOOT TIERS<span class="mut">${RAR[lootMax(bestL)]} is your best reachable tier</span></h3><div class="ltiers">${RAR.map((n,r)=>{const ok=bestL>=LREQ[r],odds=Math.max(1,Math.round(base/LW[r]));return`<div class="lti ${ok?'':'lk'}" style="--rc:${RCOL[r]}"><i>${r+1}</i><b>${n}</b><span>${lreqTxt(LREQ[r])}</span><em>${r<2?'Common drop':'~1 in '+num(odds)}</em><small>${own(r)?own(r)+' owned':ok?'':I('lock')}</small></div>`}).join('')}</div><p class="mut" style="font-size:12px;margin:6px 0 0">Deeper worlds and higher Campaign Tiers unlock better tiers and raise their odds, up to a cap. The top tiers stay once-in-a-lifetime. Bosses guarantee Rare or better.</p>`;
  return`<h3 class="sh">SHIP SYSTEMS<button class="idleBtn autoBtn" data-auto><span class="ibI">${I('arrowUp')}<i></i></span><span class="ibT"><b>Equip best</b><small>${nbt?`Auto-fit · ${nbt} upgrade${nbt>1?'s':''}`:'Auto-fit'}</small></span></button></h3><div class="sys">${sys}</div>${ladder}
- <details class="rd"><summary>SHIP READOUT · ${num(power(S.ship))} POWER ${I('chev','chev')}</summary>${readout(shipStats(S.ship))}</details>
+ <details class="rd"><summary>SHIP READOUT · ${cnum(power(S.ship))} POWER ${I('chev','chev')}</summary>${readout(shipStats(S.ship))}</details>
  <h3 class="sh">INVENTORY<span class="mut">${S.inv.length}/80</span></h3><div class="flt">${flt}</div>
  <div class="tools"><button class="btn" data-srt>Sort: ${{rar:'Rarity',score:'Score',new:'Newest'}[S.srt]}</button><button class="btn" data-junk ${junk.length?'':'disabled'}>Salvage ${junk.length} weaker commons ${I('cred')}${num(junk.reduce((a,i)=>a+salv(i),0))}</button>${(()=>{const un=S.inv.filter(i=>!eqIds.includes(i.id)),v=un.reduce((a,i)=>a+salv(i),0),arm=sellArm>Date.now();return`<button class="btn ${arm?'dng':''}" data-sellall ${un.length?'':'disabled'}>${arm?`Tap again: sell ${un.length} for ${I('cred')}${num(v)}`:`Sell all unequipped (${un.length}) ${I('cred')}${num(v)}`}</button>`})()}</div>
  ${inv.length?`<div class="inv">${inv.map(tile).join('')}</div>`:`<div class="empty">${S.inv.length?'No parts for this slot yet.':'No parts yet. Elites and bosses drop them, and higher tiers drop rarer ones.'}</div>`}
@@ -3524,22 +3524,23 @@ function nanoForge(){const n=nanoS(),tot=Object.keys(n.cores).length,all=SHIPK.l
 /* ===================== TITAN BREACH (daily event) =====================
  One attempt a day. Thirty waves of the swarm, then a titan crashes through the breach.
  Everything you deal to it in three minutes is your score, ranked against the server. */
-const BR={W:30,TT:180,MI:4,TIER:2,board:null,t:0,busy:0};
+const BR={W:20,TT:180,MI:4,TIER:2,board:null,t:0,busy:0};
 const brTitanName='Vorath, the Breach Titan';
-function brObj(){const b=G.br;return b.ph==='titan'?`Titan Breach · ${fmt(Math.max(0,b.tT))} left · ${num(Math.round(b.dmg))} damage`:`Titan Breach · wave ${b.wave}/${BR.W-1} · titan at wave ${BR.W}`}
+function brObj(){const b=G.br;return b.ph==='titan'?`Titan Breach · ${fmt(Math.max(0,b.tT))} left · ${num(Math.round(b.dmg))} damage${b.fz?` · FRENZY ×${2**b.fz}`:` · frenzy in ${Math.ceil(b.fzT)}s`}`:`Titan Breach · wave ${b.wave}/${BR.W-1} · titan at wave ${BR.W}`}
 function brWave(w){const b=G.br,p=G.p,R=viewR()-30;b.wave=w;b.waveT=0;G.dm.hp=b.hp0*(1+w*.14);G.dm.dmg=b.dmg0*(1+w*.05);
  const n=Math.round(16+w*4.5);for(let i=0;i<n;i++){const a=Math.random()*TAU,r=R*rand(.75,1.05);spawn(pickType(25+w*9),clamp(p.x+Math.cos(a)*r,-ARENA,ARENA),clamp(p.y+Math.sin(a)*r,-ARENA,ARENA),Math.random()<.04+w*.004)}
  if(w%5===0)for(let i=0;i<Math.ceil(w/10);i++)spawn('tank');if(w%4===0||w>20)spawnSquad();
  if(w%10===0){banner(`WAVE ${w} · DREADNOUGHT PACK`);G.shake=10}else banner(`WAVE ${w}`);sfx('warn')}
 function brTitan(){const b=G.br,p=G.p;b.ph='titan';b.tT=BR.TT;G.en.forEach(e=>{if(!e.dead&&e.type!=='boss'){e.dead=1;burst(e.x,e.y,e.col,6)}});G.eb=[];
- const t=spawn('boss',p.x,clamp(p.y-520-p.r*3,-ARENA+120,ARENA-120),false);t.tb=1;t.max=t.hp=1e15;t.r*=2.6;t.col='#ff3d5e';t.cd=2.2;t.rise=1;t.dmgM=(t.dmgM||1)*1.6;b.titan=t;
+ const t=spawn('boss',p.x,clamp(p.y-520-p.r*3,-ARENA+120,ARENA-120),false);t.tb=1;t.max=t.hp=1e15;t.r*=2.6;t.col='#ff3d5e';t.cd=2.2;t.rise=1;t.dmg*=1.6;b.titan=t;b.fz=0;b.fzT=60;
  banner(brTitanName.toUpperCase()+' BREACHES');sfx('big');G.shake=30;flash(.6);ripple(t.x,t.y,3.2);ringFx(t.x,t.y,600,C('#ff3d5e',2.4),.8);toast('Deal as much damage as you can in 3:00','#ff6a8a')}
 function brDirector(dt){const b=G.br;if(G.winT>0||G.state==='over')return;
  if(b.ph==='waves'){b.waveT+=dt;const alive=G.en.filter(e=>!e.dead).length;
   if(!b.pend&&(b.wave===0||alive<=Math.max(3,b.last*.12)||b.waveT>24)){b.pend=1;b.gap=b.wave?1.6:.6;b.next=b.wave+1}
   if(b.pend){b.gap-=dt;if(b.gap<=0){b.pend=0;if(b.next>=BR.W)brTitan();else{brWave(b.next);b.last=G.en.filter(e=>!e.dead).length}}}
   else if(b.wave&&Math.random()<dt*.6&&G.en.length<120)spawn(pickType(25+b.wave*9))}
- else if(b.ph==='titan'){b.tT-=dt;if(Math.random()<dt*(.8+b.wave*.02)&&G.en.length<90)spawn(pickType(25+BR.W*9));
+ else if(b.ph==='titan'){b.tT-=dt;b.fzT-=dt;if(b.fzT<=0&&b.tT>0){b.fzT=60;b.fz++;const t=b.titan;t.dmg*=2;t.cd=Math.min(t.cd,.8);t.col=['#ff3d5e','#ff7a1a','#ff1aa8','#ffffff'][Math.min(3,b.fz)];banner(`FRENZY · ${brTitanName.split(',')[0].toUpperCase()} DAMAGE ×${2**b.fz}`);sfx('big');G.shake=24;flash(.35);ripple(t.x,t.y,2.6);ringFx(t.x,t.y,t.r+260,C(t.col,2.6),.7);ringFx(t.x,t.y,t.r+420,C(t.col,2),.9)}
+  if(b.titan&&b.fz&&Math.random()<dt*3)burst(b.titan.x+rand(-1,1)*b.titan.r,b.titan.y+rand(-1,1)*b.titan.r,b.titan.col,4,220,200,10);if(Math.random()<dt*(.8+b.wave*.02)&&G.en.length<90)spawn(pickType(25+BR.W*9));
   if(b.tT<=0){b.ph='done';b.titan.dead=1;burst(b.titan.x,b.titan.y,'#ff3d5e',200,700,700,80);banner('BREACH SEALED');sfx('big');G.shake=20;flash(.6);G.p.inv=99;G.winT=3.2}}}
 async function brLoad(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.rpc('breach_board_v2',{p_day:null});if(error)throw error;BR.board=data;BR.t=Date.now();if(!G&&S.tab==='event')renderMenu()}catch(e){}}
 async function brStart(){if(BR.busy)return;BR.busy=1;try{const{data,error}=await AUTH.client.rpc('breach_start_v2',{p_name:(S.callsign||'Pilot').slice(0,24),p_ship:S.ship});if(error)throw error;
@@ -3552,7 +3553,7 @@ const BR_RW=[{cr:3e6,ing:300,part:5},{cr:1.8e6,ing:200,part:4},{cr:1.2e6,ing:150
 function tabEvent(){const signed=!!(AUTH.cloud&&AUTH.uid),b=BR.board;if(signed&&(!b||Date.now()-BR.t>60000))brLoad();
  const used=b&&b.used,me=b&&b.me,top=(b&&b.top)||[];
  const btn=!signed?`<button class="big pri" data-tabgo="set">Sign in to enter the breach</button>`:used?`<button class="big" disabled>Today's breach flown${me?` · #${me.rk} · ${num(me.score)} damage`:''}</button><p class="mut" style="text-align:center;margin:6px 0 0;font-size:12.5px">Next breach in ${dur(untilBreach())}</p>`:`<button class="big pri glowb" data-brgo>${I('boss')} Enter the Breach · ${SHIPS[S.ship].name}</button><p class="mut" style="text-align:center;margin:6px 0 0;font-size:12.5px">One attempt per day. Resets in ${dur(untilBreach())}.</p>`;
- return`<div class="brHero"><div class="brGlow"></div><small>DAILY EVENT</small><h2>TITAN BREACH</h2><p>Hold the breach through ${BR.W-1} waves of the swarm. On wave ${BR.W}, <b>${brTitanName}</b> tears through. Everything you hit it for in <b>3:00</b> is ranked against the whole server.</p>
+ return`<div class="brHero"><div class="brGlow"></div><small>DAILY EVENT</small><h2>TITAN BREACH</h2><p>Hold the breach through ${BR.W-1} waves of the swarm. On wave ${BR.W}, <b>${brTitanName}</b> tears through. Everything you hit it for in <b>3:00</b> is ranked against the whole server. Every 60 seconds it enters a <b>Frenzy</b> and doubles its damage.</p>
  <div class="brSt"><div><b>${BR.W}</b><span>Waves</span></div><div><b>3:00</b><span>Titan clock</span></div><div><b>1</b><span>Run per day</span></div><div><b>Top 5</b><span>Ranked caches</span></div></div></div>
  ${btn}
  <h3 class="sh">TODAY'S RANKING<span class="mut">${b?num(b.n)+' pilot'+(b.n===1?'':'s'):''}</span></h3>
@@ -3678,7 +3679,7 @@ function rkProfile(r){const p=r.profile||{},isMe=r.me||r.user_id===AUTH.uid,pro=
  el.classList.remove('hide');try{track('rank_profile',{me:isMe?1:0})}catch(_){}}
 function tabPilot(){
  const st=S.st,hi=lbData(),hm=hi.hi?MAPS[Math.floor((hi.hi-1)/10)]:null;
- return`${pilotHead()}${academyHTML()}<h3 class="sh">BRING A FRIEND</h3>${refHTML()}<h3 class="sh">PILOT RECORD</h3><div class="kv"><div><b>${S.lvl}</b><span>${rankName(S.lvl)}</span></div><div><b>${num(power(S.ship))}</b><span>Fleet power</span></div><div><b>Tier ${S.ctMax}</b><span>Campaign · ${MAPS.filter((m,i)=>conquered(i,S.ctMax)).length}/8</span></div>
+ return`${pilotHead()}${academyHTML()}<h3 class="sh">BRING A FRIEND</h3>${refHTML()}<h3 class="sh">PILOT RECORD</h3><div class="kv"><div><b>${S.lvl}</b><span>${rankName(S.lvl)}</span></div><div><b>${cnum(power(S.ship))}</b><span>Fleet power</span></div><div><b>Tier ${S.ctMax}</b><span>Campaign · ${MAPS.filter((m,i)=>conquered(i,S.ctMax)).length}/8</span></div>
  <div><b>${st.runs}</b><span>Sorties</span></div><div><b>${num(st.kills)}</b><span>Destroyed</span></div><div><b>${st.bosses}</b><span>Bosses</span></div><div><b>${fmt(st.idleT||0)}</b><span>Idle time</span></div><div><b>${st.parts}</b><span>Parts found</span></div><div><b>${fmt(st.time)}</b><span>Flight time</span></div></div>
  <h3 class="sh">RANK LADDER</h3><div class="card2" style="display:flex;flex-wrap:wrap;gap:6px">${RANKS.map(([l,n])=>`<span class="mut" style="padding:3px 8px;border-radius:99px;border:1px solid ${S.lvl>=l?'var(--gd)':'rgba(255,255,255,.12)'};color:${S.lvl>=l?'var(--gd)':'var(--dim)'};font-size:12px">${l} · ${n}</span>`).join('')}</div>
  <h3 class="sh">LEADERBOARD · FLEET POWER<button class="btn" data-tabgo="rank" style="margin-left:auto">${I('trophy')} All rankings</button></h3><div id="lbBox"></div>`}

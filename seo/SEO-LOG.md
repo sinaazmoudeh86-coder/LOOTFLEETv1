@@ -121,3 +121,25 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
   secrets FB_PAGE_ID + FB_PAGE_TOKEN are set. Until then it returns nothing and the built-in cards stay.
 - Backlinks: Facebook link in the site-wide footer; facebook.com/lootfleet added to VideoGame + Organization sameAs.
 - GA4: cta_click where=fb-follow / fb-reels / fb-card / fb-card-live / fb-follow-card / fb-footer.
+
+## 2026-12-24 (daily routine run, 13:10)
+- Data: NOT AVAILABLE. No Chrome in this cloud run (no browser tools), so no Search Console or GA4 pull, and the
+  sitemap resubmit for /space-battle-game is still owed. Latest real data is still the 2026-12-21 baseline
+  (GA4 28d: 18 sessions, 100% Direct, 0 Organic).
+- Shipped (commit "SEO: honest Pro wording (titans), ..."):
+  - Accuracy fix: home FAQ (HTML + FAQPage schema) and 6 landing pages said Pro "does not sell stronger ships" and
+    "every ship is free". Titan-class ships (Aurelion, Nyxara, Omnarch) need months of Pro history, so that was not
+    true. Now: "all 21 hangar ships are free; Pro never changes ship stats, so Arena fights stay even" (the game's
+    own wording; titans are kept out of the Arena). /spaceship-games "pay for ships" FAQ names the titan exception
+    and that the Vesper is earned, not bought. Guide's Pro list adds auto battle, second training bay and titans.
+    Also fixed: "21 ships ... plus the Vesper" (was 22 by implication) and the 12-fighter swarm is the Sovereign.
+  - /spaceship-games expanded: "All 21 ships in the hangar" roster with each ship's image, class and blurb (from
+    SDEF in src/game.src.html; ROSTER in site_build.py must be kept in sync if ships change). Targets "spaceship
+    games" plus ship-name/class long tail and image search. 2-column grid on phones.
+  - Landing-page hero (LCP) images now have 800w copies + srcset/sizes, built by `_small()` in site_build.py:
+    hangar 117→35 KB, galaxy-map 144→75 KB, arena 89→32 KB, combat 67→25 KB on DPR≤2 phones and 1x desktops.
+  - URLs unchanged; lastmod moved on home, guides and the landing pages (content changed). No new URLs.
+- Watch: /spaceship-games impressions and avg position once GSC data exists; mobile LCP on landing pages.
+- Next: first real GSC/GA4 pull + sitemap resubmit (needs a run with Chrome: turn on "Require this computer" for
+  this task); then pick pages by impressions/CTR. Candidate new page: a ship-class / carrier angle only if GSC shows
+  queries for it (avoid "space arena game": "Space Arena" is another studio's game name).

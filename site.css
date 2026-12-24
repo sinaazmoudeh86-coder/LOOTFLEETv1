@@ -178,6 +178,12 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 .toc a:hover{color:var(--ink);background:rgba(255,255,255,.04)}
 @media(max-width:900px){.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px}.toc a{border:1px solid var(--ln2);border-radius:99px;font-size:14px;padding:6px 12px}}
 .prose{max-width:760px}
+.prose ol.roster{list-style:none;margin:18px 0 6px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.roster li{background:rgba(255,255,255,.03);border:1px solid var(--ln);border-radius:14px;padding:12px 14px 14px;display:flex;flex-direction:column;gap:3px}
+.roster img{width:100%;height:auto;margin:0 0 6px}
+.roster b{color:var(--ink);font-size:17px}
+.roster small{color:var(--dim2);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.roster span{font-size:14.5px;line-height:1.45}
 .prose h1{font-size:clamp(36px,5vw,54px);margin:10px 0 14px}
 .prose h2{font-size:clamp(26px,3vw,32px);margin:52px 0 12px;scroll-margin-top:86px}
 .prose h3{margin:28px 0 8px;font-size:19px}

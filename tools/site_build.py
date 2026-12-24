@@ -350,7 +350,7 @@ INDEX = f'''
 <section id="faq"><div class="wrap">
  <div class="center"><span class="kick">FAQ</span><h2>Quick answers</h2></div>
  <div class="faq">
-  <details><summary>Is Loot Fleet free?</summary><p>Yes. Every sector, ship, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it doesn't sell stronger ships or stats.</p></details>
+  <details><summary>Is Loot Fleet free?</summary><p>Yes. Every sector, all 21 hangar ships, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even.</p></details>
   <details><summary>Do I need to download anything?</summary><p>No. Loot Fleet runs in any modern browser on desktop, tablet or phone. You can also add it to your home screen from the browser menu.</p></details>
   <details><summary>Can I play on my phone?</summary><p>Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom. Upgrade cards and menus are built for touch.</p></details>
   <details><summary>Is there an iPhone or Android app?</summary><p>Yes, on iPhone and iPad: <a href="https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473" rel="noopener" data-cta="appstore-faq" style="color:var(--cy)">Loot Fleet on the App Store</a>. The Android app update is on its way to Google Play. Your account and progress carry over between the app and the browser.</p></details>
@@ -370,7 +370,7 @@ INDEX = f'''
  <div class="acts"><a class="btn pri lg" href="game.html" data-cta="final">{I('play')}Play free now</a><a class="btn ghost lg" href="game.html#login" data-cta="final-login">{I('user')}Log in</a></div>
 </div></div></section>
 '''
-LD = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Loot Fleet","url":"https://lootfleet.com/"},{"@type":"Organization","name":"Loot Fleet","url":"https://lootfleet.com/","logo":"https://lootfleet.com/icon-512.png","email":"support@lootfleet.com","sameAs":["https://www.facebook.com/lootfleet"]},{"@type":["VideoGame","WebApplication"],"name":"Loot Fleet","url":"https://lootfleet.com/","image":"https://lootfleet.com/img/og.jpg","description":"Free neon 3D space shooter game in the browser. Level up mid-fight, loot rare parts in ten tiers, fly 21 spaceships, conquer a live 468-system galaxy and battle in a five-pilot arena.","genre":["Space shooter","Action roguelite","Survivors-like","Idle"],"gamePlatform":["Web browser","PC","Mac","Chromebook","iOS","Android"],"operatingSystem":"Any (web browser)","applicationCategory":"GameApplication","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473","https://lootfleet.itch.io/loot-fleet","https://www.facebook.com/lootfleet"]},{"@type":"VideoObject","name":"Loot Fleet gameplay","description":"Gameplay of the free 3D space shooter Loot Fleet: combat with the damage meter, a level-up, a boss fight and the galaxy map.","thumbnailUrl":"https://lootfleet.com/img/hero-poster.jpg","contentUrl":"https://lootfleet.com/media/gameplay.mp4","uploadDate":"2026-12-15","duration":"PT30S"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Loot Fleet free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every sector, ship, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it does not sell stronger ships or stats."}},{"@type":"Question","name":"Do I need to download anything?","acceptedAnswer":{"@type":"Answer","text":"No. Loot Fleet runs in any modern browser on desktop, tablet or phone."}},{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom."}},{"@type":"Question","name":"Is there an iPhone or Android app?","acceptedAnswer":{"@type":"Answer","text":"Yes, on iPhone and iPad: Loot Fleet is on the App Store. The Android app update is on its way to Google Play. Your account and progress carry over between the app and the browser."}},{"@type":"Question","name":"Does it work on a Chromebook or school laptop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Loot Fleet runs in Chrome on any Chromebook, with no download or install."}},{"@type":"Question","name":"What kind of game is Loot Fleet?","acceptedAnswer":{"@type":"Answer","text":"A top-down 3D space shooter in the survivors-like (bullet heaven) style: you steer, your weapons fire on their own, and every level-up offers upgrade cards. It adds an 18-world campaign, ten loot tiers, 21 ships, an idle auto-farm and a galaxy conquest map."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Tap Play and you are flying straight away as a guest. A free account saves your fleet to the cloud and lets you join the live galaxy turf war."}}]}]}</script>'''
+LD = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Loot Fleet","url":"https://lootfleet.com/"},{"@type":"Organization","name":"Loot Fleet","url":"https://lootfleet.com/","logo":"https://lootfleet.com/icon-512.png","email":"support@lootfleet.com","sameAs":["https://www.facebook.com/lootfleet"]},{"@type":["VideoGame","WebApplication"],"name":"Loot Fleet","url":"https://lootfleet.com/","image":"https://lootfleet.com/img/og.jpg","description":"Free neon 3D space shooter game in the browser. Level up mid-fight, loot rare parts in ten tiers, fly 21 spaceships, conquer a live 468-system galaxy and battle in a five-pilot arena.","genre":["Space shooter","Action roguelite","Survivors-like","Idle"],"gamePlatform":["Web browser","PC","Mac","Chromebook","iOS","Android"],"operatingSystem":"Any (web browser)","applicationCategory":"GameApplication","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473","https://lootfleet.itch.io/loot-fleet","https://www.facebook.com/lootfleet"]},{"@type":"VideoObject","name":"Loot Fleet gameplay","description":"Gameplay of the free 3D space shooter Loot Fleet: combat with the damage meter, a level-up, a boss fight and the galaxy map.","thumbnailUrl":"https://lootfleet.com/img/hero-poster.jpg","contentUrl":"https://lootfleet.com/media/gameplay.mp4","uploadDate":"2026-12-15","duration":"PT30S"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Loot Fleet free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every sector, all 21 hangar ships, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even."}},{"@type":"Question","name":"Do I need to download anything?","acceptedAnswer":{"@type":"Answer","text":"No. Loot Fleet runs in any modern browser on desktop, tablet or phone."}},{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom."}},{"@type":"Question","name":"Is there an iPhone or Android app?","acceptedAnswer":{"@type":"Answer","text":"Yes, on iPhone and iPad: Loot Fleet is on the App Store. The Android app update is on its way to Google Play. Your account and progress carry over between the app and the browser."}},{"@type":"Question","name":"Does it work on a Chromebook or school laptop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Loot Fleet runs in Chrome on any Chromebook, with no download or install."}},{"@type":"Question","name":"What kind of game is Loot Fleet?","acceptedAnswer":{"@type":"Answer","text":"A top-down 3D space shooter in the survivors-like (bullet heaven) style: you steer, your weapons fire on their own, and every level-up offers upgrade cards. It adds an 18-world campaign, ten loot tiers, 21 ships, an idle auto-farm and a galaxy conquest map."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Tap Play and you are flying straight away as a guest. A free account saves your fleet to the cloud and lets you join the live galaxy turf war."}}]}]}</script>'''
 page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Download)',
  'Play Loot Fleet free: a neon 3D space shooter game in your browser. Level up mid-fight, loot rare parts and fly 21 spaceships. No download, and also on iPhone.',
  '', INDEX, LD)
@@ -471,7 +471,7 @@ GUIDE = f'''<div class="wrap doc">
 
 <h2 id="pro">Loot Fleet Pro</h2>
 <p>An optional subscription at $19.99 a month, bought inside the game after you sign in. Pro gives:</p>
-<ul><li>2× pilot XP and 1.5× credits from runs, sieges and the Arena</li><li>+50% part drop chance</li><li>Overdrive: an optional 1.5× battle speed in sectors</li><li>+10 galaxy systems and 24 hours of offline income</li><li>+1 upgrade reroll per run and 2× daily supply credits</li><li>The Admiralty Tour of Duty track</li></ul>
+<ul><li>2× pilot XP and 1.5× credits from runs, sieges and the Arena</li><li>+50% part drop chance</li><li>Overdrive: an optional 1.5× battle speed in sectors</li><li>+10 galaxy systems and 24 hours of offline income</li><li>+1 upgrade reroll per run and 2× daily supply credits</li><li>The Admiralty Tour of Duty track</li><li>Auto battle in Campaign and Galaxy fights, and a second Pilot Academy training bay</li><li>Titan-class ships, which can be ordered after several months of Pro and are kept out of the Arena</li></ul>
 <p>Pro never changes ship stats, so Arena fights stay fair. It renews monthly until you cancel, and stays active until the end of the paid month.</p>
 
 <h2 id="controls">Controls</h2>
@@ -621,7 +621,7 @@ LANDS = [
    ('Level up in the middle of a fight','Grab the XP crystals that wrecks leave behind and the game pauses for a level-up: pick one of three cards. Take a new weapon, a mod for one you already own, or a ship system. There are 19 weapons, from auto cannons and arc lasers to rail guns, homing needles, cryo fields and a vortex that drags enemies together, and each one has its own upgrade cards and a mastery card at level 5.'),
    ('A real 3D space shooter, not a 2D arcade clone','The battlefield is fully 3D. Ships bank and pitch as they turn, lasers light the bloom, and the camera pulls back when the swarm gets big. It runs on WebGL, so it plays smoothly on a modern laptop and on most phones from the last few years.'),
    ('Something to shoot for after every run','Runs are short, but progress sticks. Bring loot home to equip better parts, buy new ships, and push deeper into an 18-world campaign that ends at a black hole. When that is done, harder Campaign Tiers unlock with rarer loot.')],
-  [('Is this space shooter really free?','Yes. Every world, ship and mode is free. Loot Fleet Pro is optional and speeds up progress; it does not sell stronger ships.'),
+  [('Is this space shooter really free?','Yes. Every world, every mode and all 21 hangar ships are free. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.'),
    ('Do I need to download anything?','No. Loot Fleet runs in your browser. You can add it to your home screen if you want it to feel like an app.'),
    ('Can I play this space shooter on my phone?','Yes. Drag anywhere to steer and tap the round button for your skill. Menus and upgrade cards are built for touch.')]),
  ('spaceship-games','Spaceship game','Spaceship Game Online: Fly and Upgrade 21 Ships · Loot Fleet',
@@ -633,8 +633,8 @@ LANDS = [
    ('From interceptor to supercarrier','The hangar holds 21 ships, from interceptors and corvettes through destroyers, cruisers and battleships to carriers. You buy most of them with credits you earn in battle; ship prices climb steeply toward the end of the list, so the biggest hulls are a real goal. The Vesper hero ship is only unlocked by conquering the Singularity at the centre of the galaxy.'),
    ('Outfit your ship with loot','Wrecks drop parts in ten tiers, from Common up to Cosmic. The rarest tiers only drop deep in the galaxy on higher Campaign Tiers. Equip the best with one tap, or tune each slot yourself and salvage the rest.'),
    ('Take your fleet into the galaxy','Your flagship is also your calling card. Claim a system on the live galaxy map and other pilots who attack it fight a copy of your ship, scaled to its power.')],
-  [('How many ships are in Loot Fleet?','21, from the starter Razor to the Leviathan supercarrier, plus the Vesper hero ship.'),
-   ('Do I have to pay for ships?','No. Every ship is bought with in-game credits you earn by playing.'),
+  [('How many ships are in Loot Fleet?','21: twenty hulls from the starter Razor to the Leviathan supercarrier, plus the Vesper hero ship.'),
+   ('Do I have to pay for ships?','No. Twenty hangar ships are bought with in-game credits you earn by playing, and the Vesper hero ship is earned by conquering the Singularity. The titan class is separate: titans can only be ordered by long-time Loot Fleet Pro subscribers, and they are kept out of the Arena.'),
    ('Can I play this spaceship game online with other players?','Yes. The galaxy territory war is shared with real pilots, and the Arena is a five-pilot free-for-all where AI pilots fill empty seats.')]),
  ('idle-space-game','Idle space game','Idle Space Game with Real 3D Combat · Loot Fleet',
   'An idle space game that is also a real 3D shooter. Let Idle Endless fight for you, earn credits from galaxy territory while you are away, and come back stronger.',
@@ -682,7 +682,7 @@ LANDS = [
    ('More to do between runs','Survivors-likes live or die on the meta game. Loot Fleet sends you home with loot in 10 rarity tiers, credits for 21 ships, an 18-world campaign that ends at a black hole, a five-pilot Arena and a shared galaxy map where you hold territory against other players.'),
    ('Built for short sessions','A run takes a few minutes, it saves when you leave, and it works with a mouse, a trackpad or a touchscreen. No download, no install and no account needed to start.')],
   [('Is Loot Fleet a Vampire Survivors clone?','No. It shares the survivors-like loop of auto-firing weapons and level-up cards, but it is its own game: a 3D space shooter with ships, loot tiers, a campaign and a shared galaxy map. It is not affiliated with Vampire Survivors or its developer.'),
-   ('Is it free?','Yes. Every world, ship and mode is free. Loot Fleet Pro is optional and speeds up progress; it does not sell stronger ships.'),
+   ('Is it free?','Yes. Every world, every mode and all 21 hangar ships are free. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.'),
    ('Can I play it on a phone?','Yes. Drag anywhere to steer. It also works on iPhone, Android, Chromebook, Mac and PC browsers.')]),
  ('bullet-heaven-games','Bullet heaven game','Bullet Heaven Game Online: Free 3D Space Bullet Heaven · Loot Fleet',
   'Play a free bullet heaven game online. In Loot Fleet you are the one filling the screen with fire: auto-aiming weapons, stacking upgrades and boss fights in 3D space.',
@@ -694,7 +694,7 @@ LANDS = [
    ('Progress that carries over','Runs end, but the loot comes home. Equip better parts, unlock bigger hulls and push into harder campaign tiers with rarer drops.'),
    ('Plays anywhere','It runs in the browser on PC, Mac, Chromebook, iPhone and Android with no download. Pick it up for one run or settle in for an hour.')],
   [('What is a bullet heaven game?','A bullet heaven flips a bullet hell around: instead of dodging a screen full of enemy fire, you build up an arsenal until your own attacks fill the screen. Weapons usually fire automatically and you choose upgrades as you level.'),
-   ('Is Loot Fleet free?','Yes. Loot Fleet Pro is an optional subscription that speeds up progress; it does not sell stronger ships or stats.'),
+   ('Is Loot Fleet free?','Yes. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even.'),
    ('Do I need an account?','No. Tap Play and you are flying as a guest. A free account saves your progress to the cloud.')]),
  ('free-space-games','Free space games','Free Space Games Online: Shoot, Loot and Conquer · Loot Fleet',
   'Free space games online with no download. Loot Fleet mixes a 3D space shooter, ship collecting, loot and a live galaxy war. Play in your browser on any device.',
@@ -742,7 +742,7 @@ LANDS = [
    ('Read the run','The end-of-run report breaks down damage by weapon, so you can see what carried you and what to try next time.'),
    ('Short or long, your call','A run takes a few minutes. Play one on a break or chain them through the 18-world campaign to the black hole.')],
   [('Is Loot Fleet a roguelike or a roguelite?','A roguelite: each run is fresh, but you keep loot, credits and ships between runs.'),
-   ('Is it free?','Yes. Pro is optional and does not sell stronger ships.'),
+   ('Is it free?','Yes. Pro is optional and never changes ship stats.'),
    ('Can I play it on mobile?','Yes. Browsers on iPhone and Android, and the iPhone and Android apps.')]),
  ('shoot-em-up-games','Shoot em up game','Shoot \'em Up Game Online: Free 3D Space Shmup · Loot Fleet',
   'Play a free shoot \'em up game online. Loot Fleet is a 3D space shmup with swarms, bosses and stacking weapons. No download, runs in your browser.',
@@ -754,7 +754,7 @@ LANDS = [
    ('Arena','Jump into a five-pilot free-for-all with a live scoreboard. Empty seats are filled by AI pilots tuned to your ship.'),
    ('Upgrade between runs','Bring home loot, buy new ships and push into harder campaign tiers.')],
   [('What is a shoot \'em up?','A shoot \'em up, or shmup, is an arcade shooter where you fly a ship through waves of enemies and bosses. Loot Fleet adds 3D graphics, level-up cards and loot.'),
-   ('Is it free?','Yes. Every world, ship and mode is free to play.'),
+   ('Is it free?','Yes. Every world, every mode and all 21 hangar ships are free to play.'),
    ('Does it work on phones?','Yes. Drag anywhere to steer; your weapons fire on their own.')]),
  ('space-battle-game','Space battle game','Space Battle Game: Free 3D Fleet Battles Online · Loot Fleet',
   'Play a free space battle game in 3D. Fight swarms and boss dreadnoughts, launch carrier fighter wings and claim the galaxy. Runs in your browser, no download.',
@@ -762,25 +762,68 @@ LANDS = [
   'Every sector in Loot Fleet is a full space battle: waves of fighters and turrets, shielded elites, and a boss dreadnought at the end. Fly it from a browser tab on a laptop, a Chromebook or your phone.',
   'shot-boss.webp','A sector boss dreadnought facing the player\'s battleship',
   [('Battles that grow as you do','A sector opens with fighters, drones and turrets, and it gets crowded fast. From threat level 5, elites carry shields that soak most damage, and from threat 7 they also move faster. Each sector\'s boss arrives on a timer; glowing circles warn you where its beams will land a moment later, so read the arena and step out.'),
-   ('Bring a bigger ship to the fight','You start in a light interceptor and can buy up to 21 ships with credits you earn in battle: destroyers, cruisers, battleships, dreadnoughts with siege torpedoes, and carriers. Carriers launch wings of strike fighters that hunt on their own and, when the area is clear, fly out to collect parts and crystals for you. The biggest supercarrier fields a swarm of 12 fighters.'),
+   ('Bring a bigger ship to the fight','You start in a light interceptor and can buy up to 21 ships with credits you earn in battle: destroyers, cruisers, battleships, dreadnoughts with siege torpedoes, and carriers. Carriers launch wings of strike fighters that hunt on their own and, when the area is clear, fly out to collect parts and crystals for you. The Sovereign supercarrier fields a swarm of 12 fighters.'),
    ('Weapons that stack into a light show','You steer; your weapons aim and fire on their own. Level up mid-battle and pick one of three cards: a new weapon, a mod for one you own, or a ship system. There are 19 weapons, from auto cannons and rail guns to arc lasers, homing needles and a vortex that drags enemies together.'),
    ('A war for the whole galaxy','The campaign is a 3D galaxy of 18 worlds in four regions, ending at the Singularity at its centre. Past the campaign, claim systems on the live galaxy map: other pilots who attack a system you hold fight a copy of your ship. Or jump into the Arena, a four-minute, five-pilot free-for-all where AI pilots fill the empty seats.')],
-  [('Is this space battle game free?','Yes. Every world, ship and mode is free. Loot Fleet Pro is optional and speeds up progress; Arena combat stays even.'),
+  [('Is this space battle game free?','Yes. Every world, every mode and all 21 hangar ships are free. Loot Fleet Pro is optional and speeds up progress; Arena combat stays even.'),
    ('Do I control a whole fleet?','You fly one ship at a time. Carriers bring their own fighter wings into battle, and your best ship defends the systems you claim on the galaxy map.'),
    ('Can I play space battles on my phone?','Yes. It runs in your mobile browser, and there is an iPhone app. Drag anywhere to steer and tap the round button for your skill.')]),
 ]
 LAND_LINKS = [(k,n) for k,n,*_ in LANDS]
+# hangar roster (names, classes and blurbs copied from SDEF(...) in src/game.src.html; keep in sync)
+ROSTER=[('razor','Razor','Interceptor','Forward-swept interceptor with wingtip blasters. Agile, with a sharp eye for criticals.'),
+ ('wisp','Wisp','Interceptor','A needle-thin interceptor built around two rapid cannons. Flown fast and close.'),
+ ('viper','Viper','Corvette','Armored corvette with built-in missile racks. Takes a hit and keeps firing.'),
+ ('mantis','Mantis','Corvette','Scythe-winged corvette with arc emitters on its blades. The fastest hull in the fleet.'),
+ ('talon','Talon','Frigate','Raider frigate with cluster pod racks along both booms.'),
+ ('specter','Specter','Frigate','Twin-spine gunship frigate. Rapid cannons that punch through the first target.'),
+ ('shard','Shard','Destroyer','Splinter-hulled destroyer that throws ricochet stars into the thick of a swarm.'),
+ ('reaper','Reaper','Destroyer','Long destroyer wrapped around a spinal arc lance. Its shots punch through lines of ships.'),
+ ('onyx','Onyx','Cruiser','Heavy-shielded cruiser that drains the swarm to keep its own shields up.'),
+ ('tempest','Tempest','Cruiser','Gun cruiser with broadside turrets and a mortar bay.'),
+ ('revenant','Revenant','Battlecruiser','Battlecruiser carrying a missile grid and twin batteries.'),
+ ('sabre','Sabre','Battlecruiser','Blade-prowed battlecruiser with a full-length arc lance.'),
+ ('bastion','Bastion','Battleship','Armored battleship. Broadside turrets and a shock ring that clears space around it.'),
+ ('warlock','Warlock','Battleship','Hex-plated battleship that drains the swarm through a siphon field while its broadsides fire.'),
+ ('hive','Hive','Carrier','Fleet carrier. Its fighter wing of six hunts while you steer.'),
+ ('slipstream','Slipstream','Carrier','Fast strike carrier. Seven fighters and the speed to stay ahead of the swarm.'),
+ ('nemesis','Nemesis','Dreadnought','Siege dreadnought firing torpedoes with a huge blast radius.'),
+ ('eclipse','Eclipse','Dreadnought','Dreadnought with siege torpedoes and full broadsides.'),
+ ('sovereign','Sovereign','Supercarrier','Supercarrier. A fighter swarm of twelve blots out the grid.'),
+ ('leviathan','Leviathan','Supercarrier','The flagship. Torpedoes, broadsides and eight fighters at once.'),
+ ('vesper','Vesper','Hero ship','A porcelain hero ship. It answers only to pilots who conquered the Singularity.')]
+def roster_html():
+    from PIL import Image as _Im
+    cards=''
+    for k,n,c,d in ROSTER:
+        w,h=_Im.open(os.path.join(OUT,'img',f'ship-{k}.webp')).size
+        cards+=f'<li><img src="img/ship-{k}.webp" alt="The {n}, a Loot Fleet {c.lower()}" width="{w}" height="{h}" loading="lazy" decoding="async"><b>{n}</b><small>{c}</small><span>{d}</span></li>'
+    return ('<h2 id="ships">All 21 ships in the hangar</h2><p>Here is the full ladder, in the order you unlock it. Each hull has its own weapon slots, '
+            'signature systems and upgrade track. The last one is not for sale: the Vesper is the reward for conquering the Singularity.</p>'
+            f'<ol class="roster">{cards}</ol>')
+EXTRA={'spaceship-games':roster_html}
+# smaller copies of big landing-page images for phones (srcset)
+def _small(img,w=800):
+    from PIL import Image as _Im
+    src=os.path.join(OUT,'img',img);im=_Im.open(src)
+    if im.size[0]<=w+100: return None
+    out=img[:-5]+f'-{w}.webp';dst=os.path.join(OUT,'img',out)
+    if not os.path.exists(dst) or os.path.getmtime(dst)<os.path.getmtime(src):
+        im.convert('RGB').resize((w,round(im.size[1]*w/im.size[0])),_Im.LANCZOS).save(dst,'WEBP',quality=80,method=6)
+    return out
 def land_html(k, name, h1, lead, img, alt, secs, faqs):
     from PIL import Image as _Im
     _W,_H=_Im.open(os.path.join(OUT,'img',img)).size
     toc = '<nav class="toc" aria-label="More ways to play"><b style="display:block;margin-bottom:8px;color:var(--dim2)">More ways to play</b>' + ''.join(f'<a href="{kk}.html"{" aria-current=\"page\"" if kk==k else ""}>{nn}</a>' for kk,nn in LAND_LINKS) + '<a href="guides.html">Player guide</a><a href="index.html">Loot Fleet home</a></nav>'
     body = ''.join(f'<h2>{t}</h2><p>{p}</p>' for t,p in secs)
     fq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)
+    _sm=_small(img); srcset=f' srcset="img/{_sm} 800w, img/{img} {_W}w" sizes="(max-width: 900px) 100vw, 760px"' if _sm else ''
+    extra=EXTRA[k]() if k in EXTRA else ''
     cta = f'<div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0"><a class="btn pri lg" href="game.html" data-cta="land-{k}">{I("play")}Play free now</a><a class="btn ghost lg" href="guides.html">Read the guide</a></div>'
     return f'''<div class="wrap doc">{toc}<article class="prose">
 {crumbs(name)}<span class="kick">{name} · Free · No download</span><h1>{h1}</h1><p class="lead">{lead}</p>{cta}
-<div class="shot"><img src="img/{img}" alt="{alt}" width="{_W}" height="{_H}" loading="eager" fetchpriority="high"></div>
-{body}{cta}<h2>Questions</h2><div class="faq" style="margin:14px 0 0">{fq}</div></article></div>'''
+<div class="shot"><img src="img/{img}"{srcset} alt="{alt}" width="{_W}" height="{_H}" loading="eager" fetchpriority="high"></div>
+{body}{extra}{cta}<h2>Questions</h2><div class="faq" style="margin:14px 0 0">{fq}</div></article></div>'''
 for k,name,title,desc,h1,lead,img,alt,secs,faqs in LANDS:
     ld = {'@context':'https://schema.org','@graph':[
       {'@type':'WebPage','name':title,'url':f'{SITE}/{k}','description':desc,'isPartOf':{'@type':'WebSite','name':'Loot Fleet','url':SITE+'/'},'about':{'@type':'VideoGame','name':'Loot Fleet','url':SITE+'/'}},

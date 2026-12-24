@@ -380,6 +380,9 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 .gkey{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.gkey>div{padding:9px 11px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);min-width:0}.gkey small{display:block;font-size:10.5px;letter-spacing:.12em;color:var(--dim)}.gkey b{display:block;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gkey b em{font-style:normal;font-size:12px;color:var(--dim);margin-left:2px}.gk1 b{color:#7dff6a}.gkey span{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--dim)}.gkey span .ic{width:13px;height:13px}.gwarp:disabled{opacity:.45}
 .gdoors{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.gdoors b{width:100%;font-size:13px}
 .graid{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;border:1px solid #ff3d5e;background:rgba(255,61,94,.12);animation:rp 1.4s infinite}.graid>.ic{width:26px;height:26px;color:#ff6a8a}.graid>div{flex:1}.graid b{display:block}.graid span{font-size:12px;color:var(--dim)}
+.gfirst{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;padding:11px 12px;border-radius:12px;border:1px solid rgba(61,240,255,.55);background:linear-gradient(90deg,rgba(61,240,255,.16),rgba(10,6,24,.6))}.gfirst>.ic{width:26px;height:26px;color:#3df0ff;flex:none}.gfirst>div{flex:1 1 170px;min-width:0}.gfirst b{display:block;line-height:1.25}.gfirst span{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--dim)}.gfirst .btn{flex:none}
+@media(max-width:520px){.gfirst .btn{flex:1 1 100%;justify-content:center}}
+.gfoot{display:flex;gap:8px;align-items:flex-start;margin:8px 0 0;padding:8px 10px;border-radius:10px;background:rgba(61,240,255,.08);border:1px solid rgba(61,240,255,.3);font-size:12.5px;color:#cfe9ff}.gfoot .ic{width:16px;height:16px;color:#3df0ff;flex:none;margin-top:1px}.gfoot b{color:#fff}
 @keyframes rp{50%{box-shadow:0 0 18px rgba(255,61,94,.45)}}
 .glist{display:flex;flex-direction:column;gap:5px}.grow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);text-align:left;box-shadow:inset 3px 0 0 var(--oc)}.grow.on{border-color:var(--oc)}
 .grow>span:nth-child(2){flex:1}.grow b{display:block;font-size:14px}.grow small{font-size:11px;color:var(--dim)}.grow em{font-style:normal;font-weight:700;color:var(--lm);font-size:13px}.gi3 .ic{width:18px;height:18px;color:var(--oc)}
@@ -607,6 +610,7 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
 .cmdSub button.on{background:linear-gradient(180deg,rgba(61,240,255,.18),rgba(61,240,255,.05));border-color:rgba(61,240,255,.5);color:#fff;box-shadow:0 0 12px rgba(61,240,255,.18)}
 .cmdSub button.lk{opacity:.55}
 .cmdSub .dot{position:static;margin-left:2px}
+.cmdSub .dot.nw{min-width:0;width:8px;height:8px;padding:0;border-radius:50%;flex:none}
 .cmdSub button{white-space:nowrap;overflow:hidden;min-width:0}
 @media(max-width:520px){.cmdSub{gap:3px;padding:4px}.cmdSub button{font-size:12.5px;padding:9px 3px;gap:4px}.cmdSub button svg{width:14px;height:14px}.cmdSub button svg:not(.lki){display:none}.cmdSub button.on svg{display:inline}}
 
@@ -1109,7 +1113,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.10.1';
+const LF_BUILD='2.10.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1281,6 +1285,7 @@ if(THEME&&THEME.data)THEME.data({SHIPS,SKILLS,MAPS,WEAP,XM,STATS,UPG,RANKS,EDEF,
 /* ===================== 3D SETUP ===================== */
 const cv=$('cv');
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+cv.addEventListener('webglcontextlost',()=>errRep('WebGL context lost','canvas',0,0,''));
 renderer.toneMapping=THREE.NoToneMapping;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#05030d');scene.fog=new THREE.Fog(0x05030d,1900,5200);
 const camera=new THREE.PerspectiveCamera(48,1,10,24000);
@@ -2234,6 +2239,18 @@ let LOC=null;function locDraw(p){if(!LOC){LOC=new THREE.Group();const mat=c=>new
  const show=G&&G.state!=='over'&&p.hp>0;LOC.visible=!!show;if(!show)return;LOC.position.set(p.x,1.5,p.y);LOC.scale.setScalar(p.r);LOC.rotation.y=-p.ang;
  const op=.22+.1*Math.sin(clock*4);LOC.children[0].material.opacity=op;LOC.userData.ch.material.opacity=op+.15;
  const c=G.p.hp<G.p.maxHp*.3?'#ff3d8b':'#3df0ff';LOC.children[0].material.color.copy(C(c,1));LOC.userData.ch.material.color.copy(C(c,1))}
+// ---- error reports: what broke, on which build and browser. Never the account; capped and de-duplicated per session ----
+const ERR={n:0,seen:new Set()};
+function errRep(msg,src,ln,col,stack){try{
+ if(NATIVE||SANDBOX||ERR.n>=4||!AUTH.client)return;
+ msg=String(msg==null?'':msg).slice(0,300);stack=String(stack||'');src=String(src||'');
+ if(!msg||/^Script error\.?$/i.test(msg)||/ResizeObserver loop|Failed to fetch|Load failed|NetworkError|AbortError|operation was aborted|-extension:\/\//i.test(msg+' '+src+' '+stack))return;
+ const k=msg.slice(0,90)+'|'+(ln||0);if(ERR.seen.has(k))return;ERR.seen.add(k);ERR.n++;
+ const cut=x=>x.replace(/https?:\/\/[^\/\s)]+/g,'').replace(/\?[^\s):]*/g,'');
+ const p=AUTH.client.rpc('client_err_add_v2',{p_v:LF_BUILD,p_plat:PORTAL?'portal':'web',p_msg:msg,p_src:cut(src).slice(0,200),p_ln:ln|0,p_col:col|0,p_stack:cut(stack).slice(0,1500),p_ua:String(navigator.userAgent||'').slice(0,220)});
+ if(p&&p.then)p.then(()=>{},()=>{})}catch(_){}}
+addEventListener('error',e=>{if(e&&e.message)errRep(e.message,e.filename,e.lineno,e.colno,e.error&&e.error.stack)});
+addEventListener('unhandledrejection',e=>{const r=e&&e.reason;errRep('Unhandled: '+String((r&&(r.message||r.name))||r),'',0,0,r&&r.stack)});
 function track(n,d){try{window.va&&window.va('event',Object.assign({name:n},d||{}))}catch(_){}try{window.gtag&&window.gtag('event',({training_done:'tutorial_complete'})[n]||n,d||{})}catch(_){}}
 function countUp(el,to,pre=''){const t0=performance.now(),d=RM?0:650;const st=()=>{const k=d?Math.min(1,(performance.now()-t0)/d):1,e=1-Math.pow(1-k,3);el.textContent=pre+num(Math.round(to*e));if(k<1)requestAnimationFrame(st)};st()}
 const salv=it=>[15,40,110,280,700,1700,4200,10000,24000,60000][it.rar]+it.il*2;
@@ -2256,7 +2273,7 @@ $('sk').addEventListener('pointerdown',e=>{e.stopPropagation();useSkill()});
 // battles keep running in a background tab: the browser stops animation frames there, so step the simulation on a timer instead (no rendering)
 const BG={t:0,id:0};
 function bgStep(){if(!document.hidden||!G||G.mode==='idle'){return}const now=performance.now(),el=Math.min(4,(now-BG.t)/1000);BG.t=now;let n=Math.ceil(el/.033);const dt=el/Math.max(1,n);
- try{for(let i=0;i<n&&G&&G.state==='play';i++)update(G.mode!=='arena'&&S.ovd&&proOn()?dt*PX.speed:dt)}catch(e){console.error(e)}}
+ try{for(let i=0;i<n&&G&&G.state==='play';i++)update(G.mode!=='arena'&&S.ovd&&proOn()?dt*PX.speed:dt)}catch(e){console.error(e);errRep(e&&e.message,'background',0,0,e&&e.stack)}}
 document.addEventListener('visibilitychange',()=>{clearInterval(BG.id);if(document.hidden){BG.t=performance.now();BG.id=setInterval(bgStep,250)}else{bgStep();lastT=performance.now()}});
 function toHangar(){cloneGone();setTimeout(()=>{try{lossShow()}catch(_){}},1200);$('trLog').classList.add('hide');$('idleH').classList.add('hide');$('idleR').classList.add('hide');if(G&&G.idle&&G.state!=='over'){try{const I=G.idle;idlePay();if(I.tot.cr||I.tot.xp)setTimeout(()=>toastMenu(`Idle earnings: +${num(I.tot.cr)} credits, +${num(I.tot.xp)} XP${I.tot.np?`, ${I.tot.np} part${I.tot.np>1?'s':''}`:''}`),400)}catch(_){}}idleWake(false);arenaTeardown();G=null;bossG.visible=false;aegM.visible=false;wellG.visible=false;coachScope(0);show('menu');if(!needPick())nagCheck();{const sm=S.sel.map;if(MAPS[sm]&&conquered(sm,1)&&tierP()===1){const n=campNext();if(n){S.sel.map=n.mi;S.sel.sec=n.sec}}}if(needPick())setTimeout(showPick,350);else if(S.st.runs<=2)setTimeout(hintroStart,500)}
 
@@ -2298,7 +2315,16 @@ const pName=o=>{for(const id in LIVE.rows){const r=LIVE.rows[id];if('p:'+r.owner
 const ownerName=o=>o==='me'?'You':o==null?'Unclaimed':isP(o)?pName(o):FAC[o].n;
 const ownerCol=o=>o==='me'?'#3df0ff':o==null?'#a39bcc':isP(o)?GX.PCOL:FAC[o].c;
 const shieldLeft=id=>{const r=LIVE.on&&LIVE.rows[id],a=left(S.gx.sh,id),b=r?Math.max(0,Date.parse(r.cooldown_until)-Date.now()):0;return r&&r.owner_id!==AUTH.uid?b:Math.max(a,b)};
-const ringOpen=n=>n<1||(n<=GX.PR?outposts()>=n:conqCount()>=10&&S.lvl>=deepLv(n));
+// ---- first foothold: a pilot who holds no systems always has free ground. On the shared map the inner rings fill up,
+// so when every system in the rings they have opened is taken, the nearest ring with a free system opens until they hold one ----
+const FOOT={t:0,r:0};
+function footRing(){const g=S.gx;if(!g||!g.init)return 0;const now=Date.now();if(now-FOOT.t<1500)return FOOT.r;FOOT.t=now;FOOT.r=0;
+ const op=outposts();if(op<1||op>=GX.PR||Object.keys(g.own).length)return 0;
+ const free={};for(const t of TILES)if(t.n<=GX.PR&&t.type!=='cit'&&ownerOf(t.id)==null)free[t.n]=1;
+ for(let n=1;n<=Math.min(GX.PR,op+3);n++)if(free[n]){if(n>op)FOOT.r=n;break}
+ return FOOT.r}
+const footOn=t=>t.n<=GX.PR&&t.n>outposts()&&t.n<=footRing();
+const ringOpen=n=>n<1||(n<=GX.PR?outposts()>=n||n<=footRing():conqCount()>=10&&S.lvl>=deepLv(n));
 const conqCount=()=>MAPS.filter(m=>((S.camp&&S.camp[m.id])||0)>=3).length;
 const galCap=()=>Math.min(60,8+3*conqCount()+(ringOpen(GX.PR+1)?6:0))+(proOn()?PX.cap:0);
 const ownedIds=()=>Object.keys(S.gx.own);
@@ -2318,11 +2344,11 @@ const left=(m,id)=>Math.max(0,(m[id]||0)-Date.now());
 const dur2=ms=>{const m=Math.ceil(ms/60000);return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};
 function feed(txt,c){S.gx.feed.unshift({t:Date.now(),txt,c:c||'#a39bcc'});S.gx.feed.length=Math.min(S.gx.feed.length,24)}
 function settle(now=Date.now()){const g=S.gx;if(!g)return 0;if(now<=g.last)return 0;const dt=Math.min(now-g.last,(proOn()?PX.offH:GX.CAP_H)*H_MS);g.acc+=galIncome()*dt/H_MS;const w=Math.floor(g.acc);g.acc-=w;S.cr+=w;g.earned+=w;g.last=now;return w}
-function attackCheck(id){const t=TBY[id],o=ownerOf(id),riv=o!=null&&o!=='me',fee=feeFor(t,riv),why=[];
+function attackCheck(id){const t=TBY[id],o=ownerOf(id),riv=o!=null&&o!=='me',fee=feeFor(footOn(t)?{n:Math.max(1,outposts()),type:t.type}:t,riv),why=[];
  if(o==='me')return{fee:0,why:['yours'],riv};
  if(!ringOpen(t.n))why.push(t.n>GX.PR?`Deep Rim ring ${t.n} opens once you have conquered 10 campaign worlds (you have ${conqCount()}) and reached pilot level ${deepLv(t.n)} (you are ${S.lvl}).`:`Ring ${t.n} opens when you have cleared ${t.n} campaign Outposts (you have ${outposts()}).`);
  else if(t.type==='cit'&&t.n<=GX.PR&&conqCount()<t.n)why.push(`This natural citadel holds until you have conquered ${t.n} campaign worlds (you have ${conqCount()}).`);
- if(ownedIds().length>=galCap())why.push(`You hold ${ownedIds().length}/${galCap()} systems. Each planet you conquer raises the cap by 4.`);
+ if(ownedIds().length>=galCap())why.push(`You hold ${ownedIds().length}/${galCap()} systems. Each planet you conquer raises the cap by 3.`);
  if(shieldLeft(id))why.push(`Capture shield: open to attack in ${dur2(shieldLeft(id))}.`);
  if(left(S.gx.retry,id))why.push(`Regrouping after your failed siege: try again in ${dur2(left(S.gx.retry,id))}.`);
  if(left(S.gx.lock,id))why.push(`You abandoned this system. You can retake it in ${dur2(left(S.gx.lock,id))}.`);
@@ -2333,7 +2359,7 @@ function siegeCfg(id,defend){const t=TBY[id],o=defend?S.gx.raid.f:ownerOf(id),ri
  const kind=defend?'defend':pr?'pilot':riv?'rival':t.type;
  const C={field:[70,.28,'Garrison commander'],combat:[70,.34,'Warlord'],boss:[90,.6,RMP(t.n).boss],cit:[100,1.4,'Citadel core'],rival:[80,.5+.1*((S.gx.rcit[id])||0),(o!=null&&o!=='me'&&!isP(o)?FAC[o].n:'')+' flagship'],pilot:[75,pr?clamp(.55*(pr.power||1)/Math.max(1,power(S.ship)),.45,1.6)*(1+.1*(pr.citadel_lv||0)):.6,pr?`${pr.owner_name||'Pilot'}'s guardian`:'Guardian'],defend:[60,.3,(o!=null&&!isP(o)?FAC[o].n:'Raid')+' raid leader']}[kind];
  const tier=1+(t.type==='boss'?1:0)+(t.type==='cit'?3:0)+(riv?1:0)+Math.max(0,t.n-GX.PR);
- return{id,kind,bt:C[0],hp:C[1],boss:C[2],tier:Math.min(12,tier),mi:Math.min(7,t.n-1),col:riv?ownerCol(o):null,owner:pr?pr.owner_id:null,clone:pr?{ship:pr.ship,name:pr.owner_name||'Pilot',build:pr.build||null,power:pr.power||0}:null,title:(defend?'Defend ':'Siege · ')+t.name}}
+ return{id,kind,bt:C[0],hp:C[1],boss:C[2],tier:Math.min(12,tier),mi:Math.min(7,t.n-1,!defend&&footOn(t)?Math.max(0,outposts()-1):7),col:riv?ownerCol(o):null,owner:pr?pr.owner_id:null,clone:pr?{ship:pr.ship,name:pr.owner_name||'Pilot',build:pr.build||null,power:pr.power||0}:null,title:(defend?'Defend ':'Siege · ')+t.name}}
 function startSiege(id,defend){const chk=defend?{fee:0,why:[]}:attackCheck(id);if(chk.why.length)return;S.cr-=chk.fee;save();const c=siegeCfg(id,defend);newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
 function buildSnap(id){if(!G||!G.p)return null;const p=G.p,w={};for(const k in G.weap||{})if(G.weap[k])w[k]=G.weap[k];let wt=0;try{wt=Math.round(baseRate(TBY[id]))}catch(_){}return{lvl:G.lvl,weap:w,f:{t:Math.round(G.t),k:G.kills,w:wt,cl:G.clone?G.clone.lvl:0},hp:Math.round(p.maxHp),sh:Math.round(p.shMax),dmg:+p.dmg.toFixed(2),rate:+p.rate.toFixed(2),crit:+(p.crit||0).toFixed(2),spd:Math.round(p.spd),armor:+(p.armor||0).toFixed(2),ship:S.ship}}
 // ---- pilot clone: the ship that took this system, in the leveled state it won with ----
@@ -2604,6 +2630,11 @@ function galPick(x,y){gNdc.set(x/W*2-1,-(y/H)*2+1);gRay.setFromCamera(gNdc,galCa
 function galTop(){if(!galSel)return;requestAnimationFrame(()=>{const p=$('panel');if(p)p.scrollTop=0;if(document.body.classList.contains('shMin')){const g=$('grab');g&&g.dispatchEvent(new PointerEvent('pointerdown',{clientY:0}));g&&g.dispatchEvent(new PointerEvent('pointerup',{clientY:0}))}})}
 function galFocus(id){const t=TBY[id];if(!t)return;const[x,z]=hxy(t);GV.tx=x;GV.tz=z+40;GV.tdist=Math.min(GV.tdist,900);galSel=id}
 // ---- galaxy panel ----
+function galFirst(){if(!S.gx||!S.gx.init)return null;const ord={field:0,combat:1,boss:2};
+ const c=TILES.filter(t=>t.type!=='cit'&&t.n<=GX.PR&&ownerOf(t.id)==null).map(t=>{const w=attackCheck(t.id).why;return{t,fee:w.some(x=>/Warp fee/.test(x))?1:0,bad:w.filter(x=>!/Warp fee/.test(x)).length}}).filter(x=>!x.bad);
+ c.sort((a,b)=>a.fee-b.fee||a.t.n-b.t.n||ord[a.t.type]-ord[b.t.type]||b.t.rar-a.t.rar);return c.length?c[0].t.id:null}
+function galGoFirst(){S.tab='gal';galInit();galSel=null;save();renderMenu();(async()=>{if(liveReady()&&!LIVE.on){try{await liveSync(true)}catch(_){}}
+ if(G||S.tab!=='gal')return;FOOT.t=0;const id=galFirst();if(id){galFocus(id);galConfirm=null;renderMenu();galTop()}else toastMenu('No free system is in reach right now. Clear another Outpost in the Campaign to open the next ring.')})()}
 function tileChips(t){return`<div class="chipz"><span>${I('hex')}Ring ${t.n} · ${RNAME(t.n)}</span><span>${I(TTYPE[t.type].ic)}${TTYPE[t.type].n}</span><span style="color:${TRAR[t.rar].c}">${TRAR[t.rar].n}</span></div>`}
 function sheetHome(){const ids=ownedIds(),inc=galIncome();return`<div class="card2 gsheet" style="--oc:#8fb8ff"><div class="gsh"><span class="gi2">${I('hex')}</span><div><small>NEUTRAL · SAFE HARBOUR</small><b>Home Citadel</b></div></div><div class="gkv"><div><b>+${num(inc)}</b><span>credits / hour</span></div><div><b>${ids.length}/${galCap()}</b><span>systems</span></div><div><b>${ids.filter(i=>citRank(i)||TBY[i].type==='cit').length}</b><span>citadels</span></div><div><b>${num(S.gx.earned)}</b><span>earned all-time</span></div></div><p class="mut" style="margin:10px 0 0">Territory pays every hour, online or offline (up to ${GX.CAP_H} hours while you're away). Income lands in your credits automatically.</p></div>`}
 function tileSheet(id){if(id==='home')return sheetHome();const t=TBY[id],o=ownerOf(id),me=o==='me',riv=o!=null&&!me,col=ownerCol(o),pr=isP(o)?pRow(id):null;
@@ -2620,7 +2651,8 @@ function tileSheet(id){if(id==='home')return sheetHome();const t=TBY[id],o=owner
  else{chk=attackCheck(id);sc=siegeCfg(id,false);
   h+=`<button class="big pri gwarp ${pr?'pvp':''}" data-gx="warp" ${chk.why.length?'disabled':''}>${I('speed')} Warp &amp; ${pr?'attack '+esc(pr.owner_name||'pilot'):riv?'contest':'claim'} · ${num(chk.fee)} credits</button>`;
   if(chk.why.length)h+=`<ul class="gwhy">${chk.why.map(w=>`<li>${w}</li>`).join('')}</ul>`;
-  if(t.n<=GX.PR&&(!ringOpen(t.n)||(t.type==='cit'&&conqCount()<t.n)))h+=`<button class="btn" data-gx="camp" style="width:100%;margin-top:8px;justify-content:center">${I('map')} Open the Campaign</button>`}
+  if(t.n<=GX.PR&&(!ringOpen(t.n)||(t.type==='cit'&&conqCount()<t.n)))h+=`<button class="btn" data-gx="camp" style="width:100%;margin-top:8px;justify-content:center">${I('map')} Open the Campaign</button>`;
+  if(footOn(t)&&!chk.why.length)h+=`<p class="gfoot">${I('hex')}<span><b>First foothold.</b> The inner rings are full, so ring ${t.n} is open to you until you hold a system.</span></p>`}
  // 3) worth + owner + status
  const st=shL?`${I('shield')}${me?'Shielded':'Shield'} ${dur2(shL)}`:riv?`${I('dmg')}Open to attack`:me?`${I('check')}Yours`:`${I('check')}Free to claim`;
  h+=`<div class="gkey"><div class="gk1"><small>WORTH</small><b>+${cnum(out)}<em>/h</em></b><span>${me?'credits per hour':'credits per hour once yours'}</span></div><div class="gk2"><small>OWNER</small><b style="color:${col}">${esc(ownerName(o))}</b><span>${st}</span></div></div>`;
@@ -2638,7 +2670,7 @@ function tileSheet(id){if(id==='home')return sheetHome();const t=TBY[id],o=owner
 let galConfirm=null,galList='mine';
 function tabGal(){galInit();if(liveReady()&&Date.now()-LIVE.t>15000)liveSync();const g=S.gx,ids=ownedIds(),inc=galIncome(),bm=blocks(),big=Math.max(0,...Object.values(bm),0),bt=blkTier(big),nx=[...BLK].reverse().find(b=>big<b[0]);
  const np=new Set(Object.values(LIVE.rows).filter(r=>r.owner_id!==AUTH.uid).map(r=>r.owner_id)).size;
- let h=galSel?tileSheet(galSel):'';h+=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
+ let h=galSel?tileSheet(galSel):!ids.length?`<div class="gfirst">${I('hex')}<div><b>Claim your first system</b><span>Win one short siege and it pays credits every hour, even while you are offline.</span></div><button class="btn g" data-gx="first">Show me one</button></div>`:'';h+=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
  <div class="glg"><span style="--c:#3df0ff">Yours</span><span style="--c:${GX.PCOL}">Enemy pilots</span><span style="--c:#b46bff">AI factions</span><span style="--c:#a39bcc">Unclaimed</span><span class="sd">Shielded ${GX.SHIELD_H}h after capture</span></div>`;{const ps=pushState();if(ps!=='na'&&LIVE.on)h+=`<button class="btn gpush ${ps==='on'?'on':''}" data-gx="push">${I('bell')} Attack alerts: ${ps==='on'?'On':ps==='blocked'?'Blocked':'Off'}</button>`};
  if(g.raid&&g.own[g.raid.id])h+=`<div class="graid big2">${I('skull')}<div><b>${TBY[g.raid.id].name} is under attack</b><span>${FAC[g.raid.f].n} · ${dur2(g.raid.until-Date.now())} to respond</span></div><button class="btn g" data-gsel="${g.raid.id}">View</button></div>`;
  h+=`<div class="gsum"><div><small>INCOME</small><b>+${cnum(inc)}<em>/h</em></b></div><div><small>SYSTEMS</small><b class="${ids.length>=galCap()?'bad':''}">${ids.length}/${galCap()}</b></div><div><small>BLOCK</small><b>${bt?bt[1]:'—'}</b><em>${bt?`${big} systems · +${bt[2]}/system`:'4 touching = Cluster'}${nx&&big?` · ${nx[0]-big} to ${nx[1]}`:''}</em></div></div>`;
@@ -2657,6 +2689,7 @@ function galClick(e){const q=s=>e.target.closest(s);let el;
  else if(el=q('[data-glist]'))galList=el.dataset.glist;
  else if(el=q('[data-gx]')){const a=el.dataset.gx,id=galSel;
   if(a==='camp'){S.tab='map';const nx=campNext();if(nx)selectPlanet(nx.mi)}
+  else if(a==='first'){galGoFirst();return true}
   else if(a==='signup'){openSignup('galaxy');return true}
   else if(a==='push'){(async()=>{if(pushState()==='on'){await pushDisable();toastMenu('Attack alerts off on this device')}else{const ok=await pushEnable();toastMenu(ok?'Attack alerts on: we\'ll tell you when a pilot attacks':'Notifications are blocked. Allow them for lootfleet.com in your settings.')}renderMenu()})();return true}
   else if(a==='close'){galSel=null}else if(a==='warp'){if(isP(ownerOf(id))&&liveReady()){liveSync(true).then(()=>{if(!attackCheck(id).why.length)startSiege(id,false);else{toastMenu('That system changed hands or raised a shield. Check it again.');renderMenu()}});return true}startSiege(id,false);return true}else if(a==='defend'){startSiege(S.gx.raid.id,true);return true}
@@ -3589,10 +3622,10 @@ function enterGame(){setTimeout(idleRecover,900);setTimeout(()=>dayPop(),2200);i
 const HINTRO={on:false,i:0};
 const HSTEPS=[
  {sel:'#nextS',tab:null,t:'Your flight plan',x:'This card always shows your best next moves. Tap one to jump straight there.'},
- {sel:'[data-tab="cmd"]',tab:'map',t:'Command · Campaign',x:'Fly planet to planet across three star systems. Each planet has three sectors, and conquering it adds new weapon cards to your deck.'},
+ {sel:'[data-tab="cmd"]',tab:'map',t:'Command · Campaign',x:'Fly planet to planet toward the centre of the galaxy. Each planet has three sectors, and conquering one opens the lanes to its neighbours.'},
  {sel:'[data-tab="fleet"]',tab:'fleet',t:'Fleet',x:'Spend credits on hull, weapon and fire-rate upgrades, and buy bigger ships as your pilot rank grows.'},
  {sel:'[data-tab="load"]',tab:'load',t:'Loot',x:'Parts you recover go here. Equip them for real stat gains, or salvage the rest for credits.'},
- {sel:'[data-tab="mis"]',tab:'mis',t:'Missions',x:'Daily orders and weekly operations pay credits and parts, and every one you claim levels your Tour of Duty season track.'},
+ {sel:'[data-tab="mis"]',tab:'mis',t:'Missions',x:'Daily, weekly and monthly missions pay credits and parts, and every one you claim levels your Tour of Duty season track.'},
  {sel:'#goEnd',tab:'map',t:'Idle Endless',x:'Stepping away? Tap Idle and your ship flies itself: it fights waves, picks its own upgrades and banks credits until you come back. Flying yourself pays more, so save it for breaks.'},
  {sel:'[data-tab="cmd"]',tab:null,t:'Galaxy and Arena',x:'Later: claim galaxy systems for hourly credits, or take on four pilots in the Arena.'}];
 function hintroShow(){const s=HSTEPS[HINTRO.i];document.querySelectorAll('.coachHi').forEach(e=>e.classList.remove('coachHi'));
@@ -3608,7 +3641,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-coach]');i
 function nextSteps(){const out=[],add=(ic,t,d,go,c)=>out.push({ic,t,d,go,c});
  const g=S.gx,pw=power(S.ship);
  if(!S.idleUsed&&S.st.runs>=3)add('clock','Try Idle Endless','Your ship farms credits on its own while you take a break.','idle','#9ff3ff');
- if(spReady())add('crate',`Starter Path: day ${spS().c+1}`,'A free reward is waiting in Command.','tab:mis','#7dff6a');
+ if(spReady())add('crate',`Starter Path: day ${spS().c+1}`,'A free reward is waiting in Missions.','tab:mis','#7dff6a');
  if(g&&g.raid&&g.own[g.raid.id])add('skull',`Defend ${TBY[g.raid.id].name}`,`${FAC[g.raid.f].n} is attacking. ${dur2(g.raid.until-Date.now())} left.`,'gal:'+g.raid.id,'#ff6a8a');
  const mr=misAll().filter(misReady).length+(supReady()?1:0);if(mr)add('missions',`Claim ${mr} reward${mr>1?'s':''}`,'Finished missions and your daily supply drop are waiting.','tab:mis','#ffe95a');
  const tr=tdReady();if(tr)add('chev',`Tour of Duty: ${tr} reward${tr>1?'s':''}`,'Your season track has rewards to claim.','tour','#ffc94a');
@@ -3618,17 +3651,29 @@ function nextSteps(){const out=[],add=(ic,t,d,go,c)=>out.push({ic,t,d,go,c});
  const buy=SHIPK.find(s=>!S.fleet[s]&&SHIPS[s].rank<=S.lvl&&S.cr>=SHIPS[s].cost);if(buy)add('fleet',`Buy the ${SHIPS[buy].name}`,`A ${SHIPS[buy].cls.toLowerCase()} for ${num(SHIPS[buy].cost)} credits.`,'ship:'+buy,SHIPS[buy].col);
  const cn=campNext();if(cn){const pm=MAPS[cn.mi],wu=W_UNLOCK[pm.id];add('map',`${pm.name}: ${SECT[cn.sec].n}`,cn.sec<2?`Sector ${cn.sec+1} of 3. ${cn.sec===1&&S_LOCKED[pm.id]?'Clearing it adds '+STATS[S_LOCKED[pm.id]].name+' to your deck.':'Clear all three to conquer the planet.'}`:`Beat ${pm.boss} to conquer the planet${wu?' and unlock '+WEAP[wu].name:''}.`,'camp:'+cn.mi+':'+cn.sec,pm.hi)}
  else{const nt=S.ctMax,nn=campNext(nt);if(nn)add('map',`Tier ${nt}: ${MAPS[nn.mi].name}`,`Enemies ×${tierMul(nt,'hp').toFixed(1)} tougher and hit ×${tierMul(nt,'dmg').toFixed(0)} harder, rewards ×${tierMul(nt,'rw').toFixed(1)}.`,'ctier:'+nt,'#ff7af5')}
- if(g&&!Object.keys(g.own).length&&S.st.runs>=1)add('hex','Claim your first galaxy system','Systems pay credits every hour, even while you are offline.','tab:gal','#3df0ff');
- if(!NOARENA&&S.st.runs>=2&&!S.ar.m)add('arena','Try the Arena','Four pilots, one sector, four minutes. Top score wins.','tab:arena','#ffe95a');
  const nx=SHIPK.find(s=>!S.fleet[s]&&!SHIPS[s].hero&&SHIPS[s].rank>S.lvl);if(nx)add('pilot',`Reach level ${SHIPS[nx].rank}`,`That unlocks the ${SHIPS[nx].cls.toLowerCase()} ${SHIPS[nx].name}. Every run earns pilot XP.`,'go','#a39bcc');
  if(!AUTH.uid&&S.st.runs>=3&&!SANDBOX)add('pilot','Save your progress','Create a free account to keep your fleet on every device.','account','#3df0ff');
  if(!out.length)add('map','Launch a sortie','Every run earns credits, XP and parts.','go','#3df0ff');
+ const dv=discover();if(dv)out.splice(Math.min(1,out.length),0,dv);
  return out.slice(0,3)}
+// one mode the pilot has not tried yet, so chores never crowd it out of the plan
+const galNew=()=>!locked('gal')&&!(S.gx&&S.gx.own&&Object.keys(S.gx.own).length);
+const arenaNew=()=>!NOARENA&&!locked('arena')&&!((S.ar&&S.ar.m)||0);
+const brStrong=()=>!!(AUTH.cloud&&AUTH.uid)&&power(S.ship)>=recPow(BR.MI,BR.TIER);
+const brOpen=()=>brStrong()&&!!BR.board&&!BR.board.used;
+function brPeek(){if(!brStrong()||BR.pk)return;const now=Date.now();if((BR.board&&now-BR.t<6e5)||now-(BR.pkT||0)<6e4)return;BR.pkT=now;BR.pk=1;
+ brLoad().then(()=>{BR.pk=0;if(G||!BR.board)return;renderTop();renderNext();const b=document.querySelector('.cmdSub [data-tabgo="event"]');if(b&&!b.querySelector('.dot')&&cmdNw('event'))b.insertAdjacentHTML('beforeend','<span class="dot nw" aria-label="new"></span>')},()=>{BR.pk=0})}
+function discover(){
+ if(galNew())return{ic:'hex',t:'Claim your first galaxy system',d:'It pays credits every hour, even while you are offline.',go:'galfirst',c:'#3df0ff'};
+ if(arenaNew())return{ic:'arena',t:'Fly your first Arena match',d:'Five pilots, one sector, four minutes. Top score wins.',go:'tab:arena',c:'#ffe95a'};
+ if(brOpen())return{ic:'boss',t:'Titan Breach: today\'s run is open',d:'Hold out to wave '+BR.W+', then out-damage the server. The top 5 win a cache.',go:'tab:event',c:'#ff6a8a'};
+ return null}
+const cmdNw=t=>t==='gal'?galNew()&&!(S.cmdSeen&&S.cmdSeen.gal):t==='arena'?arenaNew()&&!(S.cmdSeen&&S.cmdSeen.arena):t==='event'?brOpen():false;
 function renderNext(){const el=$('nextS');if(!el)return;if(G||S.tab==='gal'||!coachOn()&&S.nsHide){el.classList.add('hide');return}el.classList.remove('hide');
  const L=nextSteps(),open=S.nsOpen!=null?S.nsOpen!==0:innerWidth>=900;el.classList.toggle('shut',!open);
  el.innerHTML=`<button class="nsH" data-ns="toggle"><b>${I('chev')}FLIGHT PLAN</b><span>${L.length}</span></button>${open?L.map((s,i)=>`<button class="nsR" data-ns="${i}" style="--c:${s.c}"><span class="nsI">${I(s.ic)}</span><span><b>${s.t}</b><small>${s.d}</small></span>${I('chev','nsA')}</button>`).join(''):''}`;
  el._L=L}
-function nsGo(a){if(a==='go'){newGame('run');return}if(a==='idle'){showIdle();return}if(a==='account'){openSignup('menu');return}if(a==='tour'){S.tab='mis';S.msv='tour'}
+function nsGo(a){if(a==='go'){newGame('run');return}if(a==='galfirst'){galGoFirst();return}if(a==='idle'){showIdle();return}if(a==='account'){openSignup('menu');return}if(a==='tour'){S.tab='mis';S.msv='tour'}
  else{const[k,v,w]=a.split(':');if(k==='tab'){S.tab=v;if(v==='mis')S.msv='ops'}else if(k==='gal'){S.tab='gal';galFocus(v)}else if(k==='ship'){S.tab='fleet';S.view=v}else if(k==='map'){S.tab='map';selectPlanet(+v)}else if(k==='camp'){S.tab='map';selectPlanet(+v);S.sel.sec=+w}else if(k==='ctier'){S.tab='map';S.ctSel=+v;const n=campNext(+v);if(n){selectPlanet(n.mi);S.sel.sec=n.sec}}else if(k==='tier'){S.tab='map';S.sel.map=+v;S.sel.tier=+w}}
  save();renderMenu();$('panel').scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(!b)return;const a=b.dataset.ns,el=$('nextS');if(a==='toggle'){S.nsOpen=el.classList.contains('shut')?1:0;save();renderNext();return}const s=el._L&&el._L[+a];if(s){sfx('pick');nsGo(s.go)}});
@@ -3655,14 +3700,16 @@ function renderTop(){try{chatBtn()}catch(_){}
  $('goI').innerHTML=`<b>${I('map')} ${m.name} · ${SECT[gsec].n}${gt>1?' · Tier '+gt:''}</b><span class="${cl}" title="Your power vs recommended">${I('power')}${num(pw)} / ${num(rp)} ${cl==='ok'?'ready':cl==='warn'?'risky':'underpowered'}</span>`;
  $('goRun').innerHTML=`Launch<span class="gsn"> ${SHIPS[S.ship].name}</span>`;{const ge=$('goEnd');if(!ge.dataset.r){ge.dataset.r=1;ge.classList.add('idleBtn');ge.innerHTML=`<span class="ibI">${I('clock')}<i></i></span><span class="ibT"><b>Idle</b><small>Auto-farm</small></span>`}ge.classList.toggle('isNew',!S.idleUsed);if(!S.idleUsed&&S.hintro&&S.st.runs>=2&&!HINTRO.on)tip('idle','Idle Endless','Stepping away? Tap Idle next to Launch. Your ship flies itself, fights waves and banks credits until you come back.',10)}
  const dots={mis:misCount()+tdReady()+(spReady()?1:0),load:newCount(),gal:S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id]?'!':0},ups={load:betterCount()>0,fleet:!!bestUp(S.ship)};
- dots.cmd=dots.gal;const isOn=id=>id==='cmd'?CMD.includes(S.tab):S.tab===id;$('tabs').innerHTML=TABS.map(([id,ic,n])=>`<button data-tab="${id}" class="${isOn(id)?'on':''} ${locked(id)?'lk':''}" ${isOn(id)?'aria-current="page"':''}>${I(ic)}${n}${locked(id)?I('lock','lki'):dots[id]?`<span class="dot">${dots[id]}</span>`:ups[id]?`<span class="dot up" aria-label="upgrade available">▲</span>`:''}</button>`).join('');
+ dots.cmd=dots.gal||(cmdNw('gal')?1:0)+(cmdNw('arena')?1:0)+(cmdNw('event')?1:0);brPeek();const isOn=id=>id==='cmd'?CMD.includes(S.tab):S.tab===id;$('tabs').innerHTML=TABS.map(([id,ic,n])=>`<button data-tab="${id}" class="${isOn(id)?'on':''} ${locked(id)?'lk':''}" ${isOn(id)?'aria-current="page"':''}>${I(ic)}${n}${locked(id)?I('lock','lki'):dots[id]?`<span class="dot">${dots[id]}</span>`:ups[id]?`<span class="dot up" aria-label="upgrade available">▲</span>`:''}</button>`).join('');
 }
-function renderMenu(){ensureMis();tdSweep();setTimeout(renderNext,0);if(!HINTRO.on){const TT={gal:['Galaxy','Tap a system, then warp in and win a short siege to own it. Owned systems pay credits every hour.'],arena:['Arena','Five pilots, one sector. Level up and take each other down. Highest score at 4:00 wins.'],fleet:['Fleet','Upgrades stack per ship. The fleet power number in the top bar sums them up.'],load:['Loot','Green arrows mean a part beats what you have on. Auto-equip picks your best.'],mis:['Missions','Claim orders to level the Tour of Duty track. Tap Go on any order to jump straight to it.']};const tt=TT[S.tab];if(tt)tip('tab_'+S.tab,tt[0],tt[1])}renderTop();
+function renderMenu(){ensureMis();tdSweep();setTimeout(renderNext,0);if((S.tab==='gal'||S.tab==='arena')&&!locked(S.tab)&&!(S.cmdSeen&&S.cmdSeen[S.tab])){S.cmdSeen=S.cmdSeen||{};S.cmdSeen[S.tab]=1;save()}
+ if(!HINTRO.on&&!G&&S.st.runs>=2&&S.tab!=='gal'&&galNew())tip('gal_first','The Galaxy is open','Go to Command, then Galaxy, and claim a free star system. It pays credits every hour, even while you are offline.',10);
+ if(!HINTRO.on){const TT={gal:['Galaxy','Tap a system, then warp in and win a short siege to own it. Owned systems pay credits every hour.'],arena:['Arena','Five pilots, one sector. Level up and take each other down. Highest score at 4:00 wins.'],fleet:['Fleet','Upgrades stack per ship. The fleet power number in the top bar sums them up.'],load:['Loot','Green arrows mean a part beats what you have on. Auto-equip picks your best.'],mis:['Missions','Claim missions to level the Tour of Duty track. Tap Go on any mission to jump straight to it.']};const tt=TT[S.tab];if(tt)tip('tab_'+S.tab,tt[0],tt[1])}renderTop();
  const P=$('panel');
  $('menu').classList.toggle('galv',S.tab==='gal'||S.tab==='map');$('galH').classList.toggle('hide',S.tab!=='gal');$('side').classList.toggle('nogo',S.tab==='gal'||S.tab==='arena'||S.tab==='event');document.body.classList.toggle('tabC',!CMD.includes(S.tab));if(window.__shV){window.__shV();setTimeout(window.__shV,260)}
  if(CMD.includes(S.tab))S.cmdSub=S.tab;
  if(locked(S.tab)){P.innerHTML=lockHTML(S.tab);$('side').classList.add('nogo')}else if(S.tab==='gal')P.innerHTML=tabGal();else if(S.tab==='arena')P.innerHTML=tabArena();else if(S.tab==='event')P.innerHTML=tabEvent();else if(S.tab==='map')P.innerHTML=tabMap();else if(S.tab==='fleet')P.innerHTML=tabFleet();else if(S.tab==='load')P.innerHTML=tabLoad();else if(S.tab==='mis'){P.innerHTML=tabMis();const r=$('tdRail'),c=r&&r.querySelector('.rc.nx,.rc:last-child');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth*.4)}else if(S.tab==='set'){P.innerHTML=tabSettings();setStatus(AUTH.status)}else if(S.tab==='rank'){P.innerHTML=tabRank()}else{P.innerHTML=tabPilot();renderLB();setStatus(AUTH.status);cloudLB()}
- if(CMD.includes(S.tab)){const d=document.createElement('div');d.className='cmdSub';d.setAttribute('role','tablist');d.innerHTML=CMD.map(t=>`<button role="tab" class="${S.tab===t?'on':''} ${locked(t)?'lk':''}" aria-selected="${S.tab===t}" data-tabgo="${t}">${I(CMDN[t][0])}${CMDN[t][1]}${locked(t)?I('lock','lki'):t==='gal'&&dots_gal()?'<span class="dot">!</span>':''}</button>`).join('');P.prepend(d)}
+ if(CMD.includes(S.tab)){const d=document.createElement('div');d.className='cmdSub';d.setAttribute('role','tablist');d.innerHTML=CMD.map(t=>`<button role="tab" class="${S.tab===t?'on':''} ${locked(t)?'lk':''}" aria-selected="${S.tab===t}" data-tabgo="${t}">${I(CMDN[t][0])}${CMDN[t][1]}${locked(t)?I('lock','lki'):t==='gal'&&dots_gal()?'<span class="dot">!</span>':cmdNw(t)?'<span class="dot nw" aria-label="new"></span>':''}</button>`).join('');P.prepend(d)}
  applyMap(S.sel.map)}
 const dots_gal=()=>S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id];
 function statBars(k){const s=shipStats(k),fp=s.dmg*s.rate*(s.multi+.5*s.pierce)+(s.bay*.25)+(SHIPS[k].broad?.6:0)+(SHIPS[k].payload?.9:0);
@@ -4390,7 +4437,7 @@ function hud(){if(G&&G.p){const lw=G.state==='play'&&G.p.hp>0&&G.p.hp<G.p.maxHp*
  el.style.background=`conic-gradient(rgba(5,3,13,.82) ${fr*360}deg,rgba(61,240,255,.22) 0)`;el.style.opacity=fr>0?.75:1}
 let lastT=performance.now(),hudT=0,dpsT2=0;
 function frame(now){const dt=Math.min(.033,(now-lastT)/1000);GFX.tick(dt);lastT=now;
- try{coachTick(Math.min(.05,(now-lastT)/1000||.016));galTick();update(G&&G.mode!=='arena'&&G.mode!=='idle'&&S.ovd&&proOn()?dt*PX.speed:dt);render(dt);if(!G&&(S.tab==='fleet'||!$('pickS').classList.contains('hide')))drawThumbs(dt);hudT-=dt;if(hudT<=0){hud();hudT=.05;dpsT2+=1;if(dpsT2>=5){dpsT2=0;dpsUI()}}}catch(err){console.error(err)}
+ try{coachTick(Math.min(.05,(now-lastT)/1000||.016));galTick();update(G&&G.mode!=='arena'&&G.mode!=='idle'&&S.ovd&&proOn()?dt*PX.speed:dt);render(dt);if(!G&&(S.tab==='fleet'||!$('pickS').classList.contains('hide')))drawThumbs(dt);hudT-=dt;if(hudT<=0){hud();hudT=.05;dpsT2+=1;if(dpsT2>=5){dpsT2=0;dpsUI()}}}catch(err){console.error(err);errRep(err&&err.message,'frame',0,0,err&&err.stack)}
  requestAnimationFrame(frame)}
 
 /* ===================== UI 2.8 LAYER: HUD 2.0, results, hangar sheet ===================== */
@@ -5014,7 +5061,7 @@ body:has(#hud:not(.hide)) #nextS,body:has(#login:not(.hide)) #nextS{display:none
 @media (min-width:641px){body:has(#hud:not(.hide)) #coach{width:min(560px,max(300px,calc(100vw - 560px)))}#lvl.live{padding:0 96px}}
 </style>
 <style>.card.x{box-shadow:0 0 0 1px var(--c),0 0 28px -6px var(--c)}.card.x .tg{color:var(--c)}.lp.mast{font-size:10px;letter-spacing:.12em;color:var(--c);font-weight:700}.tbs.xm{box-shadow:0 0 0 1.5px var(--c),0 0 12px var(--c)}</style>
-<style>.glive{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;border:1px solid rgba(163,155,204,.25);background:rgba(10,6,24,.6);margin-bottom:10px;font-size:12.5px}.glive i{width:9px;height:9px;border-radius:50%;background:#a39bcc;flex:none}.glive.on{border-color:rgba(255,46,99,.45);background:linear-gradient(90deg,rgba(255,46,99,.14),rgba(10,6,24,.6))}.glive.on i{background:#ff2e63;box-shadow:0 0 10px #ff2e63;animation:lvp 1.2s infinite}.glive b{letter-spacing:.12em;font-size:11px;white-space:nowrap}.glive span{color:#a39bcc;line-height:1.35}@keyframes lvp{50%{opacity:.35}}
+<style>.glive{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;border:1px solid rgba(163,155,204,.25);background:rgba(10,6,24,.6);margin-bottom:10px;font-size:12.5px}.glive i{width:9px;height:9px;border-radius:50%;background:#a39bcc;flex:none}.glive.on{border-color:rgba(255,46,99,.45);background:linear-gradient(90deg,rgba(255,46,99,.14),rgba(10,6,24,.6))}.glive.on i{background:#ff2e63;box-shadow:0 0 10px #ff2e63;animation:lvp 1.2s infinite}.glive b{letter-spacing:.12em;font-size:11px;white-space:nowrap;flex:none}.glive span{color:#a39bcc;line-height:1.35}@keyframes lvp{50%{opacity:.35}}
 .glg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;font-size:11.5px;color:#a39bcc}.glg span{display:flex;align-items:center;gap:5px}.glg span:before{content:'';width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:0 0 6px var(--c)}.glg .sd:before{background:none;border:1px dashed #a39bcc;box-shadow:none}
 .gpil{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,46,99,.1);border:1px solid rgba(255,46,99,.4);font-size:12.5px}.gpil b{display:block;color:#ff6b8e}.gpil span{color:#c9c2e6;line-height:1.4}.gpil .ic{color:#ff2e63;flex:none;width:20px;height:20px}
 @media (max-width:520px){.glive{flex-wrap:wrap}.glive span{flex-basis:100%}}

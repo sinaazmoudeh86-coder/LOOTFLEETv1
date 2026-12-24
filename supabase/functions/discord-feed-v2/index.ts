@@ -4,6 +4,7 @@ import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 const VER = '2.0.0';
 const GIPHY = Deno.env.get(['GIPHY', 'API', 'KEY'].join('_')) ?? '';
 const MAX_BATTLES = 3;
+const NANO = false; // Nanocores are switched off in the game for now: their feed events are retired without a post
 const WEBHOOK = Deno.env.get('DISCORD_WEBHOOK_URL') ?? '';
 const FEED_KEY = Deno.env.get(['FEED', 'KEY'].join('_')) ?? '';
 const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get(['SUPABASE', 'SERVICE', 'ROLE', 'KEY'].join('_'))!, { auth: { persistSession: false } });
@@ -43,6 +44,7 @@ type Ev = { id: number; kind: string; user_id: string | null; name: string | nul
 type Embed = Record<string, unknown> & { _p: number };
 
 function embedFor(k: string, who: string, d: any, evs: Ev[]): Embed | null {
+  if (!NANO && (k === 'nano' || k === 'god_roll')) return null;
   const foot = { text: 'Loot Fleet · lootfleet.com' };
   const base = (title: string, desc: string, ship?: string, extra: Record<string, unknown> = {}) =>
     ({ _p: PRIO[k] ?? 0, color: COLOR[k] ?? 0x3df0ff, title, description: desc, url: PLAY, footer: foot, timestamp: evs[evs.length - 1].created_at, ...(SHIP_IMG(ship) ? { thumbnail: { url: SHIP_IMG(ship) } } : {}), ...extra });
@@ -348,3 +350,4 @@ Deno.serve(async (req) => {
 });
 
 function json(o: unknown, status = 200) { return new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } }); }
+

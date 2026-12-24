@@ -8,7 +8,8 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 import webpush from 'npm:web-push@3.6.7';
 
-const VER = '2.2.0';
+const VER = '2.2.1';
+const NANO = false; // Nanocores and Prism Ingots are switched off in the game for now: no ingot wording or art in pushes
 const KEY = Deno.env.get(['FEED', 'KEY'].join('_')) ?? '';
 const FCM_SA = Deno.env.get(['FCM', 'SERVICE', 'ACCOUNT'].join('_')) ?? '';
 const APNS_P8 = Deno.env.get(['APNS', 'KEY', 'P8'].join('_')) ?? '', APNS_KID = Deno.env.get('APNS_KEY_ID') ?? '', APNS_TEAM = Deno.env.get('APNS_TEAM_ID') ?? '', APNS_TOPIC = 'com.lootfleet.game';
@@ -103,8 +104,8 @@ const COPY: Record<string, (c: any) => Msg> = {
     { title: '💰 Your idle fleet is full', body: 'Your ships have been farming while you were away. Collect the credits before the hold caps out.', url: '/game', tag: 'idle' },
     { title: '⛽ Cargo hold full', body: 'Your fleet stopped earning: the hold is full. Pop in to collect and send them back out.', url: '/game', tag: 'idle' }]),
   daily: c => pick([
-    { title: '🎯 New daily missions', body: `Fresh missions and a supply drop are waiting${c.name ? `, ${esc(c.name)}` : ''}. Keep the streak alive.`, url: '/game', tag: 'daily' },
-    { title: '📦 Supply drop ready', body: 'Your daily supply drop and new missions just reset. A quick run clears the first one.', url: '/game', tag: 'daily' }]),
+    { title: '🎯 New daily missions', body: `Fresh missions and a supply drop are waiting${c.name ? `, ${esc(c.name)}` : ''}. Keep the streak alive.`, url: '/game?tab=mis', tag: 'daily' },
+    { title: '📦 Supply drop ready', body: 'Your daily supply drop and new missions just reset. A quick run clears the first one.', url: '/game?tab=mis', tag: 'daily' }]),
   turf: c => ({ title: `⬡ ${c.held} systems need a commander`, body: 'Pilots are moving on the galaxy map. Check your borders and upgrade a citadel before someone tries their luck.', url: '/game?tab=gal', tag: 'turf' }),
   back3: () => pick([
     { title: '🚀 The galaxy kept moving', body: 'Systems changed hands while you were gone. Your hangar and your loot are right where you left them.', url: '/game', tag: 'back' },
@@ -112,7 +113,7 @@ const COPY: Record<string, (c: any) => Msg> = {
   breach: () => pick([
     { title: '🔥 Titan Breach is open', body: 'Your one daily run is waiting. Survive 19 waves, then hit Vorath for 3 minutes. Top 5 win ranked caches.', url: '/game?tab=event', tag: 'breach', image: ART('breach.jpg') },
     { title: '🏆 Top 5 get ranked caches today', body: 'Vorath frenzies every 60 seconds. How much damage can you land before the clock runs out?', url: '/game?tab=event', tag: 'breach', image: ART('breach.jpg') }]),
-  back7: () => ({ title: '✨ New in Loot Fleet', body: 'Titan class ships, Nanocores, the daily Titan Breach and Fleet Mail. Your fleet is waiting.', url: '/game', tag: 'back', image: ART('titan-omnarch.jpg') }),
+  back7: () => ({ title: '✨ New in Loot Fleet', body: 'Titan class ships, the daily Titan Breach and Fleet Mail. Your fleet is waiting.', url: '/game', tag: 'back', image: ART('titan-omnarch.jpg') }),
 };
 
 async function engagement() {
@@ -169,8 +170,8 @@ Deno.serve(async (req) => {
       await db.from('mail_v2').update({ pushed_at: new Date().toISOString() }).eq('id', m.id);
       if (m.kind === 'war' && /was taken|You captured/.test(m.title)) continue;
       if (m.kind === 'system' && !m.reward) continue;
-      const rw = m.reward || {}, bits = [rw.cr ? `${Math.round(rw.cr).toLocaleString()} credits` : '', rw.ing ? `◭ ${rw.ing} ingots` : '', rw.part != null ? 'a rare part' : ''].filter(Boolean).join(' + ');
-      const img = m.kind === 'titan' ? ART('titan-aurelion.jpg') : /Breach/.test(m.title) ? ART('breach.jpg') : m.kind === 'war' ? ART('rank-3.png') : rw.ing ? ART('ingot.png') : ART('wealth.png');
+      const rw = m.reward || {}, bits = [rw.cr ? `${Math.round(rw.cr).toLocaleString()} credits` : '', NANO && rw.ing ? `◭ ${rw.ing} ingots` : '', rw.part != null ? 'a rare part' : ''].filter(Boolean).join(' + ');
+      const img = m.kind === 'titan' ? ART('titan-aurelion.jpg') : /Breach/.test(m.title) ? ART('breach.jpg') : m.kind === 'war' ? ART('rank-3.png') : NANO && rw.ing ? ART('ingot.png') : ART('wealth.png');
       mailed += await notify(m.user_id, { title: m.title.slice(0, 80), body: (bits ? `📬 ${bits} waiting in Fleet Mail. ` : '') + String(m.body || '').slice(0, 140), url: '/game?mail=1', tag: `mail-${m.id}`, image: img });
     } } catch (err) { console.error('mail push', String(err).slice(0, 160)); }
   // 3) engagement, every 15 minutes

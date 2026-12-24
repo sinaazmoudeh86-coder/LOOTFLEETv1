@@ -1053,6 +1053,10 @@ const RAR=['Common','Uncommon','Rare','Epic','Legendary','Mythic','Relic','Exoti
 // loot depth: a world's threat plus 3 per campaign tier; each tier needs a minimum depth, and the odds collapse ~5× per tier past Legendary
 const LREQ=[0,0,1,2,4,6,9,12,16,21],LW=[60,28,9,2.2,.35,.05,.006,.0008,.00012,.00002];
 const lootDepth=(tier,d)=>d+3*(tier-1);
+// 2.6.2: reward parts (missions, milestones, mail, supply, tour of duty) roll no higher than the deepest sector the pilot
+// has opened drops, so pilot level alone can't push gear past the campaign. `ahead` lets a reward sit a little above run drops.
+function campIl(){let b=0;for(let i=0;i<MAPS.length;i++)for(let t=S.ctMax||1;t>=1;t--)if(i===0||planetOpen(i,t)){b=Math.max(b,1+MD(i)*8+t*7);break}return b}
+const rewIl=(base,ahead=0)=>Math.max(1,Math.min(base,campIl()+ahead));
 const lootMax=L=>{let r=0;for(let i=0;i<LREQ.length;i++)if(L>=LREQ[i])r=i;return r};
 const lreqTxt=L=>{if(L<=0)return'Any world';if(L<=8)return`Threat ${L+1}+`;const k=Math.ceil((L-8)/3)+1;return`Tier ${k} · threat ${L-3*(k-1)+1}+`};
 const AFF={dmg:{n:'Damage',b:5,u:'%'},rate:{n:'Fire rate',b:4,u:'%'},crit:{n:'Crit chance',b:2.5,u:'%'},splash:{n:'Splash radius',b:5,u:'%'},hull:{n:'Max hull',b:12,u:''},shield:{n:'Max shields',b:10,u:''},shreg:{n:'Shield recharge',b:6,u:'%'},armor:{n:'Armor',b:2.5,u:'%'},speed:{n:'Speed',b:3,u:'%'},mag:{n:'Pickup range',b:8,u:'%'},cdr:{n:'Skill cooldown',b:3.5,u:'%',neg:1},regen:{n:'Hull regen /s',b:.3,u:'',dec:1},xp:{n:'Run XP',b:5,u:'%'},cred:{n:'Credits',b:6,u:'%'}};
@@ -1069,7 +1073,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.6.1';
+const LF_BUILD='2.6.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1208,9 +1212,12 @@ ensureStarter();
 function shipStats(k,eq){
  eq=eq||S.equip;const s=SHIPS[k],u=(S.fleet[k]&&S.fleet[k].up)||{};
  const st={hp:s.hp*(1+.08*(u.hull||0)),sh:s.sh*.8*(1+.08*(u.shd||0)),shreg:.08*(1+.05*(u.shd||0)),spd:s.spd*(1+.03*(u.eng||0)),dmg:s.dmg*(1+.07*(u.wpn||0)),rate:s.rate*(1+.05*(u.rate||0)),armor:s.armor,cdr:.04*(u.rea||0),regen:.15*(u.rea||0),mag:1,crit:.06+(s.crit||0),splash:1,multi:s.multi||1,pierce:s.pierce||0,bay:s.bay?s.bay+Math.floor((u.bay||0)/2)+(s.spec==='fighters'?2*(((u.spec||0)>=5)+((u.spec||0)>=10)):0):0,xp:0,cred:0};
+ // 2.6.2: percentage bonuses of the same stat add up across parts (two +50% parts give +100%, not x2.25), then apply once
+ const gp={dmg:0,rate:0,shreg:0,splash:0,speed:0,mag:0};
  for(const sl of SLOTS){const it=S.inv.find(i=>i.id===eq[sl]);if(!it)continue;for(const[a,v]of it.aff){
-  if(a==='dmg')st.dmg*=1+v/100;else if(a==='rate')st.rate*=1+v/100;else if(a==='crit')st.crit+=v/100;else if(a==='hull')st.hp+=v;else if(a==='shield')st.sh+=v;else if(a==='shreg')st.shreg*=1+v/100;else if(a==='splash')st.splash*=1+v/100;else if(a==='armor')st.armor+=v/100;
-  else if(a==='speed')st.spd*=1+v/100;else if(a==='mag')st.mag*=1+v/100;else if(a==='cdr')st.cdr+=v/100;else if(a==='regen')st.regen+=v;else if(a==='xp')st.xp+=v/100;else st.cred+=v/100}}
+  if(a in gp)gp[a]+=v/100;else if(a==='crit')st.crit+=v/100;else if(a==='hull')st.hp+=v;else if(a==='shield')st.sh+=v;else if(a==='armor')st.armor+=v/100;
+  else if(a==='cdr')st.cdr+=v/100;else if(a==='regen')st.regen+=v;else if(a==='xp')st.xp+=v/100;else st.cred+=v/100}}
+ st.dmg*=1+gp.dmg;st.rate*=1+gp.rate;st.shreg*=1+gp.shreg;st.splash*=1+gp.splash;st.spd*=1+gp.speed;st.mag*=1+gp.mag;
  {const nm=ncMods(k);if(nm){const g=x=>(nm[x]||0)/100;st.dmg*=1+g('dmg');st.hp*=1+g('hp');st.spd*=1+g('spd');st.sh*=1+g('sh');st.rate*=1+g('rate');st.crit+=g('crit');st.armor+=g('armor');st.regen+=nm.regen||0;st.cdr+=g('cdr');st.splash*=1+g('splash');st.xp+=g('xp');st.cred+=g('cred')}}
  st.armor=Math.min(.65,st.armor);st.cdr=Math.min(.5,st.cdr);st.hp=Math.round(st.hp);st.sh=Math.round(st.sh);
  return st}
@@ -2134,7 +2141,7 @@ function endRun(win){
   if(first){if(m.skill&&!S.skills[m.skill]){S.skills[m.skill]=1;notes.push([`Skill unlocked: ${SKILLS[m.skill].name}`,'#3df0ff'])}}}
  const st=S.st;st.runs++;st.kills+=G.kills;st.elites+=G.elites;st.time+=G.t;st.parts+=parts.length;if(win)st.bosses++;if(G.mode==='endless')st.best=Math.max(st.best,G.t);
  misProgress({kills:G.kills,elites:G.elites,parts:parts.length,t:G.t,win:win&&!AR,end,tier:G.tier,cr:credits,arena:!!AR,ap:plc,ing:G.ingE||0});
- tdSweep();if(G.tutS!=null){S.tutDone=1;setTimeout(refSync,800);track('training_done',{win:win?1:0})}else if(G.mode==='run'&&win&&G.sec===2&&G.tier===1)track('planet_conquered',{planet:G.mi+1});track('run_end',{mode:G.mode||'run',win:win?1:0,level:G.lvl|0});save();pushLB();dpsReport();
+ tdSweep();if(G.tutS!=null){S.tutDone=1;setTimeout(refSync,800);track('training_done',{win:win?1:0})}else if(G.mode==='run'&&win&&G.sec===2&&G.tier===1)track('planet_conquered',{planet:G.mi+1});track('run_end',{mode:G.mode||'run',win:win?1:0,level:G.lvl|0,tier:G.tier|0,diff:G.d|0,sector:G.sec==null?-1:G.sec,power:power(S.ship),secs:Math.round(G.t||0)});save();pushLB();dpsReport();
  lastRun={win,mode:G.mode};arenaTeardown();
  const t=$('ovT');t.textContent=AR?(plc===1?'Arena victory':`Placed #${plc}`):G.sg?(win?(G.sg.kind==='defend'?'System defended':'System captured'):(G.sg.kind==='defend'?'System lost':'Siege failed')):G.br?(win?'Breach sealed':'Breach overrun'):win?'Sector cleared':end?'Gauntlet over':'Hull breached';t.className=win?'win':'lose';
  $('oTime').textContent=fmt(G.t);$('oKill').textContent=G.kills;countUp($('oCr'),credits,'+');countUp($('oXp'),pxp,'+');$('oPt').textContent=parts.length;$('oLvl').textContent=G.lvl;
@@ -2954,7 +2961,7 @@ const LIFE=[
  {k:'titan',n:'Titans commissioned',ic:'star',t:[1,2,3],v:()=>TITANS.filter(k=>S.fleet[k]).length}];
 const LIFE_RW=[{cr:1e3,ing:4},{cr:1e4,ing:10},{cr:1e5,ing:24},{cr:1e6,ing:60},{cr:1e7,ing:140}];
 const lifeTier=L=>{const c=S.lifeC[L.k]||0;return c},lifeReady=L=>{const c=lifeTier(L);return c<L.t.length&&L.v()>=L.t[c]};
-function claimLife(L){if(!lifeReady(L))return;const c=lifeTier(L),rw=LIFE_RW[c];S.lifeC[L.k]=c+1;S.cr+=Math.round(rw.cr*lvMul()/4);nanoS();S.ing+=rw.ing;tdXP(TDX.w);if(c>=3){const it=genPart(null,Math.min(5,1+c),8+S.lvl*2);it.nw=1;S.inv.push(it)}toastMenu(`${L.n} · milestone ${c+1} claimed: +${num(Math.round(rw.cr*lvMul()/4))} credits, ◭ +${rw.ing}`)}
+function claimLife(L){if(!lifeReady(L))return;const c=lifeTier(L),rw=LIFE_RW[c];S.lifeC[L.k]=c+1;S.cr+=Math.round(rw.cr*lvMul()/4);nanoS();S.ing+=rw.ing;tdXP(TDX.w);if(c>=3){const it=genPart(null,Math.min(5,1+c),rewIl(8+S.lvl*2));it.nw=1;S.inv.push(it)}toastMenu(`${L.n} · milestone ${c+1} claimed: +${num(Math.round(rw.cr*lvMul()/4))} credits, ◭ +${rw.ing}`)}
 const lifeN=()=>LIFE.filter(lifeReady).length;
 function misCap(){ensureMis();S.life.capture=(S.life.capture||0)+1;for(const m of misAll())if(!m.claimed&&m.k==='capture')m.prog=Math.min(m.n,m.prog+1)}
 const misAll=()=>[...S.mis.daily,...S.mis.weekly,...(S.mis.monthly||[])];
@@ -2962,12 +2969,12 @@ const misKind=m=>S.mis.weekly.includes(m)?'w':(S.mis.monthly||[]).includes(m)?'m
 const misReady=m=>!m.claimed&&m.prog>=m.n;
 const supReady=()=>S.sup.day!==today();
 function addXP(x){S.xp+=x;while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++}}
-function claimMis(m){if(!misReady(m))return;const kd=misKind(m);m.claimed=1;tdXP(kd==='w'?TDX.w:kd==='m'?TDX.w*2:TDX.d);S.cr+=m.rew;addXP(Math.round(m.rew*.6));if(m.ing){nanoS();S.ing+=m.ing}if(m.part>=0){const it=genPart(null,m.part,8+S.lvl*2);it.nw=1;S.inv.push(it)}}
+function claimMis(m){if(!misReady(m))return;const kd=misKind(m);m.claimed=1;tdXP(kd==='w'?TDX.w:kd==='m'?TDX.w*2:TDX.d);S.cr+=m.rew;addXP(Math.round(m.rew*.6));if(m.ing){nanoS();S.ing+=m.ing}if(m.part>=0){const it=genPart(null,m.part,rewIl(8+S.lvl*2));it.nw=1;S.inv.push(it)}}
 const misList=kd=>kd==='w'?S.mis.weekly:kd==='m'?(S.mis.monthly||[]):S.mis.daily,bonusKey={d:'db',w:'wb',m:'mb'};
 const bonusReady=kd=>!S.mis[bonusKey[kd]]&&misList(kd).every(m=>m.claimed);
-function claimBonus(kd){if(!bonusReady(kd))return;S.mis[bonusKey[kd]]=1;const b=MIS_BONUS[kd],cr=Math.round(b.cr*lvMul());S.cr+=cr;nanoS();S.ing+=b.ing;const it=genPart(null,b.part,8+S.lvl*2);it.nw=1;S.inv.push(it);tdXP(TDX.w);toastMenu(`${{d:'Daily',w:'Weekly',m:'Monthly'}[kd]} sweep bonus: +${num(cr)} credits, ◭ +${b.ing}, ${RAR[b.part]} part`)}
+function claimBonus(kd){if(!bonusReady(kd))return;S.mis[bonusKey[kd]]=1;const b=MIS_BONUS[kd],cr=Math.round(b.cr*lvMul());S.cr+=cr;nanoS();S.ing+=b.ing;const it=genPart(null,b.part,rewIl(8+S.lvl*2));it.nw=1;S.inv.push(it);tdXP(TDX.w);toastMenu(`${{d:'Daily',w:'Weekly',m:'Monthly'}[kd]} sweep bonus: +${num(cr)} credits, ◭ +${b.ing}, ${RAR[b.part]} part`)}
 function claimSup(){if(!supReady())return;tdXP(TDX.sup);const y=new Date();y.setDate(y.getDate()-1);S.sup.streak=S.sup.day===dayKey(y)?S.sup.streak+1:1;S.sup.day=today();
- const s=Math.min(7,S.sup.streak);S.cr+=(100+50*s)*(proOn()?PX.sup:1);if(S.sup.streak%3===0){const it=genPart(null,S.sup.streak%7===0?3:2,6+S.lvl*2);it.nw=1;S.inv.push(it)}}
+ const s=Math.min(7,S.sup.streak);S.cr+=(100+50*s)*(proOn()?PX.sup:1);if(S.sup.streak%3===0){const it=genPart(null,S.sup.streak%7===0?3:2,rewIl(6+S.lvl*2));it.nw=1;S.inv.push(it)}}
 function misProgress(r){ensureMis();S.life.gold=(S.life.gold||0)+(r.cr||0);if(r.win&&!r.end)S.life.clear=(S.life.clear||0)+1;for(const m of misAll()){if(m.claimed)continue;const k=m.k;
  if(k==='kills')m.prog+=r.kills;else if(k==='elites')m.prog+=r.elites;else if(k==='parts')m.prog+=r.parts;else if(k==='time')m.prog+=r.t/60;else if(k==='boss'&&r.win)m.prog++;else if(k==='runs')m.prog++;else if(k==='arena'&&r.arena&&r.ap<=3)m.prog++;else if(k==='gold')m.prog+=r.cr;else if(k==='clear'&&r.win&&!r.end)m.prog++;else if(k==='ingots')m.prog+=r.ing||0;else if(k==='idle')m.prog+=r.idle||0;
  m.prog=Math.min(m.prog,m.n)}}
@@ -3022,11 +3029,11 @@ function tdReward(lv,k){const tr=TRK.find(x=>x.k===k),cr=Math.round(120*(1+lv*.0
  return TD_ROT[(lv-1)%TD_ROT.length]==='part'?{kind:'part',rar:Math.min(4,(lv>=20?2:1)+bump),n:1}:{kind:'cr',n:cr}}
 const PAINTC=['#ffc94a','#ff6a3d','#b46bff','#3dffb8','#ff3d8b','#f4f0d0'];
 const paintCol=id=>({sp:'#7dff6a',ally:'#ff7af5'})[id]||PAINTC[(parseInt(String(id).slice(1))-1)%PAINTC.length];
-function tdGrant(r){if(r.kind==='cr')S.cr+=r.n;else if(r.kind==='part'){for(let i=0;i<r.n;i++){const it=genPart(null,r.rar,10+S.lvl*3);it.nw=1;S.inv.push(it)}}else if(r.kind==='paint'){S.paints=S.paints||{};S.paints[r.id]=1;S.paint=r.id;useShip(S.ship)}}
+function tdGrant(r){if(r.kind==='cr')S.cr+=r.n;else if(r.kind==='part'){for(let i=0;i<r.n;i++){const it=genPart(null,r.rar,rewIl(10+S.lvl*3,8));it.nw=1;S.inv.push(it)}}else if(r.kind==='paint'){S.paints=S.paints||{};S.paints[r.id]=1;S.paint=r.id;useShip(S.ship)}}
 const tdCanClaim=(t,lv,k)=>lv<=tdLvl(t)&&tdOwn(t,k)&&!t.cl[lv+k];
 function tdClaim(lv,k){const t=tdState();if(!tdCanClaim(t,lv,k))return;t.cl[lv+k]=1;tdGrant(tdReward(lv,k))}
 function tdClaimAll(){const t=tdState();let n=0;for(let lv=1;lv<=tdLvl(t);lv++)for(const tr of TRK)if(tdCanClaim(t,lv,tr.k)){tdClaim(lv,tr.k);n++}
- while(t.otc<t.ot){t.otc++;for(const tr of TRK)if(tdOwn(t,tr.k)){S.cr+=800*tr.mul;const it=genPart(null,Math.min(4,2+(tr.k!=='en'?1:0)),10+S.lvl*3);it.nw=1;S.inv.push(it)}n++}return n}
+ while(t.otc<t.ot){t.otc++;for(const tr of TRK)if(tdOwn(t,tr.k)){S.cr+=800*tr.mul;const it=genPart(null,Math.min(4,2+(tr.k!=='en'?1:0)),rewIl(10+S.lvl*3,8));it.nw=1;S.inv.push(it)}n++}return n}
 function tdReady(){const t=tdState();let n=t.ot-t.otc;for(let lv=1;lv<=tdLvl(t);lv++)for(const tr of TRK)if(tdCanClaim(t,lv,tr.k))n++;return n}
 const rwTxt=r=>r.kind==='cr'?`${I('cred')}${num(r.n)}`:r.kind==='paint'?`${I('fleet')}Season paint`:`${I('crate')}<span style="color:${RCOL[r.rar]}">${r.n>1?r.n+'× ':''}${RAR[r.rar]}</span>`;
 function tabTour(){const t=tdState(),lv=tdLvl(t),into=t.xp-lv*TD.XPL,maxed=lv>=TD.LV,sn=t.s,left=tdEnd()-Date.now();
@@ -3324,7 +3331,7 @@ const MK={reward:['#ffc94a','trophy'],war:['#ff6a8a','hex'],titan:['#ffd36a','st
 async function mailFetch(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.rpc('mail_list_v2');if(error)throw error;const before=mailUnread();MAIL.list=data||[];MAIL.t=Date.now();const n=mailUnread();if(n>before&&MAIL.t&&before>=0&&MAIL.seen)toastMenu(`${n-before} new Fleet Mail`);MAIL.seen=1;renderTop();if(!$('mailM').classList.contains('hide'))mailRender()}catch(e){}}
 setInterval(()=>{if(AUTH&&AUTH.uid&&!G&&!document.hidden)mailFetch()},120000);
 function mailApply(rw){if(!rw)return'';const out=[];if(rw.cr){S.cr+=rw.cr;out.push(num(rw.cr)+' credits')}if(rw.ing){nanoS();S.ing+=rw.ing;out.push('◭ '+rw.ing)}if(rw.xp){addXP(rw.xp);out.push(num(rw.xp)+' XP')}
- if(rw.part!=null){const it=genPart(null,rw.part,8+S.lvl*2);it.nw=1;S.inv.push(it);out.push(RAR[rw.part]+' part')}return out.join(', ')}
+ if(rw.part!=null){const it=genPart(null,rw.part,rewIl(8+S.lvl*2));it.nw=1;S.inv.push(it);out.push(RAR[rw.part]+' part')}return out.join(', ')}
 async function mailClaim(ids){if(MAIL.busy||!ids.length)return;MAIL.busy=1;try{const{data,error}=await AUTH.client.rpc('mail_claim_v2',{p_ids:ids});if(error)throw error;const got=[];for(const r of data||[]){got.push(mailApply(r.reward));const m=MAIL.list.find(x=>x.id===r.id);if(m){m.claimed_at=new Date().toISOString();m.read_at=m.read_at||m.claimed_at}}
   if(got.length){save();try{pushSave()}catch(_){}sfx('level');toastMenu('Claimed: '+got.filter(Boolean).join(' · '))}}catch(e){toastMenu('Claim failed, try again')}MAIL.busy=0;mailRender();renderTop();if(!G)renderMenu()}
 function mailRead(m){if(m.read_at)return;m.read_at=new Date().toISOString();try{AUTH.client.rpc('mail_read_v2',{p_ids:[m.id]})}catch(_){}}

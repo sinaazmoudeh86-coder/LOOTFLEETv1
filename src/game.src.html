@@ -1069,7 +1069,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.5.5';
+const LF_BUILD='2.6.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1265,14 +1265,14 @@ const gridGeo=(()=>{const pos=[],br=[],S2=80,sg=40;
   for(let j=-ARENA;j<ARENA;j+=sg){pos.push(i,0,j,i,0,j+sg,j,0,i,j+sg,0,i);br.push(b,b,b,b)}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('aB',new THREE.Float32BufferAttribute(br,1));return g})();
 const gridMat=new THREE.ShaderMaterial({
- uniforms:{uT:{value:0},uR:{value:rips},uP:{value:new THREE.Vector2()},uC:{value:new THREE.Color('#7b45ff')},uH:{value:new THREE.Color('#3df0ff')}},
+ uniforms:{uT:{value:0},uR:{value:rips},uP:{value:new THREE.Vector2()},uC:{value:new THREE.Color('#7b45ff')},uH:{value:new THREE.Color('#3df0ff')},uK:{value:1}},
  vertexShader:`uniform float uT;uniform vec4 uR[${RIP}];uniform vec2 uP;attribute float aB;varying float vD;varying float vE;varying float vB;
  void main(){vec3 p=position;float e=0.;
   for(int i=0;i<${RIP};i++){vec4 r=uR[i];float age=uT-r.z;if(age<0.||age>1.8)continue;vec2 d=p.xz-r.xy;float l=length(d)+.001;
    float w=exp(-pow((l-age*620.)/95.,2.))*r.w*exp(-age*2.);p.xz+=d/l*w*14.;p.y+=w*9.;e+=w;}
   vD=length(p.xz-uP);vE=e;vB=aB;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
- fragmentShader:`uniform vec3 uC;uniform vec3 uH;varying float vD;varying float vE;varying float vB;
- void main(){float f=1.-smoothstep(500.,2300.,vD);float e=min(vE,.7);gl_FragColor=vec4((uC*(.34*vB+e*.75)+uH*e*.55)*f,1.);}`});
+ fragmentShader:`uniform vec3 uC;uniform vec3 uH;uniform float uK;varying float vD;varying float vE;varying float vB;
+ void main(){float f=1.-smoothstep(500.,2300.,vD);float e=min(vE,.7);gl_FragColor=vec4((uC*(.34*vB*uK+e*.75)+uH*e*.55)*f,1.);}`});
 scene.add(new THREE.LineSegments(gridGeo,gridMat));
 const wallMats=[];
 {const s=ARENA,pts=[[-s,-s],[s,-s],[s,s],[-s,s],[-s,-s]].map(([x,z])=>new THREE.Vector3(x,0,z));
@@ -1290,15 +1290,15 @@ function applyMap(i){if(curMap===i)return;curMap=i;const m=MAPS[i];bhG.visible=!
 // You fly in low orbit: a lit planet surface far below (one look per sector), a drifting cloud deck that catches the
 // shadows of every ship and the glow of explosions, and slow asteroids in between for depth.
 const SPACE_Y=-1500,CLOUD_Y=-230,ROCK_Y0=-520,ROCK_Y1=-1100;
-// planet look per sector: 0 tech world, 1 lava, 2 ice/crystal, 3 gas giant, 4 rocky, 5 ocean, 6 void
-const PLT={verge:0,ember:1,glass:2,rift:3,static:3,crimson:4,spire:0,core:0,frost:2,coral:5,rust:4,forge:1,azure:5,obsidian:4,prism:2,eclipse:1,maelstrom:3,singularity:6};
+// planet look per sector: 0 tech world, 1 lava, 2 ice/crystal, 3 gas giant, 4 rocky, 5 ocean, 6 void, 7 earth-like (blue oceans, continents, weather)
+const PLT={verge:7,ember:1,glass:2,rift:3,static:7,crimson:4,spire:0,core:0,frost:2,coral:7,rust:4,forge:1,azure:5,obsidian:4,prism:2,eclipse:1,maelstrom:3,singularity:6};
 const NOISE=`float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p,int o){float a=.5,s=0.;for(int i=0;i<6;i++){if(i>=o)break;s+=a*vn(p);p=p*2.03+vec2(17.1,9.7);a*=.5;}return s;}`;
 const SUND=new THREE.Vector3(-.36,.86,.36).normalize();
-const surfMat=new THREE.ShaderMaterial({fog:false,depthWrite:false,uniforms:{uT:{value:0},uType:{value:0},uA:{value:new THREE.Color()},uB:{value:new THREE.Color()},uC:{value:new THREE.Color()},uFog:{value:new THREE.Color()},uCam:{value:new THREE.Vector3()},uSun:{value:SUND},uOct:{value:5}},
+const surfMat=new THREE.ShaderMaterial({fog:false,depthWrite:false,uniforms:{uT:{value:0},uType:{value:0},uA:{value:new THREE.Color()},uB:{value:new THREE.Color()},uC:{value:new THREE.Color()},uFog:{value:new THREE.Color()},uCam:{value:new THREE.Vector3()},uSun:{value:SUND},uOct:{value:5},uOff:{value:new THREE.Vector2()}},
  vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
- fragmentShader:`uniform float uT,uType;uniform vec3 uA,uB,uC,uFog,uCam,uSun;uniform int uOct;varying vec3 vW;${NOISE}
+ fragmentShader:`uniform float uT,uType;uniform vec3 uA,uB,uC,uFog,uCam,uSun;uniform int uOct;uniform vec2 uOff;varying vec3 vW;${NOISE}
  float ht(vec2 q,int ty){
   if(ty==3)return .5+.5*sin(q.y*2.2+fbm(q*vec2(.6,2.2)+vec2(uT*.01,0.),uOct)*5.5);
   float h=fbm(q,uOct);
@@ -1319,9 +1319,18 @@ const surfMat=new THREE.ShaderMaterial({fog:false,depthWrite:false,uniforms:{uT:
   else if(ty==4){col=mix(uA*.9,uB*.28+uA*.6,h);col*=.75+.5*h;}
   else if(ty==5){float land=smoothstep(.62,.66,h);vec3 sea=uB*.22+vec3(.0,.02,.05);col=mix(sea*(.7+.4*h),uA*1.5+uC*.08,land);
    float wv=pow(max(0.,dot(reflect(-uSun,normalize(n+vec3(sin(vW.x/40.+uT)*.04,0.,cos(vW.z/37.-uT)*.04))),normalize(uCam-vW))),60.)*(1.-land);em=uC*wv*.6;}
+  else if(ty==7){q=q*1.9+uOff;vec2 w=q*.55+vec2(fbm(q*.8+3.1,4),fbm(q*.8-7.7,4))*.9;float e=fbm(w,uOct),land=smoothstep(.53,.56,e),hi=smoothstep(.66,.78,e),shore=smoothstep(.5,.535,e)*(1.-land);
+   vec3 deep=vec3(.012,.05,.13),sh=vec3(.03,.16,.24),grass=vec3(.11,.2,.07),dry=vec3(.32,.27,.16),snow=vec3(.75,.78,.82);
+   vec3 sea=mix(deep,sh,smoothstep(.36,.53,e));vec3 gnd=mix(grass,dry,smoothstep(.55,.72,fbm(q*3.+11.,3)));gnd*=.62+.6*fbm(q*7.+3.,3);gnd=mix(gnd,snow,hi);
+   col=mix(sea+shore*vec3(.05,.12,.1),gnd,land);
+   float sp=pow(max(0.,dot(reflect(-uSun,normalize(n+vec3(sin(vW.x/55.+uT*.7)*.03,0.,cos(vW.z/49.-uT*.6)*.03))),normalize(uCam-vW))),40.)*(1.-land);
+   vec2 cq=q*1.6+vec2(uT*.004,uT*.0015);vec2 cw=cq+vec2(fbm(cq*1.3+5.,3),fbm(cq*1.3-2.,3))*1.2;float cl=smoothstep(.5,.78,fbm(cw,uOct));
+   float cls=smoothstep(.5,.78,fbm(cw+uSun.xz*.035,uOct));col*=1.-cls*.45;em=vec3(.55,.75,1.)*sp*.35;amb=.42;
+   col=mix(col,vec3(.4,.44,.5),cl*.85);}
   else {col=uA*.4*h;em=uC*.04*smoothstep(.75,.9,fbm(q*4.,3));}
-  float L=dot(col,vec3(.3,.59,.11));col*=min(1.,.11/max(L,.001));vec3 c=(col*(amb+dif*.9))*.55+em;
-  float d=length(vW-uCam);float haze=smoothstep(1800.,9000.,d);c=mix(c,uFog*1.3,haze*.8);
+  float L=dot(col,vec3(.3,.59,.11));if(ty!=7)col*=min(1.,.11/max(L,.001));vec3 c=(col*(amb+dif*.9))*(ty==7?.62:.55)+em;
+  float d=length(vW-uCam);float haze=smoothstep(1800.,9000.,d);
+  if(ty==7){float hz=smoothstep(3800.,14000.,d);c=mix(c,vec3(.25,.55,.95)*.55,hz*.85);c+=vec3(.15,.4,.9)*pow(hz,3.)*.35;}else c=mix(c,uFog*1.3,haze*.8);
   gl_FragColor=vec4(c,1.);}`});
 const surf=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),surfMat);surf.scale.set(60000,1,60000);surf.position.y=SPACE_Y;surf.renderOrder=-10;surf.frustumCulled=false;scene.add(surf);
 const cloudMat=new THREE.ShaderMaterial({fog:false,transparent:true,depthWrite:false,uniforms:{uT:{value:0},uTint:{value:new THREE.Color()},uSun:{value:SUND},uAmt:{value:.5},uCam:{value:new THREE.Vector3()},uOct:{value:4}},
@@ -1338,15 +1347,37 @@ const spShM=new THREE.InstancedMesh(spShGeo,new THREE.MeshBasicMaterial({map:spB
 const spGlM=new THREE.InstancedMesh(spShGeo,new THREE.MeshBasicMaterial({map:spBlob,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}),160);spGlM.frustumCulled=false;spGlM.count=0;spGlM.renderOrder=-7;spGlM.instanceMatrix.setUsage(THREE.DynamicDrawUsage);spGlM.setColorAt(0,new THREE.Color());spGlM.instanceColor.setUsage(THREE.DynamicDrawUsage);scene.add(spGlM);
 // asteroids drifting between you and the planet
 const rockGeo=(()=>{const g=new THREE.IcosahedronGeometry(1,1);const p=g.attributes.position;for(let i=0;i<p.count;i++){const v=new THREE.Vector3().fromBufferAttribute(p,i);v.multiplyScalar(.75+Math.random()*.5);p.setXYZ(i,v.x,v.y*.8,v.z)}g.computeVertexNormals();return g})();
-const spRockM=new THREE.InstancedMesh(rockGeo,new THREE.MeshStandardMaterial({color:0x6a6070,roughness:.95,metalness:.05,flatShading:true}),90);spRockM.frustumCulled=false;spRockM.count=0;scene.add(spRockM);
-const ROCKS=[...Array(90)].map(()=>({x:rand(-5000,5000),z:rand(-5000,5000),y:rand(ROCK_Y1,ROCK_Y0),s:rand(14,70),rx:rand(0,TAU),ry:rand(0,TAU),w:rand(-.25,.25),vx:rand(-6,6),vz:rand(-6,6)}));
+const spRockM=new THREE.InstancedMesh(rockGeo,new THREE.MeshStandardMaterial({color:0x6a6070,roughness:.92,metalness:.08,flatShading:true}),260);spRockM.frustumCulled=false;spRockM.count=0;scene.add(spRockM);
+// three depth bands for parallax: a thin near layer just under the battle, a dense mid belt, and big slow rocks far down
+const ROCKS=[...Array(260)].map((_,i)=>{const band=i<60?0:i<190?1:2,cx=rand(-5000,5000),cz=rand(-5000,5000);return{x:cx,z:cz,band,y:band===0?rand(-150,-70):band===1?rand(-560,-260):rand(ROCK_Y1,-700),s:band===0?rand(5,16):band===1?rand(14,60):rand(40,140),rx:rand(0,TAU),ry:rand(0,TAU),w:rand(-.3,.3),vx:rand(-6,6)*(band===0?1.6:1),vz:rand(-6,6)*(band===0?1.6:1)}});
+// belts: pull the mid band into a few long streams so it reads like the asteroid fields under a fleet
+for(const r of ROCKS)if(r.band===1){const k=Math.floor(Math.random()*3),a=k*2.1+.4,off=rand(-5000,5000),wd=rand(-420,420);r.x=Math.cos(a)*off-Math.sin(a)*wd+(k-1)*1800;r.z=Math.sin(a)*off+Math.cos(a)*wd+(k-1)*1200}
 let rockN=24;
+// orbital megastructures far below the battle: rings, spokes and lit habitat modules drifting with the planet
+function buildStation(seed){const g=new THREE.Group(),rr=(a,b)=>a+(b-a)*((Math.sin(seed*91.7+a*13.1+b*7.3)*43758.5)%1+1)%1;
+ const hull=new THREE.MeshStandardMaterial({color:0x5a6270,roughness:.55,metalness:.6,fog:true}),dark=new THREE.MeshStandardMaterial({color:0x22262e,roughness:.7,metalness:.5}),
+  win=new THREE.MeshBasicMaterial({color:new THREE.Color(1,.82,.55).multiplyScalar(.9),toneMapped:false}),grn=new THREE.MeshBasicMaterial({color:new THREE.Color(.3,1,.6).multiplyScalar(.8),toneMapped:false});
+ const R0=150+rr(0,60),ring=new THREE.Mesh(new THREE.TorusGeometry(R0,16,8,48),hull);ring.rotation.x=Math.PI/2;g.add(ring);
+ const ring2=new THREE.Mesh(new THREE.TorusGeometry(R0*.55,9,6,36),dark);ring2.rotation.x=Math.PI/2;g.add(ring2);
+ const core=new THREE.Mesh(new THREE.CylinderGeometry(46,58,70,16),hull);g.add(core);const dome=new THREE.Mesh(new THREE.SphereGeometry(40,16,10,0,TAU,0,Math.PI/2),dark);dome.position.y=35;g.add(dome);
+ for(let i=0;i<4;i++){const a=i/4*TAU,sp=new THREE.Mesh(new THREE.BoxGeometry(R0*2,7,9),dark);sp.rotation.y=a;if(i<2)g.add(sp);
+  const pod=new THREE.Mesh(new THREE.CylinderGeometry(26,26,22,12),hull);pod.position.set(Math.cos(a)*R0,6,Math.sin(a)*R0);g.add(pod);
+  const lt=new THREE.Mesh(new THREE.CircleGeometry(7,12),i%2?grn:win);lt.rotation.x=-Math.PI/2;lt.position.set(Math.cos(a)*R0,18,Math.sin(a)*R0);g.add(lt)}
+ for(let i=0;i<40;i++){const a=i/40*TAU,w=new THREE.Mesh(new THREE.BoxGeometry(5,3,5),win);w.position.set(Math.cos(a)*R0,10,Math.sin(a)*R0);g.add(w)}
+ for(let i=0;i<3;i++){const arm=new THREE.Mesh(new THREE.BoxGeometry(260,6,26),dark);arm.position.set(R0+130,0,(i-1)*40);arm.rotation.y=i*.05;g.add(arm);
+  for(let j=0;j<6;j++){const pn=new THREE.Mesh(new THREE.BoxGeometry(30,2,22),new THREE.MeshStandardMaterial({color:0x1b3550,roughness:.3,metalness:.8,emissive:0x0a1a2c}));pn.position.set(R0+30+j*40,4,(i-1)*40);g.add(pn)}}
+ g.traverse(o=>{o.frustumCulled=false});return g}
+const STATIONS=[0,1,2].map(i=>{const g=buildStation(i+1);g.visible=false;scene.add(g);return{g,x:[-520,1500,-300][i],z:[260,-700,-1700][i],y:[-380,-600,-520][i],sp:[.03,-.02,.025][i],s:[1,.8,1.15][i]}});
+let stationN=0;
 function spaceMap(m){const ty=PLT[m.id]??0;surfMat.uniforms.uType.value=ty;
  const a=new THREE.Color(m.floor).multiplyScalar(1.25),b=new THREE.Color(m.grid),c=new THREE.Color(m.hi);
  surfMat.uniforms.uA.value.copy(a);surfMat.uniforms.uB.value.copy(b);surfMat.uniforms.uC.value.copy(c);surfMat.uniforms.uFog.value.set(m.fog);
  {const t=new THREE.Color(m.grid).lerp(new THREE.Color(0xffffff),.55);const L=t.r*.3+t.g*.59+t.b*.11;t.multiplyScalar((ty===1?.1:ty===6?.05:.15)/Math.max(.3,L)*.5);cloudMat.uniforms.uTint.value.copy(t)}
  cloudMat.uniforms.uAmt.value=ty===3?.38:ty===6?.2:ty===1?.3:.36;
- rockN=ty===4?90:ty===6?40:ty===1?50:24;spRockM.material.color.set(new THREE.Color(m.floor).lerp(new THREE.Color(0x4a4450),.6));
+ rockN=ty===7?260:ty===4?200:ty===6?80:ty===1?120:ty===3?70:110;spRockM.material.color.set(ty===7?new THREE.Color(0x4a4038):new THREE.Color(m.floor).lerp(new THREE.Color(0x4a4450),.6));
+ surfMat.uniforms.uOff.value.set((m.id.charCodeAt(0)%7)*3.7,(m.id.charCodeAt(1)%5)*2.9);gridMat.uniforms.uK.value=ty===7?.4:1;
+ stationN=ty===7?3:ty===0?2:ty===5?1:0;STATIONS.forEach((st,i)=>st.g.visible=i<stationN);
+ surf.position.y=ty===7?-2100:SPACE_Y;cloudMat.uniforms.uAmt.value=ty===7?.3:cloudMat.uniforms.uAmt.value;
  floor.visible=false;
  // the grid becomes a faint holographic overlay on top of the scenery
  gridMat.transparent=true;gridMat.depthWrite=false;gridMat.blending=THREE.AdditiveBlending}
@@ -1354,10 +1385,11 @@ function spaceOct(){const l=GFX.lv();surfMat.uniforms.uOct.value=l>=2?5:l===1?4:
 const _sv=new THREE.Vector3();
 function spaceTick(dt,fx,fz){surfMat.uniforms.uT.value=clock;cloudMat.uniforms.uT.value=clock;surfMat.uniforms.uCam.value.copy(camera.position);cloudMat.uniforms.uCam.value.copy(camera.position);
  surf.position.x=fx;surf.position.z=fz;clouds.position.x=fx;clouds.position.z=fz;spaceOct();
- let n=0;for(let i=0;i<rockN;i++){const r=ROCKS[i];r.x+=r.vx*dt;r.z+=r.vz*dt;r.ry+=r.w*dt;
+ const rN=Math.min(rockN,GFX.lv()>=2?260:GFX.lv()===1?170:90);let n=0;for(let i=0;i<rN;i++){const r=ROCKS[i];r.x+=r.vx*dt;r.z+=r.vz*dt;r.ry+=r.w*dt;
   // keep them around the camera (wrap a 10000 box)
   if(r.x-fx>5000)r.x-=10000;else if(r.x-fx<-5000)r.x+=10000;if(r.z-fz>5000)r.z-=10000;else if(r.z-fz<-5000)r.z+=10000;
   setI(spRockM,n++,r.x,r.y,r.z,r.rx,r.ry,0,r.s,r.s,r.s)}spRockM.count=n;spRockM.instanceMatrix.needsUpdate=true;
+ for(let i=0;i<stationN;i++){const st=STATIONS[i];st.g.rotation.y+=st.sp*dt;if(st.x-fx>3200)st.x-=6400;else if(st.x-fx<-3200)st.x+=6400;if(st.z-fz>3200)st.z-=6400;else if(st.z-fz<-3200)st.z+=6400;st.g.position.set(st.x,st.y,st.z);st.g.scale.setScalar(st.s)}
  // shadows: project each ship down to the cloud deck along the sun
  let s=0;const ox=-SUND.x/SUND.y,oz=-SUND.z/SUND.y;
  const cast=(x,y,h,r)=>{if(s>=720)return;const d=h-CLOUD_Y;setI(spShM,s++,x+ox*d,CLOUD_Y+1,y+oz*d,0,0,0,r*3.2,1,r*2.6)};

@@ -19,7 +19,7 @@ try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
   ctx=b.new_context(viewport={'width':540,'height':960},device_scale_factor=2,is_mobile=True,has_touch=True)
-  ctx.add_init_script(VCLOCK);pg=ctx.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  ctx.add_init_script(VCLOCK);pg=ctx.new_page();pg.route('**/version.json*',lambda r:r.abort());errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
   pg.goto(f'http://127.0.0.1:{a.port}/__reel.html');
   for _ in range(60):pg.evaluate("()=>__step(3,33.3)");time.sleep(.05)
   pg.evaluate("()=>{const g=document.getElementById('lgGu');g&&g.click()}");pg.evaluate("()=>__step(20,33.3)")

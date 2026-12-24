@@ -1100,7 +1100,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.10.0';
+const LF_BUILD='2.10.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2057,6 +2057,7 @@ const WMOD={
 const MODOF={};for(const w in WMOD)for(const[id,n,d]of WMOD[w].m)MODOF[id]={w,n,d};
 const mo=id=>(G&&G.mod[id])||0;
 const specMul=k=>G.spec===k?1+.08*G.specL:1, specX=k=>G.spec===k?(G.specL>=5?1:0)+(G.specL>=10?1:0):0;
+const prismBud=(nN,nS,x)=>12+4*nN+8*nS+6*(x||0);   // most shards one Prism bolt can ever make
 const MODMAX=3;
 function sysOwned(){const p=G.p,o=['cannon',...Object.keys(G.weap)];if(p.bay)o.push('fighters');if(p.payload)o.push('payload');if(p.broad)o.push('broad');return o}
 function rollCards(){
@@ -3487,7 +3488,7 @@ function chatFrame(){const P=$('chatP');if(!P)return;const adm=CHAT.gate&&CHAT.g
  P.innerHTML=`<div class="chH"><b>${I('chat')}Fleet chat</b><span class="chHs" id="chSub"></span><span class="chHa">${adm?`<button data-chv="mod" class="${CHAT.view==='mod'?'on':''}" aria-label="Reported messages" title="Reported messages">${I('flag')}${nq?`<i>${nq}</i>`:''}</button>`:''}<button data-chv="menu" class="${CHAT.view==='menu'?'on':''}" aria-label="Chat settings" title="Chat settings">${I('cog')}</button><button data-chatx aria-label="Close chat" title="Close">✕</button></span></div>`+
   (CHAT.view==='chat'?`<div class="chLog" id="chL" role="log" aria-live="polite" aria-label="Messages"></div><button id="chNew" class="hide" data-chnew>New messages ↓</button><div class="chF" id="chF"></div>`:`<div class="chV" id="chV"></div>`);
  CHAT.footK='';chatSub();if(CHAT.view==='chat'){chatList();chatFoot();const L=$('chL');L.addEventListener('scroll',()=>{CHAT.stick=L.scrollHeight-L.scrollTop-L.clientHeight<60;if(CHAT.stick){$('chNew').classList.add('hide');chatMark()}},{passive:true})}else chatView()}
-function chatSub(){const el=$('chSub');if(!el)return;const day=Date.now()-864e5,who=new Set();for(const r of CHAT.rows)if(r.user_id&&r.ts>day&&chatShown(r))who.add(r.user_id);el.innerHTML=`<i></i>Live${who.size>1?` · ${who.size} pilots active today`:''}`}
+function chatSub(){const el=$('chSub');if(!el)return;const day=Date.now()-864e5,who=new Set();for(const r of CHAT.rows)if(r.user_id&&r.ts>day&&chatShown(r))who.add(r.user_id);el.innerHTML=`<i></i>Live${who.size>1?` · ${who.size} pilots today`:''}`}
 function chatRow(m){const t=`<time>${chAgo(m.ts)}</time>`;
  if(m.kind==='sys'){const s=chatSys(m);return s?`<div class="chS ${s.big?'chBig':''}" style="--c:${s.c}"><span class="chI">${I(s.i)}</span><span class="chT">${s.h}</span>${t}</div>`:''}
  const mine=m.user_id===AUTH.uid,s=SHIPS[m.ship]||SHIPS[SHIP_MIG[m.ship]]||{},op=CHAT.menu===m.id,adm=CHAT.gate&&CHAT.gate.admin,can=!!AUTH.uid&&(!mine||adm);
@@ -4091,7 +4092,7 @@ function weapons2(dt){
   for(const e of G.en){if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){SRC='cryo';hitE(e,dm*(X.cryo&&e.slT>0?2:1),true);if(!e.dead)slowE(e,X.cryo?.7:.5,2.5+.3*L.cryo)}}
   ringFx(p.x,p.y,R,C('#bfe9ff',2.2),.5,5);burst(p.x,p.y,'#bfe9ff',16,R*1.5,80,8);ripple(p.x,p.y,.8);sfx('zap')}}
  if(L.prism){T.pr=(T.pr||0)-dt*rate;if(T.pr<=0){const t=nearest(p.x,p.y,720);if(t){T.pr=1.7;const a=Math.atan2(t.y-p.y,t.x-p.x);
-  G.pb.push({x:p.x,y:p.y,vx:Math.cos(a)*900,vy:Math.sin(a)*900,life:.9,dmg:34*lv(L.prism)*p.dmg*sm('prism'),pierce:0,hit:new Set(),c:C('#a98cff',2.8),w:3.4,s:1.4,src:'prism',sp:1+(L.prism>=3?1:0)+m('prS')+sx('prism'),spN:3+m('prN'),spK:.6*(1+.25*m('prD')),home:X.prism?1:0});sfx('shot')}else T.pr=.2}}
+  G.pb.push({x:p.x,y:p.y,vx:Math.cos(a)*900,vy:Math.sin(a)*900,life:.9,dmg:34*lv(L.prism)*p.dmg*sm('prism'),pierce:0,hit:new Set(),c:C('#a98cff',2.8),w:3.4,s:1.4,src:'prism',sp:1+(L.prism>=3?1:0)+m('prS')+sx('prism'),spN:3+m('prN'),spK:.6*(1+.25*m('prD')),bud:{n:prismBud(m('prN'),m('prS'),sx('prism'))},home:X.prism?1:0});sfx('shot')}else T.pr=.2}}
  if(L.blade){G.blA-=dt*2.1*(1+.2*m('blS'));const n=2+(L.blade>>1)+m('blN')+(X.blade?2:0)+sx('blade'),base=(150+p.r)*(1+.2*m('blS')),dm=7*lv(L.blade)*p.dmg*(1+.3*m('blD'))*sm('blade');
   G.blP=[];for(let i=0;i<n;i++){const a=G.blA+i*TAU/n,R=X.blade?base*(.45+.75*(.5+.5*Math.sin(G.t*1.7+i*1.3))):base*(.88+.12*Math.sin(G.t*1.3+i)),bx=p.x+Math.cos(a)*R,by=p.y+Math.sin(a)*R;
    G.blP.push([bx,by,a-Math.PI/2]);bladeFx(bx,by,a-Math.PI/2);
@@ -4223,7 +4224,7 @@ function projectiles(dt){
    if(b.bl){e.blD=Math.min((e.blD||0)+b.bl,b.bl*3);e.blT=3}
    if(b.ign){e.bnT=2;e.bnD=Math.max(e.bnD||0,b.dmg*.8);e.bnS=b.src}
    if(b.ex){SRC=b.src;pex(b.x,b.y,b.ex,b.dmg*.35,b.exc||'#ffffff',.12)}
-   if(b.sp>0&&G.pb.length<900){const a0=Math.atan2(b.vy,b.vx),PC=['#ff8cf0','#8cf0ff','#fff08c','#a98cff'];for(let j=0;j<b.spN;j++){const a=a0+(j-(b.spN-1)/2)*.5;G.pb.push({x:b.x,y:b.y,vx:Math.cos(a)*760,vy:Math.sin(a)*760,life:.5,dmg:b.dmg*b.spK,pierce:0,hit:new Set(b.hit),c:C(PC[j%4],2.4),w:2.2,s:.9,src:b.src,sp:b.sp-1,spN:b.spN,spK:b.spK,home:b.home})}b.sp=0}hitFx(b.x,b.y,Math.atan2(b.vy,b.vx),b.c,b.w);if(b.hit.size>b.pierce){b.dead=1;break}}}}
+   if(b.sp>0&&G.pb.length<900){const a0=Math.atan2(b.vy,b.vx),PC=['#ff8cf0','#8cf0ff','#fff08c','#a98cff'],bud=b.bud,nS=bud?Math.min(b.spN,bud.n):b.spN;if(bud)bud.n-=nS;for(let j=0;j<nS;j++){const a=a0+(j-(nS-1)/2)*.5;G.pb.push({x:b.x,y:b.y,vx:Math.cos(a)*760,vy:Math.sin(a)*760,life:.5,dmg:b.dmg*b.spK,pierce:0,hit:new Set(b.hit),c:C(PC[j%4],2.4),w:2.2,s:.9,src:b.src,sp:b.sp-1,spN:b.spN,spK:b.spK,bud,home:b.home})}b.sp=0}hitFx(b.x,b.y,Math.atan2(b.vy,b.vx),b.c,b.w);if(b.hit.size>b.pierce){b.dead=1;break}}}}
  G.pb=G.pb.filter(b=>!b.dead);
  for(const m of G.mis){m.life-=dt;if(!m.t||m.t.dead)m.t=nearest(m.x,m.y,800);
   if(m.t){const dx=m.t.x-m.x,dy=m.t.y-m.y,d=Math.hypot(dx,dy)||1,k=Math.min(1,dt*5);m.vx+=(dx/d*600-m.vx)*k;m.vy+=(dy/d*600-m.vy)*k}
@@ -4629,7 +4630,7 @@ const WROW={
  needle:(l,m,p,s)=>[['Damage',7*WLV(l)*p.dmg*s.sm],['Needles',5+l+2*m('ndN')+2*s.sx],['Bleed damage',2*WLV(l)*p.dmg*(1+.4*m('ndB'))],['Reload',1.5/p.rate,'s']],
  mines:(l,m,p,s)=>[['Damage',26*WLV(l)*p.dmg*(1+.3*m('mnD'))*s.sm],['Armed at once',4+l+2*m('mnN')+2*s.sx],['Blast radius',(80+8*l)*(1+.15*m('mnD'))*p.splash],['Lays every',1.6*(1-.2*m('mnCd'))/p.rate,'s']],
  cryo:(l,m,p,s)=>[['Damage',6*WLV(l)*p.dmg*s.sm],['Radius',(160+16*l+p.r)*(1+.25*m('crR'))*p.splash],['Slow lasts',2.5+.3*l,'s'],['Every',(4.2-.3*l)*(1-.2*m('crCd')),'s']],
- prism:(l,m,p,s)=>[['Damage',34*WLV(l)*p.dmg*s.sm],['Splits',1+(l>=3?1:0)+m('prS')+s.sx],['Shards per split',3+m('prN')],['Shard damage',34*WLV(l)*p.dmg*s.sm*.6*(1+.25*m('prD'))],['Reload',1.7/p.rate,'s']],
+ prism:(l,m,p,s)=>[['Damage',34*WLV(l)*p.dmg*s.sm],['Splits',1+(l>=3?1:0)+m('prS')+s.sx],['Shards per split',3+m('prN')],['Max shards',prismBud(m('prN'),m('prS'),s.sx)],['Shard damage',34*WLV(l)*p.dmg*s.sm*.6*(1+.25*m('prD'))],['Reload',1.7/p.rate,'s']],
  blade:(l,m,p,s)=>[['Damage',7*WLV(l)*p.dmg*(1+.3*m('blD'))*s.sm],['Blades',2+(l>>1)+m('blN')+(G.mast.blade?2:0)+s.sx],['Sweep radius',(150+p.r)*(1+.2*m('blS'))]],
  ion:(l,m,p,s)=>[['Damage per second',42*WLV(l)*p.dmg*(1+.3*m('ioD'))*s.sm],['Beams',2+m('ioN')+s.sx],['Range',480*(1+.2*m('ioR'))]],
  napalm:(l,m,p,s)=>[['Burn per second',9.6*WLV(l)*p.dmg*(1+.3*m('naD'))*s.sm],['Patch radius',(34+3*l)*(1+.25*m('naR'))*p.splash],['Burns for',2.6*(1+.4*m('naL')),'s']],

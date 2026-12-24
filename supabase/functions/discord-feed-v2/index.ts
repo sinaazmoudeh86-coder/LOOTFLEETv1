@@ -1,7 +1,7 @@
 // discord-feed-v2 · Loot Fleet live feed -> Discord (see supabase/discord-feed-v2.sql)
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
-const VER = '1.6.0';
+const VER = '2.0.0';
 const GIPHY = Deno.env.get(['GIPHY', 'API', 'KEY'].join('_')) ?? '';
 const MAX_BATTLES = 3;
 const WEBHOOK = Deno.env.get('DISCORD_WEBHOOK_URL') ?? '';
@@ -17,6 +17,10 @@ const LEVEL_MARKS = [10, 20, 30, 40, 50, 75, 100, 150, 200, 300, 500];
 
 const RAR = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic', 'Relic', 'Exotic', 'Ascendant', 'Cosmic'];
 const RCOL = [0x9aa4b2, 0x5dff8a, 0x3dafff, 0xb46bff, 0xffb13d, 0xff4fd8, 0xe8ff5a, 0x3dffe0, 0xfff1a8, 0xff3d6e];
+const TITANS = ['aurelion', 'nyxara', 'omnarch'], TITAN_NM: Record<string, string> = { aurelion: 'Aurelion', nyxara: 'Nyxara', omnarch: 'Omnarch' };
+const RANKS = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Void', 'Singularity', 'Nova', 'Eclipse', 'Quasar', 'Ascendant', 'Eternal'];
+const RANKC = [0xd08a5a, 0xd4dceb, 0xffc94a, 0x5affd0, 0x7af7ff, 0xb46bff, 0xff9a3d, 0xfff06a, 0xff3d5e, 0x5affd0, 0xff5ad8, 0xffffff];
+const ART = (f: string) => `${SITE}/img/dc/${f}`;
 const SHIPS = ['razor', 'wisp', 'viper', 'mantis', 'talon', 'specter', 'shard', 'reaper', 'onyx', 'tempest', 'revenant', 'sabre', 'bastion', 'warlock', 'hive', 'slipstream', 'nemesis', 'eclipse', 'sovereign', 'leviathan', 'vesper'];
 const SHIP_NAME = (k: string) => k ? k.charAt(0).toUpperCase() + k.slice(1) : 'Razor';
 const SHIP_IMG = (k: unknown) => (typeof k === 'string' && /^[a-z]{2,16}$/.test(k) && SHIPS.includes(k)) ? `${SITE}/img/ship-${k}.webp` : undefined;
@@ -26,9 +30,11 @@ const worldName = (id: string) => WORLD[id] ?? id.replace(/(^|[-_])(\w)/g, (_, a
 const COLOR: Record<string, number> = {
   capture: 0xff2e63, steal: 0xff2e63, conquer: 0x3df0ff, singularity: 0xb46bff, tier: 0xe8ff5a,
   level: 0x5d8bff, loot: 0xff4fd8, ship: 0x7dff6a, new_pilot: 0x8a93a8, throne: 0xffd23d, digest: 0x3df0ff, sitrep: 0xff7af5,
+  arena_rank: 0x5affd0, nano: 0xff4fd8, god_roll: 0xfff06a, wealth: 0xffc94a, titan_order: 0xffd36a, titan_launch: 0xffd36a, breach_lead: 0xff3d5e, breach_results: 0xff9a3d,
 };
-const PRIO: Record<string, number> = { singularity: 100, throne: 95, steal: 90, loot: 80, tier: 75, conquer: 60, capture: 50, ship: 45, level: 40, new_pilot: 10 };
+const PRIO: Record<string, number> = { breach_results: 99, titan_launch: 98, breach_lead: 97, titan_order: 92, wealth: 70, arena_rank: 72, nano: 65, god_roll: 62, singularity: 100, throne: 95, steal: 90, loot: 80, tier: 75, conquer: 60, capture: 50, ship: 45, level: 40, new_pilot: 10 };
 
+const pickG = (a: string[]) => a[Math.floor(Math.random() * a.length)];
 const esc = (s: unknown) => String(s ?? 'A pilot').replace(/[*_~`|>@#\\]/g, '').slice(0, 24) || 'A pilot';
 const fmt = (n: number) => n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(Math.round(n));
 const tile = (id: string) => { const [q, r] = String(id).split(',').map(Number); const ring = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); return `System ${id} · ring ${ring}`; };
@@ -62,9 +68,26 @@ function embedFor(k: string, who: string, d: any, evs: Ev[]): Embed | null {
     case 'singularity':
       return base(`◉ THE SINGULARITY FALLS · ${who}`, `**${who}** crossed the event horizon and conquered the black hole at the heart of the galaxy${d.tier > 1 ? ` on **Campaign Tier ${d.tier}**` : ''}. The Vesper hero ship is theirs.`, 'vesper');
     case 'tier': return base(`▲ CAMPAIGN TIER ${d.tier} · ${who}`, `**${who}** unlocked **Tier ${d.tier}**: tougher worlds and deeper loot.`, d.ship);
-    case 'loot': return { ...base(`◆ ${RAR[d.rar].toUpperCase()} LOOT · ${who}`, `**${who}** pulled their first **${RAR[d.rar]}** part${d.rar >= 8 ? '. Almost nobody has seen one of these.' : '.'}\n-# Tier ${d.rar + 1} of 10`, d.ship), color: RCOL[d.rar] ?? 0xff4fd8 };
+    case 'loot': { const r = Math.max(0, Math.min(9, +d.rar || 0)), odds = ['', '', '', '', '1 in 60', '1 in 420', '1 in 3,500', '1 in 26,000', '1 in 175,000', '1 in 1,000,000'][r];
+      return { ...base(`◆ ${RAR[r].toUpperCase()} DROP · ${who}`, `**${who}** just pulled their first **${RAR[r]}** part.${r >= 8 ? ' Almost nobody in the galaxy has seen one.' : r >= 6 ? ' The whole server should be jealous.' : ''}\n-# Loot tier ${r + 1} of 10${odds ? ` · best-case odds ${odds}` : ''}`, undefined), color: RCOL[r] ?? 0xff4fd8, thumbnail: { url: ART(`loot-${r}.png`) }, ...(r >= 6 ? { image: { url: ART(`loot-${r}.png`) }, thumbnail: undefined } : {}) }; }
+    case 'arena_rank': { const r = Math.max(0, Math.min(11, +d.rank || 0));
+      return { ...base(`⬆ ARENA PROMOTION · ${who} reaches ${RANKS[r].toUpperCase()}`, `**${who}** climbed to **${RANKS[r]}** with an arena rating of **${d.rating}**.${r >= 3 ? ' From Platinum up the rival pilots get much sharper, and they level and draft upgrades mid-match.' : ''}\n-# Rank ${r + 1} of 12${r < 11 ? ` · next: ${RANKS[r + 1]}` : ' · the top of the ladder'}`), color: RANKC[r], thumbnail: { url: ART(`rank-${r}.png`) } }; }
+    case 'nano': { const r = Math.max(0, Math.min(6, +d.rar || 0)), nm = ['Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic', 'Relic'][r];
+      return { ...base(`⬢ ${nm.toUpperCase()} NANOCORE · ${who}`, `**${who}** cracked a Nano crate and found a **${nm} Nanocore**: +${[2, 4, 6, 9, 12, 16, 22][r]}% damage, hull and speed plus ${[0, 2, 3, 4, 5, 6, 7][r]} buff slots to roll.${r === 6 ? '\n**A Relic core.** The odds were 0.06%.' : ''}`), color: RCOL[r], thumbnail: { url: ART(`nano-${r}.png`) } }; }
+    case 'god_roll': return { ...base(`✦ GOD ROLL · ${who}`, `**${who}** rolled a Nanocore buff line in the **top 5%** of its range.\n-# ${d.n} god roll${d.n == 1 ? '' : 's'} so far`), color: 0xfff06a, thumbnail: { url: ART('nano-6.png') } };
+    case 'wealth': { const mk = +d.mark || 0;
+      return { ...base(`💰 ${fmt(mk)} CREDITS · ${who}`, `**${who}** just crossed **${fmt(mk)}** credits in the bank.${mk >= 1e9 ? ' A billionaire commander. Titans cost 1B and up.' : ''}`), color: 0xffc94a, thumbnail: { url: ART('wealth.png') } }; }
+    case 'titan_order': { const k = TITANS.includes(d.ship) ? d.ship : 'aurelion', wk = { aurelion: 1, nyxara: 3, omnarch: 6 }[k as 'aurelion'], cost = { aurelion: '1B', nyxara: '3B', omnarch: '10B' }[k as 'aurelion'];
+      return { ...base(`★ A TITAN IS BEING BUILT · ${TITAN_NM[k].toUpperCase()}`, `**${who}** paid **${cost} credits** and laid down the keel of the **${TITAN_NM[k]}**. It leaves the dry dock <t:${Math.floor(Date.parse(d.ready) / 1000)}:R>.\n-# Titan class · Pro only · ${wk} week${wk > 1 ? 's' : ''} to build`), color: 0xffd36a, image: { url: ART(`titan-${k}.jpg`) } }; }
+    case 'titan_launch': { const k = (d.ships || []).find((x: string) => TITANS.includes(x)) || 'aurelion';
+      return { ...base(`★★ TITAN LAUNCHED · ${TITAN_NM[k].toUpperCase()}`, `The **${TITAN_NM[k]}** has left the dry dock under **${who}**. A colossal ship with its own aura and titan skill is now flying in the galaxy.`), color: 0xffd36a, image: { url: ART(`titan-${k}.jpg`) } }; }
+    case 'breach_lead': return { ...base(`🔥 NEW TITAN BREACH LEADER · ${who}`, `**${who}** hit Vorath for **${fmt(+d.score || 0)}** damage${+d.prev > 0 ? `, beating the old best of ${fmt(+d.prev)}` : ' and set the first score of the day'}. One run per day: can anyone top it before midnight Central?`, d.ship), color: 0xff3d5e, image: { url: ART('breach.jpg') } };
+    case 'breach_results': { const t = (d.top || []) as any[], md = ['🥇', '🥈', '🥉', '4.', '5.'];
+      return { _p: PRIO.breach_results, color: 0xff9a3d, title: `🏆 TITAN BREACH RESULTS · ${d.day}`, url: PLAY, footer: foot, timestamp: new Date().toISOString(), image: { url: ART('breach.jpg') },
+        description: (t.map((r, i) => `${md[i]} **${esc(r.name)}** · ${fmt(+r.score)} damage · ${SHIP_NAME(r.ship)}`).join('\n') || '_No one reached the titan._') + `\n\n-# ${d.n} pilot${d.n == 1 ? '' : 's'} fought · ranked caches sent by Fleet Mail · a new breach is open now` }; }
     case 'ship': {
       const ships: string[] = evs.flatMap(e => e.data.ships || []).filter((s: string) => SHIPS.indexOf(s) >= 10);
+      if (ships.some(s => TITANS.includes(s))) return null;
       if (!ships.length) return null;                                      // only capital ships make the news
       const top = ships.sort((a, b) => SHIPS.indexOf(b) - SHIPS.indexOf(a))[0];
       return base(`⛭ NEW CAPITAL SHIP · ${who}`, `**${who}** commissioned the **${SHIP_NAME(top)}**.\n-# Hangar: ${d.count} of 21 ships`, top);
@@ -215,6 +238,8 @@ async function post(payload: Record<string, unknown>): Promise<boolean> {
 async function getState(k: string) { const { data } = await db.from('feed_v2_state').select('v').eq('k', k).maybeSingle(); return data?.v ?? null; }
 async function setState(k: string, v: unknown) { await db.from('feed_v2_state').upsert({ k, v, updated_at: new Date().toISOString() }); }
 
+const rankIdx = (r: number) => r >= 3300 ? 11 : r >= 2900 ? 10 : r >= 2550 ? 9 : r >= 2250 ? 8 : r >= 2000 ? 7 : r >= 1800 ? 6 : r >= 1600 ? 5 : r >= 1425 ? 4 : r >= 1275 ? 3 : r >= 1150 ? 2 : r >= 1050 ? 1 : 0;
+async function arenaTop() { const { data } = await db.from('lb_v2').select('name,arena').gt('arena', 0).order('arena', { ascending: false }).limit(5); return data ?? []; }
 function ladder(rows: any[], val: (r: any) => string) {
   return rows.length ? rows.map((r, i) => `\`${i + 1}\` **${esc(r.name)}** · ${val(r)}`).join('\n') : '_No pilots yet. Be the first._';
 }
@@ -275,6 +300,7 @@ Deno.serve(async (req) => {
     }
   }
 
+  if (embeds.some(e => e.title && /TITAN LAUNCHED|RELIC NANOCORE|COSMIC DROP|ASCENDANT DROP|ETERNAL/.test(String(e.title)))) { const g = await gif(pickG(['epic space battle', 'mind blown', 'legendary'])); if (g) embeds.push({ _p: 0, color: 0xffd36a, image: { url: g }, footer: { text: 'Powered by GIPHY' } }); }
   embeds.sort((a, b) => b._p - a._p);
   const shown = embeds.slice(0, MAX_EMBEDS).map(({ _p, ...e }) => e);
   const extra = embeds.length - shown.length;
@@ -308,8 +334,10 @@ Deno.serve(async (req) => {
         fields: [
           { name: '♛ Fleet power', value: ladder(s.top_power, r => `${fmt(r.power)} · ${SHIP_NAME(r.ship)}`), inline: true },
           { name: '⬡ Territory', value: ladder(s.top_land, r => `${r.held} systems`), inline: true },
-          { name: '★ Top pilots', value: ladder(s.top_lvl, r => `level ${r.lvl}`) },
-        ] }] });
+          { name: '★ Top pilots', value: ladder(s.top_lvl, r => `level ${r.lvl}`), inline: true },
+          { name: '⚔ Arena', value: ladder(await arenaTop(), r => `${RANKS[rankIdx(r.arena)]} · ${r.arena}`), inline: true },
+          { name: '🔥 Titan Breach', value: 'One run a day. Survive 19 waves, then hit Vorath for 3 minutes. **Top 5 win ranked caches.** [Fly it now](' + PLAY + '?tab=event)' },
+        ], thumbnail: { url: ART('rank-11.png') } }] });
     }
     if (ok) await setState('daily', { day });
   }

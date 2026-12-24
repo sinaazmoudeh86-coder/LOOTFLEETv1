@@ -8,7 +8,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 import webpush from 'npm:web-push@3.6.7';
 
-const VER = '2.1.0';
+const VER = '2.2.0';
 const KEY = Deno.env.get(['FEED', 'KEY'].join('_')) ?? '';
 const FCM_SA = Deno.env.get(['FCM', 'SERVICE', 'ACCOUNT'].join('_')) ?? '';
 const APNS_P8 = Deno.env.get(['APNS', 'KEY', 'P8'].join('_')) ?? '', APNS_KID = Deno.env.get('APNS_KEY_ID') ?? '', APNS_TEAM = Deno.env.get('APNS_TEAM_ID') ?? '', APNS_TOPIC = 'com.lootfleet.game';
@@ -16,7 +16,8 @@ const db = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get(['SUPABASE',
 const esc = (s: unknown) => String(s ?? 'A pilot').replace(/[<>]/g, '').slice(0, 24) || 'A pilot';
 const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json' } });
 type Sub = { id: number; kind: string; endpoint: string; p256dh: string | null; auth: string | null };
-type Msg = { title: string; body: string; url: string; tag: string };
+type Msg = { title: string; body: string; url: string; tag: string; image?: string };
+const ART = (f: string) => `https://lootfleet.com/img/dc/${f}`;
 
 async function keys() {
   const { data } = await db.from('push_keys_v2').select('pub,priv').eq('id', 1).maybeSingle();
@@ -64,7 +65,7 @@ async function send(s: Sub, m: Msg): Promise<'ok' | 'gone' | 'fail'> {
       const jwt = await apnsToken(); if (!jwt) return 'fail';
       const r = await fetch(`https://api.push.apple.com/3/device/${s.endpoint.replace(/^apns:/, '')}`, { method: 'POST',
         headers: { authorization: ['bearer', jwt].join(' '), 'apns-topic': APNS_TOPIC, 'apns-push-type': 'alert', 'apns-priority': '10', 'apns-collapse-id': m.tag.slice(0, 60) },
-        body: JSON.stringify({ aps: { alert: { title: m.title, body: m.body }, sound: 'default' }, url: m.url, tag: m.tag }) });
+        body: JSON.stringify({ aps: { alert: { title: m.title, body: m.body }, sound: 'default', 'mutable-content': 1 }, url: m.url, tag: m.tag, image: m.image }) });
       if (r.ok) return 'ok';
       const t = await r.text().catch(() => '');
       if (r.status === 410 || /BadDeviceToken|Unregistered/.test(t)) return 'gone';
@@ -73,7 +74,7 @@ async function send(s: Sub, m: Msg): Promise<'ok' | 'gone' | 'fail'> {
     if (s.kind === 'fcm') {
       const tk = await fcmToken(); if (!tk) return 'fail';
       const r = await fetch(`https://fcm.googleapis.com/v1/projects/${tk.project}/messages:send`, { method: 'POST', headers: { Authorization: ['Bearer', tk.t].join(' '), 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: { token: s.endpoint.replace(/^fcm:/, ''), notification: { title: m.title, body: m.body }, data: { url: m.url, tag: m.tag },
+        body: JSON.stringify({ message: { token: s.endpoint.replace(/^fcm:/, ''), notification: { title: m.title, body: m.body, ...(m.image ? { image: m.image } : {}) }, data: { url: m.url, tag: m.tag },
           android: { priority: 'high', notification: { tag: m.tag, color: '#3df0ff' } }, apns: { headers: { 'apns-collapse-id': m.tag.slice(0, 60) }, payload: { aps: { sound: 'default' } } } } }) });
       if (r.ok) return 'ok';
       const t = await r.text().catch(() => '');
@@ -108,7 +109,10 @@ const COPY: Record<string, (c: any) => Msg> = {
   back3: () => pick([
     { title: '🚀 The galaxy kept moving', body: 'Systems changed hands while you were gone. Your hangar and your loot are right where you left them.', url: '/game', tag: 'back' },
     { title: '⚔ Your rivals are leveling up', body: 'Come back for one run: your daily rewards and idle credits are stacked up.', url: '/game', tag: 'back' }]),
-  back7: () => ({ title: '✨ New in Loot Fleet', body: 'Sharper graphics, Auto battle, pilot clones and tougher tiers. Your fleet is waiting.', url: '/game', tag: 'back' }),
+  breach: () => pick([
+    { title: '🔥 Titan Breach is open', body: 'Your one daily run is waiting. Survive 19 waves, then hit Vorath for 3 minutes. Top 5 win ranked caches.', url: '/game?tab=event', tag: 'breach', image: ART('breach.jpg') },
+    { title: '🏆 Top 5 get ranked caches today', body: 'Vorath frenzies every 60 seconds. How much damage can you land before the clock runs out?', url: '/game?tab=event', tag: 'breach', image: ART('breach.jpg') }]),
+  back7: () => ({ title: '✨ New in Loot Fleet', body: 'Titan class ships, Nanocores, the daily Titan Breach and Fleet Mail. Your fleet is waiting.', url: '/game', tag: 'back', image: ART('titan-omnarch.jpg') }),
 };
 
 async function engagement() {
@@ -128,7 +132,7 @@ async function engagement() {
     else if (seenH > 24 * 14) kind = null;                                  // stop after two weeks of silence
     else if (seenH >= 24 * 7 && c.last_kind !== 'back7') kind = 'back7';
     else if (seenH >= 72 && seenH < 24 * 7 && !['back3', 'back7'].includes(c.last_kind) ) kind = 'back3';
-    else if (seenH >= 20 && seenH < 72 && (activeSince || c.last_kind !== 'daily')) kind = c.held > 0 && Math.random() < .4 ? 'turf' : 'daily';
+    else if (seenH >= 20 && seenH < 72 && (activeSince || c.last_kind !== 'daily')) { const r = Math.random(); kind = c.held > 0 && r < .3 ? 'turf' : r < .65 ? 'breach' : 'daily'; }
     else if (seenH >= 8 && seenH < 20 && (activeSince || c.last_kind !== 'idle')) kind = 'idle';
     if (!kind) continue;
     if (hr < 9 || hr >= 22) continue;                                       // their night: try again later
@@ -154,12 +158,23 @@ Deno.serve(async (req) => {
     const victim = e.data?.prev_id;
     if (victim && victim !== e.user_id) {
       const tile = String(e.data.tile ?? '');
-      sent += await notify(victim, { title: `⚔ ${esc(e.name)} took System ${tile}`, body: 'Your system in the Loot Fleet galaxy was captured. Warp back and take it back when its shield drops.', url: `/game?sys=${encodeURIComponent(tile)}`, tag: `loss-${tile}` });
+      sent += await notify(victim, { title: `⚔ ${esc(e.name)} took System ${tile}`, body: `${esc(e.name)} broke your guardian with a ${String(e.data.ship || 'ship')} (power ${e.data.power ?? '?'}). Warp back and retake it when the shield drops.`, url: `/game?sys=${encodeURIComponent(tile)}`, tag: `loss-${tile}`, image: ART('breach.jpg') });
     }
     await db.from('feed_v2_events').update({ alerted_at: new Date().toISOString() }).eq('id', e.id);
   }
-  // 2) engagement, every 15 minutes
+  // 2) Fleet Mail: rewards, titan builds and defense reports become push notifications (losses already pushed above)
+  let mailed = 0;
+  try { const { data: ms } = await db.from('mail_v2').select('id,user_id,kind,title,body,reward').is('pushed_at', null).gt('created_at', since).order('id').limit(100);
+    for (const m of ms ?? []) {
+      await db.from('mail_v2').update({ pushed_at: new Date().toISOString() }).eq('id', m.id);
+      if (m.kind === 'war' && /was taken|You captured/.test(m.title)) continue;
+      if (m.kind === 'system' && !m.reward) continue;
+      const rw = m.reward || {}, bits = [rw.cr ? `${Math.round(rw.cr).toLocaleString()} credits` : '', rw.ing ? `◭ ${rw.ing} ingots` : '', rw.part != null ? 'a rare part' : ''].filter(Boolean).join(' + ');
+      const img = m.kind === 'titan' ? ART('titan-aurelion.jpg') : /Breach/.test(m.title) ? ART('breach.jpg') : m.kind === 'war' ? ART('rank-3.png') : rw.ing ? ART('ingot.png') : ART('wealth.png');
+      mailed += await notify(m.user_id, { title: m.title.slice(0, 80), body: (bits ? `📬 ${bits} waiting in Fleet Mail. ` : '') + String(m.body || '').slice(0, 140), url: '/game?mail=1', tag: `mail-${m.id}`, image: img });
+    } } catch (err) { console.error('mail push', String(err).slice(0, 160)); }
+  // 3) engagement, every 15 minutes
   let eng = { nudged: 0 };
   if (body.force === 'engage' || new Date().getUTCMinutes() % 15 === 0) eng = await engagement();
-  return json({ ok: true, ver: VER, events: (evs ?? []).length, sent, ...eng, fcm: !!FCM_SA, apns: !!(APNS_P8 && APNS_KID && APNS_TEAM) });
+  return json({ ok: true, ver: VER, events: (evs ?? []).length, sent, mailed, ...eng, fcm: !!FCM_SA, apns: !!(APNS_P8 && APNS_KID && APNS_TEAM) });
 });

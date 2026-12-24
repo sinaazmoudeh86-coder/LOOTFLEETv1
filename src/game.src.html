@@ -326,7 +326,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
  </aside>
 </div>
 <div id="galH" class="hide"><div class="gctl"><button class="btn" data-gv="in" aria-label="Zoom in">+</button><button class="btn" data-gv="out" aria-label="Zoom out">−</button><button class="btn" data-gv="rot" aria-label="Rotate">⟳</button><button class="btn" data-gv="home" aria-label="Center on home">⌂</button></div><div class="gleg"><span style="--c:#3df0ff">You</span><span style="--c:#ff2e63">Enemy pilot</span><span style="--c:#ffb02e">Natural citadel</span><span style="--c:#e8ff5a">Boss system</span><span style="--c:#a39bcc">Unclaimed</span><span style="--c:#3a3a8a">Locked ring</span><span style="--c:#7ff8ff">Income stream</span></div></div>
-<div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><div id="dayM" class="hide" role="dialog" aria-modal="true" aria-label="Today in Loot Fleet"></div><div id="proM" class="hide"></div><div id="rankM" class="hide" role="dialog" aria-modal="true" aria-label="Pilot profile"></div><div id="alertM" class="hide" role="dialog" aria-modal="true" aria-label="Under attack"></div>
+<div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><div id="mailM" class="hide" role="dialog" aria-modal="true" aria-label="Fleet Mail"></div><div id="dayM" class="hide" role="dialog" aria-modal="true" aria-label="Today in Loot Fleet"></div><div id="proM" class="hide"></div><div id="rankM" class="hide" role="dialog" aria-modal="true" aria-label="Pilot profile"></div><div id="alertM" class="hide" role="dialog" aria-modal="true" aria-label="Under attack"></div>
 <div id="asb" class="hide"></div>
 <style>
 .galv #tag{display:none}
@@ -583,6 +583,29 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(96px,calc(env(safe-area-ins
 .cmdSub button.on{background:linear-gradient(180deg,rgba(61,240,255,.18),rgba(61,240,255,.05));border-color:rgba(61,240,255,.5);color:#fff;box-shadow:0 0 12px rgba(61,240,255,.18)}
 .cmdSub button.lk{opacity:.55}
 .cmdSub .dot{position:static;margin-left:2px}
+
+.brHero{position:relative;overflow:hidden;border-radius:18px;padding:18px;margin-bottom:12px;border:1px solid #ff3d5e66;background:radial-gradient(120% 120% at 90% 0%,rgba(255,61,94,.35),transparent 55%),linear-gradient(160deg,#1c0a1c,#0b0716)}
+.brGlow{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:conic-gradient(#ff3d5e,#ff9a3d,#ff3d5e);filter:blur(40px);opacity:.35;animation:tiSpin 8s linear infinite}
+.brHero>*{position:relative}.brHero>.brGlow{position:absolute}.brHero small{font:800 11px/1 inherit;letter-spacing:3px;color:#ff9a3d}.brHero h2{margin:6px 0;font:900 30px/1 inherit;letter-spacing:2px;color:#fff;text-shadow:0 0 20px #ff3d5e}
+.brHero p{margin:0;color:#e3d7f0;font-size:14px;line-height:1.5}
+.brSt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.brSt div{text-align:center;padding:8px 4px;border-radius:10px;background:rgba(0,0,0,.3)}.brSt b{display:block;font-size:18px;color:#fff}.brSt span{font-size:11px;color:#c9b7d8}
+.brB,.brW{display:grid;gap:4px}
+.brR{display:grid;grid-template-columns:30px 1fr auto auto;gap:8px;align-items:center;padding:7px 8px;border-radius:9px;font-size:13.5px}
+.brW .brR{grid-template-columns:30px auto auto 1fr}
+.brR.me{background:rgba(61,240,255,.1);border:1px solid rgba(61,240,255,.35)}
+.brR .rk{font-weight:900;text-align:center;color:#9a93c0}.brR .rk.r1{color:#ffc94a}.brR .rk.r2{color:#d4dceb}.brR .rk.r3{color:#d08a5a}
+.brR .sc{font-weight:800;color:#ff9a3d}
+
+.mailB{position:relative}.mailN{position:absolute;top:-4px;right:-4px;min-width:16px;height:16px;border-radius:8px;background:#ff3d8b;color:#fff;font:800 10px/16px inherit;padding:0 4px}
+#mailM{position:fixed;inset:0;z-index:86;display:grid;place-items:center;background:rgba(4,3,11,.8);backdrop-filter:blur(6px);padding:12px}#mailM.hide{display:none}
+.mailC{width:min(520px,100%);max-height:min(720px,92vh);display:flex;flex-direction:column;border-radius:20px;border:1px solid #3a2f70;background:linear-gradient(180deg,#140d30,#0b0819);box-shadow:0 20px 80px rgba(0,0,0,.6)}
+.mailH{position:relative;display:flex;align-items:baseline;gap:10px;padding:16px 50px 12px 18px;border-bottom:1px solid #221c44}.mailH b{display:flex;gap:6px;align-items:center;font-size:18px;color:#fff}
+.mailL{overflow:auto;padding:8px;display:grid;gap:6px}
+.mailI{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#120d28;border:1px solid #221c44;border-left:3px solid var(--mc);cursor:pointer}
+.mailI.un{background:#18113a}.mailI.un b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mc);margin-right:6px;vertical-align:middle}
+.mailI .mI{color:var(--mc);flex:none;margin-top:2px}.mailI .mB{flex:1;min-width:0}.mailI b{display:block;color:#fff;font-size:14px}.mailI small{color:#8a83b0;font-size:12px}.mailI small em{color:#ffc94a;font-style:normal}
+.mailI p{margin:6px 0 0;color:#d8d3f0;font-size:13.5px;line-height:1.5}.mailI .orw{margin-top:6px}
+.mailF{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid #221c44}
 .mtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:16px 0 10px}
 .mtab{display:grid;gap:3px;padding:9px 6px;border-radius:12px;border:1px solid #2a2350;background:#120d28;color:#d8d3f0;cursor:pointer;text-align:center}
 .mtab b{font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:5px}.mtab small{font-size:11px;color:#8a83b0}
@@ -784,9 +807,11 @@ const ARENA=2400,BOSS_T=210;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const num=n=>Math.round(n).toLocaleString();
+const cnum=n=>{n=Math.round(n);const a=Math.abs(n),f=(v,u)=>(v>=100?Math.floor(v):Math.floor(v*10)/10).toString()+u;return a>=1e12?f(n/1e12,'T'):a>=1e9?f(n/1e9,'B'):a>=1e6?f(n/1e6,'M'):n.toLocaleString()};
 
 /* ===================== DATA ===================== */
 const IC={
+ mail:'<path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
  trophy:'<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M9.5 17h5v3h-5z"/>',
  cog:'<path d="M10.3 2.5h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9-2.6-.5v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8z"/><circle cx="12" cy="12" r="3.2"/>',
@@ -1044,7 +1069,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.4.0';
+const LF_BUILD='2.5.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1814,7 +1839,7 @@ function newGame(mode,opt){
  const p={x:0,y:0,vx:0,vy:0,r:sh.r,ang:-Math.PI/2,bank:0,maxHp:st.hp,spd:st.spd,dmg:st.dmg,rate:st.rate,armor:st.armor,mag:st.mag,regen:st.regen,multi:st.multi,pierce:st.pierce,crit:st.crit,cdr:st.cdr,xpb:st.xp,crb:st.cred,bay:st.bay,fdm:sh.fdm||1,broad:sh.broad,payload:sh.payload,inv:1,fireT:0,skillT:0,surge:0,aegis:0,col:sh.col,hurtT:0,shMax:st.sh,sh:st.sh,shReg:st.shreg,shDelay:3.5,shT:9,shHit:0,leech:0,splash:st.splash,splashD:1,shNova:0};if(sh.titan){p.crb+=.2;p.titan=sh}
  p.hp=p.maxHp;
  const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?TDMG(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:ex||mode==='siege'?Math.min(8,tier):Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:(m.swarm||1)*(ex||mode==='siege'?Math.min(4,1+.5*(tier-1)):1),spd:(m.spd||1)*(1+.015*(tier-1)),mix:m.mix};
- G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?120:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(G.tutS!=null){G.dm.hp*=.75;G.dm.dmg*=.75}lastHitBy=null;if(mode==='arena')arenaSetup();
+ G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?120:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(G.tutS!=null){G.dm.hp*=.75;G.dm.dmg*=.75}lastHitBy=null;if(mode==='arena')arenaSetup();if(mode==='breach'){G.br={ph:'waves',wave:0,gap:0,next:1,waveT:0,last:0,dmg:0,tT:BR.TT,hp0:G.dm.hp,dmg0:G.dm.dmg};G.bossT=1e9}
  for(const k in sh.start||{})G.weap[k]=sh.start[k];
  for(let i=0;i<p.bay;i++)G.fgt.push({x:rand(-40,40),y:rand(-40,40),vx:0,vy:0,cd:rand(0,.6),t:null});
  cam.x=0;cam.z=0;if(G.bh){p.y=700;cam.z=700}cam.h=camH(p.r);zoomUI();tip('zoom','Camera zoom','Use + and − on the right (or the mouse wheel, or pinch) to zoom out and see more of the fight.',6);drawTB();for(const k in dRows){dRows[k].remove();delete dRows[k]}$('dpsW').textContent='';$('dpsS').textContent='';applyDps();dpsUI();
@@ -1838,7 +1863,7 @@ function spawn(type,x,y,elite){
 function pickType(t){const mx=G.dm.mix,w=[['drone',10*(mx.drone||1)]],ro=rosterOf(G.d,G.tier),fx=FXE(),st=G.mode==='run'&&G.sec!=null?25+(2-G.sec)*15:25;if(t>st)w.push(['spitter',4*(mx.spitter||1)*fx*fx]);if(ro.lancer&&(t>55||mx.lancer))w.push(['lancer',3.5*(mx.lancer||1)*(t>55?1:.4)]);if(ro.brute&&(t>85||mx.brute))w.push(['brute',(2+t/120)*(mx.brute||1)*(t>85?1:.4)]);
  let s=w.reduce((a,b)=>a+b[1],0)*Math.random();for(const[k,v]of w){if((s-=v)<=0)return k}return'drone'}
 let SRC='cannon';
-function hitE(e,d,cc){if(e.dead)return;{const pm=(G.ptm||(G.ptm=ptMul()))[SRC];if(pm)d*=pm}if(e.slT>0&&G.mod.crS)d*=1+.12*G.mod.crS;if(e.bnT>0&&G.mast.napalm)d*=1.25;if(cc&&Math.random()<G.p.crit){d*=2;popNum(e,d)}if(e.type==='pilot')d=pilotAbsorb(e,d);if(e.esh>0){e.esh-=d;d*=.3;if(e.esh<=0){burst(e.x,e.y,'#3df0ff',14,260,200,e.r);ringFx(e.x,e.y,e.r+30,C('#3df0ff',2),.3)}}const dl=Math.max(0,Math.min(d,e.hp));G.dt[SRC]=(G.dt[SRC]||0)+dl;G.db[SRC]=(G.db[SRC]||0)+dl;e.hp-=d;e.hit=.07;const pp=G.p;if(pp.leech&&pp.sh<pp.shMax&&G.lb>0){const gn=Math.min(d*pp.leech,G.lb,pp.shMax-pp.sh);G.lb-=gn;pp.sh+=gn}if(e.hp<=0)kill(e)}
+function hitE(e,d,cc){if(e.dead)return;{const pm=(G.ptm||(G.ptm=ptMul()))[SRC];if(pm)d*=pm}if(e.slT>0&&G.mod.crS)d*=1+.12*G.mod.crS;if(e.bnT>0&&G.mast.napalm)d*=1.25;if(cc&&Math.random()<G.p.crit){d*=2;popNum(e,d)}if(e.type==='pilot')d=pilotAbsorb(e,d);if(e.esh>0){e.esh-=d;d*=.3;if(e.esh<=0){burst(e.x,e.y,'#3df0ff',14,260,200,e.r);ringFx(e.x,e.y,e.r+30,C('#3df0ff',2),.3)}}const dl=Math.max(0,Math.min(d,e.hp));G.dt[SRC]=(G.dt[SRC]||0)+dl;G.db[SRC]=(G.db[SRC]||0)+dl;if(e.tb){G.br.dmg+=d;e.hp=e.max+d}e.hp-=d;e.hit=.07;const pp=G.p;if(pp.leech&&pp.sh<pp.shMax&&G.lb>0){const gn=Math.min(d*pp.leech,G.lb,pp.shMax-pp.sh);G.lb-=gn;pp.sh+=gn}if(e.hp<=0)kill(e)}
 function popNum(e,d){if(G.nums.length>26)G.nums.shift();G.nums.push({x:e.x+rand(-8,8),y:e.y,h:e.r*2+20,t:0,v:Math.round(d)});sfx('crit')}
 function knock(e,fx,fy,s){if(e.type==='boss')return;const d=Math.hypot(e.x-fx,e.y-fy)||1;e.kb=.15;e.kbx=(e.x-fx)/d*s;e.kby=(e.y-fy)/d*s}
 function burst(x,y,c,n,sp=240,up=220,h=12){const cc=C(c,1.3);for(let i=0;i<n&&G.fx.length<PMAX;i++){const a=rand(0,TAU),s=rand(40,sp);G.fx.push({k:'p',x,y,h:h+rand(0,6),vx:Math.cos(a)*s,vy:Math.sin(a)*s,vh:rand(up*.2,up),g:1,life:rand(.35,.8),max:.8,c:cc})}}
@@ -2038,6 +2063,7 @@ function endRun(win){
  const m=MAPS[G.mi],mult=(G.mode==='run'?tierMul(G.tier,'rw'):1+.5*(G.tier-1))*(1+.25*G.d)*(G.sec!=null?SECT[G.sec].mult:1),p=G.p,notes=[];
  const end=G.mode!=='run',AR=G.arena,place=AR?arenaRows().findIndex(r=>r.me)+1:0;if(AR&&G.arena.t>0)win=false;
  const plc=AR?(G.arena.t>0?5:place):0;if(AR)win=plc===1;
+ const BRm=G.br;if(BRm){win=BRm.ph!=='waves';const sc=Math.round(BRm.dmg),wv=BRm.ph==='waves'?Math.max(0,BRm.wave-1):BR.W;brSubmit(sc,wv);notes.push([BRm.ph==='waves'?`Titan Breach · fell on wave ${BRm.wave} before the titan arrived`:`Titan Breach · ${num(sc)} damage to ${brTitanName.split(',')[0]}`,BRm.ph==='waves'?'#ff6a8a':'#ff9a3d']);notes.push(['Submitting to the server ranking…','#9a93c0'])}
  let credits=Math.round((G.kills*(G.mode==='run'?1:1.2)+G.t*1+(win?220:0)+(G.mode==='endless'?G.t*.6:0))*mult*(1+p.crb));
  if(AR)credits=Math.round(([0,650,380,240,150,90][plc]+G.kills*1.2+G.arena.me.kills*40)*mult*(1+p.crb));
  if(G.sg)credits=Math.round((G.kills*.8+(win?120:0))*mult*(1+p.crb));
@@ -2050,7 +2076,7 @@ function endRun(win){
   if(sg.kind==='defend'){if(win&&S.gx.own[sg.id]){S.gx.raid=null;S.gx.sh[sg.id]=Date.now()+GX.SHIELD_H*H_MS;const bonus=tileOut(sg.id)*6;S.cr+=bonus;credits+=bonus;feed(`You defended ${t.name}.`,'#7dff6a');notes.unshift([`${t.name} held · shielded ${GX.SHIELD_H}h · +${num(bonus)} defense bonus`,'#7dff6a'])}
    else if(S.gx.own[sg.id]){const f=S.gx.raid?S.gx.raid.f:0;loseTile(sg.id,f);notes.unshift([`${t.name} fell to ${FAC[f].n}`,'#ff6a8a'])}}
   else if(win){captureTile(sg.id);misCap();notes.unshift([`${t.name} is yours · +${num(tileOut(sg.id))} credits/hour`,'#7dff6a'])}
-  else{S.gx.retry=S.gx.retry||{};S.gx.retry[sg.id]=Date.now()+GX.RETRY_M*60000;notes.unshift([`Siege on ${t.name} failed. The warp fee is lost, and you can try this system again in ${GX.RETRY_M} minutes.`,'#ff6a8a'])}}
+  else{S.gx.retry=S.gx.retry||{};S.gx.retry[sg.id]=Date.now()+GX.RETRY_M*60000;try{if(AUTH.uid&&sg.clone)AUTH.client.rpc('gx_defend_v2',{p_tile:sg.id,p_name:(S.callsign||'Pilot').slice(0,24)}).then(()=>{},()=>{})}catch(_){}notes.unshift([`Siege on ${t.name} failed. The warp fee is lost, and you can try this system again in ${GX.RETRY_M} minutes.`,'#ff6a8a'])}}
  if(boostOn()&&credits>0){const bb=Math.round(credits*.2);credits+=bb;notes.push([`Ally bonus · +${num(bb)} credits`,'#ff7af5'])}
  {const an=assistResult(win);if(an)notes.push(an)}ghEnd(win,notes);
  {const ig=ingotsFor(win,AR,plc);if(ig){nanoS();S.ing+=ig;G.ingE=ig;notes.push([`◭ +${ig} Prism Ingots`,'#9ff3ff'])}}
@@ -2074,13 +2100,13 @@ function endRun(win){
  misProgress({kills:G.kills,elites:G.elites,parts:parts.length,t:G.t,win:win&&!AR,end,tier:G.tier,cr:credits,arena:!!AR,ap:plc,ing:G.ingE||0});
  tdSweep();if(G.tutS!=null){S.tutDone=1;setTimeout(refSync,800);track('training_done',{win:win?1:0})}else if(G.mode==='run'&&win&&G.sec===2&&G.tier===1)track('planet_conquered',{planet:G.mi+1});track('run_end',{mode:G.mode||'run',win:win?1:0,level:G.lvl|0});save();pushLB();dpsReport();
  lastRun={win,mode:G.mode};arenaTeardown();
- const t=$('ovT');t.textContent=AR?(plc===1?'Arena victory':`Placed #${plc}`):G.sg?(win?(G.sg.kind==='defend'?'System defended':'System captured'):(G.sg.kind==='defend'?'System lost':'Siege failed')):win?'Sector cleared':end?'Gauntlet over':'Hull breached';t.className=win?'win':'lose';
+ const t=$('ovT');t.textContent=AR?(plc===1?'Arena victory':`Placed #${plc}`):G.sg?(win?(G.sg.kind==='defend'?'System defended':'System captured'):(G.sg.kind==='defend'?'System lost':'Siege failed')):G.br?(win?'Breach sealed':'Breach overrun'):win?'Sector cleared':end?'Gauntlet over':'Hull breached';t.className=win?'win':'lose';
  $('oTime').textContent=fmt(G.t);$('oKill').textContent=G.kills;countUp($('oCr'),credits,'+');countUp($('oXp'),pxp,'+');$('oPt').textContent=parts.length;$('oLvl').textContent=G.lvl;
  {const rv=$('ovR');if(!win&&G.mode==='run'&&!AR&&G.tutS==null){rv.innerHTML=recapHTML(recap());rv.classList.remove('hide')}else{rv.innerHTML='';rv.classList.add('hide')}}
- const ox=$('ovX');ox.textContent='';for(const[n,c]of notes){const d=document.createElement('div');d.textContent=n;d.style.setProperty('--rc',c);ox.appendChild(d)}
+ const ox=$('ovX');ox.textContent='';for(const[n,c]of notes){const d=document.createElement('div');d.textContent=n;d.style.setProperty('--rc',c);if(n.startsWith('Submitting to the server'))d.className='brRes';ox.appendChild(d)}
  {const os=$('ovSave'),gst=AUTH.cloud&&!AUTH.uid&&G.tutS==null&&(credits>0||pxp>0);os.classList.toggle('hide',!gst);if(gst)os.innerHTML=`<div><b>Not saved</b><span>+${num(credits)} credits and +${num(pxp)} XP are only on this device.</span></div><button class="big pri" data-save="results">Save my fleet · free</button>`}
- const cnx=G.mode==='run'&&G.sec===2?campNext(G.tier):null,canNext=!end&&win&&G.mode==='run'&&(G.sec<2||!!cnx||S.ctMax>G.tier);$('nextB').textContent=G.mode!=='run'?'':G.sec<2?`Next: ${SECT[G.sec+1].n}`:cnx?`Fly to ${MAPS[cnx.mi].name}`:`Start Tier ${G.tier+1}`;$('nextB').classList.toggle('hide',!canNext);$('nextB').classList.toggle('pri',canNext);$('againB').classList.toggle('pri',!canNext);$('againB').style.color='';
- {const op=$('ovP');if(G.mode==='run'&&G.sec!=null&&G.tutS==null){const pr=progOf(m.id,G.tier);op.innerHTML=`<span class="opn" style="--pc:${m.hi}">${m.name}${G.tier>1?' · Tier '+G.tier:''}</span><div class="ops">${SECT.map((x,i)=>`<span class="${i<pr?'ok':''} ${i===G.sec?'cur':''}">${i<pr?I('check'):i+1}<b>${x.n}</b></span>`).join('<i></i>')}</div>`;op.classList.remove('hide')}else op.classList.add('hide')}$('againB').classList.toggle('hide',!!G.sg);$('againB').textContent=AR?'New match':'Fly again';$('hangB').textContent=G.sg?'Back to galaxy':'Hangar';if(G.sg)S.tab='gal';
+ const cnx=G.mode==='run'&&G.sec===2?campNext(G.tier):null,canNext=!end&&win&&G.mode==='run'&&(G.sec<2||!!cnx||S.ctMax>G.tier);$('nextB').textContent=G.mode!=='run'?'':G.sec<2?`Next: ${SECT[G.sec+1].n}`:cnx?`Fly to ${MAPS[cnx.mi].name}`:`Start Tier ${G.tier+1}`;$('nextB').classList.toggle('hide',!canNext);$('nextB').classList.toggle('pri',canNext);$('againB').classList.toggle('pri',!canNext);$('againB').classList.toggle('hide',!!G.br);$('againB').style.color='';
+ {const op=$('ovP');if(G.mode==='run'&&G.sec!=null&&G.tutS==null){const pr=progOf(m.id,G.tier);op.innerHTML=`<span class="opn" style="--pc:${m.hi}">${m.name}${G.tier>1?' · Tier '+G.tier:''}</span><div class="ops">${SECT.map((x,i)=>`<span class="${i<pr?'ok':''} ${i===G.sec?'cur':''}">${i<pr?I('check'):i+1}<b>${x.n}</b></span>`).join('<i></i>')}</div>`;op.classList.remove('hide')}else op.classList.add('hide')}$('againB').classList.toggle('hide',!!G.sg||!!G.br);$('againB').textContent=AR?'New match':'Fly again';$('hangB').textContent=G.sg?'Back to galaxy':G.br?'Back to Command':'Hangar';if(G.sg)S.tab='gal';if(G.br)S.tab='event';
  setTimeout(()=>{if(G&&G.state==='over')show('over')},win?0:1100);
 }
 // player locator: a soft ground ring + heading chevron so your ship is easy to find in big fights
@@ -2100,7 +2126,7 @@ cv.addEventListener('wheel',e=>{if(!G||G.state==='over')return;e.preventDefault(
 addEventListener('keydown',e=>{if(!G)return;if(e.key==='='||e.key==='+'||e.code==='NumpadAdd')setZoom(zoomV()/ZSTEP);else if(e.key==='-'||e.code==='NumpadSubtract')setZoom(zoomV()*ZSTEP);else if(e.key==='0')setZoom(1)});
 {let pd=0;const T=new Map();cv.addEventListener('pointerdown',e=>{if(G&&e.pointerType==='touch')T.set(e.pointerId,[e.clientX,e.clientY])});cv.addEventListener('pointermove',e=>{if(!G||!T.has(e.pointerId))return;T.set(e.pointerId,[e.clientX,e.clientY]);if(T.size===2){const[a,b]=[...T.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)setZoom(zoomV()*pd/d,true);pd=d}});const te=e=>{T.delete(e.pointerId);if(T.size<2)pd=0};cv.addEventListener('pointerup',te);cv.addEventListener('pointercancel',te)}$('resB').addEventListener('click',togglePause);
 $('quitB').addEventListener('click',()=>{if(G&&G.mode==='idle'){$('pause').classList.add('hide');G.state='play';idleCollect();return}G.state='play';if(G.arena)G.arena.t=1;$('pause').classList.add('hide');endRun(false)});
-$('againB').addEventListener('click',()=>{if(G&&G.mode==='arena'){arenaLaunch();return}if(G&&G.mode==='run'){newGame('run',{mi:G.mi,tier:G.tier,sec:G.sec});return}newGame(G?G.mode:'run',G&&G.mode!=='siege'?G.opt:null)});
+$('againB').addEventListener('click',()=>{if(G&&G.br){toHangar();return}if(G&&G.mode==='arena'){arenaLaunch();return}if(G&&G.mode==='run'){newGame('run',{mi:G.mi,tier:G.tier,sec:G.sec});return}newGame(G?G.mode:'run',G&&G.mode!=='siege'?G.opt:null)});
 $('nextB').addEventListener('click',()=>{const g=G;if(!g)return;if(g.sec<2){newGame('run',{mi:g.mi,tier:g.tier,sec:g.sec+1});return}{const nx=campNext(g.tier);if(nx){newGame('run',{mi:nx.mi,tier:g.tier,sec:Math.min(nx.sec,2)});return}}S.ctSel=g.tier+1;save();newGame('run',{mi:0,tier:g.tier+1,sec:0})});
 $('hangB').addEventListener('click',toHangar);
 $('ovSave').addEventListener('click',e=>{if(!e.target.closest('[data-save]'))return;toHangar();openSignup('results')});
@@ -2777,7 +2803,7 @@ const proEnd=()=>Math.max(PRO.until,PRO.local||0);const proOn=()=>Date.now()<pro
 const PX={xp:2,cr:1.5,loot:1.5,cap:10,offH:24,reroll:1,sup:2,speed:1.5};
 const PL=()=>proOn()?PX.loot:1;
 const PERKS=[['xp','Experience',`${PX.xp}× pilot XP from every run, siege and match`],['cred','Credits',`${PX.cr}× credits from runs, sieges and the arena`],['crate','Loot',`+${Math.round((PX.loot-1)*100)}% part drop chance on every wreck`],['speed','Overdrive',`${PX.speed}× battle speed in sectors, Pro only`],['arrowUp','Second training bay','Learn two Pilot Academy ranks at the same time'],['power','Auto battle','Your ship flies, fires its skill and picks upgrades by itself in Campaign and Galaxy fights. One tap to toggle'],['hex','Empire',`+${PX.cap} galaxy systems and ${PX.offH}h offline income (instead of ${GX.CAP_H}h)`],['chev','Rerolls',`+${PX.reroll} upgrade reroll every run`],['crate','Supply drop',`${PX.sup}× daily supply credits`],['arena','Fair arena','Arena combat stays even. Pro only boosts the payout']];
-async function fetchPro(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.from('pro_v2').select('pro_until').eq('user_id',AUTH.uid).maybeSingle();if(error)throw error;const was=proOn();PRO.until=data&&data.pro_until?Date.parse(data.pro_until):0;titanFetch();
+async function fetchPro(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.from('pro_v2').select('pro_until').eq('user_id',AUTH.uid).maybeSingle();if(error)throw error;const was=proOn();PRO.until=data&&data.pro_until?Date.parse(data.pro_until):0;titanFetch();mailFetch();
  if(!was&&proOn()){clearInterval(PRO.polling);PRO.polling=null;hidePro();toastMenu('Loot Fleet Pro is active. Welcome aboard.');sfx('level')}if(!G)renderMenu()}catch(e){}}
 function proSheet(){const c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||'$19.99',on=proOn(),until=on?new Date(proEnd()).toLocaleDateString():'';
  const priv=NATIVE?'https://lootfleet.com/privacy':c.privacy,terms=NATIVE?'https://lootfleet.com/terms':c.terms;
@@ -2841,17 +2867,18 @@ const MT={kills:{d:n=>`Destroy ${num(n)} enemies`,ic:'dmg'},elites:{d:n=>`Destro
 const DAILY={kills:[300,600,1000],elites:[4,8,14],clear:[1,2,3],parts:[2,4,6],time:[6,10,15],boss:[1,2,3],runs:[2,3,5],gold:[600,1200,2000],capture:[1,2,3],arena:[1,2,3],ingots:[8,15,25],upgr:[1,2,4],nano:[1,2,3],idle:[15,30,60]};if(NOARENA)delete DAILY.arena;
 const WEEKLY={kills:[3000,5000,8000],elites:[40,70,110],clear:[3,5,8],parts:[15,25,40],time:[45,80,120],boss:[6,10,16],gold:[6000,12000,20000],capture:[8,15,22],arena:[6,12,20],ingots:[60,100,160],upgr:[6,12,20],nano:[6,12,20],idle:[120,240,480]};if(NOARENA)delete WEEKLY.arena;
 const MONTHLY={kills:[15000,25000,40000],elites:[180,300,450],clear:[12,20,30],parts:[60,100,150],time:[200,360,600],boss:[25,40,60],gold:[30000,60000,100000],capture:[30,50,80],arena:[25,45,70],ingots:[250,400,650],upgr:[25,45,70],nano:[25,45,70],idle:[600,1200,2400]};if(NOARENA)delete MONTHLY.arena;
-const MIS_N={d:5,w:5,m:6},MIS_ING={d:[3,5,8],w:[15,25,40],m:[40,60,90]},MIS_BONUS={d:{ing:20,cr:600,part:2},w:{ing:80,cr:4000,part:3},m:{ing:300,cr:25000,part:5}};
+const MIS_N={d:5,w:5,m:6},MIS_ING={d:[1,1,2],w:[3,5,8],m:[8,12,18]},MIS_BONUS={d:{ing:4,cr:120,part:1},w:{ing:16,cr:800,part:2},m:{ing:60,cr:5000,part:3}},MIS_K=.2;
 const lvMul=()=>1+Math.pow(Math.max(1,S.lvl),1.5)/20;
 function mkMis(seed,tbl,kind){const r=seedRng(seed),ks=Object.keys(tbl),out=[],lm=lvMul(),daily=kind==='d';
  while(out.length<MIS_N[kind]&&ks.length){const k=ks.splice(Math.floor(r()*ks.length),1)[0],di=Math.floor(r()*tbl[k].length);
   const base=kind==='d'?250*(1+di*.6):kind==='w'?1500*(1+di*.5):8000*(1+di*.5);
-  out.push({k,n:tbl[k][di],di,prog:0,claimed:0,rew:Math.round(base*lm/10)*10,ing:MIS_ING[kind][di],part:daily?-1:kind==='w'?2+di:3+di})}return out}
+  out.push({k,n:tbl[k][di],di,prog:0,claimed:0,rew:Math.round(base*lm*MIS_K/10)*10,ing:MIS_ING[kind][di],part:daily?-1:kind==='w'?1+di:2+di})}return out}
 const monthKey=()=>{const d=new Date();return'm'+d.getFullYear()+'-'+(d.getMonth()+1)};
 function ensureMis(){const d=today(),w=weekKey(),mo=monthKey();if(!S.mis)S.mis={};let ch=0;
  if(S.mis.day!==d||(S.mis.daily||[]).length<MIS_N.d){S.mis.day=d;S.mis.daily=mkMis(d,DAILY,'d');S.mis.db=0;ch=1}
  if(S.mis.wk!==w||(S.mis.weekly||[]).length<MIS_N.w){S.mis.wk=w;S.mis.weekly=mkMis(w,WEEKLY,'w');S.mis.wb=0;ch=1}
  if(S.mis.mo!==mo){S.mis.mo=mo;S.mis.monthly=mkMis(mo,MONTHLY,'m');S.mis.mb=0;ch=1}
+ if(S.mis.rv!==2){S.mis.rv=2;for(const m of[...(S.mis.daily||[]),...(S.mis.weekly||[]),...(S.mis.monthly||[])])if(!m.claimed){m.rew=Math.round(m.rew*MIS_K/10)*10;if(m.ing)m.ing=Math.max(1,Math.round(m.ing*MIS_K));if(m.part>0)m.part--}ch=1}
  if(!S.sup){S.sup={day:'',streak:0};ch=1}if(!S.life){S.life={};ch=1}if(!S.lifeC){S.lifeC={};ch=1}if(ch)save()}
 function misBump(k,v=1){if(!S.mis)return;ensureMis();for(const m of misAll())if(!m.claimed&&m.k===k)m.prog=Math.min(m.n,m.prog+v);if(k==='upgr')S.life.upgr=(S.life.upgr||0)+v}
 // ---- lifetime milestones: never reset, each tier pays once ----
@@ -2870,9 +2897,9 @@ const LIFE=[
  {k:'nano',n:'Nano crates opened',ic:'shield',t:[5,25,100,500,2000],v:()=>(S.nano&&S.nano.life&&S.nano.life.opened)||0},
  {k:'upgr',n:'Ship upgrades bought',ic:'arrowUp',t:[10,50,150,400,1000],v:()=>S.life.upgr||0},
  {k:'titan',n:'Titans commissioned',ic:'star',t:[1,2,3],v:()=>TITANS.filter(k=>S.fleet[k]).length}];
-const LIFE_RW=[{cr:5e3,ing:20},{cr:5e4,ing:50},{cr:5e5,ing:120},{cr:5e6,ing:300},{cr:5e7,ing:700}];
+const LIFE_RW=[{cr:1e3,ing:4},{cr:1e4,ing:10},{cr:1e5,ing:24},{cr:1e6,ing:60},{cr:1e7,ing:140}];
 const lifeTier=L=>{const c=S.lifeC[L.k]||0;return c},lifeReady=L=>{const c=lifeTier(L);return c<L.t.length&&L.v()>=L.t[c]};
-function claimLife(L){if(!lifeReady(L))return;const c=lifeTier(L),rw=LIFE_RW[c];S.lifeC[L.k]=c+1;S.cr+=Math.round(rw.cr*lvMul()/4);nanoS();S.ing+=rw.ing;tdXP(TDX.w);if(c>=2){const it=genPart(null,Math.min(6,2+c),8+S.lvl*2);it.nw=1;S.inv.push(it)}toastMenu(`${L.n} · milestone ${c+1} claimed: +${num(Math.round(rw.cr*lvMul()/4))} credits, ◭ +${rw.ing}`)}
+function claimLife(L){if(!lifeReady(L))return;const c=lifeTier(L),rw=LIFE_RW[c];S.lifeC[L.k]=c+1;S.cr+=Math.round(rw.cr*lvMul()/4);nanoS();S.ing+=rw.ing;tdXP(TDX.w);if(c>=3){const it=genPart(null,Math.min(5,1+c),8+S.lvl*2);it.nw=1;S.inv.push(it)}toastMenu(`${L.n} · milestone ${c+1} claimed: +${num(Math.round(rw.cr*lvMul()/4))} credits, ◭ +${rw.ing}`)}
 const lifeN=()=>LIFE.filter(lifeReady).length;
 function misCap(){ensureMis();S.life.capture=(S.life.capture||0)+1;for(const m of misAll())if(!m.claimed&&m.k==='capture')m.prog=Math.min(m.n,m.prog+1)}
 const misAll=()=>[...S.mis.daily,...S.mis.weekly,...(S.mis.monthly||[])];
@@ -3234,6 +3261,29 @@ const TUT=[
 function needsTraining(){return S.st.runs===0&&!S.tutDone}
 function startTraining(){newGame('run',{mi:0,tier:1,tut:1})}
 
+
+// ---- FLEET MAIL: event rewards, galaxy war reports and system notices, stored on the server ----
+const MAIL={list:[],t:0,open:null,busy:0};
+const mailUnread=()=>MAIL.list.filter(m=>!m.read_at||(m.reward&&!m.claimed_at)).length;
+const MK={reward:['#ffc94a','trophy'],war:['#ff6a8a','hex'],titan:['#ffd36a','star'],system:['#3df0ff','mail']};
+async function mailFetch(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.rpc('mail_list_v2');if(error)throw error;const before=mailUnread();MAIL.list=data||[];MAIL.t=Date.now();const n=mailUnread();if(n>before&&MAIL.t&&before>=0&&MAIL.seen)toastMenu(`${n-before} new Fleet Mail`);MAIL.seen=1;renderTop();if(!$('mailM').classList.contains('hide'))mailRender()}catch(e){}}
+setInterval(()=>{if(AUTH&&AUTH.uid&&!G&&!document.hidden)mailFetch()},120000);
+function mailApply(rw){if(!rw)return'';const out=[];if(rw.cr){S.cr+=rw.cr;out.push(num(rw.cr)+' credits')}if(rw.ing){nanoS();S.ing+=rw.ing;out.push('◭ '+rw.ing)}if(rw.xp){addXP(rw.xp);out.push(num(rw.xp)+' XP')}
+ if(rw.part!=null){const it=genPart(null,rw.part,8+S.lvl*2);it.nw=1;S.inv.push(it);out.push(RAR[rw.part]+' part')}return out.join(', ')}
+async function mailClaim(ids){if(MAIL.busy||!ids.length)return;MAIL.busy=1;try{const{data,error}=await AUTH.client.rpc('mail_claim_v2',{p_ids:ids});if(error)throw error;const got=[];for(const r of data||[]){got.push(mailApply(r.reward));const m=MAIL.list.find(x=>x.id===r.id);if(m){m.claimed_at=new Date().toISOString();m.read_at=m.read_at||m.claimed_at}}
+  if(got.length){save();try{pushSave()}catch(_){}sfx('level');toastMenu('Claimed: '+got.filter(Boolean).join(' · '))}}catch(e){toastMenu('Claim failed, try again')}MAIL.busy=0;mailRender();renderTop();if(!G)renderMenu()}
+function mailRead(m){if(m.read_at)return;m.read_at=new Date().toISOString();try{AUTH.client.rpc('mail_read_v2',{p_ids:[m.id]})}catch(_){}}
+const ago=t=>{const s=(Date.now()-Date.parse(t))/1000;return s<60?'just now':s<3600?Math.floor(s/60)+'m ago':s<86400?Math.floor(s/3600)+'h ago':Math.floor(s/86400)+'d ago'};
+const rwChips=rw=>rw?[rw.cr?`<span class="ocr">${I('cred')}${num(rw.cr)}</span>`:'',rw.ing?`<span class="ocr" style="color:#9ff3ff">◭${rw.ing}</span>`:'',rw.xp?`<span class="ocr">${I('xp')}${num(rw.xp)}</span>`:'',rw.part!=null?`<span style="color:${RCOL[rw.part]}">${I('crate')}${RAR[rw.part]} part</span>`:''].join(''):'';
+function mailRender(){const L=MAIL.list,cl=L.filter(m=>m.reward&&!m.claimed_at);
+ $('mailM').innerHTML=`<div class="mailC"><div class="mailH"><b>${I('mail')} Fleet Mail</b><span class="mut">${L.length} message${L.length===1?'':'s'} · kept 30 days</span><button class="dayX" data-mailx aria-label="Close">✕</button></div>
+ <div class="mailL">${L.length?L.map(m=>{const k=MK[m.kind]||MK.system,op=MAIL.open===m.id,un=!m.read_at,pend=m.reward&&!m.claimed_at;return`<div class="mailI ${un?'un':''} ${op?'op':''}" style="--mc:${k[0]}" data-mopen="${m.id}"><span class="mI">${I(k[1])}</span><div class="mB"><b>${esc(m.title)}</b><small>${ago(m.created_at)}${pend?' · <em>reward waiting</em>':''}</small>${op?`<p>${esc(m.body||'')}</p>`:''}${m.reward&&(op||pend)?`<div class="orw">${rwChips(m.reward)}</div>`:''}</div>${pend?`<button class="btn g" data-mclaim="${m.id}">Claim</button>`:m.reward?`<span class="ok">${I('check')}</span>`:''}</div>`}).join(''):`<p class="mut" style="padding:20px;text-align:center">No mail yet.</p>`}</div>
+ <div class="mailF">${cl.length>1?`<button class="btn g" data-mclaim="all">Claim all ${cl.length}</button>`:''}<button class="btn" data-mailx>Close</button></div></div>`}
+function mailShow(){mailRender();$('mailM').classList.remove('hide');mailFetch();const L=MAIL.list.filter(m=>!m.read_at&&!m.reward);if(L.length){L.forEach(m=>m.read_at=new Date().toISOString());try{AUTH.client.rpc('mail_read_v2',{p_ids:L.map(m=>m.id)})}catch(_){}setTimeout(renderTop,50)}}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-mail]')){mailShow();return}if(!t.closest('#mailM'))return;
+ if(t.closest('[data-mailx]')||t.id==='mailM'){$('mailM').classList.add('hide');return}
+ const c=t.closest('[data-mclaim]');if(c){const v=c.dataset.mclaim;mailClaim(v==='all'?MAIL.list.filter(m=>m.reward&&!m.claimed_at).map(m=>m.id):[+v]);return}
+ const o=t.closest('[data-mopen]');if(o){const id=+o.dataset.mopen,m=MAIL.list.find(x=>x.id===id);MAIL.open=MAIL.open===id?null:id;if(m)mailRead(m);mailRender();renderTop()}});
 // ---- daily hero pop-up: first visit each day. Discord for everyone, Pro for non-Pro pilots ----
 const DISCORD_URL='https://discord.gg/jWDJxVsRrk';
 const DC_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.2A17.6 17.6 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0L8.7 4a17.4 17.4 0 0 0-4.3 1.3C1.6 9.4.9 13.4 1.3 17.3A17.6 17.6 0 0 0 6.6 20l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3a12.6 12.6 0 0 0 11.4 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17.5 17.5 0 0 0 5.3-2.7c.5-4.5-.8-8.5-3.1-12.1zM8.5 14.9c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg>';
@@ -3298,7 +3348,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(!
 /* ===================== HANGAR UI ===================== */
 const mapOpen=i=>i===0||campOf(MAPS[i].id)>=1;
 const recPow=(mi,t)=>Math.round(420*Math.pow(1.45,t-1)*(1+.3*mi)/10)*10;
-const CMD=['map','gal','arena'].filter(t=>!(NOARENA&&t==='arena')),CMDN={map:['map','Campaign'],gal:['hex','Galaxy'],arena:['arena','Arena']};
+const CMD=['map','gal','arena','event'].filter(t=>!(NOARENA&&t==='arena')),CMDN={map:['map','Campaign'],gal:['hex','Galaxy'],arena:['arena','Arena'],event:['boss','Event']};
 const TABS=[['cmd','map','Command'],['fleet','fleet','Fleet'],['load','gear','Loot'],['mis','missions','Missions'],['rank','trophy','Ranks'],['pilot','pilot','Pilot']].filter(t=>!(NOARENA&&t[0]==='arena'));
 const STN={hull:'Max hull',shield:'Shields',armor:'Armor',speed:'Speed',power:'Power'};
 function misCount(){ensureMis();return misAll().filter(misReady).length+(supReady()?1:0)}
@@ -3307,7 +3357,7 @@ function betterFor(it){const cur=S.inv.find(i=>i.id===S.equip[it.slot]);return!c
 function renderTop(){
  {const v=$('verP');if(v)v.textContent='v'+LF_BUILD;document.body.classList.toggle('signedIn',!!(AUTH&&AUTH.uid))}
  $('rkL').textContent=S.lvl;$('rkN').textContent=rankName(S.lvl);$('rkX').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
- {const h=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+proPill()+(S.ar&&S.ar.m?`<button class="arPill arTopP ${rkCls(S.ar.rt)}" data-tab="arena" style="--c:${rtName(S.ar.rt)[2]}" aria-label="Arena rank ${rtName(S.ar.rt)[1]} ${S.ar.rt}">${arBadge(S.ar.rt,20)}<b>${S.ar.rt}</b></button>`:'');const pt=$('proT');if(pt.__h!==h){pt.__h=h;pt.innerHTML=h}}$('crN').innerHTML=I('cred')+num(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${num(galIncome())}/h</em>`:'');$('pwN').innerHTML=I('power')+num(power(S.ship));
+ {const mu=mailUnread();const h=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+(AUTH.uid?`<button class="cogB mailB" data-mail aria-label="Fleet Mail${mu?', '+mu+' unread':''}">${I('mail')}${mu?`<span class="mailN">${mu>9?'9+':mu}</span>`:''}</button>`:'')+proPill()+(S.ar&&S.ar.m?`<button class="arPill arTopP ${rkCls(S.ar.rt)}" data-tab="arena" style="--c:${rtName(S.ar.rt)[2]}" aria-label="Arena rank ${rtName(S.ar.rt)[1]} ${S.ar.rt}">${arBadge(S.ar.rt,20)}<b>${S.ar.rt}</b></button>`:'');const pt=$('proT');if(pt.__h!==h){pt.__h=h;pt.innerHTML=h}}$('crN').innerHTML=I('cred')+cnum(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${cnum(galIncome())}/h</em>`:'');$('crN').title=num(S.cr)+' credits';$('pwN').innerHTML=I('power')+cnum(power(S.ship));
  const k=S.view,s=SHIPS[k],st=shipStats(k);
  $('tgC').textContent=s.cls.toUpperCase()+(S.fleet[k]?(S.ship===k?' · ACTIVE':' · OWNED'):' · NOT OWNED');
  $('tgN').textContent=s.name;$('tgN').style.color=s.col;$('tgD').textContent=s.sig;$('tgR').style.color=s.col;
@@ -3321,9 +3371,9 @@ function renderTop(){
 }
 function renderMenu(){ensureMis();tdSweep();setTimeout(renderNext,0);if(!HINTRO.on){const TT={gal:['Galaxy','Tap a system, then warp in and win a short siege to own it. Owned systems pay credits every hour.'],arena:['Arena','Five pilots, one sector. Level up and take each other down. Highest score at 4:00 wins.'],fleet:['Fleet','Upgrades stack per ship. The fleet power number in the top bar sums them up.'],load:['Loot','Green arrows mean a part beats what you have on. Auto-equip picks your best.'],mis:['Missions','Claim orders to level the Tour of Duty track. Tap Go on any order to jump straight to it.']};const tt=TT[S.tab];if(tt)tip('tab_'+S.tab,tt[0],tt[1])}renderTop();
  const P=$('panel');
- $('menu').classList.toggle('galv',S.tab==='gal'||S.tab==='map');$('galH').classList.toggle('hide',S.tab!=='gal');$('side').classList.toggle('nogo',S.tab==='gal'||S.tab==='arena');
+ $('menu').classList.toggle('galv',S.tab==='gal'||S.tab==='map');$('galH').classList.toggle('hide',S.tab!=='gal');$('side').classList.toggle('nogo',S.tab==='gal'||S.tab==='arena'||S.tab==='event');
  if(CMD.includes(S.tab))S.cmdSub=S.tab;
- if(locked(S.tab)){P.innerHTML=lockHTML(S.tab);$('side').classList.add('nogo')}else if(S.tab==='gal')P.innerHTML=tabGal();else if(S.tab==='arena')P.innerHTML=tabArena();else if(S.tab==='map')P.innerHTML=tabMap();else if(S.tab==='fleet')P.innerHTML=tabFleet();else if(S.tab==='load')P.innerHTML=tabLoad();else if(S.tab==='mis'){P.innerHTML=tabMis();const r=$('tdRail'),c=r&&r.querySelector('.rc.nx,.rc:last-child');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth*.4)}else if(S.tab==='set'){P.innerHTML=tabSettings();setStatus(AUTH.status)}else if(S.tab==='rank'){P.innerHTML=tabRank()}else{P.innerHTML=tabPilot();renderLB();setStatus(AUTH.status);cloudLB()}
+ if(locked(S.tab)){P.innerHTML=lockHTML(S.tab);$('side').classList.add('nogo')}else if(S.tab==='gal')P.innerHTML=tabGal();else if(S.tab==='arena')P.innerHTML=tabArena();else if(S.tab==='event')P.innerHTML=tabEvent();else if(S.tab==='map')P.innerHTML=tabMap();else if(S.tab==='fleet')P.innerHTML=tabFleet();else if(S.tab==='load')P.innerHTML=tabLoad();else if(S.tab==='mis'){P.innerHTML=tabMis();const r=$('tdRail'),c=r&&r.querySelector('.rc.nx,.rc:last-child');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth*.4)}else if(S.tab==='set'){P.innerHTML=tabSettings();setStatus(AUTH.status)}else if(S.tab==='rank'){P.innerHTML=tabRank()}else{P.innerHTML=tabPilot();renderLB();setStatus(AUTH.status);cloudLB()}
  if(CMD.includes(S.tab)){const d=document.createElement('div');d.className='cmdSub';d.setAttribute('role','tablist');d.innerHTML=CMD.map(t=>`<button role="tab" class="${S.tab===t?'on':''} ${locked(t)?'lk':''}" aria-selected="${S.tab===t}" data-tabgo="${t}">${I(CMDN[t][0])}${CMDN[t][1]}${locked(t)?I('lock','lki'):t==='gal'&&dots_gal()?'<span class="dot">!</span>':''}</button>`).join('');P.prepend(d)}
  applyMap(S.sel.map)}
 const dots_gal=()=>S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id];
@@ -3435,7 +3485,7 @@ function ncExTarget(r){const up=r<NTOP?r+1:r;return{up,miss:SHIPK.filter(k=>!ncC
 const ncRatio=r=>r===NTOP?NC.ex.same:NC.ex.ratio,ncCanEx=r=>{const n=nanoS();return n.dupes[r]>=ncRatio(r)&&(r<NTOP||ncExTarget(r).miss.length>0)};
 function ncExchange(r){if(!ncCanEx(r))return null;const{up,miss}=ncExTarget(r),pool=miss.length?miss:SHIPK,k=pool[Math.floor(Math.random()*pool.length)];nanoS().dupes[r]-=ncRatio(r);const res=ncGrant(k,up);save();return res}
 // ingots earned per run
-function ingotsFor(win,AR,plc){if(AR)return[0,14,8,5,2,1][plc]||0;if(G.sg)return win?10:0;if(G.mode==='run')return win?Math.round((6+3*G.mi+4*(G.tier-1))*(1+.5*(G.d||0))):Math.floor(G.kills/150);if(G.mode==='endless')return Math.floor(G.t/60);return 0}
+function ingotsFor(win,AR,plc){if(G.br)return G.br.ph==='waves'?Math.floor(G.br.wave/3):12;if(AR)return[0,14,8,5,2,1][plc]||0;if(G.sg)return win?10:0;if(G.mode==='run')return win?Math.round((6+3*G.mi+4*(G.tier-1))*(1+.5*(G.d||0))):Math.floor(G.kills/150);if(G.mode==='endless')return Math.floor(G.t/60);return 0}
 const ING=v=>`<span class="ingI">◭</span>${num(v)}`;
 function ncLine(b,i,c,canLock){const d=NC.buffs[b.k],g=ncGrade(b);return`<div class="ncL" style="--gc:${RCOL[g]}"><span class="ncG">${RAR[g]}</span><b>+${b.v}${d[3]} ${d[0]}</b><span class="mut">${d[1]}–${d[2]}${d[3]}</span>${canLock?`<button class="btn ncLk ${b.lock?'on':''}" data-nlock="${i}" aria-label="${b.lock?'Unlock':'Lock'} line">${I(b.lock?'lock':'check')}${b.lock?'Locked':'Lock'}</button>`:''}</div>`}
 function nanoCard(k){const n=nanoS(),own=NC.rar.map((_,r)=>ncCore(k,r)?r:-1).filter(r=>r>=0),eq=ncEq(k),sn=SHIPS[k].name;
@@ -3457,6 +3507,45 @@ function nanoForge(){const n=nanoS(),tot=Object.keys(n.cores).length,all=SHIPK.l
  <p class="mut" style="margin:0 0 10px;font-size:13px">Each crate holds a Nanocore for a random hull. Equip one core per ship for guaranteed damage, hull and speed, then unlock and roll its buff slots.</p>
  <div class="ncA"><button class="btn g" data-nopen="1" ${S.ing<NC.crate.one?'disabled':''}>Open crate · ${ING(NC.crate.one)}</button><button class="btn g" data-nopen="10" ${S.ing<NC.crate.ten?'disabled':''}>Open 10 · ${ING(NC.crate.ten)} <em class="ncSave">−10%</em></button></div>
  <div class="ncOdds">${NC.rar.map((R0,r)=>`<span style="color:${RCOL[r]}">${R0.n} ${NC.crate.drops[r]}%</span>`).join('')}</div>${last}${dup?`<div class="ncDs">${dup}</div>`:''}</div>`}
+
+/* ===================== TITAN BREACH (daily event) =====================
+ One attempt a day. Thirty waves of the swarm, then a titan crashes through the breach.
+ Everything you deal to it in three minutes is your score, ranked against the server. */
+const BR={W:30,TT:180,MI:4,TIER:2,board:null,t:0,busy:0};
+const brTitanName='Vorath, the Breach Titan';
+function brObj(){const b=G.br;return b.ph==='titan'?`Titan Breach · ${fmt(Math.max(0,b.tT))} left · ${num(Math.round(b.dmg))} damage`:`Titan Breach · wave ${b.wave}/${BR.W-1} · titan at wave ${BR.W}`}
+function brWave(w){const b=G.br,p=G.p,R=viewR()-30;b.wave=w;b.waveT=0;G.dm.hp=b.hp0*(1+w*.14);G.dm.dmg=b.dmg0*(1+w*.05);
+ const n=Math.round(16+w*4.5);for(let i=0;i<n;i++){const a=Math.random()*TAU,r=R*rand(.75,1.05);spawn(pickType(25+w*9),clamp(p.x+Math.cos(a)*r,-ARENA,ARENA),clamp(p.y+Math.sin(a)*r,-ARENA,ARENA),Math.random()<.04+w*.004)}
+ if(w%5===0)for(let i=0;i<Math.ceil(w/10);i++)spawn('tank');if(w%4===0||w>20)spawnSquad();
+ if(w%10===0){banner(`WAVE ${w} · DREADNOUGHT PACK`);G.shake=10}else banner(`WAVE ${w}`);sfx('warn')}
+function brTitan(){const b=G.br,p=G.p;b.ph='titan';b.tT=BR.TT;G.en.forEach(e=>{if(!e.dead&&e.type!=='boss'){e.dead=1;burst(e.x,e.y,e.col,6)}});G.eb=[];
+ const t=spawn('boss',p.x,clamp(p.y-520-p.r*3,-ARENA+120,ARENA-120),false);t.tb=1;t.max=t.hp=1e15;t.r*=2.6;t.col='#ff3d5e';t.cd=2.2;t.rise=1;t.dmgM=(t.dmgM||1)*1.6;b.titan=t;
+ banner(brTitanName.toUpperCase()+' BREACHES');sfx('big');G.shake=30;flash(.6);ripple(t.x,t.y,3.2);ringFx(t.x,t.y,600,C('#ff3d5e',2.4),.8);toast('Deal as much damage as you can in 3:00','#ff6a8a')}
+function brDirector(dt){const b=G.br;if(G.winT>0||G.state==='over')return;
+ if(b.ph==='waves'){b.waveT+=dt;const alive=G.en.filter(e=>!e.dead).length;
+  if(!b.pend&&(b.wave===0||alive<=Math.max(3,b.last*.12)||b.waveT>24)){b.pend=1;b.gap=b.wave?1.6:.6;b.next=b.wave+1}
+  if(b.pend){b.gap-=dt;if(b.gap<=0){b.pend=0;if(b.next>=BR.W)brTitan();else{brWave(b.next);b.last=G.en.filter(e=>!e.dead).length}}}
+  else if(b.wave&&Math.random()<dt*.6&&G.en.length<120)spawn(pickType(25+b.wave*9))}
+ else if(b.ph==='titan'){b.tT-=dt;if(Math.random()<dt*(.8+b.wave*.02)&&G.en.length<90)spawn(pickType(25+BR.W*9));
+  if(b.tT<=0){b.ph='done';b.titan.dead=1;burst(b.titan.x,b.titan.y,'#ff3d5e',200,700,700,80);banner('BREACH SEALED');sfx('big');G.shake=20;flash(.6);G.p.inv=99;G.winT=3.2}}}
+async function brLoad(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.rpc('breach_board_v2',{p_day:null});if(error)throw error;BR.board=data;BR.t=Date.now();if(!G&&S.tab==='event')renderMenu()}catch(e){}}
+async function brStart(){if(BR.busy)return;BR.busy=1;try{const{data,error}=await AUTH.client.rpc('breach_start_v2',{p_name:(S.callsign||'Pilot').slice(0,24),p_ship:S.ship});if(error)throw error;
+  if(!data.ok){toastMenu('You have already flown today\'s Titan Breach. A new breach opens at midnight Central.');BR.board&&(BR.board.used=true);renderMenu()}
+  else{track('breach_start',{ship:S.ship});if(BR.board)BR.board.used=true;newGame('breach',{mi:BR.MI,tier:BR.TIER})}}catch(e){toastMenu('Could not open the breach: '+String(e.message||e).slice(0,80))}BR.busy=0}
+async function brSubmit(score,waves){try{const{data,error}=await AUTH.client.rpc('breach_submit_v2',{p_score:Math.round(score),p_waves:waves});if(error)throw error;BR.last={score:Math.round(score),waves,rank:data&&data.rank};
+  const el=document.querySelector('.brRes');if(el&&data&&data.rank)el.textContent=`Server rank #${data.rank} right now · rewards arrive by mail after midnight`;brLoad()}catch(e){}}
+const untilBreach=()=>{const n=new Date(),c=new Date(n.toLocaleString('en-US',{timeZone:'America/Chicago'})),m=new Date(c);m.setHours(24,0,0,0);return m-c};
+const BR_RW=[{cr:3e6,ing:300,part:5},{cr:1.8e6,ing:200,part:4},{cr:1.2e6,ing:150,part:4},{cr:8e5,ing:100,part:3},{cr:5e5,ing:75,part:3}];
+function tabEvent(){const signed=!!(AUTH.cloud&&AUTH.uid),b=BR.board;if(signed&&(!b||Date.now()-BR.t>60000))brLoad();
+ const used=b&&b.used,me=b&&b.me,top=(b&&b.top)||[];
+ const btn=!signed?`<button class="big pri" data-tabgo="set">Sign in to enter the breach</button>`:used?`<button class="big" disabled>Today's breach flown${me?` · #${me.rk} · ${num(me.score)} damage`:''}</button><p class="mut" style="text-align:center;margin:6px 0 0;font-size:12.5px">Next breach in ${dur(untilBreach())}</p>`:`<button class="big pri glowb" data-brgo>${I('boss')} Enter the Breach · ${SHIPS[S.ship].name}</button><p class="mut" style="text-align:center;margin:6px 0 0;font-size:12.5px">One attempt per day. Resets in ${dur(untilBreach())}.</p>`;
+ return`<div class="brHero"><div class="brGlow"></div><small>DAILY EVENT</small><h2>TITAN BREACH</h2><p>Hold the breach through ${BR.W-1} waves of the swarm. On wave ${BR.W}, <b>${brTitanName}</b> tears through. Everything you hit it for in <b>3:00</b> is ranked against the whole server.</p>
+ <div class="brSt"><div><b>${BR.W}</b><span>Waves</span></div><div><b>3:00</b><span>Titan clock</span></div><div><b>1</b><span>Run per day</span></div><div><b>Top 5</b><span>Ranked caches</span></div></div></div>
+ ${btn}
+ <h3 class="sh">TODAY'S RANKING<span class="mut">${b?num(b.n)+' pilot'+(b.n===1?'':'s'):''}</span></h3>
+ <div class="card2 brB">${top.length?top.map(r=>`<div class="brR ${me&&r.user_id===me.user_id?'me':''}"><span class="rk r${Math.min(r.rk,4)}">${r.rk}</span><b>${esc(r.name||'Pilot')}</b><span class="mut">${esc((SHIPS[r.ship]||{}).name||r.ship||'')}</span><span class="sc">${num(r.score)}</span></div>`).join(''):`<p class="mut" style="margin:0">No one has fought the titan yet today. The first score takes #1.</p>`}${me&&me.rk>20?`<div class="brR me"><span class="rk">${me.rk}</span><b>You</b><span class="mut"></span><span class="sc">${num(me.score)}</span></div>`:''}</div>
+ <h3 class="sh">REWARDS<span class="mut">delivered by Fleet Mail after midnight Central</span></h3>
+ <div class="card2 brW">${BR_RW.map((r,i)=>`<div class="brR"><span class="rk r${Math.min(i+1,4)}">${i+1}</span><span class="ocr">${I('cred')}${num(r.cr)}</span><span class="ocr" style="color:#9ff3ff">◭${r.ing}</span><span style="color:${RCOL[r.part]}">${I('crate')}${RAR[r.part]} part</span></div>`).join('')}<div class="brR"><span class="rk">6+</span><span class="ocr">${I('cred')}150K</span><span class="ocr" style="color:#9ff3ff">◭20</span><span class="mut">for every pilot who damages the titan</span></div></div>`}
 /* ===================== COMMAND: season + orders ===================== */
 const TDX={d:50,w:150,sup:20};
 function tdXP(n,why){const t=tdState(),l0=tdLvl(t);t.xp+=n;t.ot=Math.max(t.ot,Math.floor(Math.max(0,t.xp-TD.LV*TD.XPL)/TD.XPL));const l1=tdLvl(t);if(l1>l0)toastMenu(`Tour of Duty · level ${l1} reached`)}
@@ -3499,7 +3588,7 @@ function misTabs(){const tb=S.misTab||'d',D=S.mis.daily,W=S.mis.weekly,M=S.mis.m
  const bar=`<div class="mtabs" role="tablist">${tabs.map(([k,n,c,t])=>`<button class="mtab ${tb===k?'on':''}" role="tab" aria-selected="${tb===k}" data-mtab="${k}"><b>${n}${c?`<i>${c}</i>`:''}</b><small>${t}</small></button>`).join('')}</div>`;
  if(tb==='l')return bar+`<div class="lifeL">${LIFE.map(L=>{const c=lifeTier(L),done=c>=L.t.length,tgt=done?L.t[L.t.length-1]:L.t[c],v=L.v(),pct=Math.min(100,v/tgt*100),rdy=lifeReady(L),rw=LIFE_RW[Math.min(c,4)];
   return`<div class="ord life ${rdy?'rdy':''} ${done?'done':''}"><span class="oi">${I(L.ic)}</span><div class="ob"><b>${L.n}</b><div class="lstars">${L.t.map((_,i)=>`<i class="${i<c?'f':''}"></i>`).join('')}</div>
-  <div class="orail"><i style="width:${pct}%"></i></div><div class="orw"><span class="op">${num(Math.floor(Math.min(v,tgt)))}/${num(tgt)}</span>${done?'<span class="ok">All milestones complete</span>':`<span class="ocr">${I('cred')}${num(Math.round(rw.cr*lvMul()/4))}</span><span class="ocr" style="color:#9ff3ff">◭${rw.ing}</span>${c>=2?`<span style="color:${RCOL[Math.min(6,2+c)]}">${I('crate')}${RAR[Math.min(6,2+c)]}</span>`:''}`}</div></div>
+  <div class="orail"><i style="width:${pct}%"></i></div><div class="orw"><span class="op">${num(Math.floor(Math.min(v,tgt)))}/${num(tgt)}</span>${done?'<span class="ok">All milestones complete</span>':`<span class="ocr">${I('cred')}${num(Math.round(rw.cr*lvMul()/4))}</span><span class="ocr" style="color:#9ff3ff">◭${rw.ing}</span>${c>=3?`<span style="color:${RCOL[Math.min(5,1+c)]}">${I('crate')}${RAR[Math.min(5,1+c)]}</span>`:''}`}</div></div>
   ${done?`<span class="ok">${I('check')}</span>`:rdy?`<button class="btn g oc" data-life="${L.k}">Claim</button>`:''}</div>`}).join('')}</div><p class="mut" style="margin-top:10px;font-size:12.5px">Lifetime milestones never reset. Each tier pays once, and the rewards grow with every tier.</p>`;
  const list=misList(tb),off=tb==='d'?0:tb==='w'?D.length:D.length+W.length,b=MIS_BONUS[tb],bk=S.mis[bonusKey[tb]],done=list.filter(m=>m.claimed).length,br=bonusReady(tb);
  const nr=list.filter(misReady).length;
@@ -3616,6 +3705,7 @@ $('panel').addEventListener('click',e=>{
  else if(el=q('[data-nup]')){const o=ncUpgrade(S.view,+el.dataset.nup);if(o){sfx(o.win?(o.open?'level':'pick'):'warn');toastMenu(o.win?(o.open?`Slot ${o.slot} unlocked with a fresh buff line!`:`Upgrade succeeded · stage ${o.stage}/${NC.up.per}`):`Upgrade failed (${o.ch}%). Odds for this stage are now higher.`)}}
  else if(el=q('[data-nroll]')){const o=ncRoll(S.view,+el.dataset.nroll);if(o){sfx(o.gods?'level':'pick');if(o.gods)toastMenu(`God roll! ${o.gods} line${o.gods>1?'s':''} in the top 5% of the range.`)}}
  else if(el=q('[data-nlock]')){const r=ncEq(S.view),c=ncCore(S.view,r!=null?r:-1)||Object.values(nanoS().cores).filter(x=>x.k===S.view).sort((a,b)=>b.r-a.r)[0];const b=c&&c.buffs[+el.dataset.nlock];if(b){b.lock=!b.lock;save()}}
+ else if(q('[data-brgo]')){brStart();return}
  else if(el=q('[data-pronag]')){showPro(el.dataset.pronag)}
  else if(el=q('[data-torder]')){const k=el.dataset.torder,sx=SHIPS[k];if(TI.busy||S.cr<sx.cost)return;if(TI.arm!==k){TI.arm=k;setTimeout(()=>{if(TI.arm===k){TI.arm=null;if(!G)renderMenu()}},4000)}else{TI.arm=null;TI.busy=1;(async()=>{try{const{data,error}=await AUTH.client.rpc('titan_order_v2',{p_ship:k});if(error)throw error;S.cr-=sx.cost;save();try{pushSave()}catch(_){}TI.orders[k]={at:new Date(tNow()).toISOString(),ready:data};sfx('buy');toastMenu(`${sx.name} is in the dry dock. Ready in ${fmtDur(Date.parse(data)-tNow())}.`);track('titan_order',{ship:k});titanFetch()}catch(e){toastMenu('Order failed: '+String(e.message||e).slice(0,80))}TI.busy=0;if(!G)renderMenu()})()}}
  else if(el=q('[data-tlaunch]')){const k=el.dataset.tlaunch,o=TI.orders[k];if(o&&Date.parse(o.ready)<=tNow()&&!S.fleet[k]){S.fleet[k]={up:{}};S.ship=k;S.view=k;save();try{pushSave()}catch(_){}sfx('level');banner&&0;toastMenu(`${SHIPS[k].name} has launched. Welcome to the Titan class.`);track('titan_launch',{ship:k})}}
@@ -3769,7 +3859,7 @@ function skillsTick(dt){
  for(const s of G.strikes){s.t+=dt;if(!s.fired&&s.t>=s.delay){s.fired=1;SRC=s.src||(s.c?'sk_prism':'sk_lance');explode(s.x,s.y,s.c?130:110,s.dmg,s.c||'#9ff3ff',1);G.shake=Math.max(G.shake,8);flash(.08)}}
  G.strikes=G.strikes.filter(s=>s.t<s.delay+.3);
  if(G.p.aegis>0)for(const b of G.eb)if((b.x-G.p.x)**2+(b.y-G.p.y)**2<(G.p.r+44)**2){b.dead=1;burst(b.x,b.y,'#3df0ff',3,120,100)}}
-function director(dt){
+function director(dt){if(G.br){brDirector(dt);return}
  const cm=G.mode==='run'||G.mode==='idle',t=G.mode==='idle'?G.t%IDLE.W:G.t,bossOn=G.boss&&!G.boss.dead;
  let rate=(cm?2.4+t*.05:1.1+t*.032)*G.dm.spawn;if(bossOn)rate*=.3;if(G.mode==='endless')rate*=1+t/420;if(G.winT>0)rate=0;
  G.spawnAcc+=rate*dt;while(G.spawnAcc>=1){G.spawnAcc--;if(G.en.length<Math.round((cm||G.mode==='siege'?(G.tier>1&&!TOUCHDEV?480:360):260)*GFX.cap()))spawn(pickType(t))}
@@ -4003,7 +4093,7 @@ function hud(){if(G&&G.p){const lw=G.state==='play'&&G.p.hp>0&&G.p.hp<G.p.maxHp*
  $('lv').textContent='LV '+G.lvl;$('xpf').style.width=(G.xp/G.next*100)+'%';
  $('tm').textContent=fmt(G.t);$('kc').textContent=G.kills+' down';
  const b=G.boss,m=MAPS[G.mi],bn=bossName(),bt=G.sg?G.sg.bt:G.bossT||BOSS_T;arenaHud();ghHud();if(G.idle)idleHud();autoUI();
- $('obj').textContent=G.tutS!=null&&!G.boss?`Training flight · ${bn} in ${fmt(bt-G.t)}`:G.arena?`Arena · ${m.name} · ${fmt(Math.max(0,G.arena.t))} left`:(G.mode==='idle'?`Idle · Tier ${G.idle?G.idle.k:1} · ${m.name}`:G.mode==='endless'?`Gauntlet · ${m.name}`:`${G.sg?G.sg.title:m.name+' T'+G.tier} · `+(b?(b.dead?(G.clone&&!G.clone.dead?'Destroy '+G.clone.name:'Target destroyed'):'Destroy '+bn+(G.clone&&!G.clone.dead?' and the clone':'')):bn+' in '+fmt(bt-G.t)))+(G.assist?' · Assist':'');
+ $('obj').textContent=G.br?brObj():G.tutS!=null&&!G.boss?`Training flight · ${bn} in ${fmt(bt-G.t)}`:G.arena?`Arena · ${m.name} · ${fmt(Math.max(0,G.arena.t))} left`:(G.mode==='idle'?`Idle · Tier ${G.idle?G.idle.k:1} · ${m.name}`:G.mode==='endless'?`Gauntlet · ${m.name}`:`${G.sg?G.sg.title:m.name+' T'+G.tier} · `+(b?(b.dead?(G.clone&&!G.clone.dead?'Destroy '+G.clone.name:'Target destroyed'):'Destroy '+bn+(G.clone&&!G.clone.dead?' and the clone':'')):bn+' in '+fmt(bt-G.t)))+(G.assist?' · Assist':'');
  {const cl=G.clone&&!G.clone.dead?G.clone:null,bb=b&&!b.dead?b:cl;$('boss').classList.toggle('hide',!bb);if(bb){$('bf').style.width=(bb.hp/bb.max*100)+'%';$('bnm').textContent=(bb===cl?cl.name+' · clone':bn+(cl?' + clone':'')).toUpperCase()}}
  const sk=skDef(curSk()),cd=sk.cd*(1-p.cdr),fr=clamp(p.skillT/cd,0,1),el=$('sk');
  const sh2=fr>0?`<b style="font-size:20px">${Math.ceil(p.skillT)}s</b>`:I(SKILLS[curSk()]?curSk():'nova')+sk.name;if(el.dataset.h!==sh2){el.innerHTML=sh2;el.dataset.h=sh2}

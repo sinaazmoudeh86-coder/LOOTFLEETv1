@@ -36,7 +36,7 @@ if(/(^|\.)lootfleet\.com$/.test(location.hostname)){var g=document.createElement
  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <main id="main"><div class="wrap doc">
-<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Command and Tour</a><a href="#chat">Fleet chat</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Missions and Tour</a><a href="#breach">Titan Breach</a><a href="#chat">Fleet chat</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
 <article class="prose">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Loot Fleet</a><span aria-hidden="true">/</span><span aria-current="page">Player guide</span></nav><span class="kick">Player guide</span>
 <h1>How to play Loot Fleet</h1>
@@ -78,12 +78,12 @@ if(/(^|\.)lootfleet\.com$/.test(location.hostname)){var g=document.createElement
 <p>Each ship has a <b>specialty weapon</b> (marked with a star) that gains extra power from its Fleet upgrades. Once your slots are full, new weapons stop appearing and you'll see mods for the weapons you own instead.</p>
 
 <h2 id="sectors">Campaign: planets and sectors</h2>
-<p>The Campaign tab is a 3D galaxy of 18 worlds in four regions: the Outer Rim, the Mid Expanse, the Inner Reach and, at the centre, the Singularity, a black hole. You start on Neon Verge at the rim. Hyperlanes join neighbouring worlds, and conquering a world opens every lane out of it, so you can push in any direction. Worlds get harder the closer they are to the centre; each one shows its threat level from 1 to 9.</p>
+<p>Campaign, the first tab under Command, is a 3D galaxy of 18 worlds in four regions: the Outer Rim, the Mid Expanse, the Inner Reach and, at the centre, the Singularity, a black hole. You start on Neon Verge at the rim. Hyperlanes join neighbouring worlds, and conquering a world opens every lane out of it, so you can push in any direction. Worlds get harder the closer they are to the centre; each one shows its threat level from 1 to 9.</p>
 <ul><li><b>Three sectors per planet:</b> Outpost (survive 1:30, then destroy the Outpost Warden), Stronghold (2:30 against heavier waves, then the Commander) and the Planet core (3:30, then the planet boss). Clear them in order.</li>
 <li><b>Conquer a world</b> to open the hyperlanes to its neighbours. Some worlds also add a weapon card, an active skill or a perk.</li>
 <li><b>The Singularity</b> opens once you have conquered three of the five Inner Reach worlds. Its gravity drags you toward the event horizon at the centre of the arena, and touching it tears your hull.</li>
 <li><b>Enemies scale</b> with a world's threat level. Lancers join from threat 2 and brutes from threat 3. Rim worlds are tuned for big, satisfying swarms: lots of enemies that go down fast and hit softer. From threat 5, elites carry shields that soak most damage, and from threat 7 they also move faster.</li>
-<li><b>Campaign Tiers, no cap.</b> Conquer the Singularity and the next tier opens: the whole galaxy again with enemies about 1.55× tougher and rewards about 1.5× richer each tier. Pick any unlocked tier at the top of the Campaign panel.</li></ul>
+<li><b>Campaign Tiers, no cap.</b> Conquer the Singularity and the next tier opens: the whole galaxy again, much harder. Tier 2 doubles enemy hull and damage, and every tier after that is five times the one before, while rewards grow about 1.5× a tier. Pick any unlocked tier at the top of the Campaign panel.</li></ul>
 <h3>Your card deck</h3>
 <p>You start with Seeker Pods, Arc Coil and Halo Orbs (plus your ship's own starting weapon). Each conquered planet adds a weapon: Ricochet Star, Sentry Drop, Cluster Rack, Mortar Battery, Siphon Field and Shock Ring. Pilot levels add ten more: Rail Lance (level 3), Flak Burst (4), Needle Swarm (5), Plasma Mines (6), Cryo Pulse (8), Prism Shard (10), Storm Blades (12), Ion Beam (14), Napalm Trail (16) and Void Vortex (18). Clearing a planet's Stronghold adds an advanced ship-system card such as Split barrel or Targeting AI. Conquering Void Spire gives you 4 card choices per level, and conquering The Core adds a weapon slot to every ship.</p>
 <h3>Idle Endless</h3>
@@ -109,7 +109,7 @@ if(/(^|\.)lootfleet\.com$/.test(location.hostname)){var g=document.createElement
 <li><b>Income:</b> each system pays credits every hour, even while you're offline (up to 12 hours, or 24 with Pro). Rare systems, boss systems and natural citadels pay more.</li>
 <li><b>Citadels:</b> build one on a system you own and rank it up to 5. Each rank multiplies output and makes the system harder for other pilots to siege.</li>
 <li><b>Blocks:</b> 4 or more touching systems form a Cluster, 10 a Compact and 20 a Dominion, each adding a flat bonus to every system in it.</li>
-<li><b>Losing a system:</b> if a pilot takes one of yours, you get a toast and a feed line, and you can strike back when its shield drops.</li>
+<li><b>Losing a system:</b> if a pilot takes one of yours, a war report lands in your Fleet Mail and the capture shows in fleet chat. You can strike back when its shield drops.</li>
 <li><b>Holding systems:</b> AI factions expand and fight each other, but they never take your systems. Only another pilot can, by winning a siege after the 6-hour capture shield drops.</li>
 <li><b>Sealed regions:</b> a system with every neighbor held by one owner can't be attacked. Break in through a border system first.</li></ul>
 <figure><img src="img/shot-galaxy.webp" alt="Galaxy view with the system panel" loading="lazy" width="1600" height="900"></figure>
@@ -121,11 +121,21 @@ if(/(^|\.)lootfleet\.com$/.test(location.hostname)){var g=document.createElement
 <li>Placement pays credits and moves your arena rating. Top-3 finishes count toward Arena missions.</li></ul>
 
 <h2 id="tour">Missions and Tour of Duty</h2>
-<p>The Missions tab holds the season, your orders and the daily supply beacon.</p>
-<ul><li><b>Orders:</b> three daily orders and three weekly operations pay credits and parts. Claiming one also adds Tour XP (50 for a daily, 150 for a weekly). Tap <b>Go</b> on any order to jump straight to the campaign, galaxy or arena.</li>
+<p>The Missions tab holds the season, your missions and the daily supply beacon.</p>
+<ul><li><b>Four sets:</b> five daily missions, five weekly, six monthly, and lifetime milestones that never reset. Each pays credits and pilot XP; weekly and monthly missions also add a part. Tap <b>Go</b> on any mission to jump straight to the campaign, galaxy or arena.</li>
+<li><b>Sweep bonus:</b> finish every mission in a set and claim an extra payout of credits and a part. The monthly sweep is the biggest.</li>
+<li><b>Lifetime milestones:</b> long-haul totals such as enemies destroyed, bosses defeated and sectors cleared. Each has five steps that pay more as they go, and the last two add a part.</li>
 <li><b>Supply beacon:</b> collect once a day for credits and 20 Tour XP. Keep the streak going; every third day adds a rare part.</li>
-<li><b>Tour of Duty:</b> seasons last 8 weeks and have 50 levels on a horizontal reward rail. Daily orders alone take you about two thirds of the way; weekly operations close the gap.</li>
+<li><b>Tour of Duty:</b> seasons last 8 weeks and have 50 levels on a horizontal reward rail. Claiming a daily mission adds 50 Tour XP, a weekly 150 and a monthly 300.</li>
 <li><b>Tracks:</b> Enlisted (free), Commissioned (20,000 credits per season) and Admiralty (included with Pro). Tracks stack, so you claim every track you own on each level. Level 25 unlocks the season ship paint on paid tracks, level 50 pays legendary parts, and every 250 XP past 50 is a bonus cache.</li></ul>
+
+<h2 id="breach">Titan Breach and Fleet Mail</h2>
+<p>The Event tab in Command runs one server-wide event a day. You need a free account to enter.</p>
+<ul><li><b>The run:</b> hold the breach through 19 waves. On wave 20, Vorath, the Breach Titan, tears through, and everything you hit it for in the next 3 minutes is your score.</li>
+<li><b>Frenzy:</b> every 60 seconds the titan doubles its damage, so the last minute is the dangerous one.</li>
+<li><b>One attempt a day,</b> flown in your active ship. The ranking shows the day's best scores and resets daily.</li>
+<li><b>Rewards:</b> the top five pilots each day receive a cache of credits and a high-tier part, delivered by Fleet Mail.</li>
+<li><b>Fleet Mail:</b> the envelope button at the top of the hangar, once you're signed in. Event rewards, galaxy war reports and system notices arrive there, and messages are kept for 30 days.</li></ul>
 
 <h2 id="chat">Fleet chat</h2>
 <p>The hangar has one live channel for every pilot. It carries the galaxy feed (conquests, system captures, rare drops, Titan Breach results) and whatever pilots have to say to each other.</p>

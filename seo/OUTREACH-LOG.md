@@ -16,10 +16,15 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | AlternativeTo | AWAITING APPROVAL (2026-12-23) | - |
 | Lemmy c/indiegamedev | AWAITING APPROVAL (2026-12-23) | - |
 | Mastodon #ScreenshotSaturday | AWAITING APPROVAL (2026-12-23) | - |
-| Armor Games (email pitch) | APPROVED by Sina 2026-12-23; not sent yet (needs Gmail/browser) | - |
+| Armor Games (email pitch) | SENT 2026-12-24 (mygame@armorgames.com); awaiting reply | - |
 | Reddit r/WebGames | APPROVED by Sina 2026-12-23; Sina posts himself | - |
-| itch.io Community: Devlogs board | APPROVED by Sina 2026-12-23; not posted yet (needs browser) | - |
+| itch.io Community: Devlogs board | APPROVED; BLOCKED 2026-12-24 (itch login needs Sina's GitHub password) | - |
 | Y8 | DRAFT: terms not verified, no account (2026-12-23 run 2) | - |
+| Product Hunt | READY TO POST (2026-12-24); needs a personal account 1 week old | - |
+| Playgama | NEEDS SINA DECISION (revenue-share sublicense) (2026-12-24) | - |
+| GameDistribution | NEEDS SINA DECISION (revenue-share licence) (2026-12-24) | - |
+| Alpha Beta Gamer (site/YouTube pitch) | READY TO SEND; contact address not found yet (2026-12-24) | - |
+| TIGSource forum (Playtesting board) | READY TO POST; rules not verified (2026-12-24) | - |
 
 ---
 
@@ -209,3 +214,86 @@ No browser tools in this cloud run, so no accounts were made and Gmail was not t
 - None hit (no browser this run).
 
 - 2026-12-23 follow-up: Sina replied "approved" to items 8-10. Not executed in this session (no Gmail or browser tools); the next browser run should send/post them unchanged.
+
+---
+
+## 2026-12-24 (scheduled run, 13:44 UTC)
+
+No browser or Gmail tools in this cloud run (not linked to Sina's computer), so no accounts were made, nothing was posted and Gmail was not touched. Everything below is READY TO POST / READY TO SEND for the next run that has a browser. GA4 referrers (property 571157020): not checked; no GA4 access in this session.
+
+Still pending from earlier runs (need a browser): Game Jolt account + page, IndieDB account + profile, itch.io Devlogs topic (blocked on itch login), Newgrounds upload, AlternativeTo submission, Y8 terms check. Armor Games email went out 2026-12-24; do not email them again.
+
+### 12. Product Hunt: READY TO POST
+- Rules read (https://help.producthunt.com/posting/how-to-post-a-product, https://help.producthunt.com/en/articles/17834537-4-build-your-product-page, https://help.producthunt.com/en/articles/481909-how-can-i-get-access-to-post): must be posted from a **personal** account (company accounts can't post); new accounts wait one week before posting; maker posts their own product ("I made this"); launch can be scheduled up to 30 days ahead and runs midnight to midnight Pacific; scheduled launches are reviewed; "Ask for feedback, never for upvotes." Whether games get featured was not confirmed (that help article was unreadable this run).
+- Plan: next browser run, sign up with Google (rafeekiwins@gmail.com) as a personal account in Sina's name, then schedule the launch for a weekday at least 8 days later (account-age rule). Logo `portal-kit/cg-cover-800x800.jpg` (resize to 240×240), gallery `portal-kit/shot-combat.png`, `shot-boss.png`, `shot-galaxy-map.png`, `shot-hangar.png` (1270×760). Tags: Games, Web App, iOS. Pricing: Free (in-app purchases). Link https://lootfleet.com. Sina should be free to answer comments on launch day.
+- Name (≤40): `Loot Fleet`
+- Tagline (≤60, 57 chars): `A neon 3D survivors-like space shooter for browser and iOS`
+- Description (≤500):
+
+> Loot Fleet is a 3D space shooter in the survivors-like style. You only steer: your weapons aim and fire on their own, and every level-up is a choice between upgrade cards. Runs last about two minutes and end with a boss. 21 ships, 19 weapons, 10 loot tiers, an 18-world campaign and a galaxy map to take from AI factions. Free in the browser with no signup, and on iPhone.
+
+- Maker comment:
+
+> Hi Product Hunt, I'm Sina, the solo developer.
+>
+> Loot Fleet started as "what if Vampire Survivors were a neon space shooter you could open in a browser tab?" You steer, the guns handle themselves, and the decisions are all in the upgrade cards. A run is short enough for a coffee break, and the meta game (ships, loot tiers, a galaxy map, daily missions) is there if you want to stay longer.
+>
+> It runs on plain web tech with no install. Guest saves stay in your browser; an optional account adds cloud saves, and the iPhone app is built from the same code.
+>
+> I'd love feedback on two things: how it runs on your device, and whether the first minute explains itself without a tutorial. Android is next.
+
+### 13. Playgama: NEEDS SINA DECISION (revenue share)
+- What it is: HTML5 publisher that distributes games to many portals. Per its own FAQ (https://playgama.com/blog/business-faqs/can-i-publish-the-same-html5-game/ and https://playgama.com/blog/business-faqs/where-can-i-publish-my-html5-game/, updated 2026-11-23): non-exclusive ("you keep your rights, grant a sublicense to publish"); upload at developer.playgama.com; reviewed, not self-serve; quoted revenue share 70% to the developer up to $1,000 net, rising to 90%; $100 payout threshold.
+- Why it needs Sina: signing up means accepting a sublicense with revenue share, which the standing approval excludes. Sina: reply "go Playgama" if you're happy with non-exclusive revenue share and a run will sign up (Google, rafeekiwins@gmail.com), upload `dist/lootfleet-itch.zip`, and use the Newgrounds description (item 1). Check whether their SDK must be added for ads first.
+
+### 14. GameDistribution: NEEDS SINA DECISION (revenue share)
+- What it is: large HTML5 distribution network (named on MDN's list of portals, https://developer.mozilla.org/en-US/docs/Games/Publishing_games/Game_distribution). Secondhand (Playgama's FAQ, above): non-exclusive licence (developer agreement §2.1), roughly 33% developer revenue share, €100 payout threshold, and their SDK is required for ads. Not verified against GameDistribution's own agreement.
+- Why it needs Sina: revenue-share licence + SDK integration. Recommendation: lower priority than Playgama/CrazyGames because of the lower share and the extra SDK work.
+
+### 15. Alpha Beta Gamer (indie-game site + YouTube channel): READY TO SEND, contact not found
+- What it is: alphabetagamer.com and the Alpha Beta Gamer YouTube channel highlight indie games and playtests; its Discord (https://discord.com/servers/alpha-beta-gamer-1335117595573092382, ~6.5k members) has "Indie Game Highlights" and "Playtest Sign Ups" channels. No submission email was visible this run.
+- Next browser run: open alphabetagamer.com, find its "submit a game"/contact page and use it once with the text below. Don't join the Discord just to drop a link.
+- Exact pitch:
+
+> **Subject:** Loot Fleet: free neon 3D survivors-like, plays in the browser
+>
+> Hi Alpha Beta Gamer,
+>
+> I'm Sina, the solo developer of Loot Fleet, a 3D space shooter in the survivors-like style. You only steer; your weapons aim and fire on their own, every level-up is a pick between upgrade cards, and a run is about two minutes plus a sector boss.
+>
+> - Play free, no signup: https://lootfleet.com
+> - itch.io page: https://lootfleet.itch.io/loot-fleet
+> - iPhone: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+>
+> It has 21 ships, 19 weapons, an 18-world campaign and a galaxy map to take from AI factions. If it looks like a fit for a highlight or video, I'm happy to send anything you need (screenshots, a short clip, answers about how it was made).
+>
+> Thanks for all the indie coverage,
+> Sina
+
+### 16. TIGSource forums, Playtesting board: READY TO POST (rules not verified)
+- Why: long-running indie dev forum; the Playtesting board is for asking for feedback on playable builds, which fits a dev-first post better than an ad. Rules page could not be read this run, so the next browser run must read the board's pinned rules first and only post if self-made playable builds are allowed. One topic only; reply to feedback.
+- Account: register with rafeekiwins@gmail.com, username "lootfleet". The forum may use a CAPTCHA at signup: stop there and note it for Sina.
+- Exact post:
+
+> **Title:** Loot Fleet – neon 3D survivors-like in the browser, looking for feedback on the first 5 minutes
+>
+> **Body:**
+> Hi all, I'm Sina and I'm making Loot Fleet solo. It's a 3D space shooter in the survivors-like style: you only steer, weapons fire automatically, and each level-up is a choice between upgrade cards. A run is about two minutes and ends with a boss.
+>
+> Play in the browser (no signup): https://lootfleet.itch.io/loot-fleet
+> Controls: WASD/arrows to move, Space for your ship skill, Esc to pause.
+>
+> [screenshot: shot-combat.png] [screenshot: shot-levelup.png]
+>
+> What I'd most like to know:
+> 1. Is it clear what to do in the first minute without a tutorial?
+> 2. Do the upgrade cards feel like real choices, or is there an obvious best pick?
+> 3. How does it run on your machine (browser, GPU, frame rate if you notice)?
+>
+> I'll read and answer everything here, and I'm happy to return the favour on your builds.
+
+### Reddit drafts for Sina
+- No new Reddit draft this run. r/WebGames (item 9) is still waiting for Sina to post.
+
+### Blocked on CAPTCHA/password
+- None hit (no browser). Still open: itch.io login for the Devlogs topic needs Sina's GitHub password (from 2026-12-24).

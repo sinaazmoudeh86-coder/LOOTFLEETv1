@@ -33,6 +33,21 @@ button:focus-visible{outline:2px solid var(--gd);outline-offset:2px}
 html.portal .tdT{grid-template-columns:repeat(2,1fr)}html.portal .tdH,html.portal .tdr{grid-template-columns:30px repeat(2,1fr)}
 html.portal [data-pro],html.portal .proAc,html.portal .refc,html.portal [data-account],html.portal [data-redeem],html.portal .verP,html.portal #gSave,html.portal [data-gx="signup"]{display:none!important}
 </style>
+<style>
+/* polish pass 2.7: toasts stack instead of overlapping, one overlay at a time */
+#mts{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:calc(100vw - 24px)}
+#mts .mtoast{position:static;left:auto;bottom:auto;top:auto;transform:none;max-width:100%;text-align:center}
+@media (max-width:899px) and (orientation:portrait){#mts{bottom:auto;top:calc(max(10px,env(safe-area-inset-top)) + 58px)}}
+@media (max-height:540px) and (orientation:landscape){#mts{left:max(12px,env(safe-area-inset-left));transform:none;align-items:flex-start;max-width:calc(46% - 24px)}}
+body:has(#login:not(.hide)) #mts,body:has(#pickS:not(.hide)) #mts{display:none!important}
+#kc{font-size:12px;opacity:.75;white-space:nowrap}
+/* phones: rank name moves to the Pilot tab, level badge + XP bar stay */
+@media(max-width:480px){#rkN{display:none}}
+/* coach card: text gets the full width, buttons sit on their own row */
+@media(max-width:560px){#coach{flex-wrap:wrap;row-gap:8px;padding:12px}#coach>div{flex:1 1 calc(100% - 56px)}#coach .cN{margin-left:auto}#coach .cX{border-left:0}}
+/* the hangar tour explains the Flight Plan, so it stays visible during the tour */
+body.tour #nextS{visibility:visible!important}
+</style>
 </head>
 <body>
 <canvas id="cv"></canvas>
@@ -502,12 +517,14 @@ body:has(#pause.live:not(.hide)) #lvl.live{display:none}#pause .arnote{display:n
 </style>
 <style>
 #coach{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:80;width:min(560px,calc(100vw - 24px));display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(12,16,32,.94);border:1px solid rgba(61,240,255,.35);box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 18px rgba(61,240,255,.15);animation:cIn .25s ease-out}
-#coach.hide{display:none}#coach.step{border-color:rgba(255,201,74,.55)}
+#coach.hide{display:none}
+body:has(#lvl:not(.hide)) #coach,body:has(#over:not(.hide)) #coach,body:has(#pause:not(.hide)) #coach,body:has(#rev:not(.hide)) #coach,body:has(#dayM:not(.hide)) #coach,body:has(#mailM:not(.hide)) #coach,body:has(#proM:not(.hide)) #coach,body:has(#pickS:not(.hide)) #coach{display:none!important}
+#coach.step{border-color:rgba(255,201,74,.55)}
 @keyframes cIn{from{opacity:0;transform:translate(-50%,10px)}}
 #coach .cS{flex:none;padding:5px 9px;border-radius:9px;background:linear-gradient(180deg,#9ff3ff,#3da9ff);color:#04121a;font-weight:800;font-size:13px}#coach.step .cS{background:linear-gradient(180deg,#ffe08a,#ffb02e);color:#1a1200}
 #coach>div{flex:1;min-width:0}#coach b{display:block;font-size:15px}#coach div>span{display:block;font-size:13px;color:var(--dim);line-height:1.35}
 #coach button{flex:none;padding:8px 12px;border-radius:10px;font-weight:700;font-size:13px}#coach .cX{background:none;border:0;border-left:1px solid rgba(255,255,255,.12);border-radius:0;color:var(--dim)}#coach .cN{background:#ffc94a;color:#1a1200;border:0}
-body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(96px,calc(env(safe-area-inset-top) + 90px))}
+body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-inset-top) + 104px))}
 @media(max-width:899px){body:has(#menu:not(.hide)) #coach{bottom:calc(60% + 8px)}}
 .coachHi{position:relative;z-index:2;box-shadow:0 0 0 2px #ffc94a,0 0 18px rgba(255,201,74,.6)!important;border-radius:10px;animation:cHi 1.2s infinite}@keyframes cHi{50%{box-shadow:0 0 0 2px #ffc94a,0 0 4px rgba(255,201,74,.3)}}
 #nextS{position:fixed;left:24px;top:84px;z-index:3;width:min(340px,calc(100% - 540px));display:flex;flex-direction:column;gap:6px}
@@ -590,6 +607,8 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(96px,calc(env(safe-area-ins
 .cmdSub button.on{background:linear-gradient(180deg,rgba(61,240,255,.18),rgba(61,240,255,.05));border-color:rgba(61,240,255,.5);color:#fff;box-shadow:0 0 12px rgba(61,240,255,.18)}
 .cmdSub button.lk{opacity:.55}
 .cmdSub .dot{position:static;margin-left:2px}
+.cmdSub button{white-space:nowrap;overflow:hidden;min-width:0}
+@media(max-width:520px){.cmdSub{gap:3px;padding:4px}.cmdSub button{font-size:12.5px;padding:9px 3px;gap:4px}.cmdSub button svg{width:14px;height:14px}.cmdSub button svg:not(.lki){display:none}.cmdSub button.on svg{display:inline}}
 
 .brHero{position:relative;overflow:hidden;border-radius:18px;padding:18px;margin-bottom:12px;border:1px solid #ff3d5e66;background:radial-gradient(120% 120% at 90% 0%,rgba(255,61,94,.35),transparent 55%),linear-gradient(160deg,#1c0a1c,#0b0716)}
 .brGlow{position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:conic-gradient(#ff3d5e,#ff9a3d,#ff3d5e);filter:blur(40px);opacity:.35;animation:tiSpin 8s linear infinite}
@@ -1078,7 +1097,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.6.2';
+const LF_BUILD='2.7.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1171,7 +1190,10 @@ async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){se
  if(!pick){const g=loadLocal(GUEST_KEY);if(weight(g)>weight(normalize(null))+1){pick=g;note='Your guest progress is now saved to your account.'}}
  S=normalize(pick);if(!S.callsign)S.callsign=cleanName(meta.full_name||meta.name||(AUTH.email.split('@')[0]))||'Pilot';ensureStarter();
  persist();clearTimeout(AUTH.pushT);await pushSave();hideLogin();galInit();galWelcome();enterGame();if(note)toastMenu(note);pushLB();fetchPro();refSync();if(NATIVE)iapRefresh(true)}
-function toastMenu(t){const d=document.createElement('div');d.className='mtoast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),4200)}
+function toastMenu(t){let box=$('mts');if(!box){box=document.createElement('div');box.id='mts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
+ for(const c of box.children)if(c.textContent===t)return;while(box.children.length>=3)box.firstChild.remove();const d=document.createElement('div');d.className='mtoast';d.textContent=t;box.appendChild(d);setTimeout(()=>d.remove(),4200)}
+// one overlay at a time: anything that would pop up waits while another sheet, modal or tour is open
+function overlayOpen(){if(G)return true;if(typeof HINTRO!=='undefined'&&HINTRO.on)return true;if(!$('login').classList.contains('hide'))return true;return!!document.querySelector('.modal:not(.hide),#pickS:not(.hide),#dayM:not(.hide),#mailM:not(.hide),#proM:not(.hide),#idleS:not(.hide),#mm:not(.hide),#alertM:not(.hide)')}
 async function deleteAccount(){if(!AUTH.uid||!AUTH.client)return;
  if(!confirm('Delete your Loot Fleet account?\n\nThis permanently erases your cloud save, ships, galaxy systems and leaderboard entry. It cannot be undone.'))return;
  const t=prompt('Type DELETE to confirm.');if(t==null||t.trim().toUpperCase()!=='DELETE')return;
@@ -1873,9 +1895,11 @@ function setZoom(z,quiet){S.zoom=clamp(Math.round(z*100)/100,ZMIN,ZMAX);save();z
 function zoomUI(){const el=$('zmV');if(!el)return;const z=zoomV(),pct=Math.round(100/z);el.textContent=pct+'%';$('zmIn').disabled=z<=ZMIN+.001;$('zmOut').disabled=z>=ZMAX-.001}
 function viewR(){return camH(G?G.p.r:13)*1.05*Math.max(1,Math.pow(W/H,.85))+90}
 // Early planets hit softer so the first hours are about mowing down swarms, not dying to them.
-const EASE=mi=>mi<5?[.62,.7,.76,.8,.9][mi]:1;
+const EASE=mi=>mi<5?[.5,.6,.7,.78,.9][mi]:1;
+// new-player ramp: Tier 1 only, first worlds feel like a warm-up, the training flight even more so
+const CALM=()=>{if(!G||G.mode!=='run'||(G.tier||1)>1)return 1;if(G.tutS!=null)return .38;const c=[.5,.62,.74,.86,.94][G.d];return c==null?1:c*(1+.06*(G.sec||0))};
 // HPE: enemy hull on early planets (swarms pop fast). FXE: how much enemy fire/elites early planets get.
-const HPE=mi=>mi<5?[.7,.76,.8,.83,.9][mi]:1,FXE=()=>G&&(G.mode==='run'||G.mode==='idle')?EASE(G.d):1;
+const HPE=mi=>mi<5?[.58,.68,.76,.82,.9][mi]:1,FXE=()=>G&&(G.mode==='run'||G.mode==='idle')?EASE(G.d):1;
 function newGame(mode,opt){
  initAudio();if(AC&&AC.state==='suspended')AC.resume();
  if(SHIPS[S.ship]&&SHIPS[S.ship].titan&&!proOn()){const alt=Object.keys(S.fleet).filter(k=>SHIPS[k]&&!SHIPS[k].titan).sort((x,y)=>power(y)-power(x))[0]||'razor';S.ship=alt;S.view=alt;save();setTimeout(()=>toast('Titans need an active Pro subscription. Flying your '+SHIPS[alt].name+'.','#ffd36a'),600)}
@@ -1884,11 +1908,11 @@ function newGame(mode,opt){
  const p={x:0,y:0,vx:0,vy:0,r:sh.r,ang:-Math.PI/2,bank:0,maxHp:st.hp,spd:st.spd,dmg:st.dmg,rate:st.rate,armor:st.armor,mag:st.mag,regen:st.regen,multi:st.multi,pierce:st.pierce,crit:st.crit,cdr:st.cdr,xpb:st.xp,crb:st.cred,bay:st.bay,fdm:sh.fdm||1,broad:sh.broad,payload:sh.payload,inv:1,fireT:0,skillT:0,surge:0,aegis:0,col:sh.col,hurtT:0,shMax:st.sh,sh:st.sh,shReg:st.shreg,shDelay:3.5,shT:9,shHit:0,leech:0,splash:st.splash,splashD:1,shNova:0};if(sh.titan){p.crb+=.2;p.titan=sh}
  p.hp=p.maxHp;
  const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?TDMG(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:ex||mode==='siege'?Math.min(8,tier):Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:(m.swarm||1)*(ex||mode==='siege'?Math.min(4,1+.5*(tier-1)):1),spd:(m.spd||1)*(ex||mode==='siege'?TSPD(tier):1+.015*(tier-1)),mix:m.mix};
- G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?120:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(G.tutS!=null){G.dm.hp*=.75;G.dm.dmg*=.75}lastHitBy=null;if(mode==='arena')arenaSetup();if(mode==='breach'){G.br={ph:'waves',wave:0,gap:0,next:1,waveT:0,last:0,dmg:0,tT:BR.TT,hp0:G.dm.hp,dmg0:G.dm.dmg};G.bossT=1e9}
+ G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?80:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(tier<=1&&md===0&&G.tutS==null){G.dm.dmg*=.8;if(G.bossHp)G.bossHp*=.8}if(G.tutS!=null){G.dm.hp*=.6;G.dm.dmg*=.5;G.bossHp=(G.bossHp||1)*.6}lastHitBy=null;if(mode==='arena')arenaSetup();if(mode==='breach'){G.br={ph:'waves',wave:0,gap:0,next:1,waveT:0,last:0,dmg:0,tT:BR.TT,hp0:G.dm.hp,dmg0:G.dm.dmg};G.bossT=1e9}
  for(const k in sh.start||{})G.weap[k]=sh.start[k];
  for(let i=0;i<p.bay;i++)G.fgt.push({x:rand(-40,40),y:rand(-40,40),vx:0,vy:0,cd:rand(0,.6),t:null});
  cam.x=0;cam.z=0;if(G.bh){p.y=700;cam.z=700}cam.h=camH(p.r);zoomUI();tip('zoom','Camera zoom','Use + and − on the right (or the mouse wheel, or pinch) to zoom out and see more of the fight.',6);drawTB();for(const k in dRows){dRows[k].remove();delete dRows[k]}$('dpsW').textContent='';$('dpsS').textContent='';applyDps();dpsUI();
- if(mode==='run'||mode==='idle')G.swarmT=G.tutS!=null?25:10;applyAssist();ghStart();$('trLog').classList.toggle('hide',!(G.tutS!=null&&AUTH.cloud&&!AUTH.uid));if(mode==='idle')idleStart();else $('idleH').classList.add('hide');show('hud');banner(mode==='run'?`${m.name.toUpperCase()} · ${SECT[G.sec].n.toUpperCase()}${tier>1?' · TIER '+tier:''}`:mode==='siege'?G.sg.title.toUpperCase():mode==='arena'?'ARENA · '+m.name.toUpperCase():'GAUNTLET · '+m.name.toUpperCase());if(mode==='arena'){tip('arena','Arena rules','Everyone is a target. Levels are worth 10 points and pilot kills 30. The game never pauses here: pick cards while you fly.',9)}if(mode==='siege')tip('siege','Siege','Survive until the garrison arrives, then destroy it to take the system.');if(mode==='endless')tip('endless','Endless gauntlet','No boss and no end. Waves scale forever, so see how long you last.');if(G.p.bay)tip('fighters','Fighter bay','Your fighters hunt on their own and fetch loot when the area is clear. Fighter mods make them stronger.');if(S.st.runs===2)tip('dps','Damage meter','The meter shows which weapons do the work. Press T to hide it.');ripple(0,0,1.2);
+ if(mode==='run'||mode==='idle')G.swarmT=G.tutS!=null?40:(tier<=1&&md<2?30:10);applyAssist();ghStart();$('trLog').classList.toggle('hide',!(G.tutS!=null&&AUTH.cloud&&!AUTH.uid));if(mode==='idle')idleStart();else $('idleH').classList.add('hide');show('hud');banner(mode==='run'?`${m.name.toUpperCase()} · ${SECT[G.sec].n.toUpperCase()}${tier>1?' · TIER '+tier:''}`:mode==='siege'?G.sg.title.toUpperCase():mode==='arena'?'ARENA · '+m.name.toUpperCase():'GAUNTLET · '+m.name.toUpperCase());if(mode==='arena'){tip('arena','Arena rules','Everyone is a target. Levels are worth 10 points and pilot kills 30. The game never pauses here: pick cards while you fly.',9)}if(mode==='siege')tip('siege','Siege','Survive until the garrison arrives, then destroy it to take the system.');if(mode==='endless')tip('endless','Endless gauntlet','No boss and no end. Waves scale forever, so see how long you last.');if(G.p.bay)tip('fighters','Fighter bay','Your fighters hunt on their own and fetch loot when the area is clear. Fighter mods make them stronger.');if(S.st.runs===2)tip('dps','Damage meter','The meter shows which weapons do the work. Press T to hide it.');ripple(0,0,1.2);
 }
 function show(which){for(const id of['menu','hud','lvl','pause','over','rev'])$(id).classList.add('hide');$('lvl').classList.remove('live');$('pause').classList.remove('live');if(which!=='menu')$('galH').classList.add('hide');
  if(which==='menu'){$('menu').classList.remove('hide');renderMenu()}
@@ -2049,7 +2073,7 @@ function dpsAll(){if(!G.hist.length)return 0;let t=0;for(const h of G.hist)for(c
 const dRows={};
 function dRow(k,parent){let r=dRows[k];if(!r){const[n,ic,c]=srcInfo(k);r=document.createElement('div');r.className='dr';r.style.setProperty('--c',c);r.innerHTML=`<span>${I(ic)}</span><div class="dn"><b></b><i></i></div><span class="dv"></span><span class="dtt"></span>`;r.querySelector('b').textContent=n;dRows[k]=r}if(r.parentNode!==parent)parent.appendChild(r);return r}
 function dpsMode(m){S.dps=m;save();applyDps()}
-function applyDps(){const m=S.dps||(innerWidth<700||innerHeight<520?'min':'open'),d=$('dps');d.classList.toggle('hide',m==='off');d.classList.toggle('min',m==='min');$('dpsShow').classList.toggle('hide',m!=='off');$('dpsT').setAttribute('aria-expanded',m==='open');$('dpsB2').textContent='Damage meter: '+({open:'Open',min:'Compact',off:'Hidden'})[m]}
+function applyDps(){const m=S.dps||(innerWidth<700||innerHeight<520?'min':'open'),d=$('dps'),fresh=!S.dps&&G&&(G.tutS!=null||S.st.runs<2);d.classList.toggle('hide',m==='off'||!!fresh);d.classList.toggle('min',m==='min');$('dpsShow').classList.toggle('hide',m!=='off');$('dpsT').setAttribute('aria-expanded',m==='open');$('dpsB2').textContent='Damage meter: '+({open:'Open',min:'Compact',off:'Hidden'})[m]}
 $('dpsT').addEventListener('click',()=>dpsMode((S.dps||(innerWidth<700||innerHeight<520?'min':'open'))==='open'?'min':'open'));
 $('dpsX').addEventListener('click',()=>dpsMode('off'));$('dpsShow').addEventListener('click',()=>dpsMode('open'));
 $('dpsB2').addEventListener('click',()=>{const m=S.dps||'open';dpsMode(m==='open'?'min':m==='min'?'off':'open')});
@@ -2103,7 +2127,7 @@ function togglePause(){if(!G)return;if(G.arena){if(G.state!=='play')return;const
 function drawBuild(){const p=G.p;$('build').innerHTML=`<div class="tb2">${tbHTML()}</div><div class="kv" style="max-width:560px;width:100%">${[['hull','Hull',`${Math.ceil(p.hp)}/${p.maxHp}`],['shield','Shields',`${Math.ceil(p.sh)}/${Math.round(p.shMax)}`],['dmg','Damage','×'+p.dmg.toFixed(2)],['rate','Fire rate','×'+p.rate.toFixed(2)],['crit','Crit',Math.round(p.crit*100)+'%'],['speed','Speed',Math.round(p.spd)]].map(([i,n,v])=>`<div><b>${I(i)} ${v}</b><span>${n}</span></div>`).join('')}</div>`;
  autoUI();$('camB').textContent='Camera: '+S.cam[0].toUpperCase()+S.cam.slice(1);$('muteB2').textContent=S.mute?'Sound off':'Sound on'}
 let lastRun=null;
-function endRun(win){
+function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.cur&&COACH.cur.step){COACH.cur=null;coachDraw(null)}
  if(G.state==='over')return;G.state='over';
  const m=MAPS[G.mi],mult=(G.mode==='run'?tierMul(G.tier,'rw'):1+.5*(G.tier-1))*(1+.25*G.d)*(G.sec!=null?SECT[G.sec].mult:1),p=G.p,notes=[];
  const end=G.mode!=='run',AR=G.arena,place=AR?arenaRows().findIndex(r=>r.me)+1:0;if(AR&&G.arena.t>0)win=false;
@@ -3060,12 +3084,14 @@ function coachScope(inGame){COACH.q=COACH.q.filter(x=>inGame?!x.h:x.h);if(COACH.
 function coachDraw(c){const el=$('coach');if(!c){el.classList.add('hide');return}
  el.innerHTML=`<span class="cS">${c.step?c.step:'TIP'}</span><div><b>${c.title}</b><span>${c.text}</span></div>${c.next?`<button class="cN" data-coach="next">${c.next}</button>`:''}<button class="cX" data-coach="${c.step?'skip':'close'}">${c.step?'Skip':'✕'}</button>`;
  el.classList.toggle('step',!!c.step);el.classList.remove('hide')}
+const TUT_MAX=[9,14,99,12,8,99,99];
 function coachTick(dt){
- if(G&&G.tutS!=null&&G.tutS<TUT.length){const s=TUT[G.tutS];if(COACH.cur!==s){COACH.cur=s;COACH.t=0;coachDraw({step:`${G.tutS+1}/${TUT.length}`,title:s.t,text:typeof s.x==='function'?s.x():s.x})}COACH.t+=dt;
-  if(s.done(dt)){G.tutS++;sfx('pick');if(G.tutS>=TUT.length){S.tutDone=1;save();COACH.cur=null;coachDraw(null)}}return}
+ if(G&&G.tutS!=null&&G.tutS<TUT.length&&G.state==='play'&&G.tutS<TUT.length){const s=TUT[G.tutS];if(COACH.cur!==s){COACH.cur=s;COACH.t=0;coachDraw({step:`${G.tutS+1}/${TUT.length}`,title:s.t,text:typeof s.x==='function'?s.x():s.x})}COACH.t+=dt;
+  if(s.done(dt)||(COACH.t>TUT_MAX[G.tutS]&&!(G.tutS===2&&G.pend>0))){G.tutS++;sfx('pick');if(G.tutS>=TUT.length){S.tutDone=1;save();COACH.cur=null;coachDraw(null)}}return}
  if(HINTRO.on){return}
  if(COACH.cur&&!COACH.cur.step){COACH.t+=dt;if(COACH.t>COACH.cur.dur){COACH.cur=null;coachDraw(null)}return}
  if(COACH.cur&&COACH.cur.step){COACH.cur=null;coachDraw(null)}
+ if(G&&G.state!=='play')return;if(!G&&document.querySelector('.modal:not(.hide):not(#lvl):not(#over):not(#pause):not(#rev),#dayM:not(.hide),#mailM:not(.hide),#proM:not(.hide)'))return;
  const n=COACH.q.shift();if(n){COACH.cur=n;COACH.t=0;coachDraw(n)}}
 /* ===== NEW PILOT FEATURES ===== */
 // ---- 1. Starter Path: seven daily rewards for new pilots ----
@@ -3170,7 +3196,7 @@ function openSignup(why){if(!AUTH.cloud){AUTH.mode='login';showLogin();return}AU
 function saveLater(){AUTH.savePrompt=0;S.nagT=Date.now();save();hideLogin();$('lgGu').textContent='Continue as guest →';show('menu');renderMenu();if(S.st.runs<=2&&!S.hintro)setTimeout(hintroStart,400)}
 // nag ladder: first ship → first world conquered → 5 runs → pilot level 6, then every 6 runs; at most once per 15 minutes
 // once per session, a returning guest sees the save sheet shortly after reaching the hangar
-let nagSess=0;setInterval(()=>{try{if(nagSess||G||!savePromptOK()||!S.tutDone||(S.st&&S.st.runs||0)<1)return;if(!$('login').classList.contains('hide')||$('menu').classList.contains('hide'))return;if(document.querySelector('.modal:not(.hide)'))return;if(Date.now()-(S.nagT||0)<5*60000)return;nagSess=1;S.nagT=Date.now();save();openSignup('back')}catch(_){}},20000);
+let nagSess=0;setInterval(()=>{try{if(nagSess||G||!savePromptOK()||!S.tutDone||(S.st&&S.st.runs||0)<2)return;if(!S.nagT){S.nagT=Date.now();save();return}if(overlayOpen()||$('menu').classList.contains('hide'))return;if(Date.now()-(S.nagT||0)<5*60000)return;nagSess=1;S.nagT=Date.now();save();openSignup('back')}catch(_){}},20000);
 function nagCheck(){if(!savePromptOK()||!S.tutDone||!$('login').classList.contains('hide'))return false;if(Date.now()-(S.nagT||0)<5*60000)return false;const r=S.st.runs,a=S.saveAsk||0;
  const stage=a<2&&conqCount()>=1?2:a<3&&r>=3?3:a<4&&S.lvl>=4?4:a>=4&&r>=6+(a-3)*3?a+1:0;return stage?askSave(stage):false}
 function pickShip(k){if(!STARTERS.some(x=>x[0]===k))return;track('first_ship',{ship:k});S.fleet[k]=S.fleet[k]||{up:{}};S.ship=k;S.view=k;S.fs=k;useShip(k);sfx('buy');save();$('pickS').classList.add('hide');renderMenu();
@@ -3301,6 +3327,7 @@ function idleSteer(){const now=performance.now();if(now-IDLEP.at<180)return IDLE
  for(const b of G.eb){const dx=p.x-b.x,dy=p.y-b.y,d2=dx*dx+dy*dy;if(d2<170*170){const d=Math.sqrt(d2)||1,w=1.6*Math.pow(60/d,2);fx+=dx/d*w;fy+=dy/d*w}}
  let gx=0,gy=0,bd=1e12;for(const g of G.gems){const dx=g.x-p.x,dy=g.y-p.y,d=dx*dx+dy*dy;if(d<bd){bd=d;gx=dx;gy=dy}}
  const th=Math.hypot(fx,fy);if(bd<520*520){const d=Math.sqrt(bd)||1,w=th<.5?1:.3;fx+=gx/d*w;fy+=gy/d*w}else{fx+=Math.cos(now/4000)*.4;fy+=Math.sin(now/4000)*.4}
+ {const B=G.boss;if(B&&!B.dead&&!G.idle){const dx=B.x-p.x,dy=B.y-p.y,d=Math.hypot(dx,dy)||1,want=260+B.r;if(d>want){const w=Math.min(1.6,(d-want)/250);fx+=dx/d*w;fy+=dy/d*w}}}
  const L=ARENA-350;if(p.x>L)fx-=(p.x-L)/80;if(p.x<-L)fx+=(-L-p.x)/80;if(p.y>L)fy-=(p.y-L)/80;if(p.y<-L)fy+=(-L-p.y)/80;
  fx+=-fy*.35;fy+=fx*.35;const m=Math.hypot(fx,fy);IDLEP.last=m<.05?{x:0,y:0}:{x:fx/m,y:fy/m};return IDLEP.last}
 function idlePick(){G.state='level';let g=0,names=[];while(G.state==='level'&&g++<20){G.cards=rollCards();let w=G.cards.map(cardWhy),bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i});
@@ -3353,7 +3380,7 @@ document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-mail]
 // ---- daily hero pop-up: first visit each day. Discord for everyone, Pro for non-Pro pilots ----
 const DISCORD_URL='https://discord.gg/jWDJxVsRrk';
 const DC_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.2A17.6 17.6 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0L8.7 4a17.4 17.4 0 0 0-4.3 1.3C1.6 9.4.9 13.4 1.3 17.3A17.6 17.6 0 0 0 6.6 20l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3a12.6 12.6 0 0 0 11.4 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17.5 17.5 0 0 0 5.3-2.7c.5-4.5-.8-8.5-3.1-12.1zM8.5 14.9c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg>';
-function dayPop(force){try{if(!force&&(S.dayPop===today()||G||needsTraining()))return;const blk=['pickS','proM','idleS','mm'].some(id=>{const e=$(id);return e&&!e.classList.contains('hide')});if(blk&&!force){setTimeout(()=>dayPop(),4000);return}
+function dayPop(force){try{if(!force&&(S.dayPop===today()||G||needsTraining()||(S.st.runs||0)<2))return;const blk=overlayOpen();if(blk&&!force){setTimeout(()=>dayPop(),4000);return}
  S.dayPop=today();save();const pro=proOn(),c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||'$19.99',heroes=['em-hero','em-act1','em-act2','em-act3'],h=heroes[new Date().getDate()%heroes.length];
  const greet=['New day, new loot, Commander.','The galaxy moved overnight.','Your fleet is fueled and ready.','Fresh orders just came in.'][new Date().getDay()%4];
  $('dayM').innerHTML=`<div class="dayC"><div class="dayHero" style="background-image:url(img/${h}.jpg)"><button class="dayX" data-day="x" aria-label="Close">✕</button><h2><small>TODAY IN LOOT FLEET</small>${greet}</h2></div><div class="dayB">
@@ -3376,8 +3403,8 @@ const HSTEPS=[
 function hintroShow(){const s=HSTEPS[HINTRO.i];document.querySelectorAll('.coachHi').forEach(e=>e.classList.remove('coachHi'));
  if(s.tab){S.tab=s.tab;renderMenu()}const el=document.querySelector(s.sel);if(el)el.classList.add('coachHi');
  coachDraw({step:`${HINTRO.i+1}/${HSTEPS.length}`,title:s.t,text:s.x,next:HINTRO.i<HSTEPS.length-1?'Next':'Got it'})}
-function hintroStart(){if(!coachOn()||S.hintro||G||!$('login').classList.contains('hide'))return;HINTRO.on=true;HINTRO.i=0;S.tab='map';renderMenu();hintroShow()}
-function hintroEnd(){HINTRO.on=false;S.hintro=1;save();document.querySelectorAll('.coachHi').forEach(e=>e.classList.remove('coachHi'));coachDraw(null);COACH.cur=null;S.tab='map';renderMenu()}
+function hintroStart(){if(!coachOn()||S.hintro||G||!$('login').classList.contains('hide'))return;HINTRO.on=true;HINTRO.i=0;document.body.classList.add('tour');S.tab='map';renderMenu();hintroShow()}
+function hintroEnd(){HINTRO.on=false;document.body.classList.remove('tour');S.hintro=1;save();document.querySelectorAll('.coachHi').forEach(e=>e.classList.remove('coachHi'));coachDraw(null);COACH.cur=null;S.tab='map';renderMenu()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-coach]');if(!b)return;const a=b.dataset.coach;
  if(a==='next'){if(HINTRO.on){HINTRO.i++;if(HINTRO.i>=HSTEPS.length)hintroEnd();else hintroShow()}}
  else if(a==='skip'){if(HINTRO.on)hintroEnd();else if(G&&G.tutS!=null){G.tutS=99;S.tutDone=1;save();COACH.cur=null;coachDraw(null)}}
@@ -3928,13 +3955,13 @@ function skillsTick(dt){
  if(G.p.aegis>0)for(const b of G.eb)if((b.x-G.p.x)**2+(b.y-G.p.y)**2<(G.p.r+44)**2){b.dead=1;burst(b.x,b.y,'#3df0ff',3,120,100)}}
 function director(dt){if(G.br){brDirector(dt);return}
  const cm=G.mode==='run'||G.mode==='idle',t=G.mode==='idle'?G.t%IDLE.W:G.t,bossOn=G.boss&&!G.boss.dead;
- let rate=(cm?2.4+t*.05:1.1+t*.032)*G.dm.spawn;if(bossOn)rate*=.3;if(G.mode==='endless')rate*=1+t/420;if(G.winT>0)rate=0;
- G.spawnAcc+=rate*dt;while(G.spawnAcc>=1){G.spawnAcc--;if(G.en.length<Math.round((cm||G.mode==='siege'?(G.tier>1&&!TOUCHDEV?480:360):260)*GFX.cap()))spawn(pickType(t))}
+ const cz=CALM();let rate=(cm?2.4+t*.05:1.1+t*.032)*G.dm.spawn*cz;if(bossOn)rate*=.3;if(G.mode==='endless')rate*=1+t/420;if(G.winT>0)rate=0;
+ G.spawnAcc+=rate*dt;while(G.spawnAcc>=1){G.spawnAcc--;if(G.en.length<Math.round((cz<1?90+260*(cz-.38):cm||G.mode==='siege'?(G.tier>1&&!TOUCHDEV?480:360):260)*GFX.cap()))spawn(pickType(t))}
  if(G.mode!=='arena'&&G.winT<=0&&!bossOn&&(cm||G.mode==='siege'||G.mode==='endless')){const T=G.tier||1;
-  G.tkT=(G.tkT??(42-Math.min(20,T*3)))-dt;if(G.tkT<=0&&t>35){G.tkT=Math.max(14,46-T*4)*rand(.8,1.2);const n=T>=4?2:1;for(let i=0;i<n;i++)spawn('tank');banner('DREADNOUGHT INBOUND');tip('tank','Dreadnought','Huge armour, slow guns. Keep moving and pour damage in, or it walls you in with mines.')}
-  G.sqT=(G.sqT??(28-Math.min(14,T*2)))-dt;if(G.sqT<=0&&t>20){G.sqT=Math.max(12,34-T*3)*rand(.8,1.2);spawnSquad()}}
+  G.tkT=(G.tkT??(42-Math.min(20,T*3)))-dt;if(G.tkT<=0&&t>(cz<.7?1e9:cz<1?70:35)){G.tkT=Math.max(14,46-T*4)*rand(.8,1.2);const n=T>=4?2:1;for(let i=0;i<n;i++)spawn('tank');banner('DREADNOUGHT INBOUND');tip('tank','Dreadnought','Huge armour, slow guns. Keep moving and pour damage in, or it walls you in with mines.')}
+  G.sqT=(G.sqT??(28-Math.min(14,T*2)))-dt;if(G.sqT<=0&&t>(cz<.45?1e9:cz<1?20+60*(1-cz):20)){G.sqT=Math.max(12,34-T*3)*rand(.8,1.2);spawnSquad()}}
  G.swarmT-=dt;
- if(G.swarmT<=0&&!bossOn&&G.winT<=0){G.swarmT=cm?28:40;const n=cm||G.mode==='siege'?Math.min(G.tier>1?180:110,Math.round((34+Math.floor(t/5))*G.dm.swarm)):Math.min(56,Math.round((16+Math.floor(t/9))*G.dm.swarm)),R=viewR()-40,p=G.p;
+ if(G.swarmT<=0&&!bossOn&&G.winT<=0){G.swarmT=cm?28:40;const n=cm||G.mode==='siege'?Math.min(G.tier>1?180:cz<1?Math.round(30+90*(cz-.38)):110,Math.round((34+Math.floor(t/5))*G.dm.swarm*(cz<1?.45+.55*cz:1))):Math.min(56,Math.round((16+Math.floor(t/9))*G.dm.swarm)),R=viewR()-40,p=G.p;
   for(let i=0;i<n;i++){const a=i*TAU/n;spawn('drone',clamp(p.x+Math.cos(a)*R,-ARENA,ARENA),clamp(p.y+Math.sin(a)*R,-ARENA,ARENA),false)}banner('SWARM INCOMING');tip('swarm','Swarm incoming','A ring of drones closes in. Break out through the thinnest side, don\'t wait in the middle.');sfx('warn')}
  if((G.mode==='run'||G.mode==='siege')&&!G.boss&&t>=(G.sg?G.sg.bt:G.bossT||BOSS_T)){tip('boss','Boss incoming','Glowing circles and beams are warnings. Step out of them before they fire.');G.boss=spawn('boss',G.p.x,clamp(G.p.y-460-G.p.r*3,-ARENA+80,ARENA-80),false);if(G.sg){G.boss.hp*=G.sg.hp;G.boss.max=G.boss.hp;if(G.sg.col)G.boss.col=G.sg.col}if(G.bossHp&&!G.sg){G.boss.hp*=G.bossHp;G.boss.max=G.boss.hp;G.boss.r*=G.bossR}G.boss.cd=2.8;G.boss.rise=1;banner(bossName().toUpperCase()+' APPROACHES');if(G.sg&&G.sg.clone)setTimeout(()=>{if(G&&G.state!=='over'&&!G.clone)spawnClone()},1600);sfx('big');G.shake=16;ripple(G.boss.x,G.boss.y,2.5)}}
 function enemies(dt0){
@@ -4158,7 +4185,7 @@ function hud(){if(G&&G.p){const lw=G.state==='play'&&G.p.hp>0&&G.p.hp<G.p.maxHp*
  const p=G.p;
  $('hpf').style.width=(p.hp/p.maxHp*100)+'%';$('hpt').textContent=Math.ceil(p.hp)+' / '+p.maxHp;$('sbf').style.width=(p.sh/p.shMax*100)+'%';$('sbt').textContent=Math.ceil(p.sh)+' / '+Math.round(p.shMax);
  $('lv').textContent='LV '+G.lvl;$('xpf').style.width=(G.xp/G.next*100)+'%';
- $('tm').textContent=fmt(G.t);$('kc').textContent=G.kills+' down';
+ $('tm').textContent=fmt(G.t);$('kc').textContent=num(G.kills)+' kills';
  const b=G.boss,m=MAPS[G.mi],bn=bossName(),bt=G.sg?G.sg.bt:G.bossT||BOSS_T;arenaHud();ghHud();if(G.idle)idleHud();autoUI();
  $('obj').textContent=G.br?brObj():G.tutS!=null&&!G.boss?`Training flight · ${bn} in ${fmt(bt-G.t)}`:G.arena?`Arena · ${m.name} · ${fmt(Math.max(0,G.arena.t))} left`:(G.mode==='idle'?`Idle · Tier ${G.idle?G.idle.k:1} · ${m.name}`:G.mode==='endless'?`Gauntlet · ${m.name}`:`${G.sg?G.sg.title:m.name+' T'+G.tier} · `+(b?(b.dead?(G.clone&&!G.clone.dead?'Destroy '+G.clone.name:'Target destroyed'):'Destroy '+bn+(G.clone&&!G.clone.dead?' and the clone':'')):bn+' in '+fmt(bt-G.t)))+(G.assist?' · Assist':'');
  {const cl=G.clone&&!G.clone.dead?G.clone:null,bb=b&&!b.dead?b:cl;$('boss').classList.toggle('hide',!bb);if(bb){$('bf').style.width=(bb.hp/bb.max*100)+'%';$('bnm').textContent=(bb===cl?cl.name+' · clone':bn+(cl?' + clone':'')).toUpperCase()}}

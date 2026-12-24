@@ -6,14 +6,16 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Track / status | Notes |
 |---|---|---|---|---|
-| 2026-12-23 | 2.0.3 (code 2005) | 2.0.2 | internal, draft | Production upload refused: "The caller does not have permission". The Play service account needs release access to production, or the app needs its first production release set up in Play Console. The internal release is a draft, so it has to be rolled out in Play Console. |
+| 2026-12-23 | 2.0.3 (code 2005) | 2.0.2 | production, sent for Google review | Promoted from internal to production by hand in Play Console and sent for review (full rollout). |
+| 2026-12-23 (earlier) | 2.0.3 (code 2005) | 2.0.2 | internal, draft | Production upload refused: "The caller does not have permission". The Play service account needs release access to production, or the app needs its first production release set up in Play Console. The internal release is a draft, so it has to be rolled out in Play Console. |
 | 2026-12-21 | 2.0.0 (code 2002) | 1.7.x | AAB artifact only | Built before the Play upload was set up. Not uploaded. |
 
 ## iOS (App Store, app id 6785651473)
 
 | Date | App version | Game | Status | Notes |
 |---|---|---|---|---|
-| 2026-12-23 | 2.0.3 | 2.0.2 | not built | Four runs failed with "job was not acquired" because no macOS (macos-26) runner was free. This includes the one retry. The next run should use 2.0.3. |
+| 2026-12-23 | 2.0.3 (build 2016) | 2.1.2 | Waiting for Review | Built on macos-15-intel (Apple-silicon runners had no capacity; ios-release.yml now takes a `runner` input). 2.0.1 was approved (Ready for Distribution). Submitted by hand in App Store Connect. Next iOS version is 2.0.4; while 2.0.3 is in review, upload only. |
+| 2026-12-23 (earlier) | 2.0.3 | 2.0.2 | not built | Four runs failed with "job was not acquired" because no macOS (macos-26) runner was free. This includes the one retry. The next run should use 2.0.3. |
 | 2026-12-22 | 2.0.2 | 1.7.9 | uploaded, not submitted | |
 | 2026-12-22 | 2.0.1 | — | Waiting for Review | |
 

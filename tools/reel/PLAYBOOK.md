@@ -58,3 +58,4 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 
 - 2026-12-24: reel_2 posted by hand (cloud runs had no browser since Dec 23). Hook "Dogfight in low orbit", Earth Verge map T4 horde. Watch whether planet scenery beats plain-space hooks.
 - 2026-12-24 10:06 CST run (new 2-reels/run task): still no browser tools in the cloud session, so no reels posted and no Facebook/GA4 stats. Supabase: 0 new accounts in last 24h (158 total). Sina notified at 10:06 CST (next blocked-notice no earlier than 16:06 CST). Game 2.7.0 shipped (gentle Tier 1 ramp, autopilot engages bosses): first reel once posting works should show autopilot taking on a boss.
+- 2026-12-24 11:06 CST run: still no browser tools in the cloud session, so no reels posted and no Facebook/GA4 stats. Supabase: 0 new accounts in last 24h (158 total). Blocked same as 10:06; Sina not re-notified (next notice no earlier than 16:06 CST).

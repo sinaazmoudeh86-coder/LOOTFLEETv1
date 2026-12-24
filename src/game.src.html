@@ -341,7 +341,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
  </aside>
 </div>
 <div id="galH" class="hide"><div class="gctl"><button class="btn" data-gv="in" aria-label="Zoom in">+</button><button class="btn" data-gv="out" aria-label="Zoom out">−</button><button class="btn" data-gv="rot" aria-label="Rotate">⟳</button><button class="btn" data-gv="home" aria-label="Center on home">⌂</button></div><div class="gleg"><span style="--c:#3df0ff">You</span><span style="--c:#ff2e63">Enemy pilot</span><span style="--c:#ffb02e">Natural citadel</span><span style="--c:#e8ff5a">Boss system</span><span style="--c:#a39bcc">Unclaimed</span><span style="--c:#3a3a8a">Locked ring</span><span style="--c:#7ff8ff">Income stream</span></div></div>
-<div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><div id="mailM" class="hide" role="dialog" aria-modal="true" aria-label="Fleet Mail"></div><div id="dayM" class="hide" role="dialog" aria-modal="true" aria-label="Today in Loot Fleet"></div><div id="proM" class="hide"></div><div id="rankM" class="hide" role="dialog" aria-modal="true" aria-label="Pilot profile"></div><div id="alertM" class="hide" role="dialog" aria-modal="true" aria-label="Under attack"></div>
+<div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><button id="chatB" class="hide" type="button" aria-label="Fleet chat"></button><section id="chatP" class="hide" aria-label="Fleet chat"></section><div id="mailM" class="hide" role="dialog" aria-modal="true" aria-label="Fleet Mail"></div><div id="dayM" class="hide" role="dialog" aria-modal="true" aria-label="Today in Loot Fleet"></div><div id="proM" class="hide"></div><div id="rankM" class="hide" role="dialog" aria-modal="true" aria-label="Pilot profile"></div><div id="alertM" class="hide" role="dialog" aria-modal="true" aria-label="Under attack"></div>
 <div id="asb" class="hide"></div>
 <style>
 .galv #tag{display:none}
@@ -522,8 +522,8 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
 .coachHi{position:relative;z-index:2;box-shadow:0 0 0 2px #ffc94a,0 0 18px rgba(255,201,74,.6)!important;border-radius:10px;animation:cHi 1.2s infinite}@keyframes cHi{50%{box-shadow:0 0 0 2px #ffc94a,0 0 4px rgba(255,201,74,.3)}}
 #nextS{position:fixed;left:24px;top:84px;z-index:3;width:min(340px,calc(100% - 540px));display:flex;flex-direction:column;gap:6px}
 #nextS.hide{display:none}
-.nsH{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:10px;background:rgba(10,6,24,.82);border:1px solid rgba(255,201,74,.4);color:#ffc94a;font-size:12px;letter-spacing:.12em}.nsH b{display:flex;align-items:center;gap:6px}.nsH .ic{width:14px;height:14px}.nsH span{background:#ffc94a;color:#1a1200;border-radius:99px;padding:0 7px;font-weight:800;letter-spacing:0}
-.nsR{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:12px;background:rgba(10,6,24,.84);border:1px solid rgba(255,255,255,.1);box-shadow:inset 3px 0 0 var(--c);transition:transform .12s}.nsR:hover{transform:translateX(3px);border-color:var(--c)}
+.nsH{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:10px;background:rgba(10,6,24,.95);border:1px solid rgba(255,201,74,.4);color:#ffc94a;font-size:12px;letter-spacing:.12em}.nsH b{display:flex;align-items:center;gap:6px}.nsH .ic{width:14px;height:14px}.nsH span{background:#ffc94a;color:#1a1200;border-radius:99px;padding:0 7px;font-weight:800;letter-spacing:0}
+.nsR{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:12px;background:rgba(10,6,24,.95);border:1px solid rgba(255,255,255,.1);box-shadow:inset 3px 0 0 var(--c);transition:transform .12s}.nsR:hover{transform:translateX(3px);border-color:var(--c)}
 .nsI{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.nsI .ic{width:18px;height:18px}
 .nsR>span:nth-child(2){flex:1;min-width:0}.nsR b{display:block;font-size:14px}.nsR small{display:block;font-size:12px;color:var(--dim);line-height:1.3}.nsA{width:16px;height:16px;color:var(--dim);flex:none}
 @media(max-width:899px){#nextS{left:10px;top:104px;width:min(300px,calc(100% - 20px))}#nextS .nsR small{display:none}#nextS .nsR{padding:6px 8px}#nextS .nsI{width:26px;height:26px}}
@@ -839,6 +839,9 @@ const cnum=n=>{n=Math.round(n);const a=Math.abs(n),f=(v,u)=>(v>=100?Math.floor(v
 
 /* ===================== DATA ===================== */
 const IC={
+ chat:'<path d="M4 5h16v11h-9.5L6 19.5V16H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.2h8M8 12.4h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ send:'<path d="M4.5 11.5L20 4.5l-6 15.5-2.8-6.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11.2 13.8L20 4.5" fill="none" stroke="currentColor" stroke-width="2"/>',
+ flag:'<path d="M6 21V4.5M6 5h11l-2.3 3.6L17 12.2H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
  mail:'<path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>',
  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
  trophy:'<path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/><path d="M12 13v4M8.5 20h7M9.5 17h5v3h-5z"/>',
@@ -1097,7 +1100,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.9.1';
+const LF_BUILD='2.10.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3227,6 +3230,7 @@ function openSignup(why){if(!AUTH.cloud){AUTH.mode='login';showLogin();return}AU
   4:['Join the live turf war','A free account puts your systems on the shared galaxy map, saves your fleet in the cloud and puts you on the leaderboard.'],
   galaxy:['Join the live turf war','Real pilots fight over the shared galaxy. Create a free account to claim systems they can see, and take theirs.'],
   pro:['Create an account to go Pro','Pro is tied to your account so it works on every device.'],
+  chat:['Join the fleet chat','Create a free account to talk with the pilots you fight. It also keeps your fleet safe on every device.'],
   back:['Welcome back, pilot',`Your ${SHIPS[S.ship].name}, ${num(S.cr)} credits and pilot level ${S.lvl} are saved only on this device. A free account takes 10 seconds and keeps them safe on every device.`],
   ship:['New ship, keep it safe',`Your ${SHIPS[S.ship].name} is only stored on this device. Create a free account so you never lose it.`],
   results:['Save this run',`This run's credits and XP are only on this device. A free account keeps them safe.`]};
@@ -3417,6 +3421,147 @@ document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-mail]
  if(t.closest('[data-mailx]')||t.id==='mailM'){$('mailM').classList.add('hide');return}
  const c=t.closest('[data-mclaim]');if(c){const v=c.dataset.mclaim;mailClaim(v==='all'?MAIL.list.filter(m=>m.reward&&!m.claimed_at).map(m=>m.id):[+v]);return}
  const o=t.closest('[data-mopen]');if(o){const id=+o.dataset.mopen,m=MAIL.list.find(x=>x.id===id);MAIL.open=MAIL.open===id?null:id;if(m)mailRead(m);mailRender();renderTop()}});
+/* ===================== FLEET CHAT =====================
+   One global channel: anyone can read it, registered pilots can write. The server owns every rule
+   (who may post, rate limits, the word filter, reports, bans); this is only the view.
+   System lines mirror the galaxy feed, the same events that are posted to Discord. */
+const CHAT_ON=!NATIVE;   // web first: the store builds get chat once their listings declare user-to-user messaging
+const CHAT={rows:[],ids:new Set(),last:0,open:false,dock:false,tall:false,t:0,busy:false,gate:null,gateFor:null,on:true,err:'',cool:0,sending:false,menu:0,blk:new Map(),hid:new Set(),gone:new Set(),view:'chat',note:'',warn:0,stick:true,footK:'',btnK:'',plK:'',peekT:0,q:null,qT:0,lbTry:0,era:0,eraseArm:0,auto:0};
+const chLS={g:k=>{try{return localStorage.getItem('lf2-chat-'+k)}catch(_){return null}},s:(k,v)=>{try{localStorage.setItem('lf2-chat-'+k,String(v))}catch(_){}}};
+const chatLive=()=>CHAT_ON&&AUTH.cloud&&!!AUTH.client&&CHAT.on;
+const chatSeenId=()=>+(chLS.g('seen')||0);
+const chatShown=r=>!CHAT.hid.has(r.id)&&!CHAT.gone.has(r.id)&&!(r.user_id&&CHAT.blk.has(r.user_id));
+const chatUnread=()=>{const s=chatSeenId();let n=0;for(const r of CHAT.rows)if(r.kind==='chat'&&r.id>s&&r.user_id!==AUTH.uid&&chatShown(r))n++;return n};
+const chAgo=t=>{const s=Math.max(0,(Date.now()-t)/1000);return s<50?'now':s<3600?Math.round(s/60)+'m':s<86400?Math.floor(s/3600)+'h':Math.floor(s/86400)+'d'};
+const chDay=t=>{const d=new Date(t),n=new Date(),y=new Date(n-864e5);return d.toDateString()===n.toDateString()?'Today':d.toDateString()===y.toDateString()?'Yesterday':d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'})};
+const chErr=(e,d)=>(e&&e.code==='P0001'&&e.message)||d;
+// a feed event as one line: icon, colour, wording. null = this build has no words for it, so it is not shown
+function chatSys(m){const d=m.meta||{},who=`<b>${esc(m.name||'A pilot')}</b>`,sh=k=>SHIPS[k]||SHIPS[SHIP_MIG[k]]||null,shN=k=>{const s=sh(k);return s?`<b style="color:${s.col}">${esc(s.name)}</b>`:'a new ship'};
+ switch(m.ev){
+  case'capture':return d.steal?{i:'hex',c:'#ff6a8a',h:`${who} broke ${d.prev?`<b>${esc(d.prev)}</b>'s`:'a rival'} guardian and took System ${esc(d.tile||'')}`}:+d.held===1?{i:'hex',c:'#3df0ff',h:`${who} planted a first flag on the galaxy map`}:{i:'hex',c:'#3df0ff',h:`${who} now holds ${+d.held||0} systems in the galaxy`};
+  case'conquer':{const w=MAPS.find(x=>x.id===d.world);return{i:'map',c:'#7dff6a',h:`${who} conquered ${w?`<b>${esc(w.name)}</b>`:'a world'}${d.count?`<small>${+d.count} of ${MAPS.length}</small>`:''}`}}
+  case'singularity':return{i:'boss',c:'#ffb02e',big:1,h:`${who} conquered <b>the Singularity</b>${+d.tier>1?` on Tier ${+d.tier}`:''}`};
+  case'tier':return{i:'arrowUp',c:'#c77dff',h:`${who} unlocked Campaign Tier ${+d.tier||2}`};
+  case'loot':{const r=clamp(+d.rar||0,0,RAR.length-1);return{i:'crate',c:RCOL[r],h:`${who} pulled a <b style="color:${RCOL[r]}">${RAR[r]}</b> part`}}
+  case'level':return{i:'pilot',c:'#ffe95a',h:`${who} reached pilot level ${+d.to||0}`};
+  case'ship':{const ks=(d.ships||[]).filter(k=>sh(k)&&!sh(k).titan);if(!ks.length)return null;const k=ks[ks.length-1];return{i:'fleet',c:sh(k).col,h:`${who} added the ${shN(k)} to their fleet${d.count?`<small>${+d.count} of ${SHIPK.length}</small>`:''}`}}
+  case'new_pilot':return{i:'star',c:'#9ff3ff',h:'A new pilot joined the fleet'};
+  case'breach_lead':return{i:'skull',c:'#ff3d5e',h:`${who} leads today's Titan Breach with ${cnum(+d.score||0)} damage`};
+  case'breach_results':{const t=(d.top||[]).slice(0,3);return{i:'trophy',c:'#ff9a3d',big:1,h:`<em>TITAN BREACH</em>${t.length?t.map((r,i)=>`${i+1}. <b>${esc(r.name||'Pilot')}</b> ${cnum(+r.score||0)}`).join(' · '):'No one reached the titan'}`}}
+  case'arena_rank':{const t=rtName(+d.rating||0);return{i:'arena',c:(t&&t[2])||'#ffc94a',h:`${who} was promoted to <b>${t?esc(t[1]):'a new rank'}</b> in the arena`}}
+  case'wealth':return{i:'cred',c:'#ffc94a',h:`${who} banked ${cnum(+d.mark||0)} credits`};
+  case'titan_order':return{i:'star',c:'#ffd36a',big:1,h:`${who} laid the keel of the Titan ${shN(d.ship)}`};
+  case'titan_launch':{const k=(d.ships||[]).find(x=>sh(x)&&sh(x).titan)||d.ship;return{i:'star',c:'#ffd36a',big:1,h:`${who} launched the Titan ${shN(k)}`}}
+  case'news':return{i:'bell',c:'#3df0ff',big:1,h:`<em>UPDATE</em>${esc(m.txt||'')}`};
+  case'announce':return{i:'bell',c:'#ffc94a',big:1,h:`<em>FLEET COMMAND</em>${esc(m.txt||'')}`}}
+ return null}
+function chatMerge(rows){let add=0,ping=null;for(const r of rows||[]){if(!r||r.id==null)continue;if(r.id>CHAT.last)CHAT.last=r.id;if(CHAT.ids.has(r.id))continue;CHAT.ids.add(r.id);r.ts=Date.parse(r.created_at)||Date.now();if(r.kind==='sys'&&!chatSys(r))continue;CHAT.rows.push(r);add++;if(r.kind==='chat'&&r.user_id!==AUTH.uid&&chatShown(r))ping=r}
+ if(add){CHAT.rows.sort((a,b)=>a.ts-b.ts||a.id-b.id);if(CHAT.rows.length>240)CHAT.rows.splice(0,CHAT.rows.length-200)}
+ return{add,ping}}
+async function chatPull(force){if(!chatLive()||CHAT.busy)return;CHAT.busy=true;CHAT.t=Date.now();const first=!CHAT.last,who=AUTH.uid||'';
+ try{const{data,error}=await AUTH.client.rpc('chat_pull_v2',{p_after:CHAT.last,p_limit:first?60:80,p_gate:!!force||!CHAT.gate||CHAT.gateFor!==who});if(error)throw error;const D=data||{};
+  CHAT.on=D.on!==false;CHAT.err='';CHAT.gone=new Set(D.gone||[]);
+  if(D.gate){const adm0=CHAT.gate&&CHAT.gate.admin;CHAT.gate=D.gate;CHAT.gateFor=who;CHAT.blk=new Map((D.gate.muted||[]).map(x=>[x.id,x.name]));if(CHAT.open&&!!D.gate.admin!==!!adm0)chatFrame()}
+  const{add,ping}=chatMerge(D.rows);
+  if(chLS.g('seen')==null)chLS.s('seen',CHAT.last);
+  if(first&&!G&&S.hintro&&(S.st.runs||0)>=2)tip('chat','Fleet chat is live',`Talk to the pilots you fight and follow the galaxy feed. ${CHAT.dock?'It sits beside the menu.':'Tap the chat button above the menu.'}`,9);
+  if(CHAT.open){if(add||first||force){const L=$('chL');if(L){chatList();if(add&&!CHAT.stick&&!first)$('chNew').classList.remove('hide')}}if(CHAT.stick)chatMark();chatFoot()}
+  else if(ping&&!first)chatPeek(ping);
+  chatGateFix()}
+ catch(e){CHAT.err='Fleet chat is offline. Retrying.';if(CHAT.open&&!CHAT.rows.length)chatList()}
+ CHAT.busy=false;chatBtn()}
+// a pilot who qualifies here but not on the server has a stale record: publish it once and ask again
+function chatGateFix(){const g=CHAT.gate;if(!g||!AUTH.uid||CHAT.lbTry||!(g.why==='level'||g.why==='norecord')||S.lvl<(g.min_level||3))return;CHAT.lbTry=1;try{S.lb='';pushLB()}catch(_){}setTimeout(()=>chatPull(true),2600)}
+function chatMark(){if(CHAT.last>chatSeenId())chLS.s('seen',CHAT.last)}
+function chatLast(){for(let i=CHAT.rows.length-1;i>=0;i--){const r=CHAT.rows[i];if(!chatShown(r))continue;if(r.kind==='chat')return`${r.name}: ${r.txt}`;const s=chatSys(r);if(s){const d=document.createElement('div');d.innerHTML=s.h.replace(/<small>.*?<\/small>/g,'').replace(/<\/em>/g,'</em> ');return d.textContent}}return'Talk to the pilots you fight'}
+function chatBtn(){const b=$('chatB');if(!b)return;const on=chatLive()&&!G&&!(CHAT.open&&CHAT.dock)&&!HINTRO.on&&!needsTraining()&&!CHAT.tall;b.classList.toggle('hide',!on);if(!on)return;const n=CHAT.open?0:chatUnread(),t=chatLast(),k=n+'|'+t;if(CHAT.btnK===k)return;CHAT.btnK=k;
+ b.setAttribute('aria-label',`Fleet chat${n?', '+n+' new':''}`);b.innerHTML=`<span class="cbI">${I('chat')}</span><span class="cbT"><b>FLEET CHAT</b><small>${esc(t)}</small></span>${n?`<i class="cbN">${n>9?'9+':n}</i>`:''}<span class="cbP"></span>`}
+function chatPeek(r){chatBtn();const b=$('chatB'),p=b&&b.querySelector('.cbP');if(!p)return;p.textContent=`${r.name}: ${r.txt}`;b.classList.add('peek','pulse');clearTimeout(CHAT.peekT);CHAT.peekT=setTimeout(()=>b.classList.remove('peek','pulse'),6000)}
+// the button sits above the phone sheet, or beside the desktop panel; the chat docks there on big screens and fills the screen on small ones
+function chatPlace(){const sd=$('side'),b=$('chatB'),p=$('chatP');if(!sd||!b||!p)return;const W=innerWidth,H=innerHeight,sheet=sd.offsetWidth>=W-2,dock=!sheet&&W>=900&&H>=600,top=sheet?sd.getBoundingClientRect().top:H;
+ CHAT.tall=sheet&&top<H*.3;const k=[W,H,sheet,dock,Math.round(top),sd.offsetWidth].join();if(CHAT.plK===k)return;CHAT.plK=k;CHAT.dock=dock;document.body.classList.toggle('chatDock',dock);
+ b.classList.toggle('fab',!dock);b.style.right=(sheet?12:sd.offsetWidth+16)+'px';b.style.bottom=(sheet?Math.max(12,Math.round(H-top+12)):16)+'px';p.style.right=dock?(sd.offsetWidth+16)+'px':'';if(dock){p.style.height='';p.style.top=''}CHAT.btnK='';chatBtn()}
+function chatOpen(v){if(!chatLive()||G)return;CHAT.open=true;CHAT.view=v||'chat';CHAT.stick=true;CHAT.menu=0;chatPlace();chatFrame();$('chatP').classList.remove('hide');chLS.s('open','1');chatMark();chatBtn();chatPull(true);if(CHAT.gate&&CHAT.gate.admin)chatQueue();track('chat_open',{n:CHAT.rows.length})}
+function chatClose(){CHAT.open=false;const p=$('chatP');p.classList.add('hide');p.style.height='';p.style.top='';chLS.s('open','0');chatMark();CHAT.btnK='';chatBtn()}
+function chatFrame(){const P=$('chatP');if(!P)return;const adm=CHAT.gate&&CHAT.gate.admin,nq=CHAT.q?CHAT.q.reports.length:0;
+ P.innerHTML=`<div class="chH"><b>${I('chat')}Fleet chat</b><span class="chHs" id="chSub"></span><span class="chHa">${adm?`<button data-chv="mod" class="${CHAT.view==='mod'?'on':''}" aria-label="Reported messages" title="Reported messages">${I('flag')}${nq?`<i>${nq}</i>`:''}</button>`:''}<button data-chv="menu" class="${CHAT.view==='menu'?'on':''}" aria-label="Chat settings" title="Chat settings">${I('cog')}</button><button data-chatx aria-label="Close chat" title="Close">✕</button></span></div>`+
+  (CHAT.view==='chat'?`<div class="chLog" id="chL" role="log" aria-live="polite" aria-label="Messages"></div><button id="chNew" class="hide" data-chnew>New messages ↓</button><div class="chF" id="chF"></div>`:`<div class="chV" id="chV"></div>`);
+ CHAT.footK='';chatSub();if(CHAT.view==='chat'){chatList();chatFoot();const L=$('chL');L.addEventListener('scroll',()=>{CHAT.stick=L.scrollHeight-L.scrollTop-L.clientHeight<60;if(CHAT.stick){$('chNew').classList.add('hide');chatMark()}},{passive:true})}else chatView()}
+function chatSub(){const el=$('chSub');if(!el)return;const day=Date.now()-864e5,who=new Set();for(const r of CHAT.rows)if(r.user_id&&r.ts>day&&chatShown(r))who.add(r.user_id);el.innerHTML=`<i></i>Live${who.size>1?` · ${who.size} pilots active today`:''}`}
+function chatRow(m){const t=`<time>${chAgo(m.ts)}</time>`;
+ if(m.kind==='sys'){const s=chatSys(m);return s?`<div class="chS ${s.big?'chBig':''}" style="--c:${s.c}"><span class="chI">${I(s.i)}</span><span class="chT">${s.h}</span>${t}</div>`:''}
+ const mine=m.user_id===AUTH.uid,s=SHIPS[m.ship]||SHIPS[SHIP_MIG[m.ship]]||{},op=CHAT.menu===m.id,adm=CHAT.gate&&CHAT.gate.admin,can=!!AUTH.uid&&(!mine||adm);
+ return`<div class="chM ${mine?'me':''} ${op?'op':''}" data-cid="${m.id}"><button class="chN" data-chu="${esc(m.user_id||'')}" style="--c:${s.col||'#9ff3ff'}" title="View pilot"><i>${+m.lvl||1}</i><b>${esc(m.name||'Pilot')}</b>${m.pro?'<span class="lbPro" title="Loot Fleet Pro">★</span>':''}</button><span class="chT">${esc(m.txt||'')}</span>${t}${can?`<button class="chO" data-chm="${m.id}" aria-label="Message options" aria-expanded="${op}">⋯</button>`:''}${op&&can?`<div class="chA">${mine?'':`<button data-cha="report">${I('flag')}Report</button><button data-cha="block">Block pilot</button>`}${adm?`<button class="dng" data-cha="hide">Hide for everyone</button>${mine?'':'<button class="dng" data-cha="ban24">Ban 24h</button><button class="dng" data-cha="ban168">Ban 7 days</button>'}`:''}<button data-cha="x">Cancel</button></div>`:''}</div>`}
+function chatList(){const L=$('chL');if(!L)return;let h='',day='';for(const m of CHAT.rows){if(!chatShown(m))continue;const dk=new Date(m.ts).toDateString();if(dk!==day){day=dk;h+=`<div class="chD">${chDay(m.ts)}</div>`}h+=chatRow(m)}
+ const keep=L.scrollTop;L.innerHTML=h||`<p class="chE">${CHAT.err?esc(CHAT.err):CHAT.t&&!CHAT.busy?'No messages yet. Say hello.':'Opening the channel…'}</p>`;L.scrollTop=CHAT.stick?L.scrollHeight:keep;CHAT.era=Date.now();chatSub()}
+function chatFoot(){const F=$('chF');if(!F)return;const g=CHAT.gate,uid=AUTH.uid;let k,h;
+ if(!uid){k='guest';h=`<button class="big pri" data-chatjoin>Create a free account to chat</button><small>Anyone can read the channel. Posting needs a free account.</small>`}
+ else if(!g||CHAT.gateFor!==uid){k='wait';h='<small>Checking your clearance…</small>'}
+ else if(g.why==='closed'){k='closed';h='<small>Fleet chat is closed for maintenance. Back soon.</small>'}
+ else if(g.why==='banned'){k='ban';h=`<small class="warn">You cannot post in fleet chat right now${g.until?`. This lifts ${esc(new Date(g.until).toLocaleString(undefined,{weekday:'short',hour:'numeric',minute:'2-digit'}))}`:''}.</small>`}
+ else if(g.why==='level'||g.why==='norecord'){const lo=S.lvl<(g.min_level||3);k='lvl'+(lo?S.lvl:'s');h=`<small>${lo?`Fleet chat unlocks at pilot level ${+g.min_level||3}. You are level ${S.lvl}.`:'Finish one flight and fleet chat unlocks for you.'}</small>`}
+ else if(chLS.g('ok')!=='1'){k='rules';h=`<div class="chR"><b>Before your first message</b><ul><li>Be respectful. No hate, harassment or threats.</li><li>No links and no personal details, yours or anyone else's.</li><li>Messages are public, filtered and moderated. Report anything that breaks the rules.</li></ul><button class="big pri" data-chok>I agree</button><small>The full rules are in the <a href="https://lootfleet.com/terms" target="_blank" rel="noopener">terms</a>.</small></div>`}
+ else{k='in';h=`<form id="chFm" autocomplete="off"><input id="chI" type="text" maxlength="${+g.max_len||180}" placeholder="Message the fleet" aria-label="Message the fleet" enterkeyhint="send" autocapitalize="sentences"><button class="chGo" type="submit" aria-label="Send">${I('send')}</button></form><small id="chNote"></small>`}
+ if(CHAT.footK!==k){CHAT.footK=k;F.innerHTML=h;const i=$('chI');if(i){i.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')i.blur()});i.addEventListener('keyup',e=>e.stopPropagation());i.addEventListener('input',chatNote)}}
+ chatNote()}
+function chatNote(){const n=$('chNote');if(!n)return;const i=$('chI'),left=Math.ceil((CHAT.cool-Date.now())/1000),len=i?i.value.length:0,max=(CHAT.gate&&+CHAT.gate.max_len)||180,w=CHAT.warn>Date.now();
+ const go=document.querySelector('#chFm .chGo');if(go)go.disabled=CHAT.sending||left>0||!len;n.className=w?'warn':'';
+ n.textContent=w?CHAT.note:left>0?`You can send again in ${left}s`:len>max-40?`${max-len} characters left`:'Be respectful. No links or personal details.'}
+async function chatSend(){const i=$('chI');if(!i||CHAT.sending)return;const t=i.value.trim();if(!t)return;if(CHAT.cool>Date.now()){chatNote();return}
+ CHAT.sending=true;chatNote();
+ try{const{data,error}=await AUTH.client.rpc('chat_post_v2',{p_txt:t});if(error)throw error;i.value='';CHAT.cool=Date.now()+((CHAT.gate&&+CHAT.gate.cool)||3)*1000;CHAT.warn=0;CHAT.stick=true;chatMerge([data]);chatList();chatMark();track('chat_send',{len:t.length})}
+ catch(e){const msg=chErr(e,'');CHAT.note=msg||'Could not send. Check your connection and try again.';CHAT.warn=Date.now()+6000;const m=msg.match(/(\d+) more second/);if(m)CHAT.cool=Date.now()+(+m[1])*1000;if(/cannot post|unlocks at|Finish one flight|closed/.test(msg))chatPull(true)}
+ CHAT.sending=false;chatNote()}
+async function chatAct(a,id){const m=CHAT.rows.find(r=>r.id===id);CHAT.menu=0;if(!m||a==='x'||!AUTH.client){chatList();return}
+ try{
+  if(a==='report'){const{error}=await AUTH.client.rpc('chat_report_v2',{p_msg:id,p_note:''});if(error)throw error;CHAT.hid.add(id);toastMenu('Reported. Thank you. That message is hidden for you.');track('chat_report')}
+  else if(a==='block'){const{error}=await AUTH.client.rpc('chat_mute_v2',{p_target:m.user_id,p_on:true});if(error)throw error;CHAT.blk.set(m.user_id,m.name);toastMenu(`Blocked ${m.name}. Unblock any time in chat settings.`);track('chat_block')}
+  else if(a==='hide'){const{error}=await AUTH.client.rpc('chat_mod_v2',{p_action:'hide',p_msg:id});if(error)throw error;CHAT.gone.add(id);toastMenu('Message hidden for everyone')}
+  else if(a==='ban24'||a==='ban168'){const{error}=await AUTH.client.rpc('chat_mod_v2',{p_action:'ban',p_msg:id,p_hours:a==='ban24'?24:168,p_note:'chat moderation'});if(error)throw error;for(const r of CHAT.rows)if(r.user_id===m.user_id&&r.kind==='chat'&&Date.now()-r.ts<864e5)CHAT.gone.add(r.id);toastMenu(`${m.name} cannot post for ${a==='ban24'?'24 hours':'7 days'}`)}}
+ catch(e){toastMenu(chErr(e,'That did not go through. Try again.'))}
+ chatList();CHAT.btnK='';chatBtn()}
+async function chatWho(uid){if(!uid||!AUTH.client)return;if(uid===AUTH.uid){rkProfile(rkMe());return}
+ try{const{data,error}=await AUTH.client.from('lb_v2').select('user_id,name,power,lvl,ship,arena,hi,profile').eq('user_id',uid).maybeSingle();if(error||!data)throw 0;const m=CHAT.rows.find(r=>r.user_id===uid&&r.kind==='chat');if(m&&m.pro)RK.pro.add(uid);rkProfile(data)}catch(e){toastMenu('That pilot has no public record yet')}}
+function chatView(){const V=$('chV');if(!V)return;const g=CHAT.gate||{};
+ if(CHAT.view==='menu'){const bl=[...CHAT.blk];
+  V.innerHTML=`<div><h4>CHANNEL RULES</h4><p>Be respectful. No hate, harassment, threats, links or personal details. Messages are public, filtered and moderated, and kept for 14 days. Use ⋯ on any message to report it or to block its pilot.</p></div>
+  ${AUTH.uid?`<div><h4>BLOCKED PILOTS</h4>${bl.length?bl.map(([id,n])=>`<div class="row"><div><b>${esc(n||'Pilot')}</b></div><button class="btn" data-chunb="${esc(id)}">Unblock</button></div>`).join(''):'<p>No one blocked. You do not see messages from pilots you block.</p>'}</div>
+  <div><h4>YOUR MESSAGES</h4><div class="row"><div><b>Erase everything I have said</b><span>Removes your messages from the channel for everyone.</span></div><button class="btn" data-cherase>${CHAT.eraseArm>Date.now()?'Tap again to erase':'Erase'}</button></div></div>`:''}
+  ${g.admin?`<div><h4>FLEET COMMAND</h4><form class="ann" id="chAnn" autocomplete="off"><input id="chAnnI" maxlength="240" placeholder="Announcement to every pilot" aria-label="Announcement"><button class="btn p" type="submit">Post</button></form></div>`:''}
+  <button class="btn" data-chv="chat" style="justify-content:center">Back to chat</button>`;const ai=$('chAnnI');if(ai){ai.addEventListener('keydown',e=>e.stopPropagation());ai.addEventListener('keyup',e=>e.stopPropagation())}}
+ else{const q=CHAT.q;
+  V.innerHTML=`<div><h4>REPORTED MESSAGES</h4>${!q?'<p>Loading reports…</p>':q.reports.length?q.reports.map(r=>`<div class="row"><div><b>${esc(r.name||'Pilot')} · ${+r.n} report${r.n>1?'s':''}${r.hidden?' · hidden':''}</b><span>${esc(r.txt||'')}</span></div><div style="display:grid;gap:4px;flex:none"><button class="btn" data-chq="${r.hidden?'unhide':'hide'}" data-id="${+r.msg_id}">${r.hidden?'Restore':'Hide'}</button><button class="btn" data-chq="ban" data-id="${+r.msg_id}" data-uid="${esc(r.target||'')}">Ban 24h</button><button class="btn" data-chq="resolve" data-id="${+r.msg_id}">Dismiss</button></div></div>`).join(''):'<p>No open reports.</p>'}</div>
+  <div><h4>ACTIVE BANS</h4>${q&&q.bans.length?q.bans.map(b=>`<div class="row"><div><b>${esc(b.name||'Pilot')}</b><span>${b.until?'until '+esc(new Date(b.until).toLocaleString()):'until lifted'}</span></div><button class="btn" data-chq="unban" data-uid="${esc(b.id||'')}">Lift</button></div>`).join(''):'<p>No one is banned.</p>'}</div>
+  <button class="btn" data-chv="chat" style="justify-content:center">Back to chat</button>`}}
+async function chatQueue(){if(!AUTH.client)return;CHAT.qT=Date.now();try{const{data,error}=await AUTH.client.rpc('chat_mod_v2',{p_action:'queue'});if(error)throw error;CHAT.q={reports:(data&&data.reports)||[],bans:(data&&data.bans)||[]}}catch(e){CHAT.q={reports:[],bans:[]}}if(CHAT.open){if(CHAT.view==='mod')chatView();else if(CHAT.view==='chat'){const b=document.querySelector('#chatP [data-chv="mod"]'),n=CHAT.q.reports.length;if(b)b.innerHTML=I('flag')+(n?`<i>${n}</i>`:'')}}}
+async function chatModQ(a,id,uid){try{const args=a==='ban'?{p_action:'ban',p_msg:id,p_uid:uid||null,p_hours:24,p_note:'chat moderation'}:a==='unban'?{p_action:'unban',p_uid:uid}:{p_action:a,p_msg:id};const{error}=await AUTH.client.rpc('chat_mod_v2',args);if(error)throw error;if(a==='hide'&&id)CHAT.gone.add(id);if(a==='unhide'&&id){CHAT.gone.delete(id);CHAT.hid.delete(id)}}catch(e){toastMenu(chErr(e,'That did not go through'))}chatQueue()}
+async function chatUnblock(uid){try{const{error}=await AUTH.client.rpc('chat_mute_v2',{p_target:uid,p_on:false});if(error)throw error;CHAT.blk.delete(uid);CHAT.last=0;CHAT.ids.clear();CHAT.rows=[];chatView();chatPull(true)}catch(e){toastMenu('Could not unblock. Try again.')}}
+async function chatErase(){if(!(CHAT.eraseArm>Date.now())){CHAT.eraseArm=Date.now()+5000;chatView();setTimeout(()=>{if(CHAT.open&&CHAT.view==='menu')chatView()},5200);return}CHAT.eraseArm=0;
+ try{const{data,error}=await AUTH.client.rpc('chat_forget_v2');if(error)throw error;CHAT.rows=CHAT.rows.filter(r=>!(r.kind==='chat'&&r.user_id===AUTH.uid));toastMenu(data?`Erased ${data} message${data===1?'':'s'}`:'You had no messages to erase')}catch(e){toastMenu('Could not erase. Try again.')}chatView()}
+async function chatAnnounce(){const i=$('chAnnI');if(!i)return;const t=i.value.trim();if(!t)return;try{const{error}=await AUTH.client.rpc('chat_mod_v2',{p_action:'say',p_note:t});if(error)throw error;i.value='';CHAT.view='chat';chatFrame();chatPull(true)}catch(e){toastMenu(chErr(e,'Could not post'))}}
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;if(t.closest('#chatB')){CHAT.open?chatClose():chatOpen();return}if(!t.closest('#chatP'))return;let el;
+ if(t.closest('[data-chatx]')){chatClose();return}
+ if(t.closest('[data-chatjoin]')){chatClose();openSignup('chat');return}
+ if(t.closest('[data-chok]')){chLS.s('ok','1');chatFoot();const i=$('chI');if(i)i.focus();track('chat_rules_ok');return}
+ if(t.closest('[data-chnew]')){CHAT.stick=true;chatList();$('chNew').classList.add('hide');chatMark();return}
+ if(el=t.closest('[data-chv]')){const v=el.dataset.chv;CHAT.view=v===CHAT.view?'chat':v;if(CHAT.view==='mod'){CHAT.q=null;chatQueue()}CHAT.stick=true;chatFrame();return}
+ if(el=t.closest('[data-chm]')){const id=+el.dataset.chm;CHAT.menu=CHAT.menu===id?0:id;CHAT.stick=false;chatList();return}
+ if(el=t.closest('[data-cha]')){const r=el.closest('[data-cid]');chatAct(el.dataset.cha,r?+r.dataset.cid:0);return}
+ if(el=t.closest('[data-chu]')){chatWho(el.dataset.chu);return}
+ if(el=t.closest('[data-chunb]')){chatUnblock(el.dataset.chunb);return}
+ if(t.closest('[data-cherase]')){chatErase();return}
+ if(el=t.closest('[data-chq]')){chatModQ(el.dataset.chq,+el.dataset.id||null,el.dataset.uid||null)}});
+document.addEventListener('submit',e=>{const f=e.target;if(!f||!f.id)return;if(f.id==='chFm'){e.preventDefault();chatSend()}else if(f.id==='chAnn'){e.preventDefault();chatAnnounce()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&CHAT.open&&!G&&!document.querySelector('#rankM:not(.hide),#dayM:not(.hide),#mailM:not(.hide),#proM:not(.hide)'))chatClose()});
+addEventListener('resize',()=>{CHAT.plK='';chatPlace()});
+if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const p=$('chatP');if(!p||!CHAT.open||CHAT.dock)return;p.style.height=visualViewport.height+'px';p.style.top=visualViewport.offsetTop+'px';const L=$('chL');if(L&&CHAT.stick)L.scrollTop=L.scrollHeight});
+{const sd=$('side');if(sd)sd.addEventListener('transitionend',()=>chatPlace())}
+// the heartbeat: only in the hangar, only while the tab is visible. 4s with the chat open, a minute with it closed
+setInterval(()=>{try{if(!CHAT_ON||!AUTH.cloud||G||document.hidden||$('menu').classList.contains('hide')||!$('login').classList.contains('hide'))return;
+ chatPlace();const now=Date.now();if(!CHAT.on){if(now-CHAT.t<3e5){chatBtn();return}CHAT.on=true}
+ if(now-CHAT.t>=(CHAT.open?4000:CHAT.last?60000:2500))chatPull();else if(CHAT.open){if(CHAT.view==='chat'){chatNote();if(now-CHAT.era>45000&&!CHAT.menu)chatList()}if(CHAT.gate&&CHAT.gate.admin&&now-CHAT.qT>120000)chatQueue()}
+ if(!CHAT.auto&&CHAT.last){if(!CHAT.dock||chLS.g('open')!=='1'||CHAT.open)CHAT.auto=1;else if(!overlayOpen()){CHAT.auto=1;chatOpen()}}
+ chatBtn()}catch(_){}},1000);
 // ---- daily hero pop-up: first visit each day. Discord for everyone, Pro for non-Pro pilots ----
 const DISCORD_URL='https://discord.gg/jWDJxVsRrk';
 const DC_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.2A17.6 17.6 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0L8.7 4a17.4 17.4 0 0 0-4.3 1.3C1.6 9.4.9 13.4 1.3 17.3A17.6 17.6 0 0 0 6.6 20l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3a12.6 12.6 0 0 0 11.4 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17.5 17.5 0 0 0 5.3-2.7c.5-4.5-.8-8.5-3.1-12.1zM8.5 14.9c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg>';
@@ -3487,7 +3632,7 @@ const STN={hull:'Max hull',shield:'Shields',armor:'Armor',speed:'Speed',power:'P
 function misCount(){ensureMis();return misAll().filter(misReady).length+(supReady()?1:0)}
 const newCount=()=>S.inv.filter(i=>i.nw).length;
 function betterFor(it){const cur=S.inv.find(i=>i.id===S.equip[it.slot]);return!cur||partScore(it)>partScore(cur)}
-function renderTop(){
+function renderTop(){try{chatBtn()}catch(_){}
  {const v=$('verP');if(v)v.textContent='v'+LF_BUILD;document.body.classList.toggle('signedIn',!!(AUTH&&AUTH.uid))}
  $('rkL').textContent=S.lvl;$('rkN').textContent=rankName(S.lvl);$('rkX').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
  {const mu=mailUnread();const h=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+(AUTH.uid?`<button class="cogB mailB" data-mail aria-label="Fleet Mail${mu?', '+mu+' unread':''}">${I('mail')}${mu?`<span class="mailN">${mu>9?'9+':mu}</span>`:''}</button>`:'')+proPill();const pt=$('proT');if(pt.__h!==h){pt.__h=h;pt.innerHTML=h}}$('crN').innerHTML=I('cred')+cnum(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${cnum(galIncome())}/h</em>`:'');$('crN').title=num(S.cr)+' credits';$('pwN').innerHTML=I('power')+cnum(power(S.ship));
@@ -5231,6 +5376,108 @@ body.steer:has(#hud:not(.hide)) #coach{opacity:.96}
 .btn:active,.big:active,.mb button:active,.tabs button:active,.cmdSub button:active{transform:translateY(1px) scale(.985)}
 .btn:focus-visible,.big:focus-visible,.mb button:focus-visible,.card:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
+</style>
+<style id="chat210">
+/* ============ Fleet chat ============ */
+#chatB{position:fixed;z-index:6;right:12px;bottom:16px;pointer-events:auto;display:flex;align-items:center;gap:10px;max-width:340px;min-height:46px;padding:6px 14px 6px 8px;border-radius:15px;border:1px solid rgba(61,240,255,.34);background:rgba(10,7,24,.9);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 26px rgba(0,0,0,.5);cursor:pointer;text-align:left;transition:transform .15s var(--ease,ease),border-color .15s}
+#chatB.hide{display:none}
+#chatB:hover{transform:translateY(-2px);border-color:rgba(61,240,255,.7)}
+#chatB .cbI{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:rgba(61,240,255,.14);color:var(--cy);box-shadow:inset 0 0 0 1px rgba(61,240,255,.4)}
+#chatB .cbI .ic{width:18px;height:18px}
+#chatB .cbT{display:grid;min-width:0;gap:1px}
+#chatB .cbT b{display:flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.14em;color:var(--cy);font-weight:700}
+#chatB .cbT b::after{content:"";width:6px;height:6px;border-radius:50%;background:#7dff6a;box-shadow:0 0 8px #7dff6a}
+#chatB .cbT small{font-size:13px;color:#d8d3f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+#chatB .cbN{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#ff3d8b;color:#fff;font:700 11px/20px 'Chakra Petch',sans-serif;text-align:center;font-style:normal;box-shadow:0 0 10px rgba(255,61,139,.6)}
+#chatB .cbP{display:none}
+#chatB.fab{width:48px;height:48px;min-height:0;max-width:none;padding:0;justify-content:center;border-radius:50%;gap:0}
+#chatB.fab .cbI{width:100%;height:100%;border-radius:50%;background:none;box-shadow:none}
+#chatB.fab .cbI .ic{width:22px;height:22px}
+#chatB.fab .cbT{display:none}
+#chatB.fab .cbN{position:absolute;top:-5px;right:-5px}
+#chatB.fab.peek .cbP{display:block;position:absolute;right:56px;top:50%;transform:translateY(-50%);width:max-content;max-width:min(260px,calc(100vw - 90px));padding:8px 12px;border-radius:12px 12px 2px 12px;background:rgba(16,11,38,.96);border:1px solid rgba(61,240,255,.35);font-size:13px;line-height:1.3;color:#ece9ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 22px rgba(0,0,0,.5);animation:cbPk .25s var(--ease,ease) both}
+@keyframes cbPk{from{transform:translateY(-50%) translateX(8px)}to{transform:translateY(-50%)}}
+#chatB.pulse .cbI{animation:cbPu .9s ease 2}
+@keyframes cbPu{50%{box-shadow:inset 0 0 0 1px rgba(61,240,255,.9),0 0 16px rgba(61,240,255,.6)}}
+body.tour #chatB,body:has(#login:not(.hide)) #chatB,body:has(#pickS:not(.hide)) #chatB{display:none}
+/* both live beside the hangar, not inside it (the star map labels paint above anything inside), so they follow it by rule */
+body:has(#menu.hide) #chatB,body:has(#menu.hide) #chatP,body:has(#login:not(.hide)) #chatP{display:none!important}
+
+#chatP{position:fixed;z-index:45;inset:0;pointer-events:auto;display:flex;flex-direction:column;background:linear-gradient(180deg,#140d30,#0b0819);color:#fff;height:100vh;height:100dvh}
+#chatP.hide{display:none}
+body.chatDock #chatP{inset:auto;z-index:6;bottom:16px;width:380px;height:min(560px,calc(100vh - 150px));min-height:300px;border-radius:18px;border:1px solid rgba(61,240,255,.3);box-shadow:0 18px 60px rgba(0,0,0,.62);overflow:hidden;animation:chIn .22s var(--ease,ease) both}
+@keyframes chIn{from{transform:translateY(14px)}to{transform:none}}
+.chH{flex:none;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));border-bottom:1px solid #221c44;background:rgba(8,5,20,.6)}
+body.chatDock .chH{padding:10px 10px 10px 14px}
+.chH>b{display:flex;align-items:center;gap:8px;font-size:16px}.chH>b .ic{width:18px;height:18px;color:var(--cy)}
+.chHs{flex:1;min-width:0;font-size:12px;color:#8a83b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chHs i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7dff6a;box-shadow:0 0 8px #7dff6a;margin-right:5px;vertical-align:1px}
+.chHa{display:flex;gap:4px;flex:none}
+.chHa button{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:10px;border:1px solid transparent;background:none;color:#b9b2de;font-size:16px;cursor:pointer}
+.chHa button:hover,.chHa button.on{background:rgba(255,255,255,.07);color:#fff}
+.chHa button .ic{width:17px;height:17px}
+.chHa button i{position:absolute;top:1px;right:1px;min-width:15px;height:15px;border-radius:8px;background:#ff3d8b;color:#fff;font:700 9.5px/15px 'Chakra Petch',sans-serif;font-style:normal;padding:0 3px}
+.chLog{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px max(10px,env(safe-area-inset-right)) 12px max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:1px;scrollbar-width:thin;scrollbar-color:#3a2f70 transparent}
+body.chatDock .chLog{padding:10px 10px 12px}
+.chLog>:first-child{margin-top:auto}
+.chD{display:flex;align-items:center;gap:10px;margin:10px 2px 6px;font-size:10.5px;letter-spacing:.14em;color:#6f6893;text-transform:uppercase}
+.chD::before,.chD::after{content:"";flex:1;height:1px;background:#221c44}
+.chM{position:relative;padding:4px 30px 4px 6px;border-radius:9px;font-size:14.5px;line-height:1.45;overflow-wrap:anywhere}
+.chM:hover,.chM.op{background:rgba(255,255,255,.045)}
+.chM.me{background:rgba(61,240,255,.06)}
+.chN{display:inline-flex;align-items:center;gap:5px;margin-right:7px;padding:0;border:0;background:none;color:var(--c,#9ff3ff);font:inherit;font-weight:700;cursor:pointer;vertical-align:baseline;max-width:100%}
+.chN:hover b{text-decoration:underline}
+.chN i{flex:none;font-style:normal;font-size:10px;font-weight:700;min-width:21px;padding:0 4px;border-radius:6px;background:color-mix(in srgb,var(--c,#9ff3ff) 16%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c,#9ff3ff) 45%,transparent);text-align:center;line-height:16px}
+.chN b{font-weight:700;text-shadow:0 0 10px color-mix(in srgb,var(--c,#9ff3ff) 35%,transparent)}
+.chN .lbPro{width:15px;height:15px;font-size:9.5px}
+.chM .chT{color:#ece9ff}
+.chM time,.chS time{margin-left:7px;font-size:10.5px;color:#6f6893;white-space:nowrap}
+.chO{position:absolute;right:2px;top:2px;width:28px;height:26px;border:0;border-radius:7px;background:none;color:#8a83b0;font-size:17px;line-height:1;cursor:pointer;opacity:0}
+.chM:hover .chO,.chM.op .chO,.chO:focus-visible{opacity:1}
+@media (hover:none){.chO{opacity:.55}}
+.chO:hover{background:rgba(255,255,255,.09);color:#fff}
+.chA{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+.chA button{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:4px 11px;border-radius:9px;border:1px solid #3a2f70;background:#120d28;color:#d8d3f0;font:600 12.5px 'Chakra Petch',sans-serif;cursor:pointer}
+.chA button .ic{width:13px;height:13px}
+.chA button:hover{border-color:var(--cy);color:#fff}
+.chA button.dng{border-color:rgba(255,61,139,.45);color:#ff8fae}
+.chS{display:flex;align-items:baseline;gap:7px;padding:3px 6px;font-size:12.5px;line-height:1.4;color:#a59ec9}
+.chS .chI{flex:none;align-self:center;display:grid;place-items:center;width:18px;height:18px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.chS .chI .ic{width:11px;height:11px}
+.chS .chT{flex:1;min-width:0}
+.chS b{color:#e6e1fb;font-weight:600}
+.chS small{color:#7d769f;font-size:11.5px;margin-left:4px}
+.chS em{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.1em;padding:1px 6px;border-radius:99px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c);margin-right:5px}
+.chS.chBig{margin:4px 0;padding:8px 10px;border-radius:11px;background:color-mix(in srgb,var(--c) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent);font-size:13.5px;color:#d8d3f0}
+.chS time{margin-left:auto;flex:none}
+.chE{margin:auto;padding:24px;text-align:center;color:#8a83b0;font-size:14px}
+#chNew{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);z-index:2;padding:6px 14px;border-radius:99px;border:1px solid rgba(61,240,255,.5);background:rgba(10,7,24,.95);color:var(--cy);font:600 12.5px 'Chakra Petch',sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+#chNew.hide{display:none}
+.chF{flex:none;display:grid;gap:6px;padding:10px max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));border-top:1px solid #221c44;background:rgba(8,5,20,.6)}
+body.chatDock .chF{padding:10px}
+#chFm{display:flex;gap:8px}
+#chI{flex:1;min-width:0;height:44px;padding:0 14px;border-radius:12px;border:1px solid #3a2f70;background:#0d0a20;color:#fff;font:500 16px 'Chakra Petch',sans-serif}
+#chI::placeholder{color:#6f6893}
+#chI:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(61,240,255,.15)}
+.chGo{flex:none;display:grid;place-items:center;width:48px;height:44px;border-radius:12px;border:0;background:var(--cy);color:#04121a;cursor:pointer}
+.chGo .ic{width:19px;height:19px}
+.chGo[disabled]{opacity:.4;cursor:default}
+.chF small{font-size:12px;line-height:1.35;color:#8a83b0}
+.chF small.warn{color:#ff8fae}
+.chF .big{width:100%;min-height:46px;font-size:16px}
+.chR{display:grid;gap:8px;padding:12px;border-radius:13px;background:rgba(61,240,255,.06);box-shadow:inset 0 0 0 1px rgba(61,240,255,.25)}
+.chR b{font-size:13.5px}.chR ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:13px;color:#cfc9ec;line-height:1.35}
+.chR a{color:var(--cy)}
+.chV{flex:1;min-height:0;overflow-y:auto;padding:14px max(14px,env(safe-area-inset-right)) 16px max(14px,env(safe-area-inset-left));display:grid;gap:14px;align-content:start}
+.chV h4{margin:0 0 6px;font-size:11px;letter-spacing:.14em;color:#8a83b0}
+.chV p{margin:0;font-size:13.5px;line-height:1.45;color:#cfc9ec}
+.chV .row{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;background:#120d28;border:1px solid #221c44}
+.chV .row>div{flex:1;min-width:0}.chV .row b{display:block;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chV .row span{display:block;font-size:12.5px;color:#a59ec9;overflow-wrap:anywhere}
+.chV .row .btn{min-height:32px;padding:4px 10px;font-size:12.5px}
+.chV .ann{display:flex;gap:8px}.chV .ann input{flex:1;min-width:0;height:40px;padding:0 12px;border-radius:10px;border:1px solid #3a2f70;background:#0d0a20;color:#fff;font:500 15px 'Chakra Petch',sans-serif}
+/* a wide screen without the dock (tablets): one readable column */
+@media (min-width:760px){body:not(.chatDock) #chatP{padding:0 max(0px,calc((100vw - 720px)/2))}}
+@media (prefers-reduced-motion:reduce){body.chatDock #chatP,#chatB.fab.peek .cbP,#chatB.pulse .cbI{animation:none}}
 </style>
 <style id="vfx29">
 /* level-up cards: number rows and weapon traits */

@@ -147,7 +147,7 @@ Still no browser in this session, so these are drafts only. Nothing posted or su
 
 No browser tools in this cloud run, so no accounts were made and Gmail was not touched. GA4 referrers (property 571157020): not checked; there's no GA4 access in this session. Game Jolt and IndieDB accounts are still waiting for a run with a browser.
 
-### 8. Armor Games: APPROVED by Sina (2026-12-23, exact text below). Send from rafeekiwins@gmail.com in the next run with Gmail access, unchanged.
+### 8. Armor Games: SENT 2026-12-24 from rafeekiwins@gmail.com (approved text, unchanged). Watch for reply; ask terms before agreeing to anything.
 - How it works (https://developers.armorgames.com/docs/introduction/overview): there's no self-serve upload. You email mygame@armorgames.com with the game and how to play it. HTML5 only. Their deals are paid branding (Armor Games logo and links in the game) or a "timed site exclusivity" deal. The page doesn't give amounts or how long exclusivity lasts.
 - Watch out: don't accept exclusivity or "brand all future versions" terms that would conflict with lootfleet.com, the iPhone app or the CrazyGames plans. Ask for terms first.
 - Exact email:
@@ -179,7 +179,7 @@ No browser tools in this cloud run, so no accounts were made and Gmail was not t
 
 > I'm the dev. Quick rundown: WASD or arrows to move (drag on mobile), Space for your ship's skill. Weapons fire automatically, so every level-up is about choosing the build. A run is about 2 minutes and ends with a boss. No signup needed; saves stay in your browser. I'd love to hear which ship or weapon combo carried you and where the difficulty felt off.
 
-### 10. itch.io Community, Devlogs board: APPROVED by Sina (2026-12-23, exact text below). Post from the "lootfleet" itch account in the next run with a browser, with the two screenshots.
+### 10. itch.io Community, Devlogs board: APPROVED by Sina (2026-12-23, exact text below). BLOCKED 2026-12-24: Windows Chrome not logged into itch (GitHub sign-in needs Sina's password). Post from the "lootfleet" itch account in the next run with a browser, with the two screenshots.
 - Rules (https://itch.io/board/10021/devlogs): the board is for sharing progress, "not a place for advertising a completed product". No dumping links and leaving. Start a topic you intend to keep updating. Screenshots are required. Low-effort posts get removed. So this has to be a real ongoing devlog: one topic, updated with each patch.
 - Attach `portal-kit/shot-combat.png` and `portal-kit/shot-hangar.png` inline.
 - Exact topic:

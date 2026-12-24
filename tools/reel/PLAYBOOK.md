@@ -48,3 +48,5 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - 2026-12-24 06:34 CST run: still no browser tools in the cloud session, so no reel posted and no Facebook/GA4 stats. Supabase: 0 new accounts in last 24h (158 total).
 - 2026-12-24 07:34 CST run (daily deep run slot): still no browser tools in the cloud session, so no reel posted and no Facebook/GA4 stats. Supabase: 0 new accounts in last 24h (158 total). No new reel data, so no plan.json changes.
 - 2026-12-24 08:34 CST run: still no browser tools in the cloud session, so no reel posted and no Facebook/GA4 stats. Supabase: 0 new accounts in last 24h (158 total).
+
+- 2026-12-24: reel_2 posted by hand (cloud runs had no browser since Dec 23). Hook "Dogfight in low orbit", Earth Verge map T4 horde. Watch whether planet scenery beats plain-space hooks.

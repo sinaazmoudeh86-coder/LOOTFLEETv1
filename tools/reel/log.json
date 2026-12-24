@@ -6,6 +6,17 @@
    "ship": "razor",
    "hook": "POV: you let autopilot fly your warship",
    "platform": "facebook_reel"
+  },
+  {
+   "date": "2026-12-24",
+   "reel": "reel_2",
+   "ship": "sovereign",
+   "tier": 4,
+   "map": "Earth Verge",
+   "scene": "horde",
+   "hook": "Dogfight in low orbit",
+   "kicker": "Tier 4 hits back",
+   "posted_by": "manual catch-up (Windows Chrome)"
   }
  ]
 }

@@ -14,7 +14,7 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Status | Notes |
 |---|---|---|---|---|
-| 2026-12-23 | 2.0.3 (build 2016) | 2.1.2 | Waiting for Review | Built on macos-15-intel (Apple-silicon runners had no capacity; ios-release.yml now takes a `runner` input). 2.0.1 was approved (Ready for Distribution). Submitted by hand in App Store Connect. Next iOS version is 2.0.4; while 2.0.3 is in review, upload only. |
+| 2026-12-23 | 2.0.3 (build 2016) | 2.1.2 | LIVE on the App Store (released 2026-12-23 21:49 UTC) | Built on macos-15-intel (Apple-silicon runners had no capacity; ios-release.yml now takes a `runner` input). 2.0.1 was approved (Ready for Distribution). Submitted by hand in App Store Connect. Next iOS version is 2.0.4; while 2.0.3 is in review, upload only. |
 | 2026-12-23 (earlier) | 2.0.3 | 2.0.2 | not built | Four runs failed with "job was not acquired" because no macOS (macos-26) runner was free. This includes the one retry. The next run should use 2.0.3. |
 | 2026-12-22 | 2.0.2 | 1.7.9 | uploaded, not submitted | |
 | 2026-12-22 | 2.0.1 | — | Waiting for Review | |

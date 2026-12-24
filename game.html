@@ -1106,7 +1106,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.9.0';
+const LF_BUILD='2.9.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -4507,18 +4507,23 @@ const WTAG={missile:['Homing','Area'],cluster:['Area'],mortar:['Area','Finds pac
 const STROW={power:p=>[['All damage','×'+(p.dmg).toFixed(2),'×'+(p.dmg*1.15).toFixed(2)]],rate:p=>[['Fire rate','×'+p.rate.toFixed(2),'×'+(p.rate*1.14).toFixed(2)]],thrust:p=>[['Speed',Math.round(p.spd),Math.round(p.spd*1.09)]],
  afterburn:p=>[['Speed',Math.round(p.spd),Math.round(p.spd*1.12)],['Fire rate','×'+p.rate.toFixed(2),'×'+(p.rate*1.08).toFixed(2)]],plate:p=>[['Max hull',Math.round(p.maxHp),Math.round(p.maxHp*1.2)]],cap:p=>[['Max shields',Math.round(p.shMax),Math.round(p.shMax*1.2)]],
  demo:p=>[['Splash radius','×'+p.splash.toFixed(2),'×'+(p.splash*1.25).toFixed(2)]],split:p=>[['Gun shots',p.multi,p.multi+1]],core:p=>[['Gun pierce',p.pierce,p.pierce+1]],tractor:p=>[['Pickup range','×'+p.mag.toFixed(2),'×'+(p.mag*1.35).toFixed(2)]],
- nano:p=>[['Hull repair',cvF(p.regen)+'/s',cvF(p.regen+p.maxHp*.01)+'/s']]};
+ nano:p=>[['Hull repair',cvF(p.regen)+'/s',cvF(p.regen+p.maxHp*.01)+'/s']],
+ recharge:p=>[['Shield recharge',cvF(p.shMax*p.shReg)+'/s',cvF(p.shMax*p.shReg*1.25)+'/s'],['Starts after',p.shDelay.toFixed(1)+'s',Math.max(1.5,p.shDelay-.4).toFixed(1)+'s']],
+ leech:p=>[['Damage to shields',(p.leech*100).toFixed(1)+'%',((p.leech+.008)*100).toFixed(1)+'%']],
+ feedback:p=>{const d=cvF(70*p.dmg),r=String(Math.round(230*p.splash));return[['Shockwave damage',d,d],['Radius',r,r]]},
+ crit:p=>[['Crit chance',Math.round(p.crit*100)+'%',Math.round((p.crit+.08)*100)+'%']],
+ glass:p=>[['All damage','×'+p.dmg.toFixed(2),'×'+(p.dmg*1.4).toFixed(2)],['Max hull',Math.round(p.maxHp),Math.round(p.maxHp*.7)]]};
 function cvF(v,u){if(typeof v==='string')return v;let t;if(u==='s'||u==='/s')t=(v<10?v.toFixed(2):v.toFixed(1)).replace(/\.?0+$/,'');else if(v>=1e6)t=(v/1e6).toFixed(v>=1e7?1:2).replace(/\.?0+$/,'')+'M';else if(v>=1e4)t=(v/1e3).toFixed(1).replace(/\.0$/,'')+'K';else if(v>=100||Number.isInteger(v))t=String(Math.round(v));else t=(v>=10?v.toFixed(1):v.toFixed(2)).replace(/\.?0+$/,'');return t+(u||'')}
 function cardStats(c){try{const p=G.p;let rows=[],tags=null;
   const sp=w=>({sm:specMul(w),sx:specX(w)}),pair=(w,l0,l1,m0,m1)=>{const f=WROW[w];if(!f)return[];const b=f(Math.max(1,l1),m1,p,sp(w)),a=l0>0?f(l0,m0,p,sp(w)):null;return b.map((r,i)=>[r[0],a?cvF(a[i][1],r[2]):null,cvF(r[1],r[2])])};
   if(c.kind==='w'){const l=G.weap[c.k]||0;rows=pair(c.k,l,l+1,mo,mo);if(!l)tags=WTAG[c.k]}
   else if(c.kind==='m'){const w=MODOF[c.k].w,l=G.weap[w]||1,m1=id=>mo(id)+(id===c.k?1:0);rows=pair(w,l,l,mo,m1).filter(r=>r[1]!==r[2])}
-  else if(c.kind==='s'&&STROW[c.k])rows=STROW[c.k](p).map(r=>[r[0],String(r[1]),String(r[2])]);
+  else if(c.kind==='s'&&STROW[c.k])rows=STROW[c.k](p).map(r=>[r[0],String(r[1]),String(r[2]),c.k==='glass'&&r[0]==='Max hull'?1:0]);
   else if(c.kind!=='w'&&c.kind!=='m'&&c.kind!=='x'&&c.kind!=='s')rows=[['Hull',String(Math.ceil(p.hp)),String(Math.ceil(Math.min(p.maxHp,p.hp+p.maxHp*.4)))],['Shields',String(Math.ceil(p.sh)),String(Math.ceil(p.shMax))]];
   if(!rows.length&&!tags)return'';
   // what changed goes first; a new weapon shows its headline numbers
   rows.sort((a,b)=>(b[1]!==null&&b[1]!==b[2]?1:0)-(a[1]!==null&&a[1]!==a[2]?1:0));rows=rows.slice(0,c.kind==='w'&&!(G.weap[c.k]>0)?3:3);
-  return`<div class="cst">${rows.map(r=>`<div><span>${r[0]}</span><em>${r[1]!==null&&r[1]!==r[2]?`<b>${r[1]}</b><i>→</i><b class="up">${r[2]}</b>`:`<b>${r[2]}</b>`}</em></div>`).join('')}</div>${tags?`<div class="ctg">${tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}`}catch(e){return''}}
+  return`<div class="cst">${rows.map(r=>`<div><span>${r[0]}</span><em>${r[1]!==null&&r[1]!==r[2]?`<b>${r[1]}</b><i>→</i><b class="${r[3]?'dn':'up'}">${r[2]}</b>`:`<b>${r[2]}</b>`}</em></div>`).join('')}</div>${tags?`<div class="ctg">${tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}`}catch(e){return''}}
 
 /* ---------- Pro showcase: the start-up pop-up for pilots who are not Pro ----------
    A story-style deck. Six perks, each with a live stage that the FREE / PRO switch changes in front of you:
@@ -5247,6 +5252,10 @@ body.steer:has(#hud:not(.hide)) #coach{opacity:.96}
 .card .cst b.up{color:var(--c);text-shadow:0 0 9px color-mix(in srgb,var(--c) 50%,transparent)}
 .card .ctg{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}
 .card .ctg span{font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 42%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+#lvl:not(.live) .card .cst,#lvl:not(.live) .card .ctg{grid-column:1/-1}
+#lvl:not(.live) .card{align-content:start}
+.card .cst b.dn{color:#ff8fae}
+@media(min-width:900px) and (min-height:541px){#lvl:not(.live) #cards{grid-template-columns:repeat(3,minmax(0,300px));gap:16px}#lvl:not(.live) .card{padding:18px}}
 /* tight layouts (arena pick strip, phone landscape): two rows, no traits */
 #lvl.live .card .ctg,#lvl.live .card .cst div:nth-child(n+3){display:none}
 #lvl.live .card .cst{font-size:11px;margin-top:5px;padding-top:5px}

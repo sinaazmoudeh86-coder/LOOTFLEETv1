@@ -1078,7 +1078,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.6.1';
+const LF_BUILD='2.6.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3327,23 +3327,25 @@ function startTraining(){newGame('run',{mi:0,tier:1,tut:1})}
 
 
 // ---- FLEET MAIL: event rewards, galaxy war reports and system notices, stored on the server ----
-const MAIL={list:[],t:0,open:null,busy:0};
-const mailUnread=()=>MAIL.list.filter(m=>!m.read_at||(m.reward&&!m.claimed_at)).length;
+const MAIL={list:[],t:0,open:null,busy:0,rd:new Set()};
+const mailUnread=()=>MAIL.list.filter(m=>!m.read_at&&!MAIL.rd.has(m.id)).length;
+// send read receipts for real (supabase rpc builders are lazy until awaited)
+function mailMark(ids){ids=ids.filter(Boolean);if(!ids.length||!AUTH.client)return;ids.forEach(i=>MAIL.rd.add(i));AUTH.client.rpc('mail_read_v2',{p_ids:ids}).then(r=>{if(r&&r.error)console.warn('mail read',r.error.message)},()=>{})}
 const MK={reward:['#ffc94a','trophy'],war:['#ff6a8a','hex'],titan:['#ffd36a','star'],system:['#3df0ff','mail']};
-async function mailFetch(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.rpc('mail_list_v2');if(error)throw error;const before=mailUnread();MAIL.list=data||[];MAIL.t=Date.now();const n=mailUnread();if(n>before&&MAIL.t&&before>=0&&MAIL.seen)toastMenu(`${n-before} new Fleet Mail`);MAIL.seen=1;renderTop();if(!$('mailM').classList.contains('hide'))mailRender()}catch(e){}}
+async function mailFetch(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.rpc('mail_list_v2');if(error)throw error;const before=mailUnread();MAIL.list=(data||[]).map(m=>(!m.read_at&&MAIL.rd.has(m.id)?{...m,read_at:new Date().toISOString()}:m));MAIL.t=Date.now();const n=mailUnread();if(n>before&&MAIL.t&&before>=0&&MAIL.seen)toastMenu(`${n-before} new Fleet Mail`);MAIL.seen=1;renderTop();if(!$('mailM').classList.contains('hide'))mailRender()}catch(e){}}
 setInterval(()=>{if(AUTH&&AUTH.uid&&!G&&!document.hidden)mailFetch()},120000);
 function mailApply(rw){if(!rw)return'';const out=[];if(rw.cr){S.cr+=rw.cr;out.push(num(rw.cr)+' credits')}if(rw.ing){nanoS();S.ing+=rw.ing;out.push('◭ '+rw.ing)}if(rw.xp){addXP(rw.xp);out.push(num(rw.xp)+' XP')}
  if(rw.part!=null){const it=genPart(null,rw.part,8+S.lvl*2);it.nw=1;S.inv.push(it);out.push(RAR[rw.part]+' part')}return out.join(', ')}
 async function mailClaim(ids){if(MAIL.busy||!ids.length)return;MAIL.busy=1;try{const{data,error}=await AUTH.client.rpc('mail_claim_v2',{p_ids:ids});if(error)throw error;const got=[];for(const r of data||[]){got.push(mailApply(r.reward));const m=MAIL.list.find(x=>x.id===r.id);if(m){m.claimed_at=new Date().toISOString();m.read_at=m.read_at||m.claimed_at}}
   if(got.length){save();try{pushSave()}catch(_){}sfx('level');toastMenu('Claimed: '+got.filter(Boolean).join(' · '))}}catch(e){toastMenu('Claim failed, try again')}MAIL.busy=0;mailRender();renderTop();if(!G)renderMenu()}
-function mailRead(m){if(m.read_at)return;m.read_at=new Date().toISOString();try{AUTH.client.rpc('mail_read_v2',{p_ids:[m.id]})}catch(_){}}
+function mailRead(m){if(m.read_at)return;m.read_at=new Date().toISOString();mailMark([m.id])}
 const ago=t=>{const s=(Date.now()-Date.parse(t))/1000;return s<60?'just now':s<3600?Math.floor(s/60)+'m ago':s<86400?Math.floor(s/3600)+'h ago':Math.floor(s/86400)+'d ago'};
 const rwChips=rw=>rw?[rw.cr?`<span class="ocr">${I('cred')}${num(rw.cr)}</span>`:'',rw.ing?`<span class="ocr" style="color:#9ff3ff">◭${rw.ing}</span>`:'',rw.xp?`<span class="ocr">${I('xp')}${num(rw.xp)}</span>`:'',rw.part!=null?`<span style="color:${RCOL[rw.part]}">${I('crate')}${RAR[rw.part]} part</span>`:''].join(''):'';
 function mailRender(){const L=MAIL.list,cl=L.filter(m=>m.reward&&!m.claimed_at);
  $('mailM').innerHTML=`<div class="mailC"><div class="mailH"><b>${I('mail')} Fleet Mail</b><span class="mut">${L.length} message${L.length===1?'':'s'} · kept 30 days</span><button class="dayX" data-mailx aria-label="Close">✕</button></div>
- <div class="mailL">${L.length?L.map(m=>{const k=MK[m.kind]||MK.system,op=MAIL.open===m.id,un=!m.read_at,pend=m.reward&&!m.claimed_at;return`<div class="mailI ${un?'un':''} ${op?'op':''}" style="--mc:${k[0]}" data-mopen="${m.id}"><span class="mI">${I(k[1])}</span><div class="mB"><b>${esc(m.title)}</b><small>${ago(m.created_at)}${pend?' · <em>reward waiting</em>':''}</small>${op?`<p>${esc(m.body||'')}</p>`:''}${m.reward&&(op||pend)?`<div class="orw">${rwChips(m.reward)}</div>`:''}</div>${pend?`<button class="btn g" data-mclaim="${m.id}">Claim</button>`:m.reward?`<span class="ok">${I('check')}</span>`:''}</div>`}).join(''):`<p class="mut" style="padding:20px;text-align:center">No mail yet.</p>`}</div>
+ <div class="mailL">${L.length?L.map(m=>{const k=MK[m.kind]||MK.system,op=MAIL.open===m.id,un=!m.read_at||(MAIL.fresh&&MAIL.fresh.has(m.id)),pend=m.reward&&!m.claimed_at;return`<div class="mailI ${un?'un':''} ${op?'op':''}" style="--mc:${k[0]}" data-mopen="${m.id}"><span class="mI">${I(k[1])}</span><div class="mB"><b>${esc(m.title)}</b><small>${ago(m.created_at)}${pend?' · <em>reward waiting</em>':''}</small>${op?`<p>${esc(m.body||'')}</p>`:''}${m.reward&&(op||pend)?`<div class="orw">${rwChips(m.reward)}</div>`:''}</div>${pend?`<button class="btn g" data-mclaim="${m.id}">Claim</button>`:m.reward?`<span class="ok">${I('check')}</span>`:''}</div>`}).join(''):`<p class="mut" style="padding:20px;text-align:center">No mail yet.</p>`}</div>
  <div class="mailF">${cl.length>1?`<button class="btn g" data-mclaim="all">Claim all ${cl.length}</button>`:''}<button class="btn" data-mailx>Close</button></div></div>`}
-function mailShow(){mailRender();$('mailM').classList.remove('hide');mailFetch();const L=MAIL.list.filter(m=>!m.read_at&&!m.reward);if(L.length){L.forEach(m=>m.read_at=new Date().toISOString());try{AUTH.client.rpc('mail_read_v2',{p_ids:L.map(m=>m.id)})}catch(_){}setTimeout(renderTop,50)}}
+function mailShow(){const L=MAIL.list.filter(m=>!m.read_at);MAIL.fresh=new Set(L.map(m=>m.id));mailRender();$('mailM').classList.remove('hide');if(L.length){L.forEach(m=>m.read_at=new Date().toISOString());mailMark(L.map(m=>m.id))}renderTop();setTimeout(mailFetch,1500)}
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-mail]')){mailShow();return}if(!t.closest('#mailM'))return;
  if(t.closest('[data-mailx]')||t.id==='mailM'){$('mailM').classList.add('hide');return}
  const c=t.closest('[data-mclaim]');if(c){const v=c.dataset.mclaim;mailClaim(v==='all'?MAIL.list.filter(m=>m.reward&&!m.claimed_at).map(m=>m.id):[+v]);return}

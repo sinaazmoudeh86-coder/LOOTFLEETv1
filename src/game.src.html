@@ -1123,7 +1123,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.11.3';
+const LF_BUILD='2.11.4';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1221,9 +1221,9 @@ async function emailSubmit(ev){ev.preventDefault();if(!AUTH.cloud)return;const e
  catch(e){msg(friendly(e))}finally{$('lgS').disabled=false}}
 async function forgot(){const email=$('lgE').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return msg('Type your email above first.');
  const{error}=await AUTH.client.auth.resetPasswordForEmail(email,{redirectTo:NATIVE?WEB_GAME:location.origin+location.pathname});msg(error?friendly(error):'Reset link sent. Check your inbox.',!error)}
-function enterGuest(){try{if(!sessionStorage.getItem('lf2-ga-g')){sessionStorage.setItem('lf2-ga-g','1');track('guest_start')}}catch(_){}if(AUTH.savePrompt||AUTH.guest&&S){saveLater();return}AUTH.guest=true;AUTH.uid=null;try{localStorage.setItem('lf2-guest','1')}catch(_){}S=loadLocal(GUEST_KEY);ensureStarter();hideLogin();setStatus('local');galInit();galWelcome();enterGame();pushLB()}
+function enterGuest(){try{if(!sessionStorage.getItem('lf2-ga-g')){sessionStorage.setItem('lf2-ga-g','1');track('guest_start')}}catch(_){}if(AUTH.pz){AUTH.pz=0;if(G&&G.state==='pause'){hideLogin();G.state='play';show('hud');return}}if(AUTH.savePrompt||AUTH.guest&&S){saveLater();return}AUTH.guest=true;AUTH.uid=null;try{localStorage.setItem('lf2-guest','1')}catch(_){}S=loadLocal(GUEST_KEY);ensureStarter();hideLogin();setStatus('local');galInit();galWelcome();enterGame();pushLB()}
 async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){sessionStorage.setItem('lf2-ga-auth','1');const pv=(user.app_metadata||{}).provider||'email',nw=Date.now()-new Date(user.created_at).getTime()<300000;track(nw?'sign_up':'login',{method:pv})}}catch(_){}
- if(AUTH.savePrompt){track('signup_from_prompt',{stage:AUTH.savePrompt});AUTH.savePrompt=0;$('lgGu').textContent='Continue as guest →'}if(G){G.state='over';G=null;show('menu')}$('trLog').classList.add('hide');
+ if(AUTH.savePrompt){track('signup_from_prompt',{stage:AUTH.savePrompt});AUTH.savePrompt=0;$('lgGu').textContent='Continue as guest →'}if(G){G.state='over';G=null;show('menu')}$('trLog').classList.add('hide');AUTH.pz=0;
  AUTH.uid=user.id;AUTH.email=user.email||'';AUTH.provider=(user.app_metadata&&user.app_metadata.provider)||'email';AUTH.guest=false;try{localStorage.removeItem('lf2-guest')}catch(_){}
  const meta=user.user_metadata||{};let local=null,cloud=null,note='';
  try{const r=localStorage.getItem(storeKey());local=r?JSON.parse(r):null}catch(_){}
@@ -2217,7 +2217,7 @@ function dpsReport(){const tot=Object.values(G.dt).reduce((a,b)=>a+b,0),ks=Objec
  box.innerHTML=`<h4><span>DAMAGE REPORT</span><span>${fmtK(tot)} total · ${fmtK(tot/Math.max(1,G.t))} avg DPS · ${fmtK(G.peak)} peak</span></h4>`+ks.map(k=>{const[n,ic,c]=srcInfo(k),pc=G.dt[k]/tot*100;return`<div class="dr" style="--c:${c}"><span>${I(ic)}</span><div class="dn"><b>${n}</b><i style="width:${pc/ (G.dt[ks[0]]/tot*100)*100}%"></i></div><span class="dv">${Math.round(pc)}%</span><span class="dtt">${fmtK(G.dt[k])}</span></div>`}).join('')}
 
 /* ---------- pause / end ---------- */
-function togglePause(){if(!G)return;if(G.arena){if(G.state!=='play')return;const pz=$('pause');$('pzH').textContent='Match menu';if(pz.classList.contains('hide')){drawBuild();pz.classList.add('live');pz.classList.remove('hide')}else{pz.classList.add('hide');pz.classList.remove('live')}return}
+function togglePause(){if(!G||!$('login').classList.contains('hide'))return;if(G.arena){if(G.state!=='play')return;const pz=$('pause');$('pzH').textContent='Match menu';if(pz.classList.contains('hide')){drawBuild();pz.classList.add('live');pz.classList.remove('hide')}else{pz.classList.add('hide');pz.classList.remove('live')}return}
  $('pzH').textContent='Paused';if(G.state==='play'){G.state='pause';drawBuild();show('pause')}else if(G.state==='pause'){G.state='play';show('hud')}}
 function drawBuild(){const p=G.p;$('build').innerHTML=`<div class="tb2">${tbHTML()}</div><div class="kv" style="max-width:560px;width:100%">${[['hull','Hull',`${Math.ceil(p.hp)}/${p.maxHp}`],['shield','Shields',`${Math.ceil(p.sh)}/${Math.round(p.shMax)}`],['dmg','Damage','×'+p.dmg.toFixed(2)],['rate','Fire rate','×'+p.rate.toFixed(2)],['crit','Crit',Math.round(p.crit*100)+'%'],['speed','Speed',Math.round(p.spd)]].map(([i,n,v])=>`<div><b>${I(i)} ${v}</b><span>${n}</span></div>`).join('')}</div>`;
  autoUI();$('camB').innerHTML='<small>Camera</small><b>'+S.cam[0].toUpperCase()+S.cam.slice(1)+'</b>';$('muteB2').innerHTML='<small>Sound</small><b>'+(S.mute?'Off':'On')+'</b>'}
@@ -3476,7 +3476,7 @@ document.addEventListener('visibilitychange',()=>{if(!G||G.mode!=='idle'||!G.idl
  if(document.hidden){I.hid=Date.now();idleWake(false);idlePay()}else if(I.hid){const away=Math.min(IDLE.AWAY_CAP,(Date.now()-I.hid)/1000);I.hid=0;idleWake(true);
   if(away>20&&G.t>30){const rc=I.cr/G.t,rx=I.xp/G.t,gc=Math.round(rc*away*IDLE.AWAY),gx=Math.round(rx*away*IDLE.AWAY);I.cr+=gc;I.xp+=gx;toast(`While away (${fmt(away)}): +${num(gc)} credits banked`,'#ffe95a')}}});
 $('idleC').addEventListener('click',e=>{e.stopPropagation();idleCollect()});
-$('trLog').addEventListener('click',e=>{e.stopPropagation();$('trLog').classList.add('hide');if(G){G.state='over';toHangar()}AUTH.mode='login';showLogin();setMode('login')});
+$('trLog').addEventListener('click',e=>{e.stopPropagation();$('trLog').classList.add('hide');if(G&&(G.state==='play'||G.state==='pause')){G.state='pause';$('pause').classList.add('hide');AUTH.pz=1}else if(G){G.state='over';toHangar()}AUTH.mode='login';showLogin();setMode('login')});
 
 // ---- first flight ----
 const TUT=[
@@ -5087,7 +5087,7 @@ button:not(:disabled):active,.btn:not(:disabled):active{transform:scale(.97)}
 </style>
 <style>
 #trLog{position:absolute;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 10px);transform:translateX(-50%);white-space:nowrap;padding:5px 12px;border-radius:99px;background:rgba(5,3,13,.7);border:1px solid rgba(255,255,255,.18);color:var(--dim);font-size:12px;pointer-events:auto}#trLog b{color:#3df0ff}#trLog.hide{display:none}
-@media (max-width:640px){#trLog{bottom:calc(max(14px,env(safe-area-inset-bottom)) + 92px)}}
+@media (max-width:640px){#trLog{bottom:auto;top:calc(var(--hudT,12px) + 230px)}}
 </style>
 <style>
 /* ===== QA pass: layering fixes ===== */

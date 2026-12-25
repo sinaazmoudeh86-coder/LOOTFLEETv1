@@ -81,7 +81,7 @@ def nav(active):
 
 FOOT = f'''<footer><div class="wrap">
  <div><a class="logo" href="index.html"><img src="logo.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
- <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}Play free</a></div>
@@ -108,9 +108,27 @@ def clean_links(h):
         return f'href="/{"" if name=="index" else name}{frag}"'
     return _re.sub(r'href="/?([a-z0-9-]+)\.html(#[^"]*)?"', fix, h)
 
+def _small(img,w=800):
+    from PIL import Image as _Im
+    src=os.path.join(OUT,'img',img);im=_Im.open(src)
+    if im.size[0]<=w+100: return None
+    out=img[:-5]+f'-{w}.webp';dst=os.path.join(OUT,'img',out)
+    if not os.path.exists(dst) or os.path.getmtime(dst)<os.path.getmtime(src):
+        im.convert('RGB').resize((w,round(im.size[1]*w/im.size[0])),_Im.LANCZOS).save(dst,'WEBP',quality=80,method=6)
+    return out
+def fig_srcset(h):
+    """In-article screenshots (<figure><img src="img/shot-*.webp">) get an 800w copy for phones and 1x screens."""
+    def f(m):
+        img=m.group(1); out=_small(img)
+        return m.group(0) if not out else f'<figure><img src="img/{img}" srcset="img/{out} 800w, img/{img} {_PILsize(img)}w" sizes="(max-width: 900px) 100vw, 760px"'
+    return _re.sub(r'<figure><img src="img/(shot-[a-z0-9-]+\.webp)"(?![^>]*srcset)', f, h)
+def _PILsize(img):
+    from PIL import Image as _Im
+    return _Im.open(os.path.join(OUT,'img',img)).size[0]
+
 def page(path, title, desc, active, body, extra=''):
     with open(os.path.join(OUT, path), 'w') as f:
-        f.write(clean_links(head(title, desc, path, extra) + nav(active) + '<main id="main">' + body + '</main>' + FOOT))
+        f.write(clean_links(head(title, desc, path, extra) + nav(active) + '<main id="main">' + fig_srcset(body) + '</main>' + FOOT))
 
 def crumbs(name):
     """Visible breadcrumb trail; matches the BreadcrumbList JSON-LD on the same page."""
@@ -672,7 +690,7 @@ LANDS = [
   'Loot Fleet is a neon 3D space shooter that starts the moment you tap Play. No download, no install and no account needed to start.',
   'shot-combat.webp','Loot Fleet combat: a ship firing into an enemy swarm with the damage meter open',
   [('Shoot first, think fast','You steer and dodge; your weapons aim and fire on their own. That keeps the controls simple on a phone or a trackpad and puts the skill where it counts: where you fly, what you dodge and which upgrades you pick. Every few seconds the screen fills with enemy fighters, drones and turrets, and every few levels a boss dreadnought arrives.'),
-   ('Level up in the middle of a fight','Grab the XP crystals that wrecks leave behind and the game pauses for a level-up: pick one of three cards. Take a new weapon, a mod for one you already own, or a ship system. There are 19 weapons, from auto cannons and arc lasers to rail guns, homing needles, cryo fields and a vortex that drags enemies together, and each one has its own upgrade cards and a mastery card at level 5.'),
+   ('Level up in the middle of a fight','Grab the XP crystals that wrecks leave behind and the game pauses for a level-up: pick one of three cards. Take a new weapon, a mod for one you already own, or a ship system. There are 19 weapons, from auto cannons and arc lasers to rail guns, homing needles, cryo fields and a vortex that drags enemies together, each one has its own mod cards, and the ten newer ones add a mastery card at level 5. More on the <a href="spaceship-upgrade-game.html">upgrade system</a>.'),
    ('A real 3D space shooter, not a 2D arcade clone','The battlefield is fully 3D. Ships bank and pitch as they turn, lasers light the bloom, and the camera pulls back when the swarm gets big. It runs on WebGL, so it plays smoothly on a modern laptop and on most phones from the last few years.'),
    ('Something to shoot for after every run','Runs are short, but progress sticks. Bring loot home to equip better parts, buy new ships, and push deeper into an 18-world campaign that ends at a black hole. When that is done, harder Campaign Tiers unlock with rarer loot.')],
   [('Is this space shooter really free?','Yes. Every world, every mode and all 21 hangar ships are free. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.'),
@@ -683,7 +701,7 @@ LANDS = [
   'A <em>spaceship game</em> with 21 ships to fly',
   'Start in a light interceptor and work your way up to carriers, dreadnoughts and a hero ship you can only earn at the black hole.',
   'shot-hangar.webp','The Loot Fleet hangar showing a ship and its upgrades',
-  [('Ships that change how you play','Small hulls are fast and fragile. Big hulls are slow, but they carry more weapon slots and a specialty weapon of their own. Carriers launch fighter wings that dogfight on their own and even collect loot for you. Every ship can be upgraded, so a favourite never goes to waste.'),
+  [('Ships that change how you play','Small hulls are fast and fragile. Big hulls are slow, but they carry more weapon slots and a specialty weapon of their own. Carriers launch fighter wings that dogfight on their own and even collect loot for you. Every ship can be upgraded, so a favourite never goes to waste. <a href="spaceship-upgrade-game.html">See every way to upgrade a ship</a>.'),
    ('From interceptor to supercarrier','The hangar holds 21 ships, from interceptors and corvettes through destroyers, cruisers and battleships to carriers. You buy most of them with credits you earn in battle; ship prices climb steeply toward the end of the list, so the biggest hulls are a real goal. The Vesper hero ship is only unlocked by conquering the Singularity at the centre of the galaxy.'),
    ('Outfit your ship with loot','Wrecks drop parts in ten tiers, from Common up to Cosmic. The rarest tiers only drop deep in the galaxy on higher Campaign Tiers. Equip the best with one tap, or tune each slot yourself and salvage the rest.'),
    ('Take your fleet into the galaxy','Your flagship is also your calling card. Claim a system on the live galaxy map and other pilots who attack it fight a copy of your ship, scaled to its power.')],
@@ -707,7 +725,7 @@ LANDS = [
   'A <em>survivors-like</em> space game in full 3D',
   'If you love games like Vampire Survivors, Brotato or Soulstone Survivors, this is that loop in space: dodge the swarm, stack weapons and watch the screen melt.',
   'shot-levelup.webp','The Loot Fleet level-up screen with three upgrade cards',
-  [('The bullet-heaven loop, in space','Your weapons fire on their own. You move, dodge and collect XP, and every level you choose one of three cards. Builds snowball fast: a homing needle swarm, a wall of mines, a cryo field that freezes the horde for your rail gun. Nineteen weapons, each with three mods and a mastery card, make a lot of builds.'),
+  [('The bullet-heaven loop, in space','Your weapons fire on their own. You move, dodge and collect XP, and every level you choose one of three cards. Builds snowball fast: a homing needle swarm, a wall of mines, a cryo field that freezes the horde for your rail gun. Nineteen weapons, each with two or three mods and ten of them with a mastery card, make a lot of builds.'),
    ('Bigger fights, bigger bosses','Each world has three sectors, and each sector ends with a boss. The deeper you go toward the galactic core, the denser the swarm and the tougher the bosses, until the final fight at the black hole pulls you toward its event horizon.'),
    ('A roguelite with a meta game','Between runs you keep what you earned: credits, ships and loot in ten tiers. Higher Campaign Tiers unlock after you clear the galaxy, with rarer drops for the pilots who go back in.'),
    ('Built for the browser','No download, no launcher. It runs on desktop and on phones, with touch controls designed for one-hand play.')],
@@ -732,7 +750,7 @@ LANDS = [
   'Loot Fleet takes the survivors formula you already love (auto-firing weapons, a screen full of enemies, a new upgrade every level) and puts it in a neon 3D space war. It is free and runs in your browser.',
   'shot-levelup.webp','Loot Fleet level-up screen offering three upgrade cards in the middle of a fight',
   [('The loop you know, in a new setting','You steer, your guns fire on their own, and wrecks drop XP crystals. Fill the bar and the fight pauses for a choice of three cards: a new weapon, a mod for one you already carry, or a ship system. Twenty minutes later your little interceptor is a screen-clearing storm of lasers, missiles and drones.'),
-   ('Weapons that evolve','There are 19 weapons, from auto cannons and arc lasers to rail guns, homing needles, cryo fields and a vortex that pulls enemies together. Each weapon has its own upgrade cards and a mastery card at level 5, so two runs with the same ship can feel completely different.'),
+   ('Weapons that evolve','There are 19 weapons, from auto cannons and arc lasers to rail guns, homing needles, cryo fields and a vortex that pulls enemies together. Each weapon has its own mod cards, and the ten newer ones add a mastery card at level 5, so two runs with the same ship can feel completely different.'),
    ('More to do between runs','Survivors-likes live or die on the meta game. Loot Fleet sends you home with loot in 10 rarity tiers, credits for 21 ships, an 18-world campaign that ends at a black hole, a five-pilot Arena and a shared galaxy map where you hold territory against other players.'),
    ('Built for short sessions','A run takes a few minutes, it saves when you leave, and it works with a mouse, a trackpad or a touchscreen. No download, no install and no account needed to start.')],
   [('Is Loot Fleet a Vampire Survivors clone?','No. It shares the survivors-like loop of auto-firing weapons and level-up cards, but it is its own game: a 3D space shooter with ships, loot tiers, a campaign and a shared galaxy map. It is not affiliated with Vampire Survivors or its developer.'),
@@ -822,6 +840,19 @@ LANDS = [
   [('Is this space battle game free?','Yes. Every world, every mode and all 21 hangar ships are free. Loot Fleet Pro is optional and speeds up progress; Arena combat stays even.'),
    ('Do I control a whole fleet?','You fly one ship at a time. Carriers bring their own fighter wings into battle, and your best ship defends the systems you claim on the galaxy map.'),
    ('Can I play space battles on my phone?','Yes. It runs in your mobile browser, and there is an iPhone app. Drag anywhere to steer and tap the round button for your skill.')]),
+ ('spaceship-upgrade-game','Spaceship upgrade game','Spaceship Upgrade Game: Build Your Ship in 3D, Free · Loot Fleet',
+  'A free spaceship upgrade game in your browser. Pick weapon and mod cards mid-fight, upgrade hull, shields and engines between runs, and equip loot in ten tiers.',
+  'A <em>spaceship upgrade game</em> where every run makes your ship stronger',
+  'In Loot Fleet you upgrade on three levels: cards that power up your ship in the middle of a fight, permanent upgrades for each hull you own, and loot parts you equip between runs. It is free and runs in your browser.',
+  'shot-levelup.webp','A Loot Fleet level-up screen offering three upgrade cards',
+  [('Upgrade mid-fight with level-up cards','Destroyed enemies drop XP crystals. Fill the bar and the game pauses so you can pick one of three cards: a new weapon for an empty slot, a level for a weapon you already have (up to level 5), a mod that changes how one weapon works, or a ship system such as fire rate, shields, crits or speed. There are 19 weapons, and the ten newer ones each have a mastery card at level 5. Nothing fits? Reroll the cards.'),
+   ('Trade firepower for staying power','From pilot level 7 the same cards start offering defensive systems: Reactive Armor, Repair Bots, a Hardlight Barrier, Point Defense lasers that shoot enemy fire down, and six more, up to Phoenix Protocol, which brings you back from a killing blow. Each one takes a weapon slot, levels up to 5 and has two mods, so every build is a choice between more guns and a ship that lasts.'),
+   ('Permanent upgrades for every hull','Between runs, spend the credits you earn on the ship itself: hull plating, shield generator, weapon systems, fire control, engines, reactor and the ship\'s specialty weapon, plus a flight deck that adds fighters on carriers. Upgrades belong to each ship and every level costs more than the last, so you decide which hull to invest in. A green arrow marks the best-value upgrade, and the "Best upgrade" button buys it.'),
+   ('Loot parts in ten tiers','Wrecks drop parts from Common up to Cosmic. Better tiers only drop on harder worlds and on higher Campaign Tiers, so pushing deeper is how your loadout keeps improving. Green arrows show parts that beat what you have on, Auto-equip picks your best set, and the rest can be salvaged.'),
+   ('Bigger ships, then a second one','When a hull is maxed out for your budget, buy the next one: 21 hangar ships, from the starter Razor interceptor through destroyers, battleships and dreadnoughts to supercarriers. From pilot level 50 a second ship you own flies beside you as a copilot and gets its own upgrades as you level up in flight.')],
+  [('Is this spaceship upgrade game free?','Yes. All 21 hangar ships, every upgrade and every mode are free, paid for with credits you earn in battle. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.'),
+   ('Do upgrades carry over between runs?','Level-up cards last for one run, which keeps every run fresh. Ship upgrades, equipped parts, the ships you buy and your pilot level are permanent.'),
+   ('Can I upgrade my ship on a phone?','Yes. Loot Fleet runs in your mobile browser and there is an iPhone app. Level-up cards, the Fleet tab and the Loot tab are built for touch.')]),
 ]
 LAND_LINKS = [(k,n) for k,n,*_ in LANDS]
 # hangar roster (names, classes and blurbs copied from SDEF(...) in src/game.src.html; keep in sync)
@@ -855,16 +886,17 @@ def roster_html():
     return ('<h2 id="ships">All 21 ships in the hangar</h2><p>Here is the full ladder, in the order you unlock it. Each hull has its own weapon slots, '
             'signature systems and upgrade track. The last one is not for sale: the Vesper is the reward for conquering the Singularity.</p>'
             f'<ol class="roster">{cards}</ol>')
-EXTRA={'spaceship-games':roster_html}
+def upgrade_layers_html():
+    rows=[('Level-up cards','During a run','Weapons, weapon levels, mods, mastery, defensive systems and ship systems','That run only'),
+          ('Ship upgrades','Fleet tab, between runs','Hull, shields, damage, fire rate, engines, reactor, specialty, flight deck','Permanent, per ship'),
+          ('Loot parts','Loot tab, between runs','Parts in ten tiers, Common to Cosmic','Permanent until you swap them'),
+          ('New ships','Shipyard','21 hangar ships, then a copilot from pilot level 50','Permanent')]
+    tr=''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a,b,c,d in rows)
+    sm=_small('shot-hangar.webp')
+    return ('<h2>Every way to upgrade, at a glance</h2><div class="tblw"><table class="tbl"><thead><tr><th>Upgrade</th><th>Where</th><th>What you get</th><th>Lasts</th></tr></thead><tbody>'+tr+'</tbody></table></div>'
+            f'<figure><img src="img/{sm}" srcset="img/{sm} 800w, img/shot-hangar.webp 1600w" sizes="(max-width: 900px) 100vw, 760px" alt="The Fleet tab with a ship and its upgrades" width="1600" height="900" loading="lazy" decoding="async"></figure>')
+EXTRA={'spaceship-games':roster_html,'spaceship-upgrade-game':upgrade_layers_html}
 # smaller copies of big landing-page images for phones (srcset)
-def _small(img,w=800):
-    from PIL import Image as _Im
-    src=os.path.join(OUT,'img',img);im=_Im.open(src)
-    if im.size[0]<=w+100: return None
-    out=img[:-5]+f'-{w}.webp';dst=os.path.join(OUT,'img',out)
-    if not os.path.exists(dst) or os.path.getmtime(dst)<os.path.getmtime(src):
-        im.convert('RGB').resize((w,round(im.size[1]*w/im.size[0])),_Im.LANCZOS).save(dst,'WEBP',quality=80,method=6)
-    return out
 def land_html(k, name, h1, lead, img, alt, secs, faqs):
     from PIL import Image as _Im
     _W,_H=_Im.open(os.path.join(OUT,'img',img)).size

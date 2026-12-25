@@ -1141,6 +1141,9 @@ const XM={rail:['Overcharge','Slugs detonate on every enemy they pass through.']
  blade:['Whirlwind','+2 blades, and the blades sweep from close range out to the far ring.'],ion:['Overload','The beam ramps to +150% damage while it stays on one target.'],
  napalm:['Firestorm','Enemies standing in fire take +25% damage from every weapon.'],vortex:['Twin singularity','Every cast opens two vortices.']};
 const slowE=(e,v,t)=>{if(e.type==='boss')v*=.4;if(!(e.slT>0)||v>=e.slw)e.slw=v;e.slT=Math.max(e.slT||0,t)};
+// Stun: the target stops moving, shooting and ramming for t seconds. Bosses, Arena pilots and siege clones shrug it off; dreadnoughts and elites
+// recover in half the time; nothing is stunned again within 3 seconds of the last stun.
+const stunE=(e,t)=>{if(e.type==='boss'||e.type==='pilot'||e.type==='clone'||e.stI>G.t)return false;e.stn=e.type==='tank'||e.elite?t*.5:t;e.stI=G.t+3;return true};
 const STATS={
  power:{name:'Overclock',ic:'dmg',d:'+15% all damage.',max:8,f:p=>p.dmg*=1.15},
  rate:{name:'Cyclic rate',ic:'rate',d:'+14% fire rate for every weapon.',max:8,f:p=>p.rate*=1.14},
@@ -1193,7 +1196,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.17.1';
+const LF_BUILD='2.17.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2226,7 +2229,7 @@ const WMOD={
  ion:{n:'Ion Beam',ic:'ion',col:'#9ff3ff',m:[['ioN','Split beam','+1 beam.'],['ioD','High voltage','+30% beam damage.'],['ioR','Long emitter','+20% beam range.']]},
  napalm:{n:'Napalm Trail',ic:'napalm',col:'#ff7a1a',m:[['naR','Wide spill','+25% fire patch size.'],['naD','Hotter mix','+30% burn damage.'],['naL','Slow burn','Fire lasts 40% longer.']]},
  vortex:{n:'Void Vortex',ic:'vortex',col:'#7a5cff',m:[['vxR','Event radius','+25% pull radius.'],['vxD','Collapse','+40% implosion damage.'],['vxCd','Rapid singularity','Opens 15% faster.']]},
- fighters:{n:'Fighter wing',ic:'fleet',col:'#ff7af5',m:[['fN','Extra squadron','+2 fighters.'],['fD','Strike avionics','+25% fighter damage.']]},
+ fighters:{n:'Fighter wing',ic:'fleet',col:'#ff7af5',m:[['fN','Extra squadron','+2 fighters.'],['fD','Strike avionics','+25% fighter damage.'],['fCr','Cryo rounds','Fighter hits slow the target: +15% for 2 seconds.'],['fIg','Incendiary rounds','Fighter hits set the target on fire: +30% of a shot as burn each second, for 2 seconds.'],['fSh','Shock rounds','Fighter hits can stun for 1 second: +7% chance.']]},
  payload:{n:'Siege torpedoes',ic:'missile',col:'#b88cff',m:[['pAoe','Siege yield','+25% torpedo blast radius.'],['pCd','Rapid tubes','Torpedoes reload 20% faster.']]},
  broad:{n:'Broadside',ic:'turret',col:'#ff6a3d',m:[['bN','Extra battery','Broadsides hit 2 more targets.'],['bD','Heavy broadside','+25% broadside damage.']]}
 };
@@ -2251,7 +2254,7 @@ function rollCards(){
  const pool=[],owned=Object.keys(G.weap).length,wu=wUnlocked();
  const dfN=defOwned(),guns=owned-dfN;
  for(const k in WEAP){const l=G.weap[k]||0,df=WEAP[k].def,sp=!df&&ptRank(k)>=5?2:1;if(!l&&!wu.has(k))continue;if(l>0&&l<5)pool.push({kind:'w',k,w:3*sp});else if(!l&&owned<G.cap&&(!df||(guns>=1&&dfN<defCap())))pool.push({kind:'w',k,w:df?1.5:2.2*sp})}
- for(const w of sysOwned())for(const[id]of WMOD[w].m){const l=G.mod[id]||0,mx=MODMAX+(G.spec===w?1:0);if(l<mx)pool.push({kind:'m',k:id,w:G.spec===w?3:2.2})}
+ for(const w of sysOwned())for(const[id]of WMOD[w].m){if(G.arena&&FWG.EL.includes(id))continue;const l=G.mod[id]||0,mx=MODMAX+(G.spec===w?1:0);if(l<mx)pool.push({kind:'m',k:id,w:G.spec===w?3:2.2})}
  for(const k in G.weap)if(XM[k]&&G.weap[k]>=5&&!G.mast[k])pool.push({kind:'x',k,w:4});
  for(const k in STATS){const l=G.stat[k]||0;if(!sUnlocked(k))continue;if(l<STATS[k].max)pool.push({kind:'s',k,w:STATS[k].risky?.5:1.3})}
  const out=[],nc=perkOn('spire')?4:3;while(out.length<nc&&pool.length){let s=pool.reduce((a,b)=>a+b.w,0)*Math.random(),i=0;for(;i<pool.length-1;i++){if((s-=pool[i].w)<=0)break}out.push(pool.splice(i,1)[0])}
@@ -4564,7 +4567,8 @@ function weapons2(dt){
 // fighters fetch loot: parts first, then XP and repair crystals near the ship
 // Fighter wing. D: damage a shot. SEEK: how far from itself a fighter looks for a target. LEASH: how far from the ship a hunter's target may be.
 // ESC: the same limit for escorts. One fighter in three is an escort, so the ship always keeps part of its wing in sight; the rest hunt across the sector.
-const FWG={D:60,SEEK:4400,LEASH:5600,ESC:1100};
+// FIRE: how far a fighter shoots. ORB: how far out it circles its target. EL: the elemental round cards. SLOW/BURN/STUN: what one rank of each gives.
+const FWG={D:60,SEEK:4400,LEASH:5600,FIRE:3800,ORB:520,EL:['fCr','fIg','fSh'],SLOW:.15,BURN:.3,STUN:.07,NO:()=>0};
 // Arena matches keep the numbers from before 2.17.1 for the fighter wing, Sentry Drop and Napalm Trail, so they stay even: arK(k) is k in the Arena, 1 anywhere else.
 const arK=k=>G&&G.arena?k:1;
 // A part lying anywhere inside the leash gets one fighter to tow it home, even mid-fight (busy). Crystals are fetched only by idle fighters, near the ship.
@@ -4581,19 +4585,26 @@ function fighters(dt){
  const st=G.fst=(G.fst||0)+1;let np=0,ip=0,ic=0;for(const f of G.fgt){if(!f.co)np++;const t=f.t;if(t&&!t.dead){if(t.fqs!==st){t.fqs=st;t.fq=0}t.fq++}}
  const ep=Math.floor(np/3),ec=Math.floor((n-np)/3);
  G.fgt.forEach((f,i)=>{
-  const L2=G.arena?820*820:((f.co?ic++<ec:ip++<ep)?FWG.ESC:FWG.LEASH)**2; // escort or hunter (the Arena keeps the old 820)
+  const esc=f.co?ic++<ec:ip++<ep,L2=G.arena?820*820:(esc?FWG.FIRE-200:FWG.LEASH)**2; // an escort takes what its guns reach from the ship; a hunter flies out (the Arena keeps the old 820)
   if(f.t&&(f.t.dead||(f.t.x-p.x)**2+(f.t.y-p.y)**2>L2))f.t=null;if(!f.t)f.t=fgtPick(f,p,st,L2);
   const tg=f.t;let gx,gy;
   if(f.it&&(f.it.dead||f.it.pull))f.it=null;f.lt=(f.lt||0)-dt;if(!f.it&&f.lt<=0){f.lt=.4;f.it=fgtLoot(p,!!tg)}
   const sal=!!f.it&&f.it.rar!==undefined;if(tg&&f.it&&!sal){f.it.claim=0;f.it=null} // a part is towed home even mid-fight; a crystal waits
-  if(tg&&!sal){const a=G.t*2.4+i*TAU/n;gx=tg.x+Math.cos(a)*(tg.r+60);gy=tg.y+Math.sin(a)*(tg.r+60)}
+  if(tg&&!sal){if(G.arena){const a=G.t*2.4+i*TAU/n;gx=tg.x+Math.cos(a)*(tg.r+60);gy=tg.y+Math.sin(a)*(tg.r+60)}
+   // circle from a distance, the guns reach: head for the ring where it is nearest and then run along it (never through the target); neighbours
+   // take different lanes and directions so a wing on one target does not fly in a clump
+   else if(esc){const a=G.t*1.1+i*TAU/n,o2=(f.co&&G.co)||p,R=o2.r+110;gx=o2.x+Math.cos(a)*R;gy=o2.y+Math.sin(a)*R} // an escort holds station around its ship
+   else{const R=tg.r+FWG.ORB+((i%3)-1)*45,th=Math.atan2(f.y-tg.y,f.x-tg.x)+(i%2?.5:-.5);gx=tg.x+Math.cos(th)*R;gy=tg.y+Math.sin(th)*R}}
   else if(f.it){gx=f.it.x;gy=f.it.y;if((f.it.x-f.x)**2+(f.it.y-f.y)**2<45*45){f.it.pull=1;f.it=null;ringFx(f.x,f.y,28,C(p.col,1.6),.25)}}
   else{const a=G.t*1.4+i*TAU/n,o=(f.co&&G.co)||p;gx=o.x+Math.cos(a)*(o.r+56);gy=o.y+Math.sin(a)*(o.r+56)}
   // long legs are flown on afterburner: up to 1200 a second when the goal is far, the old 520 once it is close
   const dx=gx-f.x,dy=gy-f.y,d=Math.hypot(dx,dy)||1,sp=Math.min((f.it?620:520)+Math.min(680,Math.max(0,d-420)*.6),d*4+120),k=Math.min(1,dt*4);f.vx+=(dx/d*sp-f.vx)*k;f.vy+=(dy/d*sp-f.vy)*k;f.x+=f.vx*dt;f.y+=f.vy*dt;
   {const ha=Math.atan2(f.vy,f.vx),pa=f.pa??ha,da=((ha-pa+Math.PI*3)%TAU)-Math.PI;f.pa=pa+da*Math.min(1,dt*10);f.bank=(f.bank||0)+(clamp(-da/Math.max(dt,.004)*.05,-1,1)-(f.bank||0))*Math.min(1,dt*6)}
   const o=f.co&&G.co; // a copilot's fighter: its own rate, damage share and colours
-  f.cd-=dt*(o?o.rate:rate);if(tg&&f.cd<=0&&(tg.x-f.x)**2+(tg.y-f.y)**2<380*380){f.cd=.55;const a=Math.atan2(tg.y-f.y,tg.x-f.x);G.pb.push({x:f.x,y:f.y,vx:Math.cos(a)*820,vy:Math.sin(a)*820,life:.5,dmg:(o?o.fd:FWG.D*p.dmg*p.fdm*(1+.25*mo('fD'))*specMul('fighters'))*arK(.1),pierce:0,hit:new Set(),c:C(o?o.col:p.col,2),w:2,s:.6,src:o?'co':'fighters'});if(!o)sfx('fgt')}
+  f.cd-=dt*(o?o.rate:rate);if(tg&&f.cd<=0&&(tg.x-f.x)**2+(tg.y-f.y)**2<(G.arena?380:FWG.FIRE)**2){f.cd=.55;const a=Math.atan2(tg.y-f.y,tg.x-f.x),far=!G.arena,v=far?1500:820,M=far?(o?o.m:mo):FWG.NO,cr=M('fCr'),ig=M('fIg'),sh=M('fSh'),ec=[];
+   if(cr)ec.push('#8fe6ff');if(ig)ec.push('#ff8a3d');if(sh)ec.push('#fff08c'); // a wing with several kinds of rounds alternates their colours
+   G.pb.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:far?FWG.FIRE/v+.3:.5,dmg:(o?o.fd:FWG.D*p.dmg*p.fdm*(1+.25*mo('fD'))*specMul('fighters'))*arK(.1),pierce:0,hit:new Set(),c:ec.length?C(ec[(f.sn=(f.sn||0)+1)%ec.length],2.3):C(o?o.col:p.col,2),w:ec.length?2.4:2,s:.6,src:o?'co':'fighters',
+    home:far?1:0,tg:far?tg:null,fst:far?3:0,slw:FWG.SLOW*cr,ign:ig?1:0,ig:FWG.BURN*ig,stn:FWG.STUN*sh});if(!o)sfx('fgt')}
   if(Math.random()<.35)G.fx.push({k:'p',x:f.x,y:f.y,h:22,vx:0,vy:0,vh:0,g:0,life:.2,max:.2,c:C(o?o.col:p.col,1)})})}
 function skillsTick(dt){
  for(const w of G.wells){w.t-=dt;const wR=w.big?660:340,wD=w.big?110:28;for(const e of G.en){if(e.dead)continue;const dx=w.x-e.x,dy=w.y-e.y,d=Math.hypot(dx,dy)||1;if(d<wR){if(e.type!=='boss'){const s=Math.min(w.big?520:320,d*3);e.x+=dx/d*s*dt;e.y+=dy/d*s*dt}SRC=w.big?'sk_horizon':'sk_gravity';hitE(e,wD*G.p.dmg*dt,false)}}
@@ -4624,7 +4635,7 @@ function enemies(dt0){
   for(let ix=-1;ix<=1;ix++)for(let iy=-1;iy<=1;iy++){const c=grid.get((gx+ix)*2000+gy+iy);if(!c)continue;
    for(const o of c){if(o===e)continue;const dx=e.x-o.x,dy=e.y-o.y,d2=dx*dx+dy*dy,m=e.r+o.r;if(d2<m*m&&d2>.01){const d=Math.sqrt(d2),push=(m-d)*.5;e.x+=dx/d*push;e.y+=dy/d*push}}}}
  for(const e of G.en){
-  if(e.dead)continue;e.hit-=dt0;e.oh-=dt0;if(e.bh>0)e.bh-=dt0;if(e.slT>0)e.slT-=dt0;
+  if(e.dead)continue;e.hit-=dt0;e.oh-=dt0;if(e.bh>0)e.bh-=dt0;if(e.slT>0)e.slT-=dt0;if(e.frT>0)e.frT-=dt0;
    if(e.blT>0){e.blT-=dt0;SRC='needle';hitE(e,e.blD*dt0,false);if(e.blT<=0)e.blD=0;if(e.dead)continue}
    if(e.bnT>0){e.bnT-=dt0;if(e.bnD>0){SRC=e.bnS||'flak';hitE(e,e.bnD*dt0,false);if(e.bnT<=0)e.bnD=0;if(e.dead)continue}}
   if(e.type==='pilot'){botAI(e,dt);e.x=clamp(e.x,-ARENA,ARENA);e.y=clamp(e.y,-ARENA,ARENA);continue}
@@ -4633,6 +4644,7 @@ function enemies(dt0){
   if(G.arena&&e.type!=='boss'){e.tgT=(e.tgT||0)-dt;if(e.tgT<=0||!e.tg||e.tg.dead){e.tgT=rand(.8,1.4);let b=p,bd=(p.x-e.x)**2+(p.y-e.y)**2;for(const o of G.arena.bots){if(o.dead)continue;const d2=(o.x-e.x)**2+(o.y-e.y)**2;if(d2<bd){bd=d2;b=o}}e.tg=b}}else e.tg=p;
   const tg=e.tg||p,dx=tg.x-e.x,dy=tg.y-e.y,d=Math.hypot(dx,dy)||1;
   if(e.kb>0){e.kb-=dt0;e.x+=e.kbx*dt0;e.y+=e.kby*dt0}
+  if(e.stn>0){e.stn-=dt0;if(e.type==='lancer'&&e.st!=='walk'){e.st='walk';e.cd=rand(1,2)}e.x=clamp(e.x,-ARENA,ARENA);e.y=clamp(e.y,-ARENA,ARENA);continue} // stunned: no moving, shooting or ramming
   const slm=e.slT>0?1-e.slw:1,mv=s=>{e.x+=dx/d*s*slm*dt;e.y+=dy/d*s*slm*dt};
   switch(e.type){
    case'drone':mv(e.spd);break;
@@ -4685,13 +4697,16 @@ function bossRing(b,low,off){const n=(low?36:24)+G.tier*2;for(let i=0;i<n;i++){c
 function projectiles(dt){
  const p=G.p,edt=dt*(G.slow>0?.3:1);
  for(const b of G.pb){b.life-=dt;
-  if(b.home){if(!b.tg||b.tg.dead||b.hit.has(b.tg))b.tg=nearest(b.x,b.y,520,b.hit);if(b.tg){const dx=b.tg.x-b.x,dy=b.tg.y-b.y,d=Math.hypot(dx,dy)||1,v=Math.hypot(b.vx,b.vy),k=Math.min(1,dt*7);b.vx+=(dx/d*v-b.vx)*k;b.vy+=(dy/d*v-b.vy)*k}}
-  b.x+=b.vx*dt;b.y+=b.vy*dt;if(b.life<=0){b.dead=1;continue}
+  if(b.home){if(!b.tg||b.tg.dead||b.hit.has(b.tg))b.tg=nearest(b.x,b.y,520,b.hit);if(b.tg){const dx=b.tg.x-b.x,dy=b.tg.y-b.y,d=Math.hypot(dx,dy)||1,v=b.fst?1500:Math.hypot(b.vx,b.vy),k=Math.min(1,dt*(b.fst?18:7));b.vx+=(dx/d*v-b.vx)*k;b.vy+=(dy/d*v-b.vy)*k}}
+  if(b.life<=0){b.x+=b.vx*dt;b.y+=b.vy*dt;b.dead=1;continue}
+  for(let q=b.fst||1,hd=dt/q;q>0&&!b.dead;q--){b.x+=b.vx*hd;b.y+=b.vy*hd; // a fast shot (fst) moves in short steps, so it cannot skip over a small ship
   for(const e of G.en){if(e.dead||b.hit.has(e))continue;if((e.x-b.x)**2+(e.y-b.y)**2<(e.r+5)**2){SRC=b.src||'cannon';hitE(e,b.dmg,true);b.hit.add(e);
    if(b.bl){e.blD=Math.min((e.blD||0)+b.bl,b.bl*3);e.blT=3}
-   if(b.ign){e.bnT=2;e.bnD=Math.max(e.bnD||0,b.dmg*.8);e.bnS=b.src}
+   if(b.ign){e.bnT=2;e.bnD=Math.max(e.bnD||0,b.dmg*(b.ig||.8));e.bnS=b.src}
+   if(b.slw&&!e.dead){slowE(e,b.slw,2);e.frT=2}
+   if(b.stn&&!e.dead&&Math.random()<b.stn&&stunE(e,1)){fxSparks(e.x,e.y,7,C('#fff08c',2),120,300,12,.28);ringFx(e.x,e.y,e.r+20,C('#fff08c',2),.25)}
    if(b.ex){SRC=b.src;pex(b.x,b.y,b.ex,b.dmg*.35,b.exc||'#ffffff',.12)}
-   if(b.sp>0&&G.pb.length<900){const a0=Math.atan2(b.vy,b.vx),PC=['#ff8cf0','#8cf0ff','#fff08c','#a98cff'],bud=b.bud,nS=bud?Math.min(b.spN,bud.n):b.spN;if(bud)bud.n-=nS;for(let j=0;j<nS;j++){const a=a0+(j-(nS-1)/2)*.5;G.pb.push({x:b.x,y:b.y,vx:Math.cos(a)*760,vy:Math.sin(a)*760,life:.5,dmg:b.dmg*b.spK,pierce:0,hit:new Set(b.hit),c:C(PC[j%4],2.4),w:2.2,s:.9,src:b.src,sp:b.sp-1,spN:b.spN,spK:b.spK,bud,home:b.home})}b.sp=0}hitFx(b.x,b.y,Math.atan2(b.vy,b.vx),b.c,b.w);if(b.hit.size>b.pierce){b.dead=1;break}}}}
+   if(b.sp>0&&G.pb.length<900){const a0=Math.atan2(b.vy,b.vx),PC=['#ff8cf0','#8cf0ff','#fff08c','#a98cff'],bud=b.bud,nS=bud?Math.min(b.spN,bud.n):b.spN;if(bud)bud.n-=nS;for(let j=0;j<nS;j++){const a=a0+(j-(nS-1)/2)*.5;G.pb.push({x:b.x,y:b.y,vx:Math.cos(a)*760,vy:Math.sin(a)*760,life:.5,dmg:b.dmg*b.spK,pierce:0,hit:new Set(b.hit),c:C(PC[j%4],2.4),w:2.2,s:.9,src:b.src,sp:b.sp-1,spN:b.spN,spK:b.spK,bud,home:b.home})}b.sp=0}hitFx(b.x,b.y,Math.atan2(b.vy,b.vx),b.c,b.w);if(b.hit.size>b.pierce){b.dead=1;break}}}}}
  G.pb=G.pb.filter(b=>!b.dead);
  for(const m of G.mis){m.life-=dt;if(!m.t||m.t.dead)m.t=nearest(m.x,m.y,800);
   if(m.t){const dx=m.t.x-m.x,dy=m.t.y-m.y,d=Math.hypot(dx,dy)||1,k=Math.min(1,dt*5);m.vx+=(dx/d*600-m.vx)*k;m.vy+=(dy/d*600-m.vy)*k}
@@ -4786,7 +4801,11 @@ const c={drone:0,spitter:0,brute:0,lancer:0,tank:0,gunship:0};let hc=0,ac=0,b=nu
   const s=e.r*1.05*VZ(.22),ec=slowC?'#9ff3ff':e.col;
   setI(M.body,i,e.x,y,e.y,roll,-e.ya,0,s,s,s,C(ec,(e.hit>0?.96:e.elite?.5:.36)*EBK));
   setI(M.glow,i,e.x,y,e.y,e.type==='tank'?0:roll,-e.ya,0,s,s,s,e.hit>0?HITG:e.elite?GOLD:(e.type==='tank'||e.type==='gunship')&&!slowC?hueGlow(e):C(ec,2.5));
-  if(e.elite)fx2Elite(e,y);else if(e.type==='brute'||e.type==='tank'||e.type==='gunship'){const k=(.36+.06*Math.sin(clock*3+e.rot))*VZ(.4);fxA(e.x,1.6,e.y,0,e.r*3.2,e.r*3.2,FXF.RING,1,1*k,.16*k,.34*k,1,0)}}
+  if(e.elite)fx2Elite(e,y);else if(e.type==='brute'||e.type==='tank'||e.type==='gunship'){const k=(.36+.06*Math.sin(clock*3+e.rot))*VZ(.4);fxA(e.x,1.6,e.y,0,e.r*3.2,e.r*3.2,FXF.RING,1,1*k,.16*k,.34*k,1,0)}
+  // status at a glance: stars circle a stunned ship, flames ride a burning one, a frost shell marks one chilled by fighter fire
+  if(e.stn>0)for(let j=0;j<3;j++){const a=clock*7+j*2.094,q=13*VZ(.3);fxA(e.x+Math.cos(a)*(e.r*1.1+4),y+e.r*1.1,e.y+Math.sin(a)*(e.r*.6+3),clock*5+j,q,q,FXF.STAR,0,1.7,1.5,.55,1,.8)}
+  if(e.bnT>0&&e.bnD>0){const q=e.r*1.8+8;fxA(e.x,y+e.r*.55,e.y,Math.sin(clock*9+e.rot)*.25,q,q,FXF.FIRE,0,.7,.3,.05,.9,.14)}
+  if(e.frT>0){const q=e.r*2.7,k=Math.min(1,e.frT*2)*.55;fxA(e.x,y+e.r*.2,e.y,e.rot*.2,q,q,FXF.HEX,0,.3*k,.75*k,.95*k,1,.1)}}
  for(const k2 in EM){fin(EM[k2].body,c[k2]);fin(EM[k2].glow,c[k2])}fin(halo,hc);fin(aimM,ac);
  bossG.visible=!!b;if(!b&&G.wreck)fx2Wreck();
  if(b){const r=b.r,hf=b.hit>0,low=b.hp/b.max<.5,a=Math.atan2(p.y-b.y,p.x-b.x),car=G.mi%2===1;
@@ -5106,7 +5125,7 @@ const WROW={
  napalm:(l,m,p,s)=>[['Burn per second',9.6*WLV(l)*p.dmg*(1+.3*m('naD'))*s.sm],['Patch radius',(34+3*l)*(1+.25*m('naR'))*p.splash],['Burns for',13*arK(.2)*(1+.4*m('naL')),'s']],
  vortex:(l,m,p,s)=>[['Implosion damage',36*WLV(l)*p.dmg*(1+.4*m('vxD'))*s.sm],['Pull radius',(200+12*l)*(1+.25*m('vxR'))],['Every',4.6*(1-.15*m('vxCd'))/p.rate,'s']],
  cannon:(l,m,p,s)=>[['Damage',11*p.dmg*(1+.25*m('cDmg'))*s.sm],['Shots per second',p.rate*(1+.2*m('cRate'))*(G.spec==='cannon'?1+.06*G.specL:1)/.3*p.multi],['Range',(600+p.r*3)*(1+.15*m('cVel'))]],
- fighters:(l,m,p,s)=>[['Shot damage',FWG.D*arK(.1)*p.dmg*p.fdm*(1+.25*m('fD'))*s.sm],['Fighters',G.fgt.filter(f=>!f.co).length+2*(m('fN')-mo('fN'))]],
+ fighters:(l,m,p,s)=>{const d=FWG.D*arK(.1)*p.dmg*p.fdm*(1+.25*m('fD'))*s.sm;return[['Shot damage',d],['Fighters',G.fgt.filter(f=>!f.co).length+2*(m('fN')-mo('fN'))],['Slow on hit',Math.round(100*FWG.SLOW*m('fCr')),'%'],['Burn per second',d*FWG.BURN*m('fIg')],['Stun chance',Math.round(100*FWG.STUN*m('fSh')),'%']]},
  payload:(l,m,p,s)=>[['Damage',110*p.dmg*s.sm],['Blast radius',190*(1+.25*m('pAoe'))*p.splash],['Reload',4.5*(1-p.cdr*.5)*(1-.2*m('pCd'))*(1-.12*s.sx),'s']],
  broad:(l,m,p,s)=>[['Damage',16*p.dmg*(1+.25*m('bD'))*s.sm],['Targets',4+2*m('bN')+2*s.sx],['Reload',1.15/p.rate,'s']]
 };

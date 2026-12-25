@@ -220,7 +220,7 @@ INDEX = f'''
  <h2>A whole space war in <em>one tab</em></h2>
  <p class="lead">Real 3D combat, a territory war, an arena and seasons. All free, all in your browser.</p>
  <div class="cards" style="text-align:left">
-  <article class="card rv" style="--c:#3df0ff"><span class="ic">{I('bolt')}</span><h3>A campaign across the stars</h3><p>Start on the outer rim of a 3D galaxy and fight your way in any direction, world by world, toward the black hole at its heart. Every world fields tougher enemies and adds new weapon cards to a deck of 19 weapons, each with its own upgrade cards.</p></article>
+  <article class="card rv" style="--c:#3df0ff"><span class="ic">{I('bolt')}</span><h3>A campaign across the stars</h3><p>Start on the outer rim of a 3D galaxy and fight your way in any direction, world by world, toward the black hole at its heart. Every world fields tougher enemies and adds new weapon cards to a deck of 19 weapons and 10 defensive systems, each with its own upgrade cards.</p></article>
   <article class="card rv" style="--c:#ff7af5"><span class="ic">{I('hex')}</span><h3>Live galaxy turf war</h3><p>468 systems on one shared map. Take territory from real pilots and AI factions, hold it behind shields, and earn credits every hour.</p></article>
   <article class="card rv" style="--c:#ffe95a"><span class="ic">{I('arena')}</span><h3>Five-pilot Arena</h3><p>Four minutes, free-for-all. Level up off the swarm and take down rival pilots for the top score.</p></article>
   <article class="card rv" style="--c:#7dff6a"><span class="ic">{I('ship')}</span><h3>21 ships</h3><p>From a nimble interceptor to a station-sized supercarrier, plus a hero ship for pilots who conquer the Singularity. Bigger hulls carry more weapon slots and a specialty weapon.</p></article>
@@ -341,7 +341,7 @@ INDEX = f'''
   <div class="perk">{I('bolt')}<span><b>2× pilot XP</b> from every run, siege and match</span></div>
   <div class="perk">{I('cred')}<span><b>1.5× credits</b> from runs, sieges and the Arena</span></div>
   <div class="perk">{I('crate')}<span><b>+50% part drops</b> on every wreck</span></div>
-  <div class="perk">{I('speed')}<span><b>Overdrive:</b> optional 1.5× battle speed in sectors</span></div>
+  <div class="perk">{I('speed')}<span><b>Fast forward:</b> optional 1.5× battle speed in sectors</span></div>
   <div class="perk">{I('hex')}<span><b>+10 galaxy systems</b> and 24 hours of offline income</span></div>
   <div class="perk">{I('chev')}<span><b>Admiralty track</b> on the Tour of Duty, +1 reroll per run, 2× supply drops</span></div>
   <p class="fine">Subscribe from inside the game after signing in. Renews monthly until you cancel. Cancel anytime.</p>
@@ -407,6 +407,7 @@ GUIDE = f'''<div class="wrap doc">
 <li><b>Skill.</b> Your active skill (EMP Burst to start) recharges. New skills unlock on first clears of certain sectors.</li>
 <li><b>Read the warnings.</b> Red lines mean a lancer is about to charge. Purple circles are mortar strikes. Glowing boss circles and beams fire a moment later, so step out.</li>
 <li><b>Elites</b> have gold rings. They hit harder and often drop parts.</li>
+<li><b>Friend or foe.</b> Your copilot flies inside a white ring. Brutes, tanks and gunships carry a thin red ring, so their cool colours are never mistaken for one of your ships.</li>
 <li><b>Swarms</b> close in as a ring. Break out through the thinnest side.</li></ul>
 <figure><img src="img/shot-combat.webp" alt="Combat on a neon grid" loading="lazy" width="1600" height="900"></figure>
 
@@ -453,7 +454,7 @@ GUIDE = f'''<div class="wrap doc">
 <p>Ships unlock with your pilot rank and are bought with credits. The Fleet tab has three pages: <b>My ships</b> (the ships you own, with Fly this and the selected ship's upgrades), <b>Shipyard</b> (ships you can buy now, then the ones that unlock later) and <b>Titans</b>. Upgrade hull, shields, weapons, fire rate, engines, reactor and the ship's specialty under My ships. Upgrades belong to each ship. Carriers launch four-wing strike fighters that hunt across a wide range and, when the area is clear, fly out to fetch parts and crystals for you.</p>
 <div class="tblw"><table class="tbl"><thead><tr><th>Ship</th><th>Class</th><th>Rank</th><th>Cost</th><th>Signature</th></tr></thead><tbody>{ship_rows}</tbody></table></div>
 <h3 id="copilot">Copilot (pilot level 50)</h3>
-<p>From pilot level 50, one of your other ships can fly beside you as your copilot. Open the Fleet tab: under My ships, tap any ship you own and press <b>Make copilot</b>, or tap <b>Add copilot</b> in the row of ships. It then joins every flight: campaign sectors, galaxy sieges, the Arena, Titan Breach, Endless and Idle Endless. Your hangar shows both ships.</p>
+<p>From pilot level 50, one of your other ships can fly beside you as your copilot. Open the Fleet tab: under My ships, tap any ship you own and press <b>Make copilot</b>, or tap <b>Add copilot</b> in the row of ships. It then joins every flight: campaign sectors, galaxy sieges, the Arena, Titan Breach, Endless and Idle Endless. Your hangar shows both ships. In flight the copilot carries a white ring, with a COPILOT tag over it for the first few seconds.</p>
 <ul><li><b>Its own guns, at 20%.</b> The copilot fires its auto cannon, its fitted weapon, its specialty weapon and any built-in fighters, torpedoes or broadsides. Each hit does 20% of what that ship would do if you flew it yourself. It has its own row in the damage report.</li>
 <li><b>It levels with you.</b> For every two levels you gain in a flight, your copilot gains an upgrade of its own: first its weapons, up to level 5, then its mods. They are the same upgrades you would pick for that ship.</li>
 <li><b>Wing bonus.</b> The copilot's specialty weapon deals +10% damage on both ships, plus 1% for every Specialty upgrade level on the copilot's hull (up to +20%). A missile ship as copilot also boosts Seeker Pods on your own ship, so pairs that share a weapon get the most from it.</li>
@@ -515,7 +516,7 @@ GUIDE = f'''<div class="wrap doc">
 
 <h2 id="pro">Loot Fleet Pro</h2>
 <p>An optional subscription at $19.99 a month, bought inside the game after you sign in. Pro gives:</p>
-<ul><li>2× pilot XP and 1.5× credits from runs, sieges and the Arena</li><li>+50% part drop chance</li><li>Overdrive: an optional 1.5× battle speed in sectors</li><li>+10 galaxy systems and 24 hours of offline income</li><li>+1 upgrade reroll per run and 2× daily supply credits</li><li>The Admiralty Tour of Duty track</li><li>Auto battle in Campaign and Galaxy fights, and a second Pilot Academy training bay</li><li>Titan-class ships, which can be ordered after several months of Pro and are kept out of the Arena</li></ul>
+<ul><li>2× pilot XP and 1.5× credits from runs, sieges and the Arena</li><li>+50% part drop chance</li><li>Fast forward: an optional 1.5× battle speed in sectors</li><li>+10 galaxy systems and 24 hours of offline income</li><li>+1 upgrade reroll per run and 2× daily supply credits</li><li>The Admiralty Tour of Duty track</li><li>Auto battle in Campaign and Galaxy fights, and a second Pilot Academy training bay</li><li>Titan-class ships, which can be ordered after several months of Pro and are kept out of the Arena</li></ul>
 <p>Pro never changes ship stats, so Arena fights stay fair. It renews monthly until you cancel, and stays active until the end of the paid month.</p>
 
 <h2 id="controls">Controls</h2>
@@ -523,6 +524,7 @@ GUIDE = f'''<div class="wrap doc">
 <tr><td>Steer</td><td class="m"><span class="kbd">WASD</span> or arrow keys, or drag</td><td class="m">Drag anywhere</td></tr>
 <tr><td>Skill</td><td class="m"><span class="kbd">Space</span></td><td class="m">Round button, bottom right</td></tr>
 <tr><td>Pick upgrade</td><td class="m"><span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span>, <span class="kbd">R</span> to reroll</td><td class="m">Tap a card</td></tr>
+<tr><td>See your build</td><td class="m">Click the weapon tray</td><td class="m">Tap the weapon tray</td></tr>
 <tr><td>Zoom</td><td class="m"><span class="kbd">+</span> <span class="kbd">−</span> <span class="kbd">0</span> or mouse wheel</td><td class="m">Pinch, or the + and − buttons</td></tr>
 <tr><td>Damage meter</td><td class="m"><span class="kbd">T</span></td><td class="m">Meter button</td></tr>
 <tr><td>Pause / menu</td><td class="m"><span class="kbd">Esc</span> or <span class="kbd">P</span></td><td class="m">Pause button (the Arena never pauses)</td></tr>
@@ -778,7 +780,7 @@ LANDS = [
   'Open the page, tap Play and you are in a fight. Loot Fleet runs on WebGL in any modern browser on PC, Mac, Chromebook, iPhone and Android.',
   'shot-boss.webp','A Loot Fleet sector boss dreadnought facing the player battleship',
   [('Instant start','No installer, no launcher and no account to begin. The first run starts in seconds, and a short tutorial shows you the controls while you play.'),
-   ('A full game, not a demo','Behind the quick start is a deep game: 21 ships, 19 weapons with their own upgrade trees, loot in 10 tiers, an 18-world campaign, a five-pilot Arena and a shared galaxy map.'),
+   ('A full game, not a demo','Behind the quick start is a deep game: 21 ships, 19 weapons and 10 defensive systems with their own upgrade trees, loot in 10 tiers, an 18-world campaign, a five-pilot Arena and a shared galaxy map.'),
    ('Saves itself','Progress saves in your browser automatically. Make a free account and it syncs to the cloud, so you can switch devices.'),
    ('Always up to date','Because it is a web game, you are always on the latest version. When an update ships, the game tells you and refreshes itself within about a minute.')],
   [('Do I need to install anything?','No. Any recent version of Chrome, Safari, Edge or Firefox will run it.'),
@@ -789,7 +791,7 @@ LANDS = [
   'A free <em>roguelite</em> where every run builds a new ship',
   'Each run deals you a different hand of upgrade cards, so no two builds play the same. When the run ends, the loot, credits and ships you earned stay with you.',
   'shot-dps-report.webp','Loot Fleet end-of-run damage report by weapon',
-  [('Random runs, real choices','Level-ups offer three cards drawn from 19 weapons and their mods. Rerolls let you steer the build. Commit to rail guns and pierce, or spread out with drones and cluster missiles.'),
+  [('Random runs, real choices','Level-ups offer three cards drawn from 19 weapons, 10 defensive systems and their mods. Rerolls let you steer the build. Commit to rail guns and pierce, or spread out with drones and cluster missiles.'),
    ('Meta progression that matters','Between runs you equip loot from 10 rarity tiers, upgrade hulls and unlock ships with their own signature weapons. Harder campaign tiers bring rarer loot.'),
    ('Read the run','The end-of-run report breaks down damage by weapon, so you can see what carried you and what to try next time.'),
    ('Short or long, your call','A run takes a few minutes. Play one on a break or chain them through the 18-world campaign to the black hole.')],

@@ -780,7 +780,7 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
  <div id="xpbar"><i id="xpf"></i></div>
  <div class="tl"><div id="lvR"><b id="lv">1</b></div><div class="vb"><div class="hp sb"><i id="sbf"></i><span id="sbt"></span></div><div class="hp"><i id="hpl"></i><i id="hpf"></i><span id="hpt"></span></div></div></div>
  <div class="tc"><div id="tm">0:00</div><div id="obj"><span id="objI"></span><small id="objS"></small><span id="objL"></span><b id="objT"></b><i id="objP"></i></div><div id="ghR" class="gh hide"></div><div id="idleH" class="hide"><span class="ib">IDLE</span><span class="iw">Wave <b id="idleW">1</b></span><span class="ie">Earned <b id="idleB" class="g">0</b> cr</span><span class="im"><b id="idleM">—</b>/min</span><span class="idd">Deaths <b id="idleD">0</b></span><em id="idleN"></em><button id="idleC" class="btn p">End idle</button></div></div>
- <div class="tr"><span id="kc">0</span><button id="ovdHB" class="hide" aria-pressed="false" aria-label="Overdrive 1.5x speed (Pro)">1.5×</button><button id="autoB" class="hide" aria-pressed="false" aria-label="Auto battle (Pro)">AUTO</button><button id="pz" aria-label="Pause"><i></i></button></div>
+ <div class="tr"><span id="kc">0</span><button id="ovdHB" class="hide" aria-pressed="false" aria-label="Fast forward: 1.5x battle speed (Pro)">1.5×</button><button id="autoB" class="hide" aria-pressed="false" aria-label="Auto battle (Pro)">AUTO</button><button id="pz" aria-label="Pause"><i></i></button></div>
  <div id="boss" class="hide"><div class="bh"><span id="bnI"></span><span id="bnm">THE LATTICE</span><b id="bpc"></b></div><div class="bbar"><i id="bfl"></i><i id="bf"></i></div></div>
  <div id="bossIn" aria-hidden="true"></div><div id="inds" aria-hidden="true"></div>
  <div id="tb"></div>
@@ -1116,16 +1116,16 @@ const DF={plate:l=>.08+.04*l,plateStack:.03,plateMax:4,plateT:8,plateCap:.6,    
  phxHp:l=>.2+.05*l,phxCd:l=>150-15*l,phxD:l=>180*(1+.3*(l-1)),phxR:320};
 const dfP=v=>Math.round(v*100),dfN1=v=>String(+v.toFixed(1));
 Object.assign(WEAP,{
- plating:{name:'Reactive Armor',col:'#8fb8ff',def:1,plv:7,d:l=>`Every hit hurts ${dfP(DF.plate(l))}% less. Each hit hardens the armor by another 3% for a few seconds, up to four times.`},
+ plating:{name:'Reactive Armor',col:'#8fb8ff',def:1,plv:7,d:l=>`Every hit hurts ${dfP(DF.plate(l))}% less, and each one hardens the armor 3% more, up to four times.`},
  repair:{name:'Repair Bots',col:'#52ffb8',def:1,plv:9,d:l=>`Bots weld your hull back together: ${dfN1(DF.rep(l)*100)}% of it every second, and twice as fast below 40%.`},
- barrier:{name:'Hardlight Barrier',col:'#ffd84a',def:1,plv:11,d:l=>`A wall of hard light in front of your shields, worth ${dfP(DF.bar(l))}% of your hull and shields. When it breaks it throws enemies back, then rebuilds ${DF.barDelay}s later.`},
+ barrier:{name:'Hardlight Barrier',col:'#ffd84a',def:1,plv:11,d:l=>`A wall of hard light worth ${dfP(DF.bar(l))}% of your hull and shields. It throws enemies back when it breaks, then rebuilds.`},
  pdc:{name:'Point Defense',col:'#8dff5a',def:1,plv:13,d:l=>`A laser turret shoots incoming enemy fire down before it lands. Fire rate: ${dfN1(DF.pdcRate(l))} a second.`},
  thorns:{name:'Thorn Mantle',col:'#ff7445',def:1,plv:15,d:l=>`Every hit you take throws a ring of spikes back at everything within ${DF.thR(l)} range.`},
- guard:{name:'Bulwark Plates',col:'#ffb84a',def:1,plv:17,d:l=>`${DF.gN(l)} armor plates circle your ship. They block the shots they meet, and shove and slow the small ships they touch. Each takes ${DF.gDur(l)} hits, then reforms.`},
+ guard:{name:'Bulwark Plates',col:'#ffb84a',def:1,plv:17,d:l=>`${DF.gN(l)} armor plates circle your ship, blocking shots and shoving small ships back. Each takes ${DF.gDur(l)} hits, then reforms.`},
  mirror:{name:'Mirror Veil',col:'#c8f4ff',def:1,plv:20,d:l=>`${dfP(DF.mir(l))}% of the shots about to hit you are thrown back at the enemy instead.`},
- stasis:{name:'Inertia Field',col:'#8ea2ff',def:1,plv:23,d:l=>`A field around your ship drags on everything hostile. Enemy shots inside lose ${dfP(1-DF.stB(l))}% of their speed, enemies ${dfP(DF.stE(l))}%.`},
+ stasis:{name:'Inertia Field',col:'#8ea2ff',def:1,plv:23,d:l=>`A drag field around your ship. Enemy shots inside lose ${dfP(1-DF.stB(l))}% of their speed, enemies ${dfP(DF.stE(l))}%.`},
  phase:{name:'Flicker Drive',col:'#c9a6ff',def:1,plv:26,d:l=>`Your ship flickers out of phase: ${dfP(DF.ph(l))}% of hits pass straight through you.`},
- phoenix:{name:'Phoenix Protocol',col:'#ff9438',def:1,plv:30,d:l=>`A hit that would destroy you triggers a rebirth instead: ${dfP(DF.phxHp(l))}% hull, full shields and a firestorm. Recharges in ${DF.phxCd(l)}s.`}});
+ phoenix:{name:'Phoenix Protocol',col:'#ff9438',def:1,plv:30,d:l=>`A hit that would destroy you triggers a rebirth: ${dfP(DF.phxHp(l))}% hull, full shields and a firestorm. Recharges in ${DF.phxCd(l)}s.`}});
 // weapon mastery: one card per weapon, offered once it reaches level 5
 const XM={rail:['Overcharge','Slugs detonate on every enemy they pass through.'],flak:["Dragon's breath",'Pellets set enemies on fire for 2 seconds.'],needle:['Hemorrhage','Bleeding enemies burst into 3 needles when they die.'],
  mines:['Seeker mines','Armed mines drift toward nearby enemies.'],cryo:['Absolute zero','Pulses slow by 70% and deal double damage to slowed enemies.'],prism:['Refraction','Shards bend toward targets.'],
@@ -1184,7 +1184,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.16.0';
+const LF_BUILD='2.17.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2055,17 +2055,19 @@ addEventListener('keydown',e=>{keys[e.code]=1;
  if(picking()){if(e.key>='1'&&e.key<='3')pickCard(+e.key-1);if(e.code==='KeyR')reroll()}});
 addEventListener('keyup',e=>keys[e.code]=0);
 const joy={on:0,id:null,ox:0,oy:0,x:0,y:0};
-cv.addEventListener('pointerdown',e=>{if(!G||G.state!=='play')return;joy.on=1;joy.id=e.pointerId;joy.ox=joy.x=e.clientX;joy.oy=joy.y=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointerdown',e=>{if(!G||G.state!=='play')return;joy.on=1;joy.id=e.pointerId;joy.ox=joy.x=e.clientX;joy.oy=joy.y=e.clientY;joy.t0=performance.now();try{cv.setPointerCapture(e.pointerId)}catch(_){}});
 cv.addEventListener('pointermove',e=>{if(joy.on&&e.pointerId===joy.id){joy.x=e.clientX;joy.y=e.clientY}});
-const jEnd=e=>{if(e.pointerId===joy.id)joy.on=0};cv.addEventListener('pointerup',jEnd);cv.addEventListener('pointercancel',jEnd);
+// A quick tap that does not move, landing on the weapon tray, opens the build. Anything else is steering, as before.
+const trayHit=(x,y)=>{const tb=$('tb');if(!tb||$('hud').classList.contains('hide'))return false;for(const g of tb.children){const r=g.getBoundingClientRect();if(r.width&&x>=r.left-4&&x<=r.right+4&&y>=r.top-18&&y<=r.bottom+6)return true}return false};
+const jEnd=e=>{if(e.pointerId!==joy.id)return;joy.on=0;if(e.type==='pointerup'&&G&&G.state==='play'&&performance.now()-(joy.t0||0)<350&&Math.hypot(e.clientX-joy.ox,e.clientY-joy.oy)<12&&trayHit(e.clientX,e.clientY))togglePause(true)};cv.addEventListener('pointerup',jEnd);cv.addEventListener('pointercancel',jEnd);
 let padPrev={};
 function autoOn(){return!!(G&&S.autoF&&proOn()&&!G.idle&&!G.arena&&G.tutS==null)}
 function inputVec(){const v=inputVecRaw();if(G&&G.state==='play'&&(G.idle||autoOn())){const now=performance.now(),o=G.idle||G;if(Math.hypot(v.x,v.y)>.15)o.man=now;if(now-(o.man||0)>2500)return idleSteer()}return v}
 function autoTick(){const p=G.p;if(p.skillT>0)return;let n=0;for(const e of G.en)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<260*260)n++;const b=G.boss&&!G.boss.dead&&(G.boss.x-p.x)**2+(G.boss.y-p.y)**2<420*420;if(n>=7||b)useSkill()}
 function autoSet(on){if(on&&!proOn()){showPro('auto');return}S.autoF=on?1:0;save();autoUI();toast(on?'Auto battle on · your ship flies and upgrades itself. Steer any time to take over.':'Auto battle off','#3df0ff');track('auto_battle',{on:on?1:0})}
 function autoUI(){const b=$('autoB'),b2=$('autoB2'),ok=!!(G&&!G.idle&&!G.arena&&G.tutS==null),on=ok&&!!S.autoF&&proOn();if(b){b.classList.toggle('hide',!ok);b.classList.toggle('on',on);b.classList.toggle('lk',!proOn());b.setAttribute('aria-pressed',on?'true':'false')}if(b2){b2.classList.toggle('hide',!ok);b2.innerHTML=proOn()?'<small>Auto battle</small><b>'+(on?'On':'Off')+'</b>':'<small>Auto battle</small><b>'+I('lock')+'<em class="proTag">PRO</em></b>';b2.classList.toggle('lk',!proOn());b2.classList.toggle('on',on)}ovdUI()}
-function ovdUI(){const ok=!!(G&&G.mode!=='arena'&&G.mode!=='idle'&&G.tutS==null),on=ok&&!!S.ovd&&proOn(),h=$('ovdHB'),p=$('ovdB');if(h){h.classList.toggle('hide',!ok);h.classList.toggle('on',on);h.classList.toggle('lk',!proOn());h.setAttribute('aria-pressed',on?'true':'false')}if(p){p.classList.toggle('hide',!ok);p.innerHTML=proOn()?'<small>Overdrive 1.5×</small><b>'+(on?'On':'Off')+'</b>':'<small>Overdrive 1.5×</small><b>'+I('lock')+'<em class="proTag">PRO</em></b>';p.classList.toggle('lk',!proOn());p.classList.toggle('on',on)}}
-function ovdSet(){if(!proOn()){showPro('ovd');return}S.ovd=S.ovd?0:1;save();ovdUI();drawBuild();toast(S.ovd?'Overdrive on · 1.5× battle speed':'Overdrive off','#ffc94a')}
+function ovdUI(){const ok=!!(G&&G.mode!=='arena'&&G.mode!=='idle'&&G.tutS==null),on=ok&&!!S.ovd&&proOn(),h=$('ovdHB'),p=$('ovdB');if(h){h.classList.toggle('hide',!ok);h.classList.toggle('on',on);h.classList.toggle('lk',!proOn());h.setAttribute('aria-pressed',on?'true':'false')}if(p){p.classList.toggle('hide',!ok);p.innerHTML=proOn()?'<small>Fast forward 1.5×</small><b>'+(on?'On':'Off')+'</b>':'<small>Fast forward 1.5×</small><b>'+I('lock')+'<em class="proTag">PRO</em></b>';p.classList.toggle('lk',!proOn());p.classList.toggle('on',on)}}
+function ovdSet(){if(!proOn()){showPro('ovd');return}S.ovd=S.ovd?0:1;save();ovdUI();drawBuild();toast(S.ovd?'Fast forward on · 1.5× battle speed':'Fast forward off','#ffc94a')}
 $('autoB').addEventListener('pointerdown',e=>e.stopPropagation());$('autoB').addEventListener('click',e=>{e.stopPropagation();autoSet(!(S.autoF&&proOn()))});
 $('autoB2').addEventListener('click',()=>autoSet(!(S.autoF&&proOn())));
 function inputVecRaw(){
@@ -2199,7 +2201,7 @@ const WMOD={
  missile:{n:'Seeker Pods',ic:'missile',col:'#ffb02e',m:[['mCount','Extra pod','+1 missile in every volley.'],['mAoe','Bigger warheads','+30% missile blast radius.'],['mCd','Fast loader','Missiles reload 20% faster.']]},
  cluster:{n:'Cluster Rack',ic:'cluster',col:'#ff9a3d',m:[['clN','Packed bomblets','+3 bomblets per shell.'],['clAoe','Incendiary fill','+30% bomblet radius and damage.']]},
  mortar:{n:'Mortar Battery',ic:'mortar',col:'#c8ff5a',m:[['moN','Extra barrel','+1 shell in every salvo.'],['moAoe','Heavy shells','+30% blast radius, +20% damage.']]},
- arc:{n:'Arc Laser',ic:'arc',col:'#9ff3ff',m:[['aJump','Chain bounce','The laser jumps to 2 more targets.'],['aDmg','Focused beam','+30% arc laser damage.'],['aRange','Deep reach','+40% bounce range, +20% lock-on range.']]},
+ arc:{n:'Arc Coil',ic:'arc',col:'#9ff3ff',m:[['aJump','Chain bounce','The laser jumps to 2 more targets.'],['aDmg','Focused beam','+30% arc laser damage.'],['aRange','Deep reach','+40% bounce range, +20% lock-on range.']]},
  siphon:{n:'Siphon Field',ic:'siphon',col:'#ff4dd2',m:[['siR','Wider field','+20% siphon radius.'],['siD','Deep drain','+30% siphon damage.']]},
  orbs:{n:'Halo Orbs',ic:'orbs',col:'#7dff6a',m:[['oN','Extra orb','+1 orb.'],['oR','Wide orbit','+30% orbit radius, +15% damage.']]},
  turret:{n:'Sentry Drop',ic:'turret',col:'#ff7af5',m:[['tN','Extra sentry','+1 turret at once.'],['tL','Long-life cells','Turrets last 50% longer.']]},
@@ -2250,6 +2252,10 @@ function rollCards(){
 function openLevel(){if(G.mode==='idle'||autoOn()){idlePick();return}G.cards=rollCards();sfx('level');ripple(G.p.x,G.p.y,1);if(G.arena){G.pickOpen=true;drawCards();const l=$('lvl');l.classList.add('live');l.classList.remove('hide');return}G.state='level';drawCards();show('lvl')}
 const picking=()=>G&&(G.state==='level'||G.pickOpen);
 const pips=(l,mx,c)=>`<span class="lp">${Array.from({length:mx},(_,i)=>`<i style="${i<l?`background:${c};box-shadow:0 0 5px ${c}`:''}"></i>`).join('')}</span>`;
+// Phone level-up screen: every card and Reroll must be on screen at once. Tighten step by step until Reroll is inside the viewport.
+function fitCards(){const L=$('lvl');if(!L)return;const cl=L.classList;cl.remove('lf1','lf2','lf3');if(cl.contains('hide')||cl.contains('live')||!matchMedia('(max-width:640px) and (orientation:portrait)').matches)return;
+ const b=$('rrB');for(const k of['lf1','lf2','lf3']){if(b.getBoundingClientRect().bottom<=innerHeight-4)break;cl.add(k)}L.scrollTop=0}
+addEventListener('resize',()=>{try{fitCards()}catch(_){}});
 function drawCards(){
  const owned=Object.keys(G.weap).length,whys=G.cards.map(cardWhy);let bi=-1,bs=1.15;whys.forEach((w,i)=>{if(w.sc>bs){bs=w.sc;bi=i}});
  $('cards').innerHTML=G.cards.map((c,i)=>{let n,d,tg,cl,ico,lv='',spec=false;
@@ -2262,14 +2268,14 @@ function drawCards(){
   return`<button class="card ${c.kind} ${(c.kind==='w'&&WEAP[c.k].def)||(c.kind==='m'&&WEAP[MODOF[c.k].w]&&WEAP[MODOF[c.k].w].def)?'df':''} ${i===bi?'isrec':''}" data-i="${i}" style="--c:${cl}"><kbd>${i+1}</kbd><span class="ci">${I(ico)}</span><div class="tg">${tg}${spec?' <b class="spc">★ SPECIALTY</b>':''}${i===bi?' <span class="rec">RECOMMENDED</span>':''}</div><h3>${n}</h3><p>${d}</p>${cardStats(c)}${lv}${whys[i].why?`<p class="why">${whys[i].why}</p>`:''}</button>`}).join('');
  const rb=$('rrB');rb.textContent=`Reroll (${G.rerolls})`;rb.disabled=G.rerolls<=0;rb.style.opacity=G.rerolls>0?1:.4;
  $('lvlTB').innerHTML=tbHTML();$('lvlH').textContent=G.arena?`Level ${G.lvl}${G.pend>1?` (+${G.pend-1} more)`:''} · pick 1–3 · the match keeps going`:`Level ${G.lvl} · choose one`;
- const f=$('cards').querySelector('.card');if(f&&!G.arena&&!('ontouchstart' in window))f.focus({preventScroll:true})}
+ const f=$('cards').querySelector('.card');if(f&&!G.arena&&!('ontouchstart' in window))f.focus({preventScroll:true});requestAnimationFrame(()=>{try{fitCards()}catch(_){}})}
 function pickCard(i){
  if(!picking())return;const c=G.cards[i];if(!c)return;const p=G.p;
  if(c.kind==='w')G.weap[c.k]=(G.weap[c.k]||0)+1;
  else if(c.kind==='m'){G.mod[c.k]=(G.mod[c.k]||0)+1;if(c.k==='fN')for(let j=0;j<2;j++)G.fgt.push({x:p.x,y:p.y,vx:0,vy:0,cd:.3,t:null})}
  else if(c.kind==='x'){G.mast[c.k]=1;banner(XM[c.k][0].toUpperCase());ripple(p.x,p.y,1.4)}
  else if(c.kind==='s'){G.stat[c.k]=(G.stat[c.k]||0)+1;STATS[c.k].f(p)}else{p.hp=Math.min(p.maxHp,p.hp+p.maxHp*.4);p.sh=p.shMax}
- drawTB();G.picks++;if(Object.keys(G.weap).length>=G.cap&&c.kind==='w')tip('slots','Weapon slots full','New weapons stop appearing now. You get mods for the weapons you own instead.');if(c.kind==='w'&&WEAP[c.k].def&&G.weap[c.k]===1){tip('defsys','Defensive system fitted','It takes a weapon slot and works on its own. Level it with cards like any weapon.');track('defense_fit',{k:c.k})};G.pend--;if(G.pend>0){G.cards=rollCards();drawCards()}else if(G.arena){G.pickOpen=false;$('lvl').classList.add('hide')}else{G.state='play';show('hud');p.inv=Math.max(p.inv,.5)}}
+ drawTB();G.picks++;if(Object.keys(G.weap).length>=2&&('ontouchstart' in window))tip('traytap','Tap your weapons','Tap the weapon tray to see every system by name, with its level and mods.');if(Object.keys(G.weap).length>=G.cap&&c.kind==='w')tip('slots','Weapon slots full','New weapons stop appearing now. You get mods for the weapons you own instead.');if(c.kind==='w'&&WEAP[c.k].def&&G.weap[c.k]===1){tip('defsys','Defensive system fitted','It takes a weapon slot and works on its own. Level it with cards like any weapon.');track('defense_fit',{k:c.k})};G.pend--;if(G.pend>0){G.cards=rollCards();drawCards()}else if(G.arena){G.pickOpen=false;$('lvl').classList.add('hide')}else{G.state='play';show('hud');p.inv=Math.max(p.inv,.5)}}
 function reroll(){if(!picking()||G.rerolls<=0)return;G.rerolls--;G.cards=rollCards();drawCards()}
 $('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)pickCard(+b.dataset.i)});
 $('rrB').addEventListener('click',reroll);
@@ -2284,7 +2290,7 @@ function tbHTML(){const p=G.p,ws=Object.keys(G.weap);let h=`<div class="tbg"><sm
 function drawTB(){if(G)$('tb').innerHTML=tbHTML()}
 
 /* ---------- damage meter ---------- */
-const SRCM={cannon:['Auto cannon','cannon'],missile:['Seeker Pods','missile','#ffb02e'],cluster:['Cluster Rack','cluster','#ff9a3d'],mortar:['Mortar Battery','mortar','#c8ff5a'],arc:['Arc Laser','arc','#9ff3ff'],siphon:['Siphon Field','siphon','#ff4dd2'],orbs:['Halo Orbs','orbs','#7dff6a'],turret:['Sentry Drop','turret','#ff7af5'],comet:['Ricochet Star','comet','#ffe95a'],ring:['Shock Ring','ring','#b88cff'],fighters:['Fighter wing','fleet','#ff7af5'],payload:['Siege torpedoes','missile','#b88cff'],broad:['Broadside','turret','#ff6a3d'],feedback:['Feedback loop','ring','#3df0ff'],rail:['Rail Lance','rail','#dfeeff'],flak:['Flak Burst','flak','#ffc46b'],needle:['Needle Swarm','needle','#c6ff3d'],mines:['Plasma Mines','mines','#ff3dac'],cryo:['Cryo Pulse','cryo','#bfe9ff'],prism:['Prism Shard','prism','#a98cff'],blade:['Storm Blades','blade','#5affd0'],ion:['Ion Beam','ion','#9ff3ff'],napalm:['Napalm Trail','napalm','#ff7a1a'],vortex:['Void Vortex','vortex','#7a5cff']};
+const SRCM={cannon:['Auto cannon','cannon'],missile:['Seeker Pods','missile','#ffb02e'],cluster:['Cluster Rack','cluster','#ff9a3d'],mortar:['Mortar Battery','mortar','#c8ff5a'],arc:['Arc Coil','arc','#9ff3ff'],siphon:['Siphon Field','siphon','#ff4dd2'],orbs:['Halo Orbs','orbs','#7dff6a'],turret:['Sentry Drop','turret','#ff7af5'],comet:['Ricochet Star','comet','#ffe95a'],ring:['Shock Ring','ring','#b88cff'],fighters:['Fighter wing','fleet','#ff7af5'],payload:['Siege torpedoes','missile','#b88cff'],broad:['Broadside','turret','#ff6a3d'],feedback:['Feedback loop','ring','#3df0ff'],rail:['Rail Lance','rail','#dfeeff'],flak:['Flak Burst','flak','#ffc46b'],needle:['Needle Swarm','needle','#c6ff3d'],mines:['Plasma Mines','mines','#ff3dac'],cryo:['Cryo Pulse','cryo','#bfe9ff'],prism:['Prism Shard','prism','#a98cff'],blade:['Storm Blades','blade','#5affd0'],ion:['Ion Beam','ion','#9ff3ff'],napalm:['Napalm Trail','napalm','#ff7a1a'],vortex:['Void Vortex','vortex','#7a5cff']};
 function srcInfo(k){if(k==='co'){const c=(G&&G.co)||{};return['Copilot '+(c.name||''),'wing',c.col||'#9ff3ff',0]}if(k.startsWith('sk_')){const s2=k.slice(3),d=skDef(s2)||{name:s2};return[d.name,SKILLS[s2]?s2:'nova','#ffe95a',1]}if(k.startsWith('aura_')){const T=SHIPS[S.ship]||{};return[T.auraN||'Titan aura','shield',T.aura||'#ffd36a',1]}const m=SRCM[k]||[k,'dmg','#ffffff'];return[m[0],m[1],m[2]||G.p.col,k==='feedback'?1:0]}
 const fmtK=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n));
 function dpsOf(k){if(!G.hist.length)return 0;let t=0;for(const h of G.hist)t+=h[k]||0;return t/G.hist.length}
@@ -2342,9 +2348,14 @@ function dpsReport(){const tot=Object.values(G.dt).reduce((a,b)=>a+b,0),ks=Objec
  box.innerHTML=`<h4><span>DAMAGE REPORT</span><span>${fmtK(tot)} total · ${fmtK(tot/Math.max(1,G.t))} avg DPS · ${fmtK(G.peak)} peak</span></h4>`+ks.map(k=>{const[n,ic,c]=srcInfo(k),pc=G.dt[k]/tot*100;return`<div class="dr" style="--c:${c}"><span>${I(ic)}</span><div class="dn"><b>${n}</b><i style="width:${pc/ (G.dt[ks[0]]/tot*100)*100}%"></i></div><span class="dv">${Math.round(pc)}%</span><span class="dtt">${fmtK(G.dt[k])}</span></div>`}).join('')}
 
 /* ---------- pause / end ---------- */
-function togglePause(){if(!G||SES.lost||!$('login').classList.contains('hide'))return;if(G.arena){if(G.state!=='play')return;const pz=$('pause');$('pzH').textContent='Match menu';if(pz.classList.contains('hide')){drawBuild();pz.classList.add('live');pz.classList.remove('hide')}else{pz.classList.add('hide');pz.classList.remove('live')}return}
- $('pzH').textContent='Paused';if(G.state==='play'){G.state='pause';drawBuild();show('pause')}else if(G.state==='pause'){G.state='play';show('hud')}}
-function drawBuild(){const p=G.p;$('build').innerHTML=`<div class="tb2">${tbHTML()}</div><div class="kv" style="max-width:560px;width:100%">${[['hull','Hull',`${Math.ceil(p.hp)}/${p.maxHp}`],['shield','Shields',`${Math.ceil(p.sh)}/${Math.round(p.shMax)}`],['dmg','Damage','×'+p.dmg.toFixed(2)],['rate','Fire rate','×'+p.rate.toFixed(2)],['crit','Crit',Math.round(p.crit*100)+'%'],['speed','Speed',Math.round(p.spd)]].map(([i,n,v])=>`<div><b>${I(i)} ${v}</b><span>${n}</span></div>`).join('')}</div>`;
+function togglePause(peek){const pk=peek===true;if(!G||SES.lost||!$('login').classList.contains('hide'))return;if(G.arena){if(G.state!=='play')return;const pz=$('pause');$('pzH').textContent=pk?'Your build':'Match menu';if(pz.classList.contains('hide')){drawBuild(pk);pz.classList.add('live');pz.classList.remove('hide')}else{pz.classList.add('hide');pz.classList.remove('live')}return}
+ $('pzH').textContent=pk?'Your build':'Paused';if(G.state==='play'){G.state='pause';drawBuild(pk);show('pause')}else if(G.state==='pause'){G.state='play';show('hud')}}
+// Every fitted system by name: what it is, its level and the mods on it.
+function buildRows(){const p=G.p,row=(w,l,bi)=>{const W2=WMOD[w];if(!W2)return'';const df=WEAP[w]&&WEAP[w].def,mods=W2.m.map(([id,n])=>[n,mo(id)]).filter(x=>x[1]>0),xm=G.mast&&G.mast[w]&&XM[w];
+  return`<div class="blr" style="--c:${W2.col}"><span class="bli">${I(W2.ic)}</span><div class="blt"><b>${W2.n}</b>${G.spec===w?'<i class="spc">★ specialty</i>':''}<small>${bi?'Built in':df?'Defense':'Weapon'}${l?` · level ${l} of 5`:''}</small></div><div class="blm">${xm?`<span class="xm">★ ${xm[0]}</span>`:''}${mods.map(([n,r])=>`<span>${n}${r>1?' ×'+r:''}</span>`).join('')||(xm?'':'<em>No mods yet</em>')}</div></div>`};
+ let h=row('cannon',0,1);if(p.bay)h+=row('fighters',0,1);if(p.payload)h+=row('payload',0,1);if(p.broad)h+=row('broad',0,1);for(const w in G.weap)h+=row(w,G.weap[w]);
+ if(G.co)h+=`<div class="blr" style="--c:${G.co.col}"><span class="bli">${I('wing')}</span><div class="blt"><b>Copilot ${esc(G.co.name||'')}</b><small>Flies beside you · level ${G.co.lv} of ${G.co.plan.length+1}</small></div></div>`;return h}
+function drawBuild(peek){const p=G.p;$('pause').classList.toggle('peek',peek===true);$('build').innerHTML=`<div class="tb2">${tbHTML()}</div><div class="kv" style="max-width:560px;width:100%">${[['hull','Hull',`${Math.ceil(p.hp)}/${p.maxHp}`],['shield','Shields',`${Math.ceil(p.sh)}/${Math.round(p.shMax)}`],['dmg','Damage','×'+p.dmg.toFixed(2)],['rate','Fire rate','×'+p.rate.toFixed(2)],['crit','Crit',Math.round(p.crit*100)+'%'],['speed','Speed',Math.round(p.spd)]].map(([i,n,v])=>`<div><b>${I(i)} ${v}</b><span>${n}</span></div>`).join('')}</div><details class="bld"${peek===true?' open':''}><summary>Build details</summary><div class="bl">${buildRows()}</div></details>`;
  autoUI();$('camB').innerHTML='<small>Camera</small><b>'+S.cam[0].toUpperCase()+S.cam.slice(1)+'</b>';$('muteB2').innerHTML='<small>Sound</small><b>'+(S.mute?'Off':'On')+'</b>'}
 let lastRun=null;
 function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.cur&&(COACH.cur.step||TUT.includes(COACH.cur))){COACH.cur=null;COACH.hid=0;coachDraw(null)}
@@ -2441,7 +2452,7 @@ const BG={t:0,id:0};
 function bgStep(){if(!document.hidden||!G||G.mode==='idle'){return}const now=performance.now(),el=Math.min(4,(now-BG.t)/1000);BG.t=now;let n=Math.ceil(el/.033);const dt=el/Math.max(1,n);
  try{for(let i=0;i<n&&G&&G.state==='play';i++)update(G.mode!=='arena'&&S.ovd&&proOn()?dt*PX.speed:dt)}catch(e){console.error(e);errRep(e&&e.message,'background',0,0,e&&e.stack)}}
 document.addEventListener('visibilitychange',()=>{clearInterval(BG.id);if(document.hidden){BG.t=performance.now();BG.id=setInterval(bgStep,250)}else{bgStep();lastT=performance.now()}});
-function toHangar(){cloneGone();setTimeout(()=>{try{lossShow()}catch(_){}},1200);$('trLog').classList.add('hide');$('idleH').classList.add('hide');$('idleR').classList.add('hide');if(G&&G.idle&&G.state!=='over'){try{const I=G.idle;idlePay();if(I.tot.cr||I.tot.xp)setTimeout(()=>toastMenu(`Idle earnings: +${num(I.tot.cr)} credits, +${num(I.tot.xp)} XP${I.tot.np?`, ${I.tot.np} part${I.tot.np>1?'s':''}`:''}`),400)}catch(_){}}idleWake(false);arenaTeardown();G=null;bossG.visible=false;aegM.visible=false;wellG.visible=false;coachScope(0);show('menu');if(!needPick())nagCheck();{const sm=S.sel.map;if(MAPS[sm]&&conquered(sm,1)&&tierP()===1){const n=campNext();if(n){S.sel.map=n.mi;S.sel.sec=n.sec}}}if(needPick())setTimeout(showPick,350);else if(S.st.runs<=2)setTimeout(hintroStart,500)}
+function toHangar(){cloneGone();try{coTag(null)}catch(_){}setTimeout(()=>{try{lossShow()}catch(_){}},1200);$('trLog').classList.add('hide');$('idleH').classList.add('hide');$('idleR').classList.add('hide');if(G&&G.idle&&G.state!=='over'){try{const I=G.idle;idlePay();if(I.tot.cr||I.tot.xp)setTimeout(()=>toastMenu(`Idle earnings: +${num(I.tot.cr)} credits, +${num(I.tot.xp)} XP${I.tot.np?`, ${I.tot.np} part${I.tot.np>1?'s':''}`:''}`),400)}catch(_){}}idleWake(false);arenaTeardown();G=null;bossG.visible=false;aegM.visible=false;wellG.visible=false;coachScope(0);show('menu');if(!needPick())nagCheck();{const sm=S.sel.map;if(MAPS[sm]&&conquered(sm,1)&&tierP()===1){const n=campNext();if(n){S.sel.map=n.mi;S.sel.sec=n.sec}}}if(needPick())setTimeout(showPick,350);else if(S.st.runs<=2)setTimeout(hintroStart,500)}
 
 /* ===================== GALAXY: territory war ===================== */
 const GX={AI_RAIDS:false,R:12,PR:8,SHIELD_H:6,RETRY_M:10,LOCK_H:24,CAP_H:12,SIM_MIN:4,RAID_MIN:15,HS:40,PCOL:'#ff2e63'};
@@ -3144,7 +3155,7 @@ const PRO={until:0,local:0,iapPrice:'',busy:false,polling:null,cfg:()=>window.LO
 const proEnd=()=>Math.max(PRO.until,PRO.local||0);const proOn=()=>Date.now()<proEnd();
 const PX={xp:2,cr:1.5,loot:1.5,cap:10,offH:24,reroll:1,sup:2,speed:1.5};
 const PL=()=>proOn()?PX.loot:1;
-const PERKS=[['xp','Experience',`${PX.xp}× pilot XP from every run, siege and match`],['cred','Credits',`${PX.cr}× credits from runs, sieges and the arena`],['crate','Loot',`+${Math.round((PX.loot-1)*100)}% part drop chance on every wreck`],['speed','Overdrive',`${PX.speed}× battle speed in sectors, Pro only`],['arrowUp','Second training bay','Learn two Pilot Academy ranks at the same time'],['power','Auto battle','Your ship flies, fires its skill and picks upgrades by itself in Campaign and Galaxy fights. One tap to toggle'],['hex','Empire',`+${PX.cap} galaxy systems and ${PX.offH}h offline income (instead of ${GX.CAP_H}h)`],['chev','Rerolls',`+${PX.reroll} upgrade reroll every run`],['crate','Supply drop',`${PX.sup}× daily supply credits`],['arena','Fair arena','Arena combat stays even. Pro only boosts the payout']];
+const PERKS=[['xp','Experience',`${PX.xp}× pilot XP from every run, siege and match`],['cred','Credits',`${PX.cr}× credits from runs, sieges and the arena`],['crate','Loot',`+${Math.round((PX.loot-1)*100)}% part drop chance on every wreck`],['speed','Fast forward',`${PX.speed}× battle speed in sectors, Pro only`],['arrowUp','Second training bay','Learn two Pilot Academy ranks at the same time'],['power','Auto battle','Your ship flies, fires its skill and picks upgrades by itself in Campaign and Galaxy fights. One tap to toggle'],['hex','Empire',`+${PX.cap} galaxy systems and ${PX.offH}h offline income (instead of ${GX.CAP_H}h)`],['chev','Rerolls',`+${PX.reroll} upgrade reroll every run`],['crate','Supply drop',`${PX.sup}× daily supply credits`],['arena','Fair arena','Arena combat stays even. Pro only boosts the payout']];
 async function fetchPro(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.from('pro_v2').select('pro_until').eq('user_id',AUTH.uid).maybeSingle();if(error)throw error;const was=proOn();PRO.until=data&&data.pro_until?Date.parse(data.pro_until):0;titanFetch();mailFetch();
  if(!was&&proOn()){clearInterval(PRO.polling);PRO.polling=null;hidePro();toastMenu('Loot Fleet Pro is active. Welcome aboard.');sfx('level')}if(!G)renderMenu()}catch(e){}}
 function proSheet(){const c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||'$19.99',on=proOn(),until=on?new Date(proEnd()).toLocaleDateString():'';
@@ -3163,7 +3174,7 @@ function proSheet(){const c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||
  <p class="mut">Pro never touches ship stats, so arena fights stay fair. ${NATIVE&&!AUTH.uid?'Bonuses start right after purchase. Sign in any time to carry Pro to your other devices.':'Bonuses apply as soon as checkout finishes, on every device you sign in to.'}</p>
  <p class="mut proL">${NATIVE?`Loot Fleet Pro, 1 month, auto-renewing. ${ANDROID?`Payment is charged to your Google Play account when you confirm the purchase. It renews each month at ${esc(price)} until you cancel. Manage or cancel any time in Google Play → Payments & subscriptions.`:`Payment is charged to your Apple ID when you confirm the purchase. It renews each month at ${esc(price)} unless auto-renew is turned off at least 24 hours before the period ends. Manage or cancel in your App Store account settings.`}`:`You're charged when you confirm the purchase. The subscription renews each month at ${esc(price)} unless you cancel at least 24 hours before the period ends. Manage or cancel anytime from Pilot → Account.`}${priv||terms?`<br>${priv?`<a href="${esc(priv)}" target="_blank" rel="noopener">Privacy Policy</a>`:''}${priv&&terms?' · ':''}${terms?`<a href="${esc(terms)}" target="_blank" rel="noopener">Terms of Use</a>`:''}`:''}</p>
  ${NATIVE&&!on&&!PRO.busy?`<div class="proRs">Already subscribed? <button data-pro="restore">Restore purchases</button></div>`:''}<div class="proF">${foot}</div></div>`}
-const PRO_FEAT={titan:['Titan class ships','Order the Aurelion, Nyxara and Omnarch titans. Each needs months of Pro history and is built to order.'],auto:['Auto battle','Your ship flies, dodges and picks upgrades that fit your build while you watch.'],ovd:['Overdrive 1.5×','Play every sector 50% faster to farm credits and XP quicker.'],bay:['Second training bay','Train two Pilot Academy weapons at once.']};
+const PRO_FEAT={titan:['Titan class ships','Order the Aurelion, Nyxara and Omnarch titans. Each needs months of Pro history and is built to order.'],auto:['Auto battle','Your ship flies, dodges and picks upgrades that fit your build while you watch.'],ovd:['Fast forward 1.5×','Play every sector 50% faster to farm credits and XP quicker.'],bay:['Second training bay','Train two Pilot Academy weapons at once.']};
 function showPro(feat){const b=$('proM');PRO.feat=PRO_FEAT[feat]?feat:null;b.innerHTML=proSheet();b.classList.remove('hide');
  // never let a run tick on behind the sheet
  if(G&&G.state==='play'&&!G.arena){G.state='pause';PRO.pz=1}try{track('pro_nag',{feat:feat||'menu',inrun:G?1:0})}catch(_){}}
@@ -3826,7 +3837,7 @@ function dayPop(force){try{if(!force&&(S.dayPop===today()||G||needsTraining()||(
  const greet=['New day, new loot, Commander.','The galaxy moved overnight.','Your fleet is fueled and ready.','Fresh orders just came in.'][new Date().getDay()%4];
  $('dayM').innerHTML=`<div class="dayC"><div class="dayHero" style="background-image:url(img/${h}.jpg)"><button class="dayX" data-day="x" aria-label="Close">✕</button><h2><small>TODAY IN LOOT FLEET</small>${greet}</h2></div><div class="dayB">
   <div class="dayCard" style="--bc:#5865f2"><span class="dcI">${DC_SVG}</span><div><b>Join the Loot Fleet Discord</b><span>Live galaxy battle feed, patch notes, coupon codes and alliance recruiting. Chat with the pilots you fight.</span></div><a class="btn g" href="${DISCORD_URL}" target="_blank" rel="noopener" data-day="dc">Join</a></div>
-  ${pro?'':`<div class="dayPro"><h3>★ Loot Fleet Pro</h3><span class="mut" style="font-size:13px">Fly further every day. Pro never changes arena ship stats.</span><div class="pk"><span>2× pilot XP</span><span>${PX.cr}× credits</span><span>+${Math.round((PX.loot-1)*100)}% loot</span><span>Overdrive 1.5×</span><span>Auto battle</span><span>Titan class ships</span></div><button class="big pri" data-day="pro">★ Go Pro · ${esc(price)}/mo</button></div>`}
+  ${pro?'':`<div class="dayPro"><h3>★ Loot Fleet Pro</h3><span class="mut" style="font-size:13px">Fly further every day. Pro never changes arena ship stats.</span><div class="pk"><span>2× pilot XP</span><span>${PX.cr}× credits</span><span>+${Math.round((PX.loot-1)*100)}% loot</span><span>Fast forward 1.5×</span><span>Auto battle</span><span>Titan class ships</span></div><button class="big pri" data-day="pro">★ Go Pro · ${esc(price)}/mo</button></div>`}
   <button class="btn" data-day="x" style="justify-content:center">${pro?'Back to the hangar':'Maybe later'}</button></div></div>`;
  $('dayM').classList.remove('hide');track('day_pop',{pro:pro?1:0})}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const a=b.dataset.day;if(a==='dc'){S.dcClick=(S.dcClick||0)+1;save();track('discord_click',{src:'day_pop'})}if(a==='pro'){try{if(PXV.on)track('px_cta',{slide:PXS[PXV.i].k})}catch(_){}$('dayM').classList.add('hide');showPro();return}if(a==='x'||a==='dc')$('dayM').classList.add('hide')});
@@ -4461,11 +4472,14 @@ function coTick(dt){const c=G.co;if(!c)return;const p=G.p;if(!c.seen){c.seen=1;c
  for(let i=n0[3];i<G.mort.length;i++){const m=G.mort[i];m.dmg*=pm.mortar||1;m.co=1}
  for(let i=n0[4];i<G.com.length;i++){const m=G.com[i];m.dmg*=pm.comet||1;m.co=1}
  if(c.aR){c.aT+=dt;if(c.aT>=.25){const st=c.aT;c.aT=0;SRC='co';for(const e of G.en){if(!e.dead&&(e.x-c.x)**2+(e.y-c.y)**2<(c.aR+e.r)**2)hitE(e,c.aD*c.dmg*st*(e.type==='boss'?.6:1),false)}}}}
-function coDraw(p,dt){const c=G.co;if(!c)return;const cm=shipModel(c.k),on=p.hp>0&&G.state!=='revive';cm.visible=on;if(!on)return;
+function coDraw(p,dt){const c=G.co;if(!c){coTag(null);return}const cm=shipModel(c.k),on=p.hp>0&&G.state!=='revive';cm.visible=on;if(!on){coTag(null);return}
  const thr=Math.min(1,Math.hypot(c.vx,c.vy)/Math.max(1,p.spd)),u=cm.userData,cc=C(c.col,1);
  cm.scale.setScalar(c.r*1.1*VZ(.32));cm.position.set(c.x,12+c.r*.35+Math.sin(clock*3+1.9)*2,c.y);cm.rotation.set(c.bank,-c.ang,Math.sin(clock*1.7+1.2)*.025,'YXZ');
  u.lm.color.copy(cc);u.em.color.copy(C(c.col,1.5));for(const f of u.flames)f.material.color.copy(cc);animShip(cm,thr,dt);fx2Ship(cm,c,thr);
- fxA(c.x,2,c.y,clock*.4,c.r*5,c.r*5,FXF.RET,1,cc.r*.18,cc.g*.18,cc.b*.18,1,0)}
+ {const f=C('#e6f6ff',1),zk=VZ(.4),k=(.5+.08*Math.sin(clock*2.4))*zk,s=c.r*4.5*VZ(.4);fxA(c.x,2,c.y,clock*.4,s*1.2,s*1.2,FXF.RET,1,f.r*.3*zk,f.g*.3*zk,f.b*.3*zk,1,0);fxA(c.x,1.8,c.y,0,s,s,FXF.RING,1,f.r*k,f.g*k,f.b*k,1,0)}coTag(c)}
+// The tag over the copilot for the first seconds of a flight, so nobody has to guess whose ship that is.
+function coTag(c){let el=coTag.el;if(!c||!G||G.state!=='play'||G.t>9){if(el)el.style.display='none';return}if(!el){el=coTag.el=document.createElement('div');el.className='blbl cot';document.body.appendChild(el)}
+ const s=project(c.x,c.r*2+34,c.y);if(!s.in){el.style.display='none';return}el.style.display='block';el.style.opacity=Math.min(1,(9-G.t)/1.5);el.style.transform=`translate(${s.x}px,${s.y}px) translate(-50%,-100%)`;if(el.dataset.k!==c.name){el.dataset.k=c.name;el.innerHTML=`<b>COPILOT</b> <span>${esc(c.name||'')}</span>`}}
 // hangar: the copilot holds a slot off the primary's wing and turns with it on the deck
 function coHangar(k,sc,dt){const ck=k===S.ship?coKey():null;if(!ck)return null;const cs=SHIPS[ck],cm=shipModel(ck),u=cm.userData,cc=C(cs.col,1),csc=clamp((22+cs.r*1.5)*CO.SC,sc*.6,sc*(cs.titan?.62:.85)),th=clock*.35,ro=sc*1.35+csc*(cs.titan?2.1:1.05),lx=-.42*ro,lz=.9*ro;
  cm.visible=true;cm.scale.setScalar(csc);cm.position.set(lx*Math.cos(th)+lz*Math.sin(th),csc*.55+sc*.12+Math.sin(clock*1.6+1.3)*3,-lx*Math.sin(th)+lz*Math.cos(th));cm.rotation.set(Math.sin(clock*.8+.7)*.06,th,0,'YXZ');
@@ -4744,7 +4758,7 @@ const c={drone:0,spitter:0,brute:0,lancer:0,tank:0,gunship:0};let hc=0,ac=0,b=nu
   const s=e.r*1.05*VZ(.22),ec=slowC?'#9ff3ff':e.col;
   setI(M.body,i,e.x,y,e.y,roll,-e.ya,0,s,s,s,C(ec,(e.hit>0?.96:e.elite?.5:.36)*EBK));
   setI(M.glow,i,e.x,y,e.y,e.type==='tank'?0:roll,-e.ya,0,s,s,s,e.hit>0?HITG:e.elite?GOLD:(e.type==='tank'||e.type==='gunship')&&!slowC?hueGlow(e):C(ec,2.5));
-  if(e.elite)fx2Elite(e,y)}
+  if(e.elite)fx2Elite(e,y);else if(e.type==='brute'||e.type==='tank'||e.type==='gunship'){const k=(.36+.06*Math.sin(clock*3+e.rot))*VZ(.4);fxA(e.x,1.6,e.y,0,e.r*3.2,e.r*3.2,FXF.RING,1,1*k,.16*k,.34*k,1,0)}}
  for(const k2 in EM){fin(EM[k2].body,c[k2]);fin(EM[k2].glow,c[k2])}fin(halo,hc);fin(aimM,ac);
  bossG.visible=!!b;if(!b&&G.wreck)fx2Wreck();
  if(b){const r=b.r,hf=b.hit>0,low=b.hp/b.max<.5,a=Math.atan2(p.y-b.y,p.x-b.x),car=G.mi%2===1;
@@ -5232,7 +5246,7 @@ function cardStats(c){try{const p=G.p;let rows=[],tags=null;
 const PXS=[
  {k:'titan',ic:'star',tab:'Titans',h:'Fly a Titan',p:'Three capital ships that only Pro pilots can commission. Each is built to order in the dry dock and launches with a fighter wing, broadsides and siege torpedoes.',f:['Aurelion · after 3 Pro months','Nyxara · after 6','Omnarch · after 9']},
  {k:'earn',ic:'cred',tab:'Earnings',h:'Every run pays more',p:'Double pilot XP, half again as many credits and more parts from every wreck. It applies to sectors, sieges and arena payouts.',f:[`${PX.xp}× pilot XP`,`${PX.cr}× credits`,`+${Math.round((PX.loot-1)*100)}% part drops`,`${PX.sup}× daily supply`]},
- {k:'ovd',ic:'speed',tab:'Overdrive',h:`Overdrive: ${PX.speed}× battle speed`,p:'Switch Overdrive on and every sector plays half again as fast. Same enemies, same rewards, less time per run.',f:['A 3:30 sector in 2:20','On or off whenever you like']},
+ {k:'ovd',ic:'speed',tab:'Fast forward',h:`Fast forward: ${PX.speed}× battle speed`,p:'Switch Fast forward on and every sector plays half again as fast. Same enemies, same rewards, less time per run.',f:['A 3:30 sector in 2:20','On or off whenever you like']},
  {k:'auto',ic:'power',tab:'Auto battle',h:'Auto battle',p:'One tap and your ship flies, dodges, fires its skill and picks upgrades that fit your build. Take the stick back any time.',f:['Campaign and Galaxy fights','Picks your upgrades']},
  {k:'emp',ic:'hex',tab:'Empire',h:'A bigger empire',p:`Hold ${PX.cap} more galaxy systems and bank ${PX.offH} hours of offline income instead of ${GX.CAP_H}.`,f:[`+${PX.cap} systems`,`${PX.offH}h offline income`]},
  {k:'more',ic:'crate',tab:'More',h:'And the rest',p:'',f:[]}];
@@ -5294,7 +5308,7 @@ function pxTitan(g,w,h,dt){pxStars(g,w,h,dt,.18);if(PXV.auto&&PXV.tk>3.1){PXV.tk
  const dw=Math.max(w*1.12,h*1.6*1.05),dh=dw/1.6,dx=(w-dw)/2,dy=(h-dh)/2-h*.07;
  if(PXV.m){g.globalAlpha=1;g.drawImage(thumbR.domElement,dx,dy,dw,dh);g.globalCompositeOperation='lighter';g.globalAlpha=.42;const s=1.035;g.drawImage(thumbR.domElement,dx-dw*(s-1)/2,dy-dh*(s-1)/2,dw*s,dh*s);g.globalCompositeOperation='source-over';g.globalAlpha=1}
  else{g.globalAlpha=.16;g.drawImage(thumbR.domElement,dx,dy,dw,dh);g.globalAlpha=1}}
-// a small top-down fight: used for Overdrive (it runs at 1.5x on PRO) and Auto battle (the ship flies itself on PRO)
+// a small top-down fight: used for Fast forward (it runs at 1.5x on PRO) and Auto battle (the ship flies itself on PRO)
 function pxFight(g,w,h,dt,kind){const fast=kind==='ovd'&&PXV.m?PX.speed:1,auto=kind==='auto'&&PXV.m,E=pxStars(g,w,h,dt*fast,kind==='ovd'?1.5*fast:.7),d=dt*fast;E.k+=d;
  const sy=h*.78,tgt=()=>{let b=null;for(const e of E.en)if(!b||e.y>b.y)b=e;return b};
  // ship: on Auto it lines up shots and slips between enemy fire; on manual in the auto slide it idles and takes hits
@@ -5819,6 +5833,22 @@ body.bossOn:has(#obj.boss) #boss{top:50px}
 #lvl:not(.live) .card.df .ci{border-radius:50%;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 7%,transparent) 70%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,transparent),0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent),0 0 16px color-mix(in srgb,var(--c) 30%,transparent)}
 #lvl.live .card.df .ci{border-radius:50%;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent)}
 .hp.sb::after{content:'';position:absolute;left:0;top:0;height:3px;width:calc(var(--brf,0)*100%);background:linear-gradient(90deg,#fff0b0,#ffd84a);box-shadow:0 0 6px #ffd84a;border-radius:0 2px 2px 0;transition:width .15s linear;pointer-events:none}
+/* the build spelled out (pause menu "Build details", and "Your build" when the weapon tray is tapped) */
+.bld{width:100%;max-width:560px}.bld summary{cursor:pointer;list-style:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:8px 2px;text-align:left}
+.bld summary::-webkit-details-marker{display:none}.bld summary::before{content:'▸';display:inline-block;margin-right:7px;transition:transform .15s}.bld[open] summary::before{transform:rotate(90deg)}
+.bl{display:grid;gap:5px;text-align:left}
+.blr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;align-items:center;padding:7px 10px;border-radius:11px;background:rgba(255,255,255,.045);border-left:3px solid var(--c)}
+.blr .bli{grid-row:1/3;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent)}
+.blr .bli .ic{width:19px;height:19px}
+.blr .blt{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}.blr .blt b{font-size:14.5px}.blr .blt .spc{font-style:normal;font-size:11px;color:var(--gd)}.blr .blt small{color:var(--dim);font-size:11.5px}
+.blr .blm{grid-column:2;display:flex;flex-wrap:wrap;gap:4px;font-size:11px}.blr .blm em{font-style:normal;color:var(--dim)}
+.blr .blm span{padding:1px 7px;border-radius:99px;border:1px solid color-mix(in srgb,var(--c) 42%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 8%,transparent)}.blr .blm span.xm{color:var(--gd);border-color:rgba(255,233,90,.5);background:rgba(255,233,90,.08)}
+#pause.peek .tb2,#pause.peek .kv,#pause.peek .arnote,#pause.peek .bld summary,#pause.peek .pzG button:not(#resB){display:none}
+#pause.peek #build{width:100%}
+#pause.peek{padding-bottom:0}
+#pause.peek .pzG{position:sticky;bottom:0;z-index:2;padding:10px 0 max(14px,env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(5,3,13,0),rgba(5,3,13,.94) 36%)}
+@media (orientation:landscape) and (max-height:520px){#pause.peek .bld{max-width:none}#pause.peek .bl{grid-template-columns:1fr 1fr}}
+.blbl.cot{font-size:10.5px;letter-spacing:.08em}.blbl.cot b{color:#f2fbff;background:rgba(4,18,26,.72);border:1px solid rgba(230,246,255,.7);border-radius:6px;padding:1px 6px}.blbl.cot span{color:#cfe9ff}
 /* boss arrival */
 #bossIn{position:fixed;left:0;right:0;top:clamp(120px,19vh,176px);pointer-events:none;opacity:0;background:none;text-align:center}
 #bossIn.biOn{animation:biF 2.2s ease both}
@@ -6190,6 +6220,39 @@ body.chatDock .chF{padding:10px}
 @media(min-width:900px) and (min-height:541px){#lvl:not(.live) #cards{grid-template-columns:repeat(3,minmax(0,300px));gap:16px}#lvl:not(.live) .card{padding:18px}}
 /* tight layouts (arena pick strip, phone landscape): two rows, no traits */
 #lvl.live .card .ctg,#lvl.live .card .cst div:nth-child(n+3){display:none}
+/* phone portrait: every level-up card and Reroll fit without scrolling (lf1-lf3 are set by fitCards, only as far as needed) */
+@media (max-width:640px) and (orientation:portrait){
+ #lvl:not(.live){gap:6px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ #lvl:not(.live) h2{font-size:22px}
+ #lvl:not(.live) #lvlH{margin:-2px 0 0!important;font-size:12.5px}
+ #lvl:not(.live) #cards{gap:7px}
+ #lvl:not(.live) .mb{order:3}#lvl:not(.live) #lvlTB{order:4}
+ #lvl:not(.live) .card{grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;padding:9px 12px 10px;border-radius:14px}
+ #lvl:not(.live) .card .ci{width:38px;height:38px;border-radius:11px}
+ #lvl:not(.live) .card.df .ci{border-radius:50%}
+ #lvl:not(.live) .card .ci .ic{width:22px;height:22px}
+ #lvl:not(.live) .card .tg{font-size:10px;padding-right:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #lvl:not(.live) .card .tg .rec{position:absolute;top:-9px;right:12px;margin:0;box-shadow:0 0 0 3px #0d0a20}
+ #lvl:not(.live) .card h3{font-size:16px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #lvl:not(.live) .card .lp{grid-column:3;grid-row:1/3;align-self:center;margin:0}
+ #lvl:not(.live) .card .lp i{width:10px}
+ #lvl:not(.live) .card .lp.mast{font-size:10px}
+ #lvl:not(.live) .card p{font-size:12.5px;line-height:1.3;margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ #lvl:not(.live) .card .cst{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;margin-top:6px;padding-top:6px}
+ #lvl:not(.live) .card .cst div{display:block;min-width:0}
+ #lvl:not(.live) .card .cst span{display:block;font-size:10px;line-height:1.25}
+ #lvl:not(.live) .card .cst em{gap:3px;line-height:1.25;flex-wrap:wrap}
+ #lvl:not(.live) .card .ctg{display:none}
+ #lvl:not(.live) .card .why{margin-top:6px;padding-top:5px;font-size:11.5px;-webkit-line-clamp:1}
+ #lvl:not(.live) .card.isrec .why{-webkit-line-clamp:2}
+ #lvl.lf1:not(.live) .card:not(.isrec) .why{display:none}
+ #lvl.lf2:not(.live) h2{font-size:18px}#lvl.lf2:not(.live) #lvlH{display:none}
+ #lvl.lf2:not(.live) .card p:not(.why){-webkit-line-clamp:1}#lvl.lf2:not(.live) .card.isrec .why{-webkit-line-clamp:1}
+ #lvl.lf3:not(.live){gap:4px}#lvl.lf3:not(.live) #cards{gap:5px}
+ #lvl.lf3:not(.live) .card{padding:6px 10px 7px}#lvl.lf3:not(.live) .card .ci{width:32px;height:32px}#lvl.lf3:not(.live) .card .ci .ic{width:19px;height:19px}
+ #lvl.lf3:not(.live) .card p:not(.why){margin-top:4px}#lvl.lf3:not(.live) .card .cst{margin-top:4px;padding-top:4px}#lvl.lf3:not(.live) .card .why{display:none}
+ #lvl.lf3:not(.live) .mb button{min-height:36px;padding:6px 16px}
+}
 #lvl.live .card .cst{font-size:11px;margin-top:5px;padding-top:5px}
 @media(max-height:520px){.card .ctg,.card .cst div:nth-child(n+3){display:none}.card .cst{font-size:11px;margin-top:5px;padding-top:5px;gap:1px}}
 @media(max-width:520px){.card .cst{font-size:12.5px}}

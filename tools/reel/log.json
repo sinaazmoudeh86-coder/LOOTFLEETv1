@@ -35,7 +35,6 @@
   },
   {
    "date": "2026-12-24",
-   "scheduled_for": "2026-12-24T19:16-06:00",
    "reel": "reel_4",
    "ship": "wisp",
    "tier": 2,
@@ -46,7 +45,9 @@
    "kicker": "No download. No install. Just tap play.",
    "thumb": "img/fb/reel_4.webp",
    "platform": "facebook_reel",
-   "posted_by": "evening session (Windows Chrome), scheduled in Facebook's planner; add url after it posts"
+   "posted_by": "evening session (Windows Chrome), scheduled in Facebook's planner",
+   "at": "2026-12-24T19:16-06:00",
+   "url": "https://www.facebook.com/reel/1581472520406861/"
   }
  ]
 }

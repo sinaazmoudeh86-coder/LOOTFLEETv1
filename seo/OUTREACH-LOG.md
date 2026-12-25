@@ -25,6 +25,10 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | GameDistribution | NEEDS SINA DECISION (revenue-share licence) (2026-12-24) | - |
 | Alpha Beta Gamer (site/YouTube pitch) | READY TO SEND; contact address not found yet (2026-12-24) | - |
 | TIGSource forum (Playtesting board) | READY TO POST; rules not verified (2026-12-24) | - |
+| Pocket Gamer (reviews email) | READY TO SEND (2026-12-25) | - |
+| TouchArcade forums (iPhone/iPad Games) | READY TO POST (2026-12-25) | - |
+| Reddit r/iosgaming | DRAFT for Sina; Saturday only, [Dev] tag (2026-12-25) | - |
+| Bluesky (#gamedev #indiedev) | READY TO POST; signup may have a CAPTCHA (2026-12-25) | - |
 
 ---
 
@@ -294,6 +298,88 @@ Still pending from earlier runs (need a browser): Game Jolt account + page, Indi
 
 ### Reddit drafts for Sina
 - No new Reddit draft this run. r/WebGames (item 9) is still waiting for Sina to post.
+
+### Blocked on CAPTCHA/password
+- None hit (no browser). Still open: itch.io login for the Devlogs topic needs Sina's GitHub password (from 2026-12-24).
+
+---
+
+## 2026-12-25 (scheduled run, 13:44 UTC)
+
+No browser or Gmail tools in this cloud run (not linked to Sina's computer) for the third run in a row, so no accounts were made, nothing was posted and Gmail was not touched. Everything below is READY TO POST / READY TO SEND. GA4 referrers (property 571157020): not checked; no GA4 access in this session.
+
+Still pending from earlier runs (all need a browser): Game Jolt account + page, IndieDB account + profile, Newgrounds upload, AlternativeTo submission, Y8 terms check, Product Hunt account, Alpha Beta Gamer contact, TIGSource post, itch.io Devlogs topic (blocked on itch login). Armor Games: emailed 2026-12-24; do not email again.
+
+### 17. Pocket Gamer: READY TO SEND (one email, from rafeekiwins@gmail.com)
+- How (https://pocketgamer.com/pages/contact-us/): reviews go to reviews@pocketgamer.co.uk with "info on the game, a promo code (or APK file), and some assets"; news tips to news@pocketgamer.co.uk. "We can't review every game we're sent." "Don't ask whether we want one - just send it." Their 2015 guide (https://www.pocketgamer.com/features/developers-how-to-tell-pocket-gamer-and-appspy-about-your-game) says keep it concise and front-load the good stuff. The game is free, so no promo code is needed.
+- Send to reviews@pocketgamer.co.uk only (not both addresses). Attach `portal-kit/shot-combat.png`, `shot-boss.png`, `shot-galaxy-map.png`.
+- Exact email:
+
+> **To:** reviews@pocketgamer.co.uk
+> **Subject:** Loot Fleet (free, iPhone): a neon 3D survivors-like space shooter
+>
+> Hi Pocket Gamer team,
+>
+> Loot Fleet is a free 3D space shooter in the survivors-like style, out now on iPhone. You only steer; your weapons aim and fire on their own, each level-up is a pick between upgrade cards, and a run is about two minutes plus a sector boss. I'm Sina, the solo developer.
+>
+> - App Store (free, no code needed): https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+> - Also playable in the browser: https://lootfleet.com
+> - 21 ships with their own skills, 19 weapons, 10 loot tiers, an 18-world campaign, a galaxy map to take from AI factions, daily missions and an idle auto-farm
+> - Android version is in the works
+>
+> Three screenshots are attached. I'm happy to send more assets, a short clip, or answer questions about how it was made.
+>
+> Thanks for reading,
+> Sina
+
+### 18. TouchArcade forums, iPhone/iPad Games: READY TO POST
+- How: a forum answer on released games (https://devforums.toucharcade.com/threads/rules-for-posting-games.412978) says "just start a thread in the iPhone/iPad Games forum and add the bracketed country label to the title"; it links the official rules thread (https://toucharcade.com/community/threads/how-to-post-ios-games-on-the-toucharcade-forums-please-read.303736/), which wasn't read this run. Read it first in the browser run and follow it. Staff best practices (https://devforums.toucharcade.com/threads/how-to-post-upcoming-ios-games-and-or-beta-tests-on-the-toucharcade-forums.303740): a descriptive title leading with game and studio name, GIFs/media, and use the thread as a running devlog. One thread only; reply to comments, no bumping.
+- Account: register with rafeekiwins@gmail.com, username "lootfleet". Stop at any CAPTCHA.
+- Images: `portal-kit/shot-combat.png`, `shot-levelup.png`, `shot-boss.png`.
+- Exact thread (adjust the bracketed label to whatever the rules thread requires, likely [Universal] or the country code):
+
+> **Title:** [Universal] Loot Fleet – neon 3D survivors-like space shooter (free) by Sina
+>
+> **Body:**
+> Hi TouchArcade! I'm Sina, the solo developer of Loot Fleet, which is out now on iPhone for free.
+>
+> It's a 3D space shooter in the survivors-like style: you only steer (drag anywhere), your weapons aim and fire on their own, and every level-up is a choice between upgrade cards. A run is about two minutes and ends with a sector boss.
+>
+> [screenshot: combat] [screenshot: level-up cards] [screenshot: boss]
+>
+> - 21 ships, each with its own skill
+> - 19 weapons and 10 loot tiers
+> - 18-world campaign with bosses, plus a galaxy map to take from AI factions
+> - Daily missions and an idle auto-farm for when you're away
+>
+> App Store: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+>
+> I'll use this thread for update notes. I'd really like to hear how it runs on your device (especially older iPhones and iPads) and whether any upgrade feels like an obvious must-pick.
+
+### 19. Reddit r/iosgaming: DRAFT for Sina to post himself (browser can't reach Reddit)
+- Rules (sidebar via Redlib mirror, https://axebps-redlib.hf.space/r/iosgaming/wiki/config/sidebar; live wording may differ): developers must identify themselves; post must start with "[Dev]" and use the "Developer" flair; "Self promotion can only be done on a Saturday", and only if the Saturday self-promo post is pinned that day; accounts under two months old or with 250 karma or less get held for mod approval; link straight to the App Store; no YouTube or shortened links.
+- Post on a Saturday (next: 2027-01-02), only if the self-promo pin is up. Link: the App Store URL.
+- Exact title: `[Dev] Loot Fleet – a free neon 3D survivors-like space shooter: you steer, your guns fire themselves, you pick the upgrades`
+- Exact body/first comment:
+
+> I'm the solo dev. Loot Fleet is a 3D space shooter in the Vampire Survivors style: drag to steer, weapons fire automatically, and every level-up is a choice between upgrade cards. Runs are about two minutes and end with a boss, so it works well in short sessions. There's also an 18-world campaign, 21 ships, 19 weapons and a galaxy map to conquer.
+>
+> Free on the App Store: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+>
+> I'd love feedback on performance on older devices and on whether the first minute explains itself. Happy to answer anything.
+
+### 20. Bluesky (#gamedev #indiedev #screenshotsaturday): READY TO POST
+- Why: active indie dev community with feeds that collect #gamedev and #ScreenshotSaturday posts. Self-posting your own game is normal there; keep it to real progress posts, not repeated ads.
+- Account: sign up at bsky.app with rafeekiwins@gmail.com, handle "lootfleet.bsky.social", display name "Loot Fleet (Sina)", bio below. Signup may show a CAPTCHA: stop and note it for Sina. Avatar `portal-kit/cg-cover-800x800.jpg`, banner `portal-kit/cg-cover-1920x1080.jpg`.
+- Bio: `Solo dev of Loot Fleet, a neon 3D survivors-like space shooter. Free in the browser and on iPhone. https://lootfleet.com`
+- First post (under 300 characters; attach `shot-boss.png` + `shot-combat.png` with the alt text from item 7). Best on a Saturday:
+
+> Loot Fleet is my neon 3D survivors-like: you only steer, your guns fire on their own, and every level-up is a pick between upgrade cards. Two-minute runs, then a boss. Free in the browser and on iPhone. https://lootfleet.com
+>
+> #gamedev #indiedev #ScreenshotSaturday
+
+### Reddit drafts for Sina
+- New: r/iosgaming (item 19), Saturdays only. Still waiting: r/WebGames (item 9).
 
 ### Blocked on CAPTCHA/password
 - None hit (no browser). Still open: itch.io login for the Devlogs topic needs Sina's GitHub password (from 2026-12-24).

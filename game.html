@@ -1132,7 +1132,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.11.2';
+const LF_BUILD='2.11.3';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2231,7 +2231,7 @@ function togglePause(){if(!G)return;if(G.arena){if(G.state!=='play')return;const
 function drawBuild(){const p=G.p;$('build').innerHTML=`<div class="tb2">${tbHTML()}</div><div class="kv" style="max-width:560px;width:100%">${[['hull','Hull',`${Math.ceil(p.hp)}/${p.maxHp}`],['shield','Shields',`${Math.ceil(p.sh)}/${Math.round(p.shMax)}`],['dmg','Damage','×'+p.dmg.toFixed(2)],['rate','Fire rate','×'+p.rate.toFixed(2)],['crit','Crit',Math.round(p.crit*100)+'%'],['speed','Speed',Math.round(p.spd)]].map(([i,n,v])=>`<div><b>${I(i)} ${v}</b><span>${n}</span></div>`).join('')}</div>`;
  autoUI();$('camB').innerHTML='<small>Camera</small><b>'+S.cam[0].toUpperCase()+S.cam.slice(1)+'</b>';$('muteB2').innerHTML='<small>Sound</small><b>'+(S.mute?'Off':'On')+'</b>'}
 let lastRun=null;
-function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.cur&&COACH.cur.step){COACH.cur=null;coachDraw(null)}
+function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.cur&&(COACH.cur.step||TUT.includes(COACH.cur))){COACH.cur=null;COACH.hid=0;coachDraw(null)}
  if(G.state==='over')return;G.state='over';
  const m=MAPS[G.mi],mult=(G.mode==='run'?tierMul(G.tier,'rw'):1+.5*(G.tier-1))*(1+.25*G.d)*(G.sec!=null?SECT[G.sec].mult:1),p=G.p,notes=[];
  const end=G.mode!=='run',AR=G.arena,place=AR?arenaRows().findIndex(r=>r.me)+1:0;if(AR&&G.arena.t>0)win=false;
@@ -3225,6 +3225,7 @@ function coachTick(dt){
  {const sh=!!(G&&G.tutS===0&&G.state==='play'&&G.tutD<420);if(coachTick.sh!==sh){coachTick.sh=sh;document.body.classList.toggle('steer',sh);if(sh)$('steerH').lastChild.textContent=('ontouchstart' in window)?'Drag anywhere to steer':'Move with WASD or the arrow keys'}}
  if(G&&G.tutS!=null&&G.tutS<TUT.length&&G.state==='play'&&G.tutS<TUT.length){const s=TUT[G.tutS];if(COACH.cur!==s){COACH.cur=s;COACH.t=0;COACH.hid=0;coachDraw({step:`${G.tutS+1}/${TUT.length}`,title:s.t,text:typeof s.x==='function'?s.x():s.x})}COACH.t+=dt;if(!COACH.hid&&COACH.t>TUT_SHOW[G.tutS]){COACH.hid=1;coachDraw(null)}
   if(s.done(dt)||(COACH.t>TUT_MAX[G.tutS]&&!(G.tutS===2&&G.pend>0))){G.tutS++;sfx('pick');if(G.tutS>=TUT.length){S.tutDone=1;save();COACH.cur=null;coachDraw(null)}}return}
+ if(COACH.cur&&TUT.includes(COACH.cur)&&!(G&&G.tutS!=null&&G.tutS<TUT.length)){COACH.cur=null;COACH.hid=0;coachDraw(null)}   // a training step never outlives its flight
  if(HINTRO.on){return}
  if(COACH.cur&&!COACH.cur.step){COACH.t+=dt;if(COACH.t>COACH.cur.dur){COACH.cur=null;coachDraw(null)}return}
  if(COACH.cur&&COACH.cur.step){COACH.cur=null;coachDraw(null)}

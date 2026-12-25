@@ -360,7 +360,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 </div>
 <div id="galH" class="hide"><div class="gctl"><button class="btn" data-gv="in" aria-label="Zoom in">+</button><button class="btn" data-gv="out" aria-label="Zoom out">−</button><button class="btn" data-gv="rot" aria-label="Rotate">⟳</button><button class="btn" data-gv="home" aria-label="Center on home">⌂</button></div><div class="gleg"><span style="--c:#3df0ff">You</span><span style="--c:#ff2e63">Enemy pilot</span><span style="--c:#ffb02e">Natural citadel</span><span style="--c:#e8ff5a">Boss system</span><span style="--c:#a39bcc">Unclaimed</span><span style="--c:#3a3a8a">Locked ring</span><span style="--c:#7ff8ff">Income stream</span></div></div>
 <div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><button id="chatB" class="hide" type="button" aria-label="Fleet chat"></button><section id="chatP" class="hide" aria-label="Fleet chat"></section><div id="mailM" class="hide" role="dialog" aria-modal="true" aria-label="Fleet Mail"></div><div id="dayM" class="hide" role="dialog" aria-modal="true" aria-label="Today in Loot Fleet"></div><div id="proM" class="hide"></div><div id="rankM" class="hide" role="dialog" aria-modal="true" aria-label="Pilot profile"></div><div id="alertM" class="hide" role="dialog" aria-modal="true" aria-label="Under attack"></div>
-<div id="asb" class="hide"></div>
+<div id="asb" class="hide"></div><div id="sesM" class="hide"></div>
 <style>
 .galv #tag{display:none}
 #galH{position:fixed;left:16px;top:70px;display:flex;flex-direction:column;gap:8px;pointer-events:none;z-index:3}
@@ -779,7 +779,7 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
  <button id="trLog" class="hide">Have an account? <b>Log in</b></button>
  <div id="xpbar"><i id="xpf"></i></div>
  <div class="tl"><div id="lvR"><b id="lv">1</b></div><div class="vb"><div class="hp sb"><i id="sbf"></i><span id="sbt"></span></div><div class="hp"><i id="hpl"></i><i id="hpf"></i><span id="hpt"></span></div></div></div>
- <div class="tc"><div id="tm">0:00</div><div id="obj"><span id="objI"></span><small id="objS"></small><span id="objL"></span><b id="objT"></b><i id="objP"></i></div><div id="ghR" class="gh hide"></div><div id="idleH" class="hide"><span class="ib">IDLE</span><span>Wave <b id="idleW">1</b></span><span>Earned <b id="idleB" class="g">0</b> cr</span><span><b id="idleM">—</b>/min</span><span>Deaths <b id="idleD">0</b><em id="idleN"></em></span><button id="idleC" class="btn p">End idle</button></div></div>
+ <div class="tc"><div id="tm">0:00</div><div id="obj"><span id="objI"></span><small id="objS"></small><span id="objL"></span><b id="objT"></b><i id="objP"></i></div><div id="ghR" class="gh hide"></div><div id="idleH" class="hide"><span class="ib">IDLE</span><span class="iw">Wave <b id="idleW">1</b></span><span class="ie">Earned <b id="idleB" class="g">0</b> cr</span><span class="im"><b id="idleM">—</b>/min</span><span class="idd">Deaths <b id="idleD">0</b></span><em id="idleN"></em><button id="idleC" class="btn p">End idle</button></div></div>
  <div class="tr"><span id="kc">0</span><button id="ovdHB" class="hide" aria-pressed="false" aria-label="Overdrive 1.5x speed (Pro)">1.5×</button><button id="autoB" class="hide" aria-pressed="false" aria-label="Auto battle (Pro)">AUTO</button><button id="pz" aria-label="Pause"><i></i></button></div>
  <div id="boss" class="hide"><div class="bh"><span id="bnI"></span><span id="bnm">THE LATTICE</span><b id="bpc"></b></div><div class="bbar"><i id="bfl"></i><i id="bf"></i></div></div>
  <div id="bossIn" aria-hidden="true"></div><div id="inds" aria-hidden="true"></div>
@@ -872,6 +872,7 @@ const IC={
  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
  map:'<circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18" cy="6.5" r="2.5"/><circle cx="17.5" cy="18" r="1.6"/><path d="M7.6 15.8 15.9 8.3M15.8 17.8H8.1"/>',
  fleet:'<path d="M21.5 12 9 5.5 7.3 9.4H3l2.2 2.6L3 14.6h4.3L9 18.5z"/><path d="M9 9.5v5"/>',
+ devices:'<rect x="2.5" y="4" width="13" height="9.5" rx="1.6"/><path d="M6 17h6M9 13.5V17"/><rect x="15.5" y="9" width="6" height="11" rx="1.5"/><path d="M18 17.6h1"/>',
  wing:'<path d="M21.5 9 10.5 3.6 9 7H5.2l2 2-2 2H9l1.5 3.4z"/><path d="M16 17.6 9.4 14.4l-.9 2H6.2l1.2 1.2-1.2 1.2h2.3l.9 2z"/>',
  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
  missions:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9"/><path d="M18 6l3-3M18 3v3h3"/>',
@@ -1144,7 +1145,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.13.2';
+const LF_BUILD='2.13.3';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1156,15 +1157,57 @@ const cloudReady=()=>!SANDBOX&&!!(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.s
 const weight=s=>s?((s.lvl||1)*1e6+(s.xp||0)+((s.st&&s.st.runs)||0)*50+(s.cr||0)*.01):0;
 function cleanName(n){return String(n||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,24)}
 function setStatus(st){AUTH.status=st;{const gp=$('gSave');if(gp)gp.classList.toggle('hide',!(AUTH.cloud&&!AUTH.uid))}const els=[...document.querySelectorAll('#syncD,.syncS')];for(const e of els)if(e.classList.contains('syncS'))e.style.minWidth='108px';if(!els.length)return;const M={local:['Guest · saved on this device','#a39bcc'],saving:['Saving…','#ffe95a'],saved:['Cloud saved','#7dff6a'],error:['Offline · will retry','#ff6a8a'],conflict:['Synced from another device','#3df0ff']};const[t,c]=M[st]||M.local;for(const el of els){el.textContent=t;el.style.color=c}}
+
+/* ---- one active copy per pilot ----
+   A copy of the game the pilot opens becomes the active one. The copy that was active (another device, browser or tab on the
+   same pilot) is paused at once, stops saving, and shows a prompt with one button to take the session back, which reloads it
+   from the cloud save. Same browser: BroadcastChannel. Other devices: session2_claim / session2_ping, and save2_push refuses a
+   replaced copy's saves on the server.
+   Only a copy the pilot opened takes over. A page that reloads (the update flow reloads tabs on its own) keeps its session id
+   in sessionStorage: if it was the active copy it still is, and if another copy is live it steps aside instead of knocking that
+   one off. A copy that loads in a background tab steps aside for a live copy too. A paused copy stays paused across reloads. */
+const SES=(()=>{const rid=()=>{try{return crypto.randomUUID()}catch(_){return'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,14)}};
+ let id='',fresh=true;try{id=sessionStorage.getItem('lf2-sid')||'';fresh=!id||sessionStorage.getItem('lf2-take')==='1';sessionStorage.removeItem('lf2-take');if(!id){id=rid();sessionStorage.setItem('lf2-sid',id)}}catch(_){}
+ // id: this tab's session, kept across reloads. tab: this page load. fresh: the pilot opened this copy (or pressed "Play here instead"), it did not just reload
+ return{id:id||rid(),tab:rid(),fresh,lost:false,bc:null,pt:null,note:'',hid:0}})();
+function sesDev(){const u=navigator.userAgent||'',os=/iPhone/.test(u)?'iPhone':/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1)?'iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Macintosh|Mac OS X/.test(u)?'Mac':/CrOS/.test(u)?'Chromebook':/Linux/.test(u)?'Linux':'another device';
+ if(NATIVE)return'the '+os+' app';const br=/Edg\//.test(u)?'Edge':/OPR\//.test(u)?'Opera':/Firefox\/|FxiOS/.test(u)?'Firefox':/CriOS|Chrome\//.test(u)?'Chrome':/Safari\//.test(u)?'Safari':'a browser';return br+' on '+os}
+const sesWho=()=>AUTH.uid||(AUTH.guest?'guest':'');
+function sesInit(){let was=false;try{was=sessionStorage.getItem('lf2-ses-lost')==='1'}catch(_){}
+ try{SES.bc=new BroadcastChannel('lf2-session');SES.bc.onmessage=e=>{const m=e.data||{};if(m.tab===SES.tab||!sesWho()||m.who!==sesWho()||SES.lost)return;
+   // a copy the pilot just opened takes over; one that only reloaded, or loaded in the background, is told this copy holds the session
+   if(m.t==='hello'){if(m.fresh)sesLost('another tab in this browser');else try{SES.bc.postMessage({t:'held',to:m.tab,who:sesWho(),tab:SES.tab})}catch(_){}}
+   else if(m.t==='held'&&m.to===SES.tab)sesLost('another tab in this browser')}}catch(_){}
+ if(was)sesLost('')}
+// "I am the active copy for this pilot": other tabs of this browser on the same pilot step down, or answer that they hold the session
+function sesHello(){if(SES.lost)return;try{SES.bc&&SES.bc.postMessage({t:'hello',tab:SES.tab,who:sesWho(),fresh:SES.fresh&&!document.hidden})}catch(_){}}
+async function sesClaim(){if(!AUTH.uid||!AUTH.client||SES.lost)return;
+ try{ // a reloaded or background page never takes a session that is live somewhere else (seen in the last two minutes)
+  if(!SES.fresh||document.hidden){const{data}=await AUTH.client.rpc('session2_ping',{p_sid:SES.id});if(data&&data.ok===false&&data.ago!=null&&data.ago<120){sesLost(data.dev||'another device');return}}
+  const{data,error}=await AUTH.client.rpc('session2_claim',{p_sid:SES.id,p_dev:sesDev()});if(error)throw error;if(data&&data.took)SES.note=`You are now playing here. Loot Fleet was paused on ${data.dev||'your other device'}.`}catch(_){}
+ SES.fresh=false;clearInterval(SES.pt);SES.pt=setInterval(()=>{if(document.hidden&&SES.hid++%3)return;sesPing()},20000)}
+async function sesPing(){if(!AUTH.uid||!AUTH.client||SES.lost||SES.pinging)return;SES.pinging=1;
+ try{const{data,error}=await AUTH.client.rpc('session2_ping',{p_sid:SES.id});if(error)throw error;if(data&&data.ok===false)sesLost(data.dev||'another device');else if(data&&data.none)sesClaim()}catch(_){}finally{SES.pinging=0}}
+function sesLost(dev){if(SES.lost)return;SES.lost=true;clearInterval(SES.pt);clearTimeout(AUTH.pushT);
+ try{sessionStorage.setItem('lf2-ses-lost','1');if(AUTH.uid)localStorage.setItem('lf2-stale::'+AUTH.uid,'1')}catch(_){}
+ try{if(G&&G.state==='play')G.state='pause'}catch(_){}
+ const el=$('sesM');el.innerHTML=`<div class="sesC" role="alertdialog" aria-modal="true" aria-labelledby="sesT" aria-describedby="sesD"><span class="sesI">${I('devices')}</span><h2 id="sesT">Loot Fleet is open somewhere else</h2><p id="sesD">${dev?`This pilot is now flying in <b>${esc(dev)}</b>.`:'This pilot is flying in another copy of the game.'} Only one copy can be active at a time, so your save stays in one piece. This copy is paused.</p><button class="big pri" id="sesGo">Play here instead</button><small>The other copy will be paused, and this one reloads with your latest save.</small></div>`;
+ el.classList.remove('hide');try{$('sesGo').focus()}catch(_){}try{track('session_paused',{where:dev?(/tab/.test(dev)?'tab':'device'):'reload'})}catch(_){}}
+document.addEventListener('click',e=>{if(!e.target.closest('#sesGo'))return;try{sessionStorage.removeItem('lf2-ses-lost');sessionStorage.setItem('lf2-take','1')}catch(_){}try{track('session_taken_back',{})}catch(_){}location.reload()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sesPing()});addEventListener('focus',()=>sesPing());
 // persistent save: local first, then debounced cloud push
-function persist(){try{localStorage.setItem(storeKey(),JSON.stringify(S))}catch(e){}if(AUTH.uid){AUTH.dirty=true;clearTimeout(AUTH.pushT);AUTH.pushT=setTimeout(pushSave,2500)}}
-async function pushSave(){if(!AUTH.uid||AUTH.pushing)return;AUTH.pushing=true;AUTH.dirty=false;setStatus('saving');
- try{const{data,error}=await AUTH.client.rpc('save2_push',{p_rev:AUTH.rev,p_data:S});if(error)throw error;
-  if(data&&data.ok){AUTH.rev=data.rev;AUTH.last=Date.now();setStatus('saved')}
-  else if(data&&data.conflict){AUTH.rev=data.rev;if(weight(data.data)>weight(S)){S=normalize(data.data);try{localStorage.setItem(storeKey(),JSON.stringify(S))}catch(_){}setStatus('conflict');if(!G)renderMenu()}else{AUTH.dirty=true}}
+function persist(){if(SES.lost)return; // a paused copy writes nothing: the active copy owns the save
+ try{localStorage.setItem(storeKey(),JSON.stringify(S))}catch(e){}if(AUTH.uid){AUTH.dirty=true;clearTimeout(AUTH.pushT);AUTH.pushT=setTimeout(pushSave,2500)}}
+async function pushSave(){if(!AUTH.uid||AUTH.pushing||SES.lost)return;AUTH.pushing=true;AUTH.dirty=false;setStatus('saving');
+ try{const{data,error}=await AUTH.client.rpc('save2_push',{p_rev:AUTH.rev,p_data:S,p_sid:SES.id});if(error)throw error;
+  if(data&&data.ok){AUTH.rev=data.rev;AUTH.last=Date.now();setStatus('saved');syncMark()}
+  else if(data&&data.session){sesLost(data.dev||'another device');return}
+  else if(data&&data.conflict){AUTH.rev=data.rev;if(weight(data.data)>weight(S)){S=normalize(data.data);try{localStorage.setItem(storeKey(),JSON.stringify(S))}catch(_){}syncMark();setStatus('conflict');if(!G)renderMenu()}else{AUTH.dirty=true}}
   else throw new Error((data&&data.error)||'save failed')}
  catch(e){setStatus('error');AUTH.dirty=true;clearTimeout(AUTH.pushT);AUTH.pushT=setTimeout(pushSave,15000)}
- finally{AUTH.pushing=false;if(AUTH.dirty&&AUTH.status!=='error'){clearTimeout(AUTH.pushT);AUTH.pushT=setTimeout(pushSave,1500)}}}
+ finally{AUTH.pushing=false;if(AUTH.dirty&&AUTH.status!=='error'&&!SES.lost){clearTimeout(AUTH.pushT);AUTH.pushT=setTimeout(pushSave,1500)}}}
+// which cloud revision this device last saw: at sign-in it tells a local copy that is ahead from one that is behind
+function syncMark(){try{localStorage.setItem('lf2-sync::'+AUTH.uid,JSON.stringify({rev:AUTH.rev,t:Date.now()}));localStorage.removeItem('lf2-stale::'+AUTH.uid)}catch(_){}}
 addEventListener('pagehide',()=>{try{if(G&&G.idle)idlePay()}catch(_){}if(AUTH.uid&&AUTH.dirty)pushSave()});
 
 /* ---- forced update for browser players (desktop + mobile web; native apps update through the stores) ----
@@ -1242,17 +1285,22 @@ async function emailSubmit(ev){ev.preventDefault();if(!AUTH.cloud)return;const e
  catch(e){msg(friendly(e))}finally{$('lgS').disabled=false}}
 async function forgot(){const email=$('lgE').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return msg('Type your email above first.');
  const{error}=await AUTH.client.auth.resetPasswordForEmail(email,{redirectTo:NATIVE?WEB_GAME:location.origin+location.pathname});msg(error?friendly(error):'Reset link sent. Check your inbox.',!error)}
-function enterGuest(){try{if(!sessionStorage.getItem('lf2-ga-g')){sessionStorage.setItem('lf2-ga-g','1');track('guest_start')}}catch(_){}if(AUTH.pz){AUTH.pz=0;if(G&&G.state==='pause'){hideLogin();G.state='play';show('hud');return}}if(AUTH.savePrompt||AUTH.guest&&S){saveLater();return}AUTH.guest=true;AUTH.uid=null;try{localStorage.setItem('lf2-guest','1')}catch(_){}S=loadLocal(GUEST_KEY);ensureStarter();hideLogin();setStatus('local');galInit();galWelcome();enterGame();pushLB()}
+function enterGuest(){try{if(!sessionStorage.getItem('lf2-ga-g')){sessionStorage.setItem('lf2-ga-g','1');track('guest_start')}}catch(_){}if(AUTH.pz){AUTH.pz=0;if(G&&G.state==='pause'){hideLogin();G.state='play';show('hud');return}}if(AUTH.savePrompt||AUTH.guest&&S){saveLater();return}AUTH.guest=true;AUTH.uid=null;try{localStorage.setItem('lf2-guest','1')}catch(_){}sesHello();S=loadLocal(GUEST_KEY);ensureStarter();hideLogin();setStatus('local');galInit();galWelcome();enterGame();pushLB()}
 async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){sessionStorage.setItem('lf2-ga-auth','1');const pv=(user.app_metadata||{}).provider||'email',nw=Date.now()-new Date(user.created_at).getTime()<300000;track(nw?'sign_up':'login',{method:pv})}}catch(_){}
  if(AUTH.savePrompt){track('signup_from_prompt',{stage:AUTH.savePrompt});AUTH.savePrompt=0;$('lgGu').textContent='Continue as guest →'}if(G){G.state='over';G=null;show('menu')}$('trLog').classList.add('hide');AUTH.pz=0;
  AUTH.uid=user.id;AUTH.email=user.email||'';AUTH.provider=(user.app_metadata&&user.app_metadata.provider)||'email';AUTH.guest=false;try{localStorage.removeItem('lf2-guest')}catch(_){}
+ sesHello();await sesClaim(); // take the session before reading the save, so a copy still open elsewhere cannot write after this
  const meta=user.user_metadata||{};let local=null,cloud=null,note='';
  try{const r=localStorage.getItem(storeKey());local=r?JSON.parse(r):null}catch(_){}
  try{const{data,error}=await AUTH.client.rpc('save2_pull');if(error)throw error;if(data&&data.data&&Object.keys(data.data).length){cloud=data.data;AUTH.rev=data.rev}else AUTH.rev=-1}catch(e){AUTH.rev=-1;setStatus('error')}
- let pick=cloud&&local?(weight(local)>weight(cloud)?local:cloud):(cloud||local);
+ // Which copy is the truth? If the cloud still holds exactly what this device pushed last, the local copy can only be the
+ // same or ahead (a tail that was never sent). If the cloud has moved on, the pilot played somewhere else since, so the
+ // cloud wins, as it does for a copy that was paused. A device with no sync mark yet (older builds) uses the heavier save.
+ let sync=null,stale=false;try{sync=JSON.parse(localStorage.getItem('lf2-sync::'+AUTH.uid)||'null');stale=localStorage.getItem('lf2-stale::'+AUTH.uid)==='1'}catch(_){}
+ let pick=cloud&&local?(stale?cloud:sync&&sync.rev!=null?(sync.rev===AUTH.rev?local:cloud):(weight(local)>weight(cloud)?local:cloud)):(cloud||local);
  if(!pick){const g=loadLocal(GUEST_KEY);if(weight(g)>weight(normalize(null))+1){pick=g;note='Fleet saved. It now follows your account to any device.'}}
  S=normalize(pick);if(!S.callsign)S.callsign=cleanName(meta.full_name||meta.name||(AUTH.email.split('@')[0]))||'Pilot';ensureStarter();
- persist();clearTimeout(AUTH.pushT);await pushSave();hideLogin();galInit();galWelcome();enterGame();if(note)toastMenu(note);pushLB();fetchPro();refSync();if(NATIVE)iapRefresh(true)}
+ persist();clearTimeout(AUTH.pushT);await pushSave();hideLogin();galInit();galWelcome();enterGame();if(note)toastMenu(note);if(SES.note){const n=SES.note;SES.note='';setTimeout(()=>toastMenu(n),1500)}pushLB();fetchPro();refSync();if(NATIVE)iapRefresh(true)}
 function toastMenu(t){let box=$('mts');if(!box){box=document.createElement('div');box.id='mts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
  for(const c of box.children)if(c.textContent===t)return;while(box.children.length>=3)box.firstChild.remove();const d=document.createElement('div');d.className='mtoast';d.textContent=t;box.appendChild(d);setTimeout(()=>d.remove(),4200)}
 // one overlay at a time: anything that would pop up waits while another sheet, modal or tour is open
@@ -1266,7 +1314,7 @@ async function deleteAccount(){if(!AUTH.uid||!AUTH.client)return;
   track('account_deleted');try{for(const k of Object.keys(localStorage))if(k.indexOf('lf2')===0)localStorage.removeItem(k)}catch(_){}
   try{await AUTH.client.auth.signOut()}catch(_){}alert('Your account has been deleted.');location.reload()}catch(e){alert('Could not delete your account: '+(e.message||e)+'\nPlease try again or email support@lootfleet.com.')}}
 async function signOut(){if(AUTH.uid&&AUTH.dirty)await pushSave();try{await AUTH.client.auth.signOut()}catch(_){}try{localStorage.removeItem('lf2-guest')}catch(_){}location.reload()}
-async function authStart(){
+async function authStart(){sesInit();
  $('lgTabC').addEventListener('click',()=>setMode('create'));$('lgTabL').addEventListener('click',()=>setMode('login'));
  $('lgG').addEventListener('click',()=>oauth('google'));$('lgA').addEventListener('click',()=>oauth('apple'));$('lgF').addEventListener('submit',emailSubmit);$('lgFg').addEventListener('click',forgot);$('lgGu').addEventListener('click',enterGuest);
  $('rsF').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('rsP').value;if(pw.length<6){$('rsM').textContent='At least 6 characters.';return}const{error}=await AUTH.client.auth.updateUser({password:pw});$('rsM').textContent=error?friendly(error):'Password saved.';if(!error)setTimeout(()=>$('resetM').classList.add('hide'),900)});
@@ -2242,7 +2290,7 @@ function dpsReport(){const tot=Object.values(G.dt).reduce((a,b)=>a+b,0),ks=Objec
  box.innerHTML=`<h4><span>DAMAGE REPORT</span><span>${fmtK(tot)} total · ${fmtK(tot/Math.max(1,G.t))} avg DPS · ${fmtK(G.peak)} peak</span></h4>`+ks.map(k=>{const[n,ic,c]=srcInfo(k),pc=G.dt[k]/tot*100;return`<div class="dr" style="--c:${c}"><span>${I(ic)}</span><div class="dn"><b>${n}</b><i style="width:${pc/ (G.dt[ks[0]]/tot*100)*100}%"></i></div><span class="dv">${Math.round(pc)}%</span><span class="dtt">${fmtK(G.dt[k])}</span></div>`}).join('')}
 
 /* ---------- pause / end ---------- */
-function togglePause(){if(!G||!$('login').classList.contains('hide'))return;if(G.arena){if(G.state!=='play')return;const pz=$('pause');$('pzH').textContent='Match menu';if(pz.classList.contains('hide')){drawBuild();pz.classList.add('live');pz.classList.remove('hide')}else{pz.classList.add('hide');pz.classList.remove('live')}return}
+function togglePause(){if(!G||SES.lost||!$('login').classList.contains('hide'))return;if(G.arena){if(G.state!=='play')return;const pz=$('pause');$('pzH').textContent='Match menu';if(pz.classList.contains('hide')){drawBuild();pz.classList.add('live');pz.classList.remove('hide')}else{pz.classList.add('hide');pz.classList.remove('live')}return}
  $('pzH').textContent='Paused';if(G.state==='play'){G.state='pause';drawBuild();show('pause')}else if(G.state==='pause'){G.state='play';show('hud')}}
 function drawBuild(){const p=G.p;$('build').innerHTML=`<div class="tb2">${tbHTML()}</div><div class="kv" style="max-width:560px;width:100%">${[['hull','Hull',`${Math.ceil(p.hp)}/${p.maxHp}`],['shield','Shields',`${Math.ceil(p.sh)}/${Math.round(p.shMax)}`],['dmg','Damage','×'+p.dmg.toFixed(2)],['rate','Fire rate','×'+p.rate.toFixed(2)],['crit','Crit',Math.round(p.crit*100)+'%'],['speed','Speed',Math.round(p.spd)]].map(([i,n,v])=>`<div><b>${I(i)} ${v}</b><span>${n}</span></div>`).join('')}</div>`;
  autoUI();$('camB').innerHTML='<small>Camera</small><b>'+S.cam[0].toUpperCase()+S.cam.slice(1)+'</b>';$('muteB2').innerHTML='<small>Sound</small><b>'+(S.mute?'Off':'On')+'</b>'}
@@ -5226,6 +5274,13 @@ button:not(:disabled):active,.btn:not(:disabled):active{transform:scale(.97)}
 .idc .iwt small{display:block;margin-top:1px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .iwh{margin:0 0 12px;font-size:12.5px;line-height:1.4;color:var(--dim)}.iwh.warn{color:#ffc94a}
 #idleS .mb button .ic{margin-right:6px}
+/* one active copy: the prompt on a paused copy sits above everything */
+#sesM{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 20px max(20px,env(safe-area-inset-bottom));background:rgba(5,3,13,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}#sesM.hide{display:none}
+.sesC{width:min(440px,100%);padding:26px 22px 20px;border-radius:20px;text-align:center;background:linear-gradient(180deg,rgba(24,16,52,.98),rgba(12,8,28,.98));border:1px solid rgba(61,240,255,.35);box-shadow:0 24px 70px rgba(0,0,0,.6),0 0 40px rgba(61,240,255,.12)}
+.sesI{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:rgba(61,240,255,.12);color:var(--cy);font-size:32px;margin-bottom:12px}.sesI .ic{width:34px;height:34px}
+.sesC h2{margin:0 0 8px;font-size:22px;line-height:1.2}.sesC p{margin:0 0 18px;color:var(--dim);font-size:15px;line-height:1.5}.sesC p b{color:#e9fbff}
+.sesC .big{width:100%;min-height:54px;font-size:18px}.sesC small{display:block;margin-top:10px;color:var(--dim);font-size:12.5px;line-height:1.4}
+
 /* copilot */
 #coS{position:fixed;inset:0;overflow-y:auto;display:flex;padding:max(14px,env(safe-area-inset-top)) 14px 20px;background:rgba(5,3,13,.88);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}#coS.hide{display:none}
 .cpc{max-width:640px}.cpc .mb{position:sticky;bottom:-20px;padding:14px 0 20px;margin-top:-6px;background:linear-gradient(rgba(5,3,13,0),rgba(5,3,13,.96) 38%)}.cpl{display:grid;gap:8px;margin:0 0 16px;text-align:left}
@@ -5264,7 +5319,10 @@ button:not(:disabled):active,.btn:not(:disabled):active{transform:scale(.97)}
 #idleH .btn{min-height:30px;padding:4px 12px;font-size:12px}
 #idleR{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:30;text-align:center;padding:14px 22px;border-radius:16px;background:rgba(10,6,24,.85);border:1px solid rgba(255,61,139,.5)}#idleR.hide{display:none}
 #idleR small{display:block;letter-spacing:.16em;color:#ff6a8a;font-weight:700;font-size:11px}#idleR b{font-size:20px}
-@media (max-width:640px){#idleH{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 112px);left:50%;transform:translateX(-50%);width:max-content;flex-wrap:wrap;justify-content:center;white-space:normal;border-radius:14px;gap:4px 10px;max-width:92vw}.itr{grid-template-columns:56px 1fr;grid-template-areas:"b s" "e i"}.itr em{grid-column:1}.itr i{grid-column:2}}
+/* phones: a fixed two-row grid. The pill used to size itself to its text and wrap, so it flipped between one row and two as the numbers changed */
+@media (max-width:640px){#idleH{position:fixed;top:calc(max(10px,env(safe-area-inset-top)) + 112px);left:50%;transform:translateX(-50%);display:grid;grid-template-columns:auto auto 1fr auto;grid-template-areas:"ib iw dd btn" "ie ie im btn" "n n n n";align-items:center;gap:3px 10px;width:min(94vw,372px);box-sizing:border-box;white-space:nowrap;border-radius:14px;padding:7px 7px 7px 12px;font-variant-numeric:tabular-nums}
+#idleH.hide{display:none}#idleH .ib{grid-area:ib}#idleH .iw{grid-area:iw}#idleH .idd{grid-area:dd;text-align:right}#idleH .ie{grid-area:ie;overflow:hidden;text-overflow:ellipsis}#idleH .im{grid-area:im;text-align:right}
+#idleH #idleC{grid-area:btn;min-height:40px;padding:4px 14px}#idleH #idleN{grid-area:n;font-size:11.5px;white-space:normal}#idleH #idleN:empty{display:none}.itr{grid-template-columns:56px 1fr;grid-template-areas:"b s" "e i"}.itr em{grid-column:1}.itr i{grid-column:2}}
 @media (max-height:540px) and (orientation:landscape){.itl{max-height:38vh}.irl{display:none}}
 </style>
 <style>

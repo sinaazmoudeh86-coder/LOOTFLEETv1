@@ -1123,7 +1123,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.11.4';
+const LF_BUILD='2.12.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2122,6 +2122,7 @@ function rollCards(){
  for(const k in STATS){const l=G.stat[k]||0;if(!sUnlocked(k))continue;if(l<STATS[k].max)pool.push({kind:'s',k,w:STATS[k].risky?.5:1.3})}
  const out=[],nc=perkOn('spire')?4:3;while(out.length<nc&&pool.length){let s=pool.reduce((a,b)=>a+b.w,0)*Math.random(),i=0;for(;i<pool.length-1;i++){if((s-=pool[i].w)<=0)break}out.push(pool.splice(i,1)[0])}
  if(!G.picks&&owned<G.cap&&out.length){const i=out.findIndex(c=>c.kind==='w'&&!G.weap[c.k]);if(i>0)out.unshift(out.splice(i,1)[0]);else if(i<0){const nw=Object.keys(WEAP).filter(k=>!G.weap[k]&&wu.has(k));if(nw.length){out.pop();out.unshift({kind:'w',k:nw[Math.floor(Math.random()*nw.length)]})}}}
+ if(G.mode==='idle'&&G.prio&&G.prio.length&&owned<G.cap&&out.length){const want=G.prio.find(k=>WEAP[k]&&!G.weap[k]&&wu.has(k));if(want&&!out.some(c=>c.kind==='w'&&c.k===want)){out.pop();out.unshift({kind:'w',k:want})}}
  if(!out.length)out.push({kind:'heal'});return out}
 function openLevel(){if(G.mode==='idle'||autoOn()){idlePick();return}G.cards=rollCards();sfx('level');ripple(G.p.x,G.p.y,1);if(G.arena){G.pickOpen=true;drawCards();const l=$('lvl');l.classList.add('live');l.classList.remove('hide');return}G.state='level';drawCards();show('lvl')}
 const picking=()=>G&&(G.state==='level'||G.pickOpen);
@@ -3432,12 +3433,32 @@ function showIdle(){const ts=idleTiers(),pw=power(S.ship);if(S.idleK==null||!ts.
  <div class="itl" role="radiogroup" aria-label="Difficulty tier">${ts.map(t=>{const cl=pw>=t.rp?'ok':pw>=t.rp*.75?'warn':'bad';return`<button class="itr ${S.idleK===t.k?'on':''}" role="radio" aria-checked="${S.idleK===t.k}" data-it="${t.k}" style="--pc:${t.m.hi}"><b>Tier ${t.k}</b><span>${t.m.name}${t.ct>1?' · Campaign tier '+t.ct:''}</span><em class="${cl}">${I('power')}${num(t.rp)}</em><i>${I('cred')}≈${num(idleEst(t))}/min</i></button>`}).join('')}</div>
  <ul class="irl"><li>${I('check')}Respawn after death: 1s, then 2s, 4s, 8s… (up to 5 min). Surviving 5 minutes knocks it back down.</li><li>${I('check')}A new wave every 4 minutes. Higher tiers pay more but kill faster.</li><li>${I('check')}Rewards halve after 1 hour and stop at 3 hours. Parts: at most one rare per 15 minutes.</li><li>${I('check')}If you switch tabs, time away pays half the idle rate (up to 2 hours).</li></ul>
  <label class="iwk"><input type="checkbox" id="idleWake" ${S.idleWake!==0?'checked':''}> Keep screen awake while idling</label>
- <div class="mb"><button class="pri" data-idle="go">${I('clock')}Start idling</button><button data-idle="x">Cancel</button></div></div>`;el.classList.remove('hide')}
-$('idleS').addEventListener('click',e=>{const t=e.target.closest('[data-it]');if(t){S.idleK=+t.dataset.it;showIdle();return}const b=e.target.closest('[data-idle]');if(!b)return;
- const wk=$('idleWake');if(wk)S.idleWake=wk.checked?1:0;$('idleS').classList.add('hide');if(b.dataset.idle!=='go'){renderMenu();return}if(b.dataset.idle==='go'){const tt=idleTiers().find(x=>x.k===S.idleK)||idleTiers()[0];save();newGame('idle',{mi:tt.mi,tier:tt.ct,idle:tt.k})}});
+ <div class="mb"><button class="pri" data-idle="next">Next: weapon priority</button><button data-idle="x">Cancel</button></div></div>`;el.classList.remove('hide')}
+// Idle Endless build order. Families the pilot can rank for the active ship: built-in guns, the fitted weapon, unlocked weapons.
+function idleFam(){const sh=SHIPS[S.ship]||{},st=Object.keys(sh.start||{}).filter(k=>WEAP[k]),wu=wUnlocked(),out=[{k:'cannon',t:'in'}];
+ if(sh.bay)out.push({k:'fighters',t:'in'});if(sh.payload)out.push({k:'payload',t:'in'});if(sh.broad)out.push({k:'broad',t:'in'});
+ for(const k of st)out.push({k,t:'fit'});for(const k in WEAP)if(!st.includes(k)&&wu.has(k))out.push({k,t:'new'});return out}
+const idleFree=fam=>Math.max(0,((SHIPS[S.ship]||{}).slots||3)-fam.filter(x=>x.t==='fit').length);
+// the saved order, minus anything this ship can no longer use and any new weapon beyond its free slots
+function idlePrio(){const fam=idleFam(),free=idleFree(fam);let n=0;return((S.idleW&&S.idleW[S.ship])||[]).filter((k,i,a)=>{const f=fam.find(x=>x.k===k);if(!f||a.indexOf(k)!==i)return false;if(f.t==='new'){if(n>=free)return false;n++}return true})}
+const idleNm=k=>WEAP[k]?WEAP[k].name:WMOD[k].n;
+function showIdleW(full){const fam=idleFam(),pr=idlePrio(),sh=SHIPS[S.ship]||{},cap=sh.slots||3,fit=fam.filter(x=>x.t==='fit').length,free=idleFree(fam),used=pr.filter(k=>fam.find(x=>x.k===k).t==='new').length,tag={in:'Built in',fit:'Fitted',new:''};
+ const el=$('idleS'),g0=el.querySelector('.iwg'),sc=[el.scrollTop,g0?g0.scrollTop:0];
+ el.innerHTML=`<div class="pkc idc"><small>IDLE ENDLESS · WEAPON PRIORITY</small><h2>What should it build first?</h2><p class="mut">Tap weapons in the order you want. Your ship fits them as slots open and spends its upgrades on them first.</p>
+ <div class="iwg" role="group" aria-label="Weapon priority">${fam.map(x=>{const i=pr.indexOf(x.k),lock=i<0&&x.t==='new'&&used>=free;return`<button class="iwc${i>=0?' on':''}${lock?' lk':''}" data-iw="${x.k}" aria-pressed="${i>=0}" style="--c:${WMOD[x.k].col}"><span class="iwn">${i>=0?i+1:'+'}</span><span class="iwi">${I(WMOD[x.k].ic)}</span><span class="iwt"><b>${idleNm(x.k)}</b>${tag[x.t]?`<small>${tag[x.t]}</small>`:''}</span></button>`}).join('')}</div>
+ <p class="iwh${full?' warn':''}">${full?'Every free slot is planned. Tap a numbered weapon to take it out first.':(pr.length?`Order: ${pr.map(idleNm).join(' › ')}.`:'No order yet: the ship picks for itself.')+` ${sh.name||'This ship'}: ${cap} weapon slot${cap>1?'s':''}, ${fit} fitted, ${free-used} free to plan.`}</p>
+ <div class="mb"><button class="pri" data-idle="go">${I('clock')}Start idling</button>${pr.length?'<button data-idle="clr">Clear order</button>':''}<button data-idle="back">Back</button></div></div>`;
+ el.classList.remove('hide');el.scrollTop=sc[0];const g1=el.querySelector('.iwg');if(g1)g1.scrollTop=sc[1]}
+function idleTap(k){const fam=idleFam(),f=fam.find(x=>x.k===k);if(!f)return;const pr=idlePrio(),i=pr.indexOf(k);
+ if(i>=0)pr.splice(i,1);else{if(f.t==='new'&&pr.filter(q=>fam.find(x=>x.k===q).t==='new').length>=idleFree(fam)){showIdleW(1);return}pr.push(k)}
+ (S.idleW=S.idleW||{})[S.ship]=pr;save();sfx('pick');showIdleW()}
+$('idleS').addEventListener('click',e=>{const t=e.target.closest('[data-it]');if(t){S.idleK=+t.dataset.it;showIdle();return}const w=e.target.closest('[data-iw]');if(w){idleTap(w.dataset.iw);return}const b=e.target.closest('[data-idle]');if(!b)return;
+ const wk=$('idleWake');if(wk)S.idleWake=wk.checked?1:0;
+ if(b.dataset.idle==='next'){save();showIdleW();$('idleS').scrollTop=0;return}if(b.dataset.idle==='back'){showIdle();return}if(b.dataset.idle==='clr'){if(S.idleW)delete S.idleW[S.ship];save();showIdleW();return}
+ $('idleS').classList.add('hide');if(b.dataset.idle!=='go'){renderMenu();return}if(b.dataset.idle==='go'){const tt=idleTiers().find(x=>x.k===S.idleK)||idleTiers()[0];save();newGame('idle',{mi:tt.mi,tier:tt.ct,idle:tt.k})}});
 let wakeL=null;async function idleWake(on){try{if(on&&S.idleWake!==0&&navigator.wakeLock&&!wakeL){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null})}else if(!on&&wakeL){await wakeL.release();wakeL=null}}catch(_){wakeL=null}}
-function idleStart(){track('idle_start');if(!S.idleUsed){S.idleUsed=1;save()}const t=idleTiers().find(x=>x.k===(G.opt&&G.opt.idle))||{k:1,mult:1};G.idle={k:t.k,mult:t.mult,cr:0,xp:0,lastK:0,acc:0,save:0,deaths:0,resp:0,alive:0,wave:1,man:0,parts:0,paid:{cr:0,xp:0,np:0,t:0},tot:{cr:0,xp:0,np:0,lv:0}};
- $('idleH').classList.remove('hide');applyDps();idleWake(true);toast('Idle mode: your ship flies itself. Touch or steer any time to take over.','#9ff3ff')}
+function idleStart(){G.prio=idlePrio();track('idle_start',{prio:G.prio.length});if(!S.idleUsed){S.idleUsed=1;save()}const t=idleTiers().find(x=>x.k===(G.opt&&G.opt.idle))||{k:1,mult:1};G.idle={k:t.k,mult:t.mult,cr:0,xp:0,lastK:0,acc:0,save:0,deaths:0,resp:0,alive:0,wave:1,man:0,parts:0,paid:{cr:0,xp:0,np:0,t:0},tot:{cr:0,xp:0,np:0,lv:0}};
+ $('idleH').classList.remove('hide');applyDps();idleWake(true);toast(G.prio.length?`Idle mode: building ${G.prio.slice(0,3).map(idleNm).join(', ')} first. Touch or steer any time to take over.`:'Idle mode: your ship flies itself. Touch or steer any time to take over.','#9ff3ff')}
 function idleRate(){const t=G.t;return t<3600?1:t<10800?.5:0}
 function idleTick(dt){const I=G.idle;if(!I)return;I.acc+=dt;I.alive+=dt;if(I.alive>300&&I.deaths>0){I.deaths--;I.alive=0}
  const w=Math.floor(G.t/IDLE.W)+1;if(w>I.wave){I.wave=w;banner('WAVE '+w);sfx('warn')}
@@ -3468,7 +3489,16 @@ function idleSteer(){const now=performance.now();if(now-IDLEP.at<180)return IDLE
  {const B=G.boss;if(B&&!B.dead&&!G.idle){const dx=B.x-p.x,dy=B.y-p.y,d=Math.hypot(dx,dy)||1,want=260+B.r;if(d>want){const w=Math.min(1.6,(d-want)/250);fx+=dx/d*w;fy+=dy/d*w}}}
  const L=ARENA-350;if(p.x>L)fx-=(p.x-L)/80;if(p.x<-L)fx+=(-L-p.x)/80;if(p.y>L)fy-=(p.y-L)/80;if(p.y<-L)fy+=(-L-p.y)/80;
  fx+=-fy*.35;fy+=fx*.35;const m=Math.hypot(fx,fy);IDLEP.last=m<.05?{x:0,y:0}:{x:fx/m,y:fy/m};return IDLEP.last}
-function idlePick(){G.state='level';let g=0,names=[];while(G.state==='level'&&g++<20){G.cards=rollCards();let w=G.cards.map(cardWhy),bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i});
+// Idle build order. In turn: repairs and armour when the hull is low (as always), the next wanted weapon, then upgrades
+// for ranked weapons in rank order, then everything else as the ship would score it by itself.
+const PRIO_ADD=[2.2,1.5,1,.6];
+function prioWhy(c){const y=cardWhy(c),P=G.mode==='idle'&&G.prio;if(!P||!P.length)return y;const f=c.kind==='w'||c.kind==='x'?c.k:c.kind==='m'?MODOF[c.k].w:null;
+ if(!f){const p=G.p;return p.hp<p.maxHp*.45&&(c.kind==='heal'||(c.kind==='s'&&['hull','shield','regen','shreg','siphon'].includes(STATS[c.k].ic)))?{sc:20,why:y.why}:y}
+ const r=P.indexOf(f);
+ if(c.kind==='w'&&!G.weap[c.k]){if(r>=0)return{sc:12-r*.1,why:y.why};const left=P.filter(k=>WEAP[k]&&!G.weap[k]).length;return{sc:left&&left>=G.cap-Object.keys(G.weap).length?0:y.sc*.6,why:y.why}}
+ if(r<0)return{sc:Math.min(2,y.sc*.6),why:y.why};
+ return{sc:(c.kind==='x'?3.4:c.kind==='w'?1.3:1.1)+PRIO_ADD[Math.min(r,3)]+Math.min(.15,y.sc*.03),why:y.why}}
+function idlePick(){G.state='level';let g=0,names=[];while(G.state==='level'&&g++<20){G.cards=rollCards();let w=G.cards.map(prioWhy),bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i});
   if(w[bi].sc<1.4&&G.rerolls>0&&!G.idle){G.rerolls--;G.cards=rollCards();w=G.cards.map(cardWhy);bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i})}const c=G.cards[bi];
   names.push(c.kind==='w'?WEAP[c.k].name:c.kind==='x'?XM[c.k][0]:c.kind==='m'?MODOF[c.k].n:c.kind==='s'?STATS[c.k].name:'Field repair');pickCard(bi)}
  show('hud');if(G.idle)$('idleH').classList.remove('hide');const T=G.idle||G;if(names.length){const now=performance.now();T.pk=(T.pk||[]).concat(names);if(!T.pt||now-T.pt>6000){T.pt=now;toast('Auto-upgrade: '+T.pk.slice(-3).join(', '),'#7dff6a');T.pk=[]}}}
@@ -5061,6 +5091,20 @@ button:not(:disabled):active,.btn:not(:disabled):active{transform:scale(.97)}
 .itr.on{border-color:#9ff3ff;box-shadow:0 0 14px rgba(61,240,255,.3);background:rgba(61,240,255,.08)}
 .irl{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:5px;text-align:left}.irl li{display:flex;gap:7px;font-size:12.5px;color:var(--dim)}.irl .ic{color:#7dff6a;width:14px;height:14px;flex:none;margin-top:2px}
 .iwk{display:flex;gap:8px;align-items:center;justify-content:center;font-size:13px;margin-bottom:12px}
+.iwg{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:6px;margin:6px 0 10px;max-height:46vh;overflow-y:auto;padding:2px;text-align:left}
+.iwc{display:flex;align-items:center;gap:9px;min-height:48px;padding:7px 10px;border-radius:12px;border:1px solid var(--ln);background:var(--pn);text-align:left}
+.iwc.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c),0 0 14px color-mix(in srgb,var(--c) 26%,transparent);background:color-mix(in srgb,var(--c) 9%,var(--pn))}
+.iwc.lk{opacity:.4}
+.iwn{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:13px;font-weight:800;line-height:1;color:var(--dim);border:1px dashed rgba(255,255,255,.28)}
+.iwc.on .iwn{background:var(--c);color:#06121a;border:0}
+.iwi{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}.iwi .ic{width:18px;height:18px}
+.iwt{flex:1;min-width:0}.iwt b{display:block;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idc .iwt small{display:block;margin-top:1px;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.iwh{margin:0 0 12px;font-size:12.5px;line-height:1.4;color:var(--dim)}.iwh.warn{color:#ffc94a}
+#idleS .mb button .ic{margin-right:6px}
+@media (max-width:380px){.iwc{gap:6px;padding:6px 7px}.iwn{width:20px;height:20px;font-size:12px}.iwi{width:22px;height:22px}.iwi .ic{width:15px;height:15px}.iwt b{font-size:12.5px}}
+@media (max-width:640px){.iwg{grid-template-columns:1fr 1fr;max-height:50vh}.iwc{gap:7px;padding:6px 8px}.iwi{width:26px;height:26px}.iwt b{font-size:13px}}
+@media (max-height:540px) and (orientation:landscape){.iwg{max-height:40vh;grid-template-columns:repeat(3,1fr)}}
 .idc .mb{justify-content:center}
 .isum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.isum div{padding:12px;border-radius:12px;background:var(--pn);border:1px solid var(--ln)}.isum b{display:block;font-size:24px}.isum span{font-size:12px;color:var(--dim)}.isum .g{color:#ffe95a}.isum .x{color:#7dff6a}
 #idleH{display:flex;align-items:center;gap:10px;margin-top:6px;padding:5px 6px 5px 10px;border-radius:99px;background:rgba(5,3,13,.72);border:1px solid rgba(61,240,255,.3);font-size:12.5px;pointer-events:auto;white-space:nowrap}#idleH.hide{display:none}

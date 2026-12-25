@@ -6,6 +6,7 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Track / status | Notes |
 |---|---|---|---|---|
+| 2026-12-25 | 2.0.5 (code 2007) | 2.15.0 | internal (uploaded) | Production promotion pending: no Chrome in this run. Supersedes 2.0.4 (never promoted). In Play Console, promote 2.0.5 to production (full rollout) once 2.0.3's review is done, and send for review. |
 | 2026-12-24 | 2.0.4 (code 2006) | 2.6.2 | internal (uploaded) | Production promotion pending: no Chrome in this run. In Play Console, promote to production (full rollout) once 2.0.3's review is done, and send for review. |
 | 2026-12-23 | 2.0.3 (code 2005) | 2.0.2 | production, sent for Google review | Promoted from internal to production by hand in Play Console and sent for review (full rollout). |
 | 2026-12-23 (earlier) | 2.0.3 (code 2005) | 2.0.2 | internal, draft | Production upload refused: "The caller does not have permission". The Play service account needs release access to production, or the app needs its first production release set up in Play Console. The internal release is a draft, so it has to be rolled out in Play Console. |
@@ -15,11 +16,20 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Status | Notes |
 |---|---|---|---|---|
+| 2026-12-25 | 2.0.5 (build 2018) | 2.15.0 | uploaded, not submitted | Built on macos-15-intel. Supersedes 2.0.4 (build 2017, never submitted). Submission pending: no browser in this run. In App Store Connect, create version 2.0.5 (or rename the 2.0.4 draft if one exists), attach build 2018, What's New below, release automatically. |
 | 2026-12-24 | 2.0.4 (build 2017) | 2.6.2 | uploaded, not submitted | Built on macos-15-intel. 2.0.3 is live, so nothing is in review: 2.0.4 is ready to submit in App Store Connect (create version 2.0.4, attach build 2017, What's New below, release automatically). Not submitted because this run had no browser. |
 | 2026-12-23 | 2.0.3 (build 2016) | 2.1.2 | LIVE on the App Store (released 2026-12-23 21:49 UTC) | Built on macos-15-intel (Apple-silicon runners had no capacity; ios-release.yml now takes a `runner` input). 2.0.1 was approved (Ready for Distribution). Submitted by hand in App Store Connect. Next iOS version is 2.0.4; while 2.0.3 is in review, upload only. |
 | 2026-12-23 (earlier) | 2.0.3 | 2.0.2 | not built | Four runs failed with "job was not acquired" because no macOS (macos-26) runner was free. This includes the one retry. The next run should use 2.0.3. |
 | 2026-12-22 | 2.0.2 | 1.7.9 | uploaded, not submitted | |
 | 2026-12-22 | 2.0.1 | — | Waiting for Review | |
+
+## What's New (2026-12-25, app 2.0.5 / game 2.15.0)
+
+- Copilot: from pilot level 50 a second ship flies beside you
+- Rebuilt enemy warships, explosions and weapon effects
+- New HUD, results screen and level-up cards with before and after numbers
+- Redesigned Fleet tab and easier phone menus with tabs in thumb reach
+- Fairer galaxy sieges, a guided first flight and lots of fixes
 
 ## What's New (2026-12-24, app 2.0.4 / game 2.6.2)
 

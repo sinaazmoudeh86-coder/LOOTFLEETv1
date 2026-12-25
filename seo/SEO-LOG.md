@@ -159,7 +159,7 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
     links from /spaceship-games and /space-shooter-game.
   - Page speed: page() now gives every in-article `<figure>` screenshot an 800w copy + srcset (`fig_srcset`). Guide
     galaxy shot 181 → 55 KB on phones/1x screens; combat shot 67 → 25 KB.
-  - Accuracy: /space-shooter-game, /bullet-heaven-games and /roguelite-games said every weapon has a mastery card (and
+  - Accuracy: /space-shooter-game, /space-survivors and /games-like-vampire-survivors said every weapon has a mastery card (and
     "three mods"). Only the ten newer weapons have one (XM in the source), and weapons have 2–3 mods. Fixed.
   - v2-launch is a separate, older line (game 2.8.x); SEO commits are cherry-picked there and the generated
     sitemap/lastmod are rebuilt on that branch.

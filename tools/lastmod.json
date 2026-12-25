@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-24",
-  "sha": "00599c1c3cd4bd95009305cb719f9495ab9f1da8f6b067f634d7169e07bda180"
+  "sha": "8f802d7711e1c4594f62b12332e8f02c93cd2617f4c69099e5d17822a34ca50e"
  },
  "browser-games-no-download": {
   "date": "2026-12-24",
@@ -25,7 +25,7 @@
  },
  "game": {
   "date": "2026-12-24",
-  "sha": "5b58191f3218683c821644642371f7daccedf3631f16d134352f1cd167317a6f"
+  "sha": "3f654fd0283a326f61d0010629cd53d4296be8148c1c4cd3c754dec35b2b45b8"
  },
  "games-like-vampire-survivors": {
   "date": "2026-12-24",
@@ -33,7 +33,7 @@
  },
  "guides": {
   "date": "2026-12-24",
-  "sha": "a3170a20144363700a48d4eb2a568a7bd3b8e80ce0d53f31bfe6a306bb759925"
+  "sha": "27eb0b20d0727e8dc79842630904f3458b1c1a9b69cda0faf38d8bab7d646833"
  },
  "idle-space-game": {
   "date": "2026-12-24",
@@ -41,7 +41,7 @@
  },
  "privacy": {
   "date": "2026-12-24",
-  "sha": "e251b066eda1d4c205fff0c46f736bbfbea57fc892c0ccb61e6f496e615274a3"
+  "sha": "b86bb8b40395908f671e5b7583be76b5fc559d630c9da18cb3b01e32e9b38c9e"
  },
  "roguelite-games": {
   "date": "2026-12-24",
@@ -69,10 +69,10 @@
  },
  "support": {
   "date": "2026-12-24",
-  "sha": "61b59281b79302ac6d69f17ea7a8bb8d642e8762e663e8f9429a43b0a50eb243"
+  "sha": "b005520da0d777fa34ba5139adbb4c92620211f6290f1d6aad6a9940d7dce8be"
  },
  "terms": {
   "date": "2026-12-24",
-  "sha": "318b0f46e4e8148a2b98f31e04e2c0df92cefeb00ce5e5c8e8b4f4c19b634abd"
+  "sha": "1a39aac59c2c128354293e3dc175752ee43c61c1698af7f81fa55e9edc3143d9"
  }
 }

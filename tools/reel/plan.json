@@ -1,19 +1,131 @@
 {
  "note": "Rotation for the Facebook reels task. Each run takes the next entry after the last one in log.json (wraps around). Since 2026-12-24 (Sina: 'more click-baity, show features, post more'): every reel leads with a curiosity hook and shows ONE real game feature (field 'feature'), named in the kicker and the first caption line. Hooks must be true to the game. No engagement bait (no 'comment YES', 'tag a friend', 'like if', fake giveaways): Facebook demotes those.",
  "scenes": [
-  {"ship":"revenant","tier":5,"scene":"horde","weap":"missile:5,cluster:5,arc:4,mortar:4","feature":"auto-aim: you only steer","hook":"You only steer. The guns do this.","kicker":"Every weapon aims and fires on its own"},
-  {"ship":"wisp","tier":4,"scene":"swarm","weap":"cluster:5,mines:4,flak:4,missile:3","feature":"free in browser, no download","hook":"This runs in your browser. For free.","kicker":"No download. No install. Just tap play."},
-  {"ship":"viper","tier":3,"scene":"boss","weap":"missile:5,cluster:4,arc:3,mortar:3","feature":"bosses / 18-world campaign","hook":"Survive 2 minutes. Then THIS shows up.","kicker":"18 worlds, a boss at the end of each"},
-  {"ship":"specter","tier":5,"scene":"horde","weap":"arc:5,prism:4,missile:4,flak:4","feature":"10 loot tiers / tier scaling","hook":"Tier 5. Enemies hit 16x harder. Watch.","kicker":"10 loot tiers. The rewards scale too."},
-  {"ship":"talon","tier":4,"scene":"swarm","weap":"mortar:5,comet:4,mines:4,cluster:3","feature":"upgrade cards / build crafting","hook":"I picked every splash upgrade. Oops.","kicker":"Each level-up: pick a card, stack your build"},
-  {"ship":"reaper","tier":4,"scene":"boss","weap":"arc:5,missile:5,prism:4,flak:3","feature":"idle auto-farm","hook":"My fleet earned loot while I slept","kicker":"Idle auto-farm keeps earning while you're away"},
-  {"ship":"onyx","tier":5,"scene":"horde","weap":"mortar:5,cluster:5,flak:4,mines:4","feature":"galaxy map conquest","hook":"Conquering a galaxy, one sector at a time","kicker":"Take planets from AI factions on the galaxy map"},
-  {"ship":"mantis","tier":3,"scene":"swarm","weap":"arc:5,flak:4,missile:4,mines:3","feature":"21 ships, each with a skill","hook":"21 ships. This one shreds swarms.","kicker":"21 ships to unlock, each with its own skill"},
-  {"ship":"tempest","tier":4,"scene":"horde","weap":"rail:5,mortar:4,arc:4,missile:4","feature":"19 weapons","hook":"19 weapons. This combo is illegal.","kicker":"Railgun + mortar + arc chain"},
-  {"ship":"sabre","tier":5,"scene":"boss","weap":"arc:5,prism:5,missile:4,cluster:4","feature":"new low-orbit zones (2.6)","hook":"New update: we added a planet's orbit","kicker":"Fight above earth-like worlds and asteroid belts"},
-  {"ship":"shard","tier":4,"scene":"swarm","weap":"flak:5,cluster:4,missile:4,arc:3","feature":"iPhone app + browser, same fleet","hook":"Play on your phone. Continue on PC.","kicker":"Free account saves your fleet everywhere"},
-  {"ship":"razor","tier":3,"scene":"horde","weap":"arc:5,missile:4,cluster:3,flak:3","feature":"satisfying chain lightning","hook":"Wait for the chain lightning…","kicker":"Arc Coil lvl 5 chaining through 100+ ships"},
-  {"ship":"onyx","tier":5,"scene":"swarm","weap":"cryo:5,prism:4,orbs:4,blade:4","feature":"new build: cryo + prism + blades","hook":"Freeze them, then shred them","kicker":"Cryo + prism + blade build"},
-  {"ship":"specter","tier":4,"scene":"boss","weap":"needle:5,siphon:5,ring:4,comet:4","feature":"sustain build: siphon heals","hook":"This build heals by killing","kicker":"Siphon + needle sustain build vs boss"}
+  {
+   "ship": "revenant",
+   "tier": 5,
+   "scene": "horde",
+   "weap": "missile:5,cluster:5,arc:4,mortar:4",
+   "feature": "auto-aim: you only steer",
+   "hook": "You only steer. The guns do this.",
+   "kicker": "Every weapon aims and fires on its own"
+  },
+  {
+   "ship": "wisp",
+   "tier": 4,
+   "scene": "swarm",
+   "weap": "cluster:5,mines:4,flak:4,missile:3",
+   "feature": "free in browser, no download",
+   "hook": "This runs in your browser. For free.",
+   "kicker": "No download. No install. Just tap play."
+  },
+  {
+   "ship": "viper",
+   "tier": 3,
+   "scene": "boss",
+   "weap": "missile:5,cluster:4,arc:3,mortar:3",
+   "feature": "bosses / 18-world campaign",
+   "hook": "Survive 2 minutes. Then THIS shows up.",
+   "kicker": "18 worlds, a boss at the end of each"
+  },
+  {
+   "ship": "specter",
+   "tier": 3,
+   "scene": "horde",
+   "weap": "arc:5,prism:4,missile:4,flak:4",
+   "feature": "10 loot tiers / tier scaling",
+   "hook": "Every tier hits 5x harder. This is tier 3.",
+   "kicker": "10 loot tiers. The rewards scale too."
+  },
+  {
+   "ship": "talon",
+   "tier": 4,
+   "scene": "swarm",
+   "weap": "mortar:5,comet:4,mines:4,cluster:3",
+   "feature": "upgrade cards / build crafting",
+   "hook": "I picked every splash upgrade. Oops.",
+   "kicker": "Each level-up: pick a card, stack your build"
+  },
+  {
+   "ship": "reaper",
+   "tier": 4,
+   "scene": "boss",
+   "weap": "arc:5,missile:5,prism:4,flak:3",
+   "feature": "idle auto-farm",
+   "hook": "My fleet earned loot while I slept",
+   "kicker": "Your star systems pay credits every hour, even offline"
+  },
+  {
+   "ship": "onyx",
+   "tier": 5,
+   "scene": "horde",
+   "weap": "mortar:5,cluster:5,flak:4,mines:4",
+   "feature": "galaxy map conquest",
+   "hook": "Conquering a galaxy, one sector at a time",
+   "kicker": "Take star systems from rival pilots and AI factions"
+  },
+  {
+   "ship": "mantis",
+   "tier": 3,
+   "scene": "swarm",
+   "weap": "arc:5,flak:4,missile:4,mines:3",
+   "feature": "21 ships, each with a skill",
+   "hook": "21 ships. This one shreds swarms.",
+   "kicker": "21 ships to unlock, each with its own signature weapon"
+  },
+  {
+   "ship": "tempest",
+   "tier": 4,
+   "scene": "horde",
+   "weap": "rail:5,mortar:4,arc:4,missile:4",
+   "feature": "19 weapons",
+   "hook": "19 weapons. This combo is illegal.",
+   "kicker": "Railgun + mortar + arc chain"
+  },
+  {
+   "ship": "sabre",
+   "tier": 5,
+   "scene": "boss",
+   "weap": "arc:5,prism:5,missile:4,cluster:4",
+   "feature": "new low-orbit zones (2.6)",
+   "hook": "New update: we added a planet's orbit",
+   "kicker": "Fight above earth-like worlds and asteroid belts"
+  },
+  {
+   "ship": "shard",
+   "tier": 4,
+   "scene": "swarm",
+   "weap": "flak:5,cluster:4,missile:4,arc:3",
+   "feature": "iPhone app + browser, same fleet",
+   "hook": "Play on your phone. Continue on PC.",
+   "kicker": "Free account saves your fleet everywhere"
+  },
+  {
+   "ship": "razor",
+   "tier": 3,
+   "scene": "horde",
+   "weap": "arc:5,missile:4,cluster:3,flak:3",
+   "feature": "satisfying chain lightning",
+   "hook": "Wait for the chain lightning…",
+   "kicker": "Arc lightning jumps from ship to ship"
+  },
+  {
+   "ship": "onyx",
+   "tier": 5,
+   "scene": "swarm",
+   "weap": "cryo:5,prism:4,orbs:4,blade:4",
+   "feature": "new build: cryo + prism + blades",
+   "hook": "Freeze them, then shred them",
+   "kicker": "Cryo + prism + blade build"
+  },
+  {
+   "ship": "specter",
+   "tier": 4,
+   "scene": "boss",
+   "weap": "needle:5,siphon:5,ring:4,comet:4",
+   "feature": "sustain build: siphon heals",
+   "hook": "This build heals by killing",
+   "kicker": "Siphon + needle sustain build vs boss"
+  }
  ]
 }

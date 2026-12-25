@@ -3,3 +3,5 @@ dist/
 out_reel*.mp4
 reel_*.mp4
 *.mp4.parts/
+__reel.html
+__t_*.html

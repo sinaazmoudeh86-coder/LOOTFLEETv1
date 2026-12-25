@@ -17,6 +17,36 @@
    "hook": "Dogfight in low orbit",
    "kicker": "Tier 4 hits back",
    "posted_by": "manual catch-up (Windows Chrome)"
+  },
+  {
+   "date": "2026-12-24",
+   "at": "2026-12-24T17:13-06:00",
+   "reel": "reel_3",
+   "ship": "revenant",
+   "tier": 2,
+   "scene": "horde",
+   "feature": "auto-aim: you only steer",
+   "hook": "You only steer. The guns do this.",
+   "kicker": "Every weapon aims and fires on its own",
+   "url": "https://www.facebook.com/reel/4753762324868376/",
+   "thumb": "img/fb/reel_3.webp",
+   "platform": "facebook_reel",
+   "posted_by": "evening session (Windows Chrome)"
+  },
+  {
+   "date": "2026-12-24",
+   "scheduled_for": "2026-12-24T19:16-06:00",
+   "reel": "reel_4",
+   "ship": "wisp",
+   "tier": 2,
+   "map": 1,
+   "scene": "swarm",
+   "feature": "free in browser, no download",
+   "hook": "This runs in your browser. For free.",
+   "kicker": "No download. No install. Just tap play.",
+   "thumb": "img/fb/reel_4.webp",
+   "platform": "facebook_reel",
+   "posted_by": "evening session (Windows Chrome), scheduled in Facebook's planner; add url after it posts"
   }
  ]
 }

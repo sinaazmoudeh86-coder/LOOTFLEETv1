@@ -536,6 +536,7 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
 .nsR{display:flex;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:12px;background:rgba(10,6,24,.95);border:1px solid rgba(255,255,255,.1);box-shadow:inset 3px 0 0 var(--c);transition:transform .12s}.nsR:hover{transform:translateX(3px);border-color:var(--c)}
 .nsI{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}.nsI .ic{width:18px;height:18px}
 .nsR>span:nth-child(2){flex:1;min-width:0}.nsR b{display:block;font-size:14px}.nsR small{display:block;font-size:12px;color:var(--dim);line-height:1.3}.nsA{width:16px;height:16px;color:var(--dim);flex:none}
+.nsA{transform:rotate(-90deg)}#nextS.shut .nsH b .ic{transform:rotate(-90deg)}
 @media(max-width:899px){#nextS{left:10px;top:104px;width:min(300px,calc(100% - 20px))}#nextS .nsR small{display:none}#nextS .nsR{padding:6px 8px}#nextS .nsI{width:26px;height:26px}}
 .coachSet{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.coachSet>div{flex:1 1 180px}.coachSet b{display:block}.coachSet span{font-size:12px}
 </style>
@@ -1113,7 +1114,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.10.2';
+const LF_BUILD='2.11.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1138,14 +1139,18 @@ addEventListener('pagehide',()=>{try{if(G&&G.idle)idlePay()}catch(_){}if(AUTH.ui
 
 /* ---- forced update for browser players (desktop + mobile web; native apps update through the stores) ----
    /version.json is written at deploy time. When it differs from LF_BUILD: 60s countdown, save, reload.
-   Mid-battle the reload waits for the fight to end, at most 2 more minutes. */
+   A fight is never cut: the reload waits until the player is back in the hangar (failsafe 30 minutes), then gives 10s.
+   With nobody watching (hidden tab in the hangar, untouched sign-in screen) it reloads at once. Idle Endless banks,
+   reloads and resumes by itself; in a hidden tab it keeps farming until the player returns. */
 /* ---- Portal SDK (CrazyGames v3): loading + gameplay start/stop ---- */
 (()=>{if(PORTAL!=='crazygames')return;let sdk=null,playing=false;
  const cg=()=>window.CrazyGames&&window.CrazyGames.SDK;
  (async()=>{try{const S0=cg();if(!S0)return;await S0.init();sdk=S0;try{sdk.game.loadingStop()}catch(_){}}catch(e){}})();
  setInterval(()=>{if(!sdk)return;const on=!!(typeof G!=='undefined'&&G&&G.state==='play'&&!document.hidden);if(on===playing)return;playing=on;try{on?sdk.game.gameplayStart():sdk.game.gameplayStop()}catch(_){}},500);
 })();
-const VUP={on:false,v:'',n:60,extra:120,t:null};
+const VUP={on:false,v:'',n:60,wait:0,was:false,t:null};
+const verBusy=()=>!!(G&&G.mode!=='idle');   // a fight or its results screen
+const verQuiet=()=>{if(G)return false;if(document.hidden)return true;if($('login').classList.contains('hide'))return false;const a=document.activeElement;return!(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName))&&!['lgE','lgP'].some(id=>$(id)&&$(id).value)};
 async function verCheck(){if(NATIVE||PORTAL||VUP.on||!/^https?:$/.test(location.protocol))return;
  try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();
   if(!j||!j.v||j.v===LF_BUILD)return;
@@ -1155,12 +1160,19 @@ async function verCheck(){if(NATIVE||PORTAL||VUP.on||!/^https?:$/.test(location.
 function verBar(){let b=$('verBar');if(!b){b=document.createElement('div');b.id='verBar';b.setAttribute('role','status');document.body.appendChild(b);
   b.addEventListener('click',e=>{if(e.target.closest('[data-vnow]'))verReload()})}return b}
 function verPaint(){const b=verBar(),m=Math.floor(VUP.n/60),ss=String(VUP.n%60).padStart(2,'0');
- b.innerHTML=VUP.n>0?`<b>Update v${esc(VUP.v)} is live.</b><span>Reloading in ${m}:${ss} so everyone plays the same version. Your progress is saved.</span><button data-vnow>Update now</button>`
-  :`<b>Update v${esc(VUP.v)} is ready.</b><span>Reloading as soon as this fight ends.</span><button data-vnow>Update now</button>`}
-function verForce(v){VUP.on=true;VUP.v=v;VUP.n=60;VUP.extra=120;verPaint();track('version_update_prompt',{to:v});
- VUP.t=setInterval(()=>{if(VUP.n>0){VUP.n--;verPaint();return}
-  const fighting=G&&G.state&&G.state!=='over';if(fighting&&VUP.extra-->0){verPaint();return}verReload()},1000)}
+ if(verBusy()){b.style.display=VUP.wait>8?'none':'';b.innerHTML=`<b>Update v${esc(VUP.v)} is ready.</b><span>It installs when you are back in the hangar. This fight is not interrupted.</span>`;return}
+ b.style.display='';b.innerHTML=`<b>Update v${esc(VUP.v)} is live.</b><span>Reloading in ${m}:${ss}. Your progress is saved${G&&G.idle?', and Idle Endless starts again by itself':''}.</span><button data-vnow>Update now</button>`}
+function verForce(v){VUP.on=true;VUP.v=v;VUP.n=60;VUP.wait=0;VUP.was=verBusy();
+ if(verQuiet()){track('version_update_silent',{to:v});verReload();return}
+ verPaint();track('version_update_prompt',{to:v,busy:VUP.was?1:0});
+ VUP.t=setInterval(()=>{
+  if(verBusy()){VUP.was=true;if(++VUP.wait<1800){verPaint();return}verReload();return}
+  if(VUP.was){VUP.was=false;VUP.n=Math.min(VUP.n,10)}
+  if(document.hidden){if(!G)verReload();return}
+  if(VUP.n>0){VUP.n--;verPaint();return}
+  verReload()},1000)}
 async function verReload(){clearInterval(VUP.t);try{sessionStorage.setItem('lf_vreload',VUP.v)}catch(_){}
+ try{if(G&&G.idle&&G.state!=='over'){idlePay();sessionStorage.setItem('lf_idle_resume',JSON.stringify({k:G.idle.k,t:Date.now()}))}}catch(_){}
  try{save()}catch(_){}
  if(AUTH.uid){AUTH.dirty=true;try{await Promise.race([pushSave(),new Promise(r=>setTimeout(r,2500))])}catch(_){}}
  const u=new URL(location.href);u.searchParams.set('v',VUP.v);location.replace(u.toString())}
@@ -1293,12 +1305,12 @@ const TOUCHDEV=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator
 const composer=new EffectComposer(renderer,new THREE.WebGLRenderTarget(1,1,{type:THREE.HalfFloatType,samples:0}));const rpass=new RenderPass(scene,camera);composer.addPass(rpass);
 const bloom=new UnrealBloomPass(new THREE.Vector2(256,256),.9,.45,.2);composer.addPass(bloom);composer.addPass(new OutputPass());
 let W=0,H=0;
-const GFX={lvl:2,acc:0,n:0,cool:0,mode:()=>{try{return S&&S.gfx||'auto'}catch(_){return'auto'}},
+const GFX={lvl:(()=>{try{const[l,t]=(localStorage.getItem('lf2-gfx-lv')||'').split('|');return(l==='0'||l==='1')&&Date.now()-(+t||0)<864e5?+l:2}catch(_){return 2}})(),acc:0,n:0,cool:0,w0:0,mode:()=>{try{return S&&S.gfx||'auto'}catch(_){return'auto'}},
  lv(){const m=this.mode();return m==='high'?2:m==='low'?0:this.lvl},
  pr(){const l=this.lv(),d=devicePixelRatio||1;return l>=2?(TOUCHDEV?Math.min(d,1.6):Math.min(Math.max(d,1.5),2)):l===1?Math.min(d,TOUCHDEV?1.25:1.5):TOUCHDEV?.85:1},
  ms(){return 0},
  cap(){const m=this.mode(),l=m==='high'?2:m==='low'?0:this.lvl;return l>=1?1:.72},
- tick(dt){if(this.mode()!=='auto'||this.lvl===0||!G||G.state!=='play')return;this.cool-=dt;this.acc+=dt;this.n++;if(this.acc>=4){const fps=this.n/this.acc;this.acc=0;this.n=0;if(fps<42&&this.cool<=0){this.lvl--;this.cool=6;resize()}}}};
+ tick(dt){if(this.mode()!=='auto'||this.lvl===0||!G||G.state!=='play')return;this.cool-=dt;this.acc+=dt;this.n++;const first=!this.w0;if(this.acc>=(first?3:4)){const fps=this.n/this.acc;this.acc=0;this.n=0;this.w0=1;if(fps<(first?28:42)&&this.cool<=0){this.lvl--;this.cool=6;try{localStorage.setItem('lf2-gfx-lv',this.lvl+'|'+Date.now())}catch(_){}resize()}}}};
 function resize(){W=innerWidth;H=innerHeight;const pr=GFX.pr(),ms=GFX.ms();if(composer.renderTarget1.samples!==ms){for(const t of[composer.renderTarget1,composer.renderTarget2]){t.samples=ms;t.dispose()}}renderer.setPixelRatio(pr);renderer.setSize(W,H,false);composer.setPixelRatio(pr);composer.setSize(W,H);camera.aspect=W/H;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 scene.add(new THREE.AmbientLight(0x6a5aa0,.7));
@@ -1344,9 +1356,9 @@ const NOISE=`float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p,int o){float a=.5,s=0.;for(int i=0;i<6;i++){if(i>=o)break;s+=a*vn(p);p=p*2.03+vec2(17.1,9.7);a*=.5;}return s;}`;
 const SUND=new THREE.Vector3(-.36,.86,.36).normalize();
-const surfMat=new THREE.ShaderMaterial({fog:false,depthWrite:false,uniforms:{uT:{value:0},uType:{value:0},uA:{value:new THREE.Color()},uB:{value:new THREE.Color()},uC:{value:new THREE.Color()},uFog:{value:new THREE.Color()},uCam:{value:new THREE.Vector3()},uSun:{value:SUND},uOct:{value:5},uOff:{value:new THREE.Vector2()}},
+const surfMat=new THREE.ShaderMaterial({fog:false,depthWrite:false,uniforms:{uT:{value:0},uType:{value:0},uA:{value:new THREE.Color()},uB:{value:new THREE.Color()},uC:{value:new THREE.Color()},uFog:{value:new THREE.Color()},uCam:{value:new THREE.Vector3()},uSun:{value:SUND},uOct:{value:5},uOff:{value:new THREE.Vector2()},uDim:{value:1}},
  vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
- fragmentShader:`uniform float uT,uType;uniform vec3 uA,uB,uC,uFog,uCam,uSun;uniform int uOct;uniform vec2 uOff;varying vec3 vW;${NOISE}
+ fragmentShader:`uniform float uT,uType,uDim;uniform vec3 uA,uB,uC,uFog,uCam,uSun;uniform int uOct;uniform vec2 uOff;varying vec3 vW;${NOISE}
  float ht(vec2 q,int ty){
   if(ty==3)return .5+.5*sin(q.y*2.2+fbm(q*vec2(.6,2.2)+vec2(uT*.01,0.),uOct)*5.5);
   float h=fbm(q,uOct);
@@ -1383,7 +1395,7 @@ const surfMat=new THREE.ShaderMaterial({fog:false,depthWrite:false,uniforms:{uT:
   float hz=smoothstep(3800.,14000.,d);if(ty==7){c=mix(c,vec3(.25,.55,.95)*.55,hz*.85);c+=vec3(.15,.4,.9)*pow(hz,3.)*.35;}
   else if(ty==6){c*=1.-hz*.6;}
   else{vec3 atm=normalize(uB+uC*.5+vec3(.02))*.55;c=mix(c,atm*.5+uFog*.4,hz*.8);c+=atm*pow(hz,3.)*.32;}
-  gl_FragColor=vec4(c,1.);}`});
+  gl_FragColor=vec4(c*uDim,1.);}`});
 const surf=new THREE.Mesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),surfMat);surf.scale.set(60000,1,60000);surf.position.y=SPACE_Y;surf.renderOrder=-10;surf.frustumCulled=false;scene.add(surf);
 const cloudMat=new THREE.ShaderMaterial({fog:false,transparent:true,depthWrite:false,uniforms:{uT:{value:0},uTint:{value:new THREE.Color()},uSun:{value:SUND},uAmt:{value:.5},uCam:{value:new THREE.Vector3()},uOct:{value:4}},
  vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
@@ -1421,15 +1433,18 @@ function buildStation(seed){const g=new THREE.Group(),rr=(a,b)=>a+(b-a)*((Math.s
  g.traverse(o=>{o.frustumCulled=false});return g}
 const STATIONS=[0,1,2].map(i=>{const g=buildStation(i+1);g.visible=false;scene.add(g);return{g,x:[-520,1500,-300][i],z:[260,-700,-1700][i],y:[-380,-600,-520][i],sp:[.03,-.02,.025][i],s:[1,.8,1.15][i]}});
 let stationN=0;
-function spaceMap(m){const ty=PLT[m.id]??0;surfMat.uniforms.uType.value=ty;
+const EARTH_DIM=.2,EARTH_CLOUD=.14;   // earth-like worlds: darker surface and thinner cloud so ships, shots and crystals read
+// the brighter worlds step back a little as well: pink hulls were hard to pick out on the red and violet ones
+const TYPE_DIM={3:.62,4:.62,5:.8,6:.75,7:EARTH_DIM},MAP_DIM={obsidian:.8};
+function spaceMap(m){const ty=PLT[m.id]??0;surfMat.uniforms.uType.value=ty;surfMat.uniforms.uDim.value=MAP_DIM[m.id]??TYPE_DIM[ty]??1;
  const a=new THREE.Color(m.floor).multiplyScalar(1.25),b=new THREE.Color(m.grid),c=new THREE.Color(m.hi);
  surfMat.uniforms.uA.value.copy(a);surfMat.uniforms.uB.value.copy(b);surfMat.uniforms.uC.value.copy(c);surfMat.uniforms.uFog.value.set(m.fog);
  {const t=new THREE.Color(m.grid).lerp(new THREE.Color(0xffffff),.55);const L=t.r*.3+t.g*.59+t.b*.11;t.multiplyScalar((ty===1?.1:ty===6?.05:.15)/Math.max(.3,L)*.5);cloudMat.uniforms.uTint.value.copy(t)}
  cloudMat.uniforms.uAmt.value=ty===3?.38:ty===6?.2:ty===1?.3:.36;
- rockN=ty===7?260:ty===4?200:ty===6?80:ty===1?120:ty===3?70:110;spRockM.material.color.set(ty===7?new THREE.Color(0x4a4038):new THREE.Color(m.floor).lerp(new THREE.Color(0x4a4450),.6));
+ rockN=ty===7?130:ty===4?200:ty===6?80:ty===1?120:ty===3?70:110;spRockM.material.color.set(ty===7?new THREE.Color(0x1f1c24):new THREE.Color(m.floor).lerp(new THREE.Color(0x4a4450),.6).multiplyScalar(.6));
  surfMat.uniforms.uOff.value.set((m.id.charCodeAt(0)%7)*3.7,(m.id.charCodeAt(1)%5)*2.9);gridMat.uniforms.uK.value=.42;
  stationN=ty===7||ty===0?3:ty===6?1:2;{const tint=[0x5a6270,0x5a4a44,0x7a8a9a,0x6a5a7a,0x5e5850,0x50707a,0x5a6270,0x3a3448][ty];STATIONS.forEach(st=>st.g.userData.hull.color.set(tint))}STATIONS.forEach((st,i)=>st.g.visible=i<stationN);
- surf.position.y=ty===6?-2600:-2100;cloudMat.uniforms.uAmt.value=ty===7?.3:cloudMat.uniforms.uAmt.value;
+ surf.position.y=ty===6?-2600:-2100;cloudMat.uniforms.uAmt.value=ty===7?EARTH_CLOUD:cloudMat.uniforms.uAmt.value;
  floor.visible=false;
  // the grid becomes a faint holographic overlay on top of the scenery
  gridMat.transparent=true;gridMat.depthWrite=false;gridMat.blending=THREE.AdditiveBlending}
@@ -1974,9 +1989,13 @@ function banner(t){const b=$('ban');b.textContent=t;b.classList.remove('show');v
 function toast(t,c){const box=$('toast');while(box.children.length>=4)box.firstChild.remove();const d=document.createElement('div');d.textContent=t;d.style.setProperty('--rc',c);$('toast').appendChild(d);setTimeout(()=>d.remove(),3000)}
 function flash(a){if(G)G.flash=Math.max(G.flash,RM?a*.25:a)}
 function nearest(x,y,maxD,ex){let b=null,bd=maxD*maxD;for(const e of G.en){if(e.dead||(ex&&ex.has(e)))continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;b=e}}return b}
+// Tall screens show far more above and below the ship than to its sides, so enemies favour those lanes there.
+const laneQ=()=>W<H?clamp((1-W/H)*1.1,0,.6):0;
+function laneA(){const q=laneQ();return q&&Math.random()<q?(Math.random()<.6?-1:1)*Math.PI/2+rand(-.52,.52):rand(0,TAU)}
+const laneW=a=>a+laneQ()*.7*Math.sin(2*a);   // a full ring, denser at the top and bottom (factor stays under .5, so the order of the ring is kept)
 function spawn(type,x,y,elite){
  const d=EDEF[type],p=G.p;
- if(x===undefined){const a=rand(0,TAU),r=viewR();x=clamp(p.x+Math.cos(a)*r,-ARENA,ARENA);y=clamp(p.y+Math.sin(a)*r,-ARENA,ARENA)}
+ if(x===undefined){const a=laneA(),r=viewR();x=clamp(p.x+Math.cos(a)*r,-ARENA,ARENA);y=clamp(p.y+Math.sin(a)*r,-ARENA,ARENA)}
  const cm=G.mode==='run'||G.mode==='idle',tt=G.mode==='idle'?G.t%IDLE.W:G.t,hm=type==='boss'?G.dm.hp:(1+tt/(cm?72:50)*(G.mode==='endless'?.6:cm?.45*(G.d<5?.7:1):.5))*G.dm.hp;
  if(elite===undefined)elite=type!=='boss'&&type!=='tank'&&G.t>45&&Math.random()<.06*G.dm.elite*FXE();if(elite&&type!=='boss')tip('elite','Elite spotted','Gold-ringed elites hit hard but often drop parts and healing.');
  const e={type,x,y,r:d.r*(elite?1.45:1),hp:d.hp*hm*(elite?7:1),spd:d.spd*(elite?.9:1)*G.dm.spd,dmg:d.dmg*G.dm.dmg*(elite?1.4:1),xp:d.xp*(elite?6:1)*(G.mode==='run'||G.mode==='idle'?.62:1),col:type==='boss'?MAPS[G.mi].bcol:d.col,elite,hit:0,oh:0,cd:rand(.6,2.5),st:'walk',stT:0,rot:rand(0,TAU),kb:0,kbx:0,kby:0,pat:0,r2:0,sp:rand(.7,1.4)};
@@ -2081,6 +2100,7 @@ function rollCards(){
  for(const k in G.weap)if(XM[k]&&G.weap[k]>=5&&!G.mast[k])pool.push({kind:'x',k,w:4});
  for(const k in STATS){const l=G.stat[k]||0;if(!sUnlocked(k))continue;if(l<STATS[k].max)pool.push({kind:'s',k,w:STATS[k].risky?.5:1.3})}
  const out=[],nc=perkOn('spire')?4:3;while(out.length<nc&&pool.length){let s=pool.reduce((a,b)=>a+b.w,0)*Math.random(),i=0;for(;i<pool.length-1;i++){if((s-=pool[i].w)<=0)break}out.push(pool.splice(i,1)[0])}
+ if(!G.picks&&owned<G.cap&&out.length){const i=out.findIndex(c=>c.kind==='w'&&!G.weap[c.k]);if(i>0)out.unshift(out.splice(i,1)[0]);else if(i<0){const nw=Object.keys(WEAP).filter(k=>!G.weap[k]&&wu.has(k));if(nw.length){out.pop();out.unshift({kind:'w',k:nw[Math.floor(Math.random()*nw.length)]})}}}
  if(!out.length)out.push({kind:'heal'});return out}
 function openLevel(){if(G.mode==='idle'||autoOn()){idlePick();return}G.cards=rollCards();sfx('level');ripple(G.p.x,G.p.y,1);if(G.arena){G.pickOpen=true;drawCards();const l=$('lvl');l.classList.add('live');l.classList.remove('hide');return}G.state='level';drawCards();show('lvl')}
 const picking=()=>G&&(G.state==='level'||G.pickOpen);
@@ -3169,10 +3189,11 @@ function coachScope(inGame){COACH.q=COACH.q.filter(x=>inGame?!x.h:x.h);if(COACH.
 function coachDraw(c){const el=$('coach');if(!c){el.classList.add('hide');return}
  el.innerHTML=`<span class="cS">${c.step?c.step:'TIP'}</span><div><b>${c.title}</b><span>${c.text}</span></div>${c.next?`<button class="cN" data-coach="next">${c.next}</button>`:''}<button class="cX" data-coach="${c.step?'skip':'close'}">${c.step?'Skip':'✕'}</button>`;
  el.classList.toggle('step',!!c.step);el.classList.remove('hide')}
-const TUT_MAX=[9,14,99,12,8,99,99];
+const TUT_MAX=[9,14,99,12,6,99,99],TUT_SHOW=[99,99,99,99,99,8,9];   // the two boss cards step aside after a few seconds; they used to sit on screen for a minute
 function coachTick(dt){
+ {const tu=!!(G&&G.tutS!=null&&G.tutS<TUT.length&&G.state!=='over');if(coachTick.tu!==tu){coachTick.tu=tu;document.body.classList.toggle('tut',tu)}if(tu&&G.t>12&&!G.tlH){G.tlH=1;$('trLog').classList.add('hide')}}
  {const sh=!!(G&&G.tutS===0&&G.state==='play'&&G.tutD<420);if(coachTick.sh!==sh){coachTick.sh=sh;document.body.classList.toggle('steer',sh);if(sh)$('steerH').lastChild.textContent=('ontouchstart' in window)?'Drag anywhere to steer':'Move with WASD or the arrow keys'}}
- if(G&&G.tutS!=null&&G.tutS<TUT.length&&G.state==='play'&&G.tutS<TUT.length){const s=TUT[G.tutS];if(COACH.cur!==s){COACH.cur=s;COACH.t=0;coachDraw({step:`${G.tutS+1}/${TUT.length}`,title:s.t,text:typeof s.x==='function'?s.x():s.x})}COACH.t+=dt;
+ if(G&&G.tutS!=null&&G.tutS<TUT.length&&G.state==='play'&&G.tutS<TUT.length){const s=TUT[G.tutS];if(COACH.cur!==s){COACH.cur=s;COACH.t=0;COACH.hid=0;coachDraw({step:`${G.tutS+1}/${TUT.length}`,title:s.t,text:typeof s.x==='function'?s.x():s.x})}COACH.t+=dt;if(!COACH.hid&&COACH.t>TUT_SHOW[G.tutS]){COACH.hid=1;coachDraw(null)}
   if(s.done(dt)||(COACH.t>TUT_MAX[G.tutS]&&!(G.tutS===2&&G.pend>0))){G.tutS++;sfx('pick');if(G.tutS>=TUT.length){S.tutDone=1;save();COACH.cur=null;coachDraw(null)}}return}
  if(HINTRO.on){return}
  if(COACH.cur&&!COACH.cur.step){COACH.t+=dt;if(COACH.t>COACH.cur.dur){COACH.cur=null;coachDraw(null)}return}
@@ -3283,14 +3304,14 @@ function openSignup(why){if(!AUTH.cloud){AUTH.mode='login';showLogin();return}AU
 function saveLater(){AUTH.savePrompt=0;S.nagT=Date.now();save();hideLogin();$('lgGu').textContent='Continue as guest →';show('menu');renderMenu();if(S.st.runs<=2&&!S.hintro)setTimeout(hintroStart,400)}
 // nag ladder: first ship → first world conquered → 5 runs → pilot level 6, then every 6 runs; at most once per 15 minutes
 // once per session, a returning guest sees the save sheet shortly after reaching the hangar
-let nagSess=0;setInterval(()=>{try{if(nagSess||G||!savePromptOK()||!S.tutDone||(S.st&&S.st.runs||0)<2)return;if(!S.nagT){S.nagT=Date.now();save();return}if(overlayOpen()||$('menu').classList.contains('hide'))return;if(Date.now()-(S.nagT||0)<5*60000)return;nagSess=1;S.nagT=Date.now();save();openSignup('back')}catch(_){}},20000);
-function nagCheck(){if(!savePromptOK()||!S.tutDone||!$('login').classList.contains('hide'))return false;if(Date.now()-(S.nagT||0)<5*60000)return false;const r=S.st.runs,a=S.saveAsk||0;
+let nagSess=0;setInterval(()=>{try{if(nagSess||G||!savePromptOK()||!S.tutDone||(S.st&&S.st.runs||0)<2)return;if(!S.nagT){S.nagT=Date.now();save();return}if(overlayOpen()||$('menu').classList.contains('hide'))return;if(Date.now()-(S.nagT||0)<12*60000)return;nagSess=1;S.nagT=Date.now();save();openSignup('back')}catch(_){}},20000);
+function nagCheck(){if(!savePromptOK()||!S.tutDone||!$('login').classList.contains('hide'))return false;if(Date.now()-(S.nagT||0)<12*60000)return false;const r=S.st.runs,a=S.saveAsk||0;
  const stage=a<2&&conqCount()>=1?2:a<3&&r>=3?3:a<4&&S.lvl>=4?4:a>=4&&r>=6+(a-3)*3?a+1:0;return stage?askSave(stage):false}
 function pickShip(k){if(!STARTERS.some(x=>x[0]===k))return;track('first_ship',{ship:k});S.fleet[k]=S.fleet[k]||{up:{}};S.ship=k;S.view=k;S.fs=k;useShip(k);sfx('buy');save();$('pickS').classList.add('hide');renderMenu();
- toastMenu(`${SHIPS[k].name} added to your fleet`);if(askSave(1))return;if(S.st.runs<=2)setTimeout(hintroStart,500)}
+ toastMenu(`${SHIPS[k].name} added to your fleet`);S.saveAsk=Math.max(S.saveAsk||0,1);save();if(S.st.runs<=2)setTimeout(hintroStart,500)}
 
 // ---- 7. Run recap ----
-function recap(){const bossAlive=G.boss&&!G.boss.dead,bt=G.bossT||BOSS_T,early=G.t<bt*.5,rp=Math.round(recPow(G.d,G.tier)*(.75+.125*(G.sec||0))),pw=power(S.ship);
+function recap(){const bossAlive=G.boss&&!G.boss.dead,bt=G.bossT||BOSS_T,early=G.t<bt*.5,rp=Math.round(recPow(G.d,G.tier)*(.75+.125*(G.sec||0))*RPE(G.d)),pw=power(S.ship);
  const cause=bossAlive?`${bossName()} outlasted you`:early?'The swarm overwhelmed you early':'You fell before the boss arrived',need=bossAlive?'dmg':'hull';
  const under=pw<rp*.9?` Your power is ${num(pw)}; this sector wants about ${num(rp)}.`:'';let fix;
  const bc=betterCount(),bu=bestUp(S.ship,need);
@@ -3376,6 +3397,14 @@ $('revY').addEventListener('click',revDo);$('revX').addEventListener('click',rev
 const IDLE={W:240,K:.2,XK:.25,AWAY:.5,AWAY_CAP:7200,PART_EVERY:900};
 function idleTiers(){const out=[],mx=S.ctMax||1,ord=MAPS.map((m,i)=>i).sort((a,b)=>MD(a)-MD(b)||a-b);for(let ct=1;ct<=mx;ct++)for(const mi of ord){const k=(ct-1)*100+mi+1,open=k===1||conquered(mi,ct);if(open)out.push({k,ct,mi,m:MAPS[mi],mult:tierMul(ct,'rw')*(1+.25*MD(mi)),rp:recPow(MD(mi),ct)})}return out}
 const idleEst=t=>Math.round(330*1.2*t.mult*IDLE.K*(proOn()?PX.cr:1)/5)*5;
+// after an update reload, Idle Endless picks up again by itself (flag set in verReload, good for 5 minutes)
+let IDR=0;
+function idleResume(){if(IDR)return;let r=null;try{r=JSON.parse(sessionStorage.getItem('lf_idle_resume')||'null')}catch(_){}
+ if(!r||!(Date.now()-r.t<3e5)){IDR=1;try{sessionStorage.removeItem('lf_idle_resume')}catch(_){}return}
+ if(G||!$('login').classList.contains('hide')||$('menu').classList.contains('hide')||needsTraining()||needPick())return;
+ IDR=1;try{sessionStorage.removeItem('lf_idle_resume')}catch(_){}
+ const tt=idleTiers().find(x=>x.k===r.k);if(!tt)return;
+ setTimeout(()=>{if(overlayOpen())return;S.idleK=tt.k;newGame('idle',{mi:tt.mi,tier:tt.ct,idle:tt.k});toast('Update installed. Idle Endless resumed.','#9ff3ff')},700)}
 function showIdle(){const ts=idleTiers(),pw=power(S.ship);if(S.idleK==null||!ts.find(t=>t.k===S.idleK)){const ok=ts.filter(t=>t.rp<=pw*1.05);S.idleK=(ok.length?ok[ok.length-1]:ts[0]).k}
  const el=$('idleS');el.innerHTML=`<div class="pkc idc"><small>IDLE ENDLESS</small><h2>Let your ship fly itself</h2><p class="mut">It roams, picks its own upgrades and fights waves. Earnings land in your account every few seconds, so you can close the game any time and keep everything: mostly credits, about a fifth of what you'd earn flying yourself.</p>
  <div class="itl" role="radiogroup" aria-label="Difficulty tier">${ts.map(t=>{const cl=pw>=t.rp?'ok':pw>=t.rp*.75?'warn':'bad';return`<button class="itr ${S.idleK===t.k?'on':''}" role="radio" aria-checked="${S.idleK===t.k}" data-it="${t.k}" style="--pc:${t.m.hi}"><b>Tier ${t.k}</b><span>${t.m.name}${t.ct>1?' · Campaign tier '+t.ct:''}</span><em class="${cl}">${I('power')}${num(t.rp)}</em><i>${I('cred')}≈${num(idleEst(t))}/min</i></button>`}).join('')}</div>
@@ -3429,15 +3458,15 @@ $('trLog').addEventListener('click',e=>{e.stopPropagation();$('trLog').classList
 
 // ---- first flight ----
 const TUT=[
- {t:'Steer your ship',x:()=>('ontouchstart' in window)?'Drag anywhere to steer. Your guns aim and fire on their own.':'Steer with WASD or the arrow keys (or drag). Your guns aim and fire on their own.',done:()=>G.tutD>500},
- {t:'Collect the green crystals',x:'Destroyed ships drop XP crystals. Fly over them to fill the green bar along the top.',done:()=>G.lvl>=2||G.pend>0},
- {t:'Choose an upgrade',x:'Pick one card. A new weapon fills an empty slot. Picking a weapon you own levels it up.',done:()=>G.picks>0},
- {t:'Fire your skill',x:()=>('ontouchstart' in window)?'Tap the round button, bottom right. It recharges, so use it often.':'Press Space (or click the round button). It recharges, so use it often.',done:()=>G.skU>0},
- {t:'Shields first, then hull',x:'Blue is shields: they refill after 3 seconds without damage. Pink is hull. Keep moving and let shields recover.',done:()=>COACH.t>8},
- {t:'The boss is coming',x:()=>`${bossName().replace(/^./,c=>c.toUpperCase())} arrives when the timer hits ${fmt(G.bossT||BOSS_T)}. Keep leveling until then.`,done:()=>!!G.boss},
- {t:'Destroy the boss',x:'Glowing circles and beams are warnings. Step out of them, then keep firing. Killing the boss clears the sector.',done:()=>G.boss&&G.boss.dead}];
+ {t:'Steer your ship',x:()=>('ontouchstart' in window)?'Drag anywhere. Guns fire on their own.':'WASD or the arrow keys, or drag. Your guns aim and fire on their own.',done:()=>G.tutD>500},
+ {t:'Grab the green crystals',x:'Fill the bar at the top to level up.',done:()=>G.lvl>=2||G.pend>0},
+ {t:'Pick an upgrade',x:'A new weapon fills an empty slot. A weapon you own levels up.',done:()=>G.picks>0},
+ {t:'Fire your skill',x:()=>('ontouchstart' in window)?'Tap the round button, bottom right.':'Press Space, or click the round button. It recharges.',done:()=>G.skU>0},
+ {t:'Blue is shields, pink is hull',x:'Shields refill 3 s after the last hit.',done:()=>COACH.t>6},
+ {t:'The boss is coming',x:()=>('ontouchstart' in window)?`It arrives at ${fmt(G.bossT||BOSS_T)}. Level up until then.`:`${bossName().replace(/^./,c=>c.toUpperCase())} arrives at ${fmt(G.bossT||BOSS_T)}. Level up until then.`,done:()=>!!G.boss},
+ {t:'Destroy the boss',x:'Step out of the glowing warnings.',done:()=>G.boss&&G.boss.dead}];
 function needsTraining(){return S.st.runs===0&&!S.tutDone}
-function startTraining(){newGame('run',{mi:0,tier:1,tut:1})}
+function startTraining(){if(S.zoom==null&&TOUCHDEV&&innerWidth<innerHeight){S.zoom=.88;save()}newGame('run',{mi:0,tier:1,tut:1})}
 
 
 // ---- FLEET MAIL: event rewards, galaxy war reports and system notices, stored on the server ----
@@ -3621,13 +3650,9 @@ function enterGame(){setTimeout(idleRecover,900);setTimeout(()=>dayPop(),2200);i
 // ---- hangar intro (once, after the first flight) ----
 const HINTRO={on:false,i:0};
 const HSTEPS=[
- {sel:'#nextS',tab:null,t:'Your flight plan',x:'This card always shows your best next moves. Tap one to jump straight there.'},
- {sel:'[data-tab="cmd"]',tab:'map',t:'Command · Campaign',x:'Fly planet to planet toward the centre of the galaxy. Each planet has three sectors, and conquering one opens the lanes to its neighbours.'},
- {sel:'[data-tab="fleet"]',tab:'fleet',t:'Fleet',x:'Spend credits on hull, weapon and fire-rate upgrades, and buy bigger ships as your pilot rank grows.'},
- {sel:'[data-tab="load"]',tab:'load',t:'Loot',x:'Parts you recover go here. Equip them for real stat gains, or salvage the rest for credits.'},
- {sel:'[data-tab="mis"]',tab:'mis',t:'Missions',x:'Daily, weekly and monthly missions pay credits and parts, and every one you claim levels your Tour of Duty season track.'},
- {sel:'#goEnd',tab:'map',t:'Idle Endless',x:'Stepping away? Tap Idle and your ship flies itself: it fights waves, picks its own upgrades and banks credits until you come back. Flying yourself pays more, so save it for breaks.'},
- {sel:'[data-tab="cmd"]',tab:null,t:'Galaxy and Arena',x:'Later: claim galaxy systems for hourly credits, or take on four pilots in the Arena.'}];
+ {sel:'#nextS',tab:null,t:'Your flight plan',x:'Your best next moves, always up to date. Tap one to jump straight there.'},
+ {sel:'[data-tab="fleet"]',tab:'fleet',t:'Fleet',x:'Spend credits here to make your ship stronger.'},
+ {sel:'#goRun',tab:'map',t:'Launch',x:'Fly the next sector whenever you are ready.'}];
 function hintroShow(){const s=HSTEPS[HINTRO.i];document.querySelectorAll('.coachHi').forEach(e=>e.classList.remove('coachHi'));
  if(s.tab){S.tab=s.tab;renderMenu()}const el=document.querySelector(s.sel);if(el)el.classList.add('coachHi');
  coachDraw({step:`${HINTRO.i+1}/${HSTEPS.length}`,title:s.t,text:s.x,next:HINTRO.i<HSTEPS.length-1?'Next':'Got it'})}
@@ -3641,15 +3666,16 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-coach]');i
 function nextSteps(){const out=[],add=(ic,t,d,go,c)=>out.push({ic,t,d,go,c});
  const g=S.gx,pw=power(S.ship);
  if(!S.idleUsed&&S.st.runs>=3)add('clock','Try Idle Endless','Your ship farms credits on its own while you take a break.','idle','#9ff3ff');
- if(spReady())add('crate',`Starter Path: day ${spS().c+1}`,'A free reward is waiting in Missions.','tab:mis','#7dff6a');
+ const sp=spReady(),mr0=sp?misAll().filter(misReady).length+(supReady()?1:0):0;
+ if(sp)add('crate','Claim your Starter Path reward',`Day ${spS().c+1} of 7 is waiting in Missions${mr0?`, with ${mr0} more reward${mr0>1?'s':''}`:''}.`,'tab:mis','#7dff6a');
  if(g&&g.raid&&g.own[g.raid.id])add('skull',`Defend ${TBY[g.raid.id].name}`,`${FAC[g.raid.f].n} is attacking. ${dur2(g.raid.until-Date.now())} left.`,'gal:'+g.raid.id,'#ff6a8a');
- const mr=misAll().filter(misReady).length+(supReady()?1:0);if(mr)add('missions',`Claim ${mr} reward${mr>1?'s':''}`,'Finished missions and your daily supply drop are waiting.','tab:mis','#ffe95a');
+ const mr=sp?0:misAll().filter(misReady).length+(supReady()?1:0);if(mr)add('missions',`Claim ${mr} reward${mr>1?'s':''}`,'Finished missions and your daily supply drop are waiting.','tab:mis','#ffe95a');
  const tr=tdReady();if(tr)add('chev',`Tour of Duty: ${tr} reward${tr>1?'s':''}`,'Your season track has rewards to claim.','tour','#ffc94a');
  const nw=S.inv.filter(i=>i.nw&&betterFor(i)).length;if(nw)add('gear',`Equip ${nw} better part${nw>1?'s':''}`,'Auto-equip puts your best parts on in one tap.','tab:load','#7dff6a');
  const k=S.ship,u=(S.fleet[k]&&S.fleet[k].up)||{},cheap=['wpn','hull','rate','shd'].map(id=>({id,c:upCost(k,u[id]||0),l:u[id]||0})).filter(x=>x.l<10).sort((a,b)=>a.c-b.c)[0];
  if(cheap&&S.cr>=cheap.c)add('fleet',`Upgrade your ${SHIPS[k].name}`,`${UPG[cheap.id]?UPG[cheap.id].n:'Upgrade'} costs ${num(cheap.c)} credits. You have ${num(S.cr)}.`,'tab:fleet','#3df0ff');
  const buy=SHIPK.find(s=>!S.fleet[s]&&SHIPS[s].rank<=S.lvl&&S.cr>=SHIPS[s].cost);if(buy)add('fleet',`Buy the ${SHIPS[buy].name}`,`A ${SHIPS[buy].cls.toLowerCase()} for ${num(SHIPS[buy].cost)} credits.`,'ship:'+buy,SHIPS[buy].col);
- const cn=campNext();if(cn){const pm=MAPS[cn.mi],wu=W_UNLOCK[pm.id];add('map',`${pm.name}: ${SECT[cn.sec].n}`,cn.sec<2?`Sector ${cn.sec+1} of 3. ${cn.sec===1&&S_LOCKED[pm.id]?'Clearing it adds '+STATS[S_LOCKED[pm.id]].name+' to your deck.':'Clear all three to conquer the planet.'}`:`Beat ${pm.boss} to conquer the planet${wu?' and unlock '+WEAP[wu].name:''}.`,'camp:'+cn.mi+':'+cn.sec,pm.hi)}
+ const cn=campNext();if(cn){const pm=MAPS[cn.mi],wu=W_UNLOCK[pm.id];add('map',`Clear ${pm.name}: ${SECT[cn.sec].n}`,cn.sec<2?`Sector ${cn.sec+1} of 3. ${cn.sec===1&&S_LOCKED[pm.id]?'Clearing it adds '+STATS[S_LOCKED[pm.id]].name+' to your deck.':'Clear all three to conquer the planet.'}`:`Beat ${pm.boss} to conquer the planet${wu?' and unlock '+WEAP[wu].name:''}.`,'camp:'+cn.mi+':'+cn.sec,pm.hi)}
  else{const nt=S.ctMax,nn=campNext(nt);if(nn)add('map',`Tier ${nt}: ${MAPS[nn.mi].name}`,`Enemies ×${tierMul(nt,'hp').toFixed(1)} tougher and hit ×${tierMul(nt,'dmg').toFixed(0)} harder, rewards ×${tierMul(nt,'rw').toFixed(1)}.`,'ctier:'+nt,'#ff7af5')}
  const nx=SHIPK.find(s=>!S.fleet[s]&&!SHIPS[s].hero&&SHIPS[s].rank>S.lvl);if(nx)add('pilot',`Reach level ${SHIPS[nx].rank}`,`That unlocks the ${SHIPS[nx].cls.toLowerCase()} ${SHIPS[nx].name}. Every run earns pilot XP.`,'go','#a39bcc');
  if(!AUTH.uid&&S.st.runs>=3&&!SANDBOX)add('pilot','Save your progress','Create a free account to keep your fleet on every device.','account','#3df0ff');
@@ -3671,7 +3697,7 @@ function discover(){
 const cmdNw=t=>t==='gal'?galNew()&&!(S.cmdSeen&&S.cmdSeen.gal):t==='arena'?arenaNew()&&!(S.cmdSeen&&S.cmdSeen.arena):t==='event'?brOpen():false;
 function renderNext(){const el=$('nextS');if(!el)return;if(G||S.tab==='gal'||!coachOn()&&S.nsHide){el.classList.add('hide');return}el.classList.remove('hide');
  const L=nextSteps(),open=S.nsOpen!=null?S.nsOpen!==0:innerWidth>=900;el.classList.toggle('shut',!open);
- el.innerHTML=`<button class="nsH" data-ns="toggle"><b>${I('chev')}FLIGHT PLAN</b><span>${L.length}</span></button>${open?L.map((s,i)=>`<button class="nsR" data-ns="${i}" style="--c:${s.c}"><span class="nsI">${I(s.ic)}</span><span><b>${s.t}</b><small>${s.d}</small></span>${I('chev','nsA')}</button>`).join(''):''}`;
+ el.innerHTML=`<button class="nsH" data-ns="toggle"><b>${I('chev')}FLIGHT PLAN</b><span>${L.length}</span></button>${(open?L:innerWidth<900?L.slice(0,1):[]).map((s,i)=>`<button class="nsR" data-ns="${i}" style="--c:${s.c}"><span class="nsI">${I(s.ic)}</span><span><b>${s.t}</b><small>${s.d}</small></span>${I('chev','nsA')}</button>`).join('')}`;
  el._L=L}
 function nsGo(a){if(a==='go'){newGame('run');return}if(a==='galfirst'){galGoFirst();return}if(a==='idle'){showIdle();return}if(a==='account'){openSignup('menu');return}if(a==='tour'){S.tab='mis';S.msv='tour'}
  else{const[k,v,w]=a.split(':');if(k==='tab'){S.tab=v;if(v==='mis')S.msv='ops'}else if(k==='gal'){S.tab='gal';galFocus(v)}else if(k==='ship'){S.tab='fleet';S.view=v}else if(k==='map'){S.tab='map';selectPlanet(+v)}else if(k==='camp'){S.tab='map';selectPlanet(+v);S.sel.sec=+w}else if(k==='ctier'){S.tab='map';S.ctSel=+v;const n=campNext(+v);if(n){selectPlanet(n.mi);S.sel.sec=n.sec}}else if(k==='tier'){S.tab='map';S.sel.map=+v;S.sel.tier=+w}}
@@ -3681,6 +3707,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(!
 /* ===================== HANGAR UI ===================== */
 const mapOpen=i=>i===0||campOf(MAPS[i].id)>=1;
 const recPow=(mi,t)=>Math.round(420*Math.pow(1.45,t-1)*(1+.3*mi)/10)*10;
+const RPE=d=>d<4?[.8,.86,.92,.96][d]:1;   // what the launch bar and recap recommend on the softened early planets
 const CMD=['map','gal','arena','event'].filter(t=>!(NOARENA&&t==='arena')),CMDN={map:['map','Campaign'],gal:['hex','Galaxy'],arena:['arena','Arena'],event:['boss','Event']};
 const TABS=[['cmd','map','Command'],['fleet','fleet','Fleet'],['load','gear','Loot'],['mis','missions','Missions'],['rank','trophy','Ranks'],['pilot','pilot','Pilot']].filter(t=>!(NOARENA&&t[0]==='arena'));
 const STN={hull:'Max hull',shield:'Shields',armor:'Armor',speed:'Speed',power:'Power'};
@@ -3696,13 +3723,13 @@ function renderTop(){try{chatBtn()}catch(_){}
  $('tgN').textContent=s.name;$('tgN').style.color=s.col;$('tgD').textContent=s.sig;$('tgR').style.color=s.col;
  $('tgR').innerHTML=s.roles.map(r=>`<span>${r}</span>`).join('');
  $('tgS').innerHTML=[['hull',st.hp],['shield',st.sh],['armor',Math.round(st.armor*100)+'%'],['speed',Math.round(st.spd)],['power',cnum(power(k))]].map(([i,v])=>`<span title="${STN[i]}">${I(i)}${v}</span>`).join('');
- const m=MAPS[S.sel.map],cq=progOf(m.id),gsec=Math.min(S.sel.sec||0,cq>=3?2:cq),gt=tierP(),rp=Math.round(recPow(S.sel.map,gt)*(.75+.125*gsec)),pw=power(S.ship),cl=pw>=rp?'ok':pw>=rp*.75?'warn':'bad';
+ const m=MAPS[S.sel.map],cq=progOf(m.id),gsec=Math.min(S.sel.sec||0,cq>=3?2:cq),gt=tierP(),rp=Math.round(recPow(S.sel.map,gt)*(.75+.125*gsec)*RPE(MD(S.sel.map))),pw=power(S.ship),cl=pw>=rp?'ok':pw>=rp*.75?'warn':'bad';
  $('goI').innerHTML=`<b>${I('map')} ${m.name} · ${SECT[gsec].n}${gt>1?' · Tier '+gt:''}</b><span class="${cl}" title="Your power vs recommended">${I('power')}${num(pw)} / ${num(rp)} ${cl==='ok'?'ready':cl==='warn'?'risky':'underpowered'}</span>`;
  $('goRun').innerHTML=`Launch<span class="gsn"> ${SHIPS[S.ship].name}</span>`;{const ge=$('goEnd');if(!ge.dataset.r){ge.dataset.r=1;ge.classList.add('idleBtn');ge.innerHTML=`<span class="ibI">${I('clock')}<i></i></span><span class="ibT"><b>Idle</b><small>Auto-farm</small></span>`}ge.classList.toggle('isNew',!S.idleUsed);if(!S.idleUsed&&S.hintro&&S.st.runs>=2&&!HINTRO.on)tip('idle','Idle Endless','Stepping away? Tap Idle next to Launch. Your ship flies itself, fights waves and banks credits until you come back.',10)}
  const dots={mis:misCount()+tdReady()+(spReady()?1:0),load:newCount(),gal:S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id]?'!':0},ups={load:betterCount()>0,fleet:!!bestUp(S.ship)};
  dots.cmd=dots.gal||(cmdNw('gal')?1:0)+(cmdNw('arena')?1:0)+(cmdNw('event')?1:0);brPeek();const isOn=id=>id==='cmd'?CMD.includes(S.tab):S.tab===id;$('tabs').innerHTML=TABS.map(([id,ic,n])=>`<button data-tab="${id}" class="${isOn(id)?'on':''} ${locked(id)?'lk':''}" ${isOn(id)?'aria-current="page"':''}>${I(ic)}${n}${locked(id)?I('lock','lki'):dots[id]?`<span class="dot">${dots[id]}</span>`:ups[id]?`<span class="dot up" aria-label="upgrade available">▲</span>`:''}</button>`).join('');
 }
-function renderMenu(){ensureMis();tdSweep();setTimeout(renderNext,0);if((S.tab==='gal'||S.tab==='arena')&&!locked(S.tab)&&!(S.cmdSeen&&S.cmdSeen[S.tab])){S.cmdSeen=S.cmdSeen||{};S.cmdSeen[S.tab]=1;save()}
+function renderMenu(){idleResume();ensureMis();tdSweep();setTimeout(renderNext,0);if((S.tab==='gal'||S.tab==='arena')&&!locked(S.tab)&&!(S.cmdSeen&&S.cmdSeen[S.tab])){S.cmdSeen=S.cmdSeen||{};S.cmdSeen[S.tab]=1;save()}
  if(!HINTRO.on&&!G&&S.st.runs>=2&&S.tab!=='gal'&&galNew())tip('gal_first','The Galaxy is open','Go to Command, then Galaxy, and claim a free star system. It pays credits every hour, even while you are offline.',10);
  if(!HINTRO.on){const TT={gal:['Galaxy','Tap a system, then warp in and win a short siege to own it. Owned systems pay credits every hour.'],arena:['Arena','Five pilots, one sector. Level up and take each other down. Highest score at 4:00 wins.'],fleet:['Fleet','Upgrades stack per ship. The fleet power number in the top bar sums them up.'],load:['Loot','Green arrows mean a part beats what you have on. Auto-equip picks your best.'],mis:['Missions','Claim missions to level the Tour of Duty track. Tap Go on any mission to jump straight to it.']};const tt=TT[S.tab];if(tt)tip('tab_'+S.tab,tt[0],tt[1])}renderTop();
  const P=$('panel');
@@ -4195,6 +4222,8 @@ function skillsTick(dt){
  G.strikes=G.strikes.filter(s=>s.t<s.delay+.3);
  if(G.p.aegis>0)for(const b of G.eb)if((b.x-G.p.x)**2+(b.y-G.p.y)**2<(G.p.r+44)**2){b.dead=1;burst(b.x,b.y,'#3df0ff',3,120,100)}}
 function director(dt){if(G.br){brDirector(dt);return}
+ // first flight: three small rings of drones close in during the first seconds, so the guns have work from second one
+ if(G.tutS!=null&&G.mode==='run'&&G.state==='play'){const w=G.tw||0;if(w<3&&G.t>[.45,4.2,12][w]){G.tw=w+1;const n=[6,8,10][w],p=G.p,R=Math.min(viewR()-70,w?380:240),kx=Math.min(1,Math.max(.4,(.519*(W/H)*camH(p.r)-26)/R));for(let i=0;i<n;i++){const a=i*TAU/n+w*.4,ex=clamp(p.x+Math.cos(a)*R*kx,-ARENA,ARENA),ey=clamp(p.y+Math.sin(a)*R,-ARENA,ARENA);spawn('drone',ex,ey,false);ringFx(ex,ey,34,C('#ff3d8b',1.8),.5)}}}
  const cm=G.mode==='run'||G.mode==='idle',t=G.mode==='idle'?G.t%IDLE.W:G.t,bossOn=G.boss&&!G.boss.dead;
  const cz=CALM();let rate=(cm?2.4+t*.05:1.1+t*.032)*G.dm.spawn*cz;if(bossOn)rate*=.3;if(G.mode==='endless')rate*=1+t/420;if(G.winT>0)rate=0;
  G.spawnAcc+=rate*dt;while(G.spawnAcc>=1){G.spawnAcc--;if(G.en.length<Math.round((cz<1?90+260*(cz-.38):cm||G.mode==='siege'?(G.tier>1&&!TOUCHDEV?480:360):260)*GFX.cap()))spawn(pickType(t))}
@@ -4203,7 +4232,7 @@ function director(dt){if(G.br){brDirector(dt);return}
   G.sqT=(G.sqT??(28-Math.min(14,T*2)))-dt;if(G.sqT<=0&&t>(cz<.45?1e9:cz<1?20+60*(1-cz):20)){G.sqT=Math.max(12,34-T*3)*rand(.8,1.2);spawnSquad()}}
  G.swarmT-=dt;
  if(G.swarmT<=0&&!bossOn&&G.winT<=0){G.swarmT=cm?28:40;const n=cm||G.mode==='siege'?Math.min(G.tier>1?180:cz<1?Math.round(30+90*(cz-.38)):110,Math.round((34+Math.floor(t/5))*G.dm.swarm*(cz<1?.45+.55*cz:1))):Math.min(56,Math.round((16+Math.floor(t/9))*G.dm.swarm)),R=viewR()-40,p=G.p;
-  for(let i=0;i<n;i++){const a=i*TAU/n;spawn('drone',clamp(p.x+Math.cos(a)*R,-ARENA,ARENA),clamp(p.y+Math.sin(a)*R,-ARENA,ARENA),false)}banner('SWARM INCOMING');tip('swarm','Swarm incoming','A ring of drones closes in. Break out through the thinnest side, don\'t wait in the middle.');sfx('warn')}
+  for(let i=0;i<n;i++){const a=laneW(i*TAU/n);spawn('drone',clamp(p.x+Math.cos(a)*R,-ARENA,ARENA),clamp(p.y+Math.sin(a)*R,-ARENA,ARENA),false)}banner('SWARM INCOMING');tip('swarm','Swarm incoming','A ring of drones closes in. Break out through the thinnest side, don\'t wait in the middle.');sfx('warn')}
  if((G.mode==='run'||G.mode==='siege')&&!G.boss&&t>=(G.sg?G.sg.bt:G.bossT||BOSS_T)){tip('boss','Boss incoming','Glowing circles and beams are warnings. Step out of them before they fire.');G.boss=spawn('boss',G.p.x,clamp(G.p.y-460-G.p.r*3,-ARENA+80,ARENA-80),false);if(G.sg){G.boss.hp*=G.sg.hp;G.boss.max=G.boss.hp;if(G.sg.col)G.boss.col=G.sg.col}if(G.bossHp&&!G.sg){G.boss.hp*=G.bossHp;G.boss.max=G.boss.hp;G.boss.r*=G.bossR}G.boss.cd=2.8;G.boss.rise=1;bossIntro(bossName());if(G.sg&&G.sg.clone)setTimeout(()=>{if(G&&G.state!=='over'&&!G.clone)spawnClone()},1600);sfx('big');G.shake=16;ripple(G.boss.x,G.boss.y,2.5)}}
 function enemies(dt0){
  const p=G.p,dt=dt0*(G.slow>0?.3:1);
@@ -4246,7 +4275,7 @@ function tankAI(e,dt,dx,dy,d,mv){const p=G.p;if(d>360+p.r)mv(e.spd);e.cd-=dt;
 // squadrons: a leader flies at you, wingmen hold a V around it; the whole squadron shares one weapon
 const SQW={laser:{c:'#ff4d6d',cd:1.6},spread:{c:'#ffb02e',cd:2.4},missile:{c:'#b88cff',cd:3.2},beam:{c:'#3df0ff',cd:4.2}};
 function spawnSquad(){const p=G.p,ks=Object.keys(SQW),w=ks[Math.floor(Math.random()*ks.length)],n=4+Math.min(4,Math.floor(G.tier/2))+(Math.random()<.35?1:0);
- const a=rand(0,TAU),r=viewR()+60,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r,sq={w,ld:null,id:Math.random()};
+ const a=laneA(),r=viewR()+60,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r,sq={w,ld:null,id:Math.random()};
  for(let i=0;i<n;i++){const e=spawn('gunship',clamp(x+rand(-30,30),-ARENA,ARENA),clamp(y+rand(-30,30),-ARENA,ARENA),i===0&&G.t>60&&Math.random()<.4);e.sq=sq;e.slot=i;e.sqc=SQW[w].c;e.cd=rand(.5,1.5)+i*.15;if(!i)sq.ld=e}
  banner('SQUADRON INBOUND · '+w.toUpperCase());tip('squad','Enemy squadron','Gunships fly in formation and share one weapon. Break the formation by killing the leader.')}
 function gunshipAI(e,dt,dx,dy,d){const p=G.p,sq=e.sq;if(!sq){e.x+=dx/d*e.spd*dt;e.y+=dy/d*e.spd*dt;return}
@@ -4315,10 +4344,10 @@ function hazards(dt0){
   if(h.k==='b'&&h.fired&&h.t<h.delay+h.dur&&segD(p.x,p.y,h.x,h.y,h.x2,h.y2)<h.w/2+p.r*.6)hurt(h.dmg)}
  G.hz=G.hz.filter(h=>h.t<h.delay+(h.dur||.02))}
 function gems(dt){
- const p=G.p,mr=(95+p.r*2)*p.mag;
+ const p=G.p,tu=G.tutS!=null,mr=(95+p.r*2)*p.mag*(tu?1.5:1);
  if(G.gems.length>400){const g=G.gems.shift();if(g.k==='x')G.gems[0].v+=g.v}
  for(const g of G.gems){const dx=p.x-g.x,dy=p.y-g.y,d=Math.hypot(dx,dy)||1;g.age=(g.age||0)+dt;
-  if(!g.pull&&g.k==='x'&&g.age>8){g.x+=dx/d*90*dt;g.y+=dy/d*90*dt;if(g.age>14)g.pull=1}
+  if(!g.pull&&g.k==='x'&&g.age>(tu?1.5:8)){g.x+=dx/d*90*dt;g.y+=dy/d*90*dt;if(g.age>(tu?3.5:14))g.pull=1}
   if(g.pull||d<mr){g.pull=1;g.sp=(g.sp||120)+dt*1400;g.x+=dx/d*g.sp*dt;g.y+=dy/d*g.sp*dt}
   if(d<p.r+10){g.dead=1;if(g.k==='x'){G.xp+=g.v*(1+p.xpb);sfx('pick')}else{p.hp=Math.min(p.maxHp,p.hp+p.maxHp*g.v);ringFx(p.x,p.y,p.r+30,C('#7dff6a',2),.3)}}}
  G.gems=G.gems.filter(g=>!g.dead);
@@ -4390,7 +4419,7 @@ const c={drone:0,spitter:0,brute:0,lancer:0,tank:0,gunship:0};let hc=0,ac=0,b=nu
  n=0;for(const q of G.tor){setI(torM,n++,q.x,22,q.y,clock*3,clock*2,0,12,12,12,C('#d8b8ff',2.2))}fin(torM,n);
  n=0;for(const q of G.com){setI(comM,n,q.x,16,q.y,q.rot,q.rot*.7,0,11,11,11,C('#ffe95a',1.4));setI(comC,n++,q.x,16,q.y,q.rot,q.rot*.7,0,9,9,9,C('#ffe95a',.45))}fin(comM,n);fin(comC,n);
  n=0;if(G.weap.orbs){const m=G.weap.orbs+1+mo('oN'),R=G.orbR||p.r+70;for(let i=0;i<m;i++){const a=G.orbA+i*TAU/m;setI(orbM,n++,p.x+Math.cos(a)*R,16,p.y+Math.sin(a)*R,0,0,0,7,7,7,C('#7dff6a',2.2))}}fin(orbM,0);
- n=0;for(const g of G.gems){if(n>=420)break;const s=g.k==='x'?4+Math.min(5,g.v*.6):8;setI(gemM,n++,g.x,9+Math.sin(clock*4+g.sp0)*3,g.y,0,clock*3+g.sp0,0,s*.75,s,s*.75,g.k==='x'?C('#7dff6a',1.25):C('#b8ff9a',2))}fin(gemM,n);
+ n=0;const gk=1.12*(W<H?Math.min(1.4,Math.pow(H/W,.55)):1);for(const g of G.gems){if(n>=420)break;const s=(g.k==='x'?4+Math.min(5,g.v*.6):8)*gk;setI(gemM,n++,g.x,9+Math.sin(clock*4+g.sp0)*3,g.y,0,clock*3+g.sp0,0,s*.75,s,s*.75,g.k==='x'?C('#7dff6a',1.6):C('#b8ff9a',2))}fin(gemM,n);
  n=0;for(const l of G.loot){if(n>=40)break;const rc=RCOL[l.rar];setI(lootM,n,l.x,14+Math.sin(clock*3)*4,l.y,clock,clock*2,0,9,13,9,C(rc,2));setI(beamM,n++,l.x,90,l.y,0,0,0,2+l.rar,180,2+l.rar,C(rc,.35+l.rar*.12))}fin(lootM,n);fin(beamM,n);
  n=0;for(const q of G.tur){const pop=Math.min(1,(t-q.born)*5);setI(turM,n,q.x,8*pop,q.y,0,clock,0,14*pop,14*pop,14*pop,C('#ff7af5',1.7));setI(turB,n++,q.x+Math.cos(q.a)*10,16*pop,q.y+Math.sin(q.a)*10,0,-q.a,0,20*pop,4,4,C('#ff7af5',2))}fin(turM,n);fin(turB,n);
  n=0;for(const q of G.bomb)setI(bombM,n++,q.x,10,q.y,0,0,0,5,5,5,C('#ff9a3d',2.2));for(const q of G.mines){if(n>=80)break;const pu=q.arm>0?.6:1.2+.8*Math.sin(clock*9+q.x);setI(bombM,n++,q.x,9,q.y,0,0,0,8,4,8,C('#ff3dac',pu))}fin(bombM,n);
@@ -4436,7 +4465,7 @@ function hud(){if(G&&G.p){const lw=G.state==='play'&&G.p.hp>0&&G.p.hp<G.p.maxHp*
  const sh2=fr>0?`<b style="font-size:20px">${Math.ceil(p.skillT)}s</b>`:I(SKILLS[curSk()]?curSk():'nova')+sk.name;if(el.dataset.h!==sh2){el.innerHTML=sh2;el.dataset.h=sh2}
  el.style.background=`conic-gradient(rgba(5,3,13,.82) ${fr*360}deg,rgba(61,240,255,.22) 0)`;el.style.opacity=fr>0?.75:1}
 let lastT=performance.now(),hudT=0,dpsT2=0;
-function frame(now){const dt=Math.min(.033,(now-lastT)/1000);GFX.tick(dt);lastT=now;
+function frame(now){const dt=Math.min(.033,(now-lastT)/1000);GFX.tick(Math.min(.25,Math.max(0,(now-lastT)/1000)||0));lastT=now;
  try{coachTick(Math.min(.05,(now-lastT)/1000||.016));galTick();update(G&&G.mode!=='arena'&&G.mode!=='idle'&&S.ovd&&proOn()?dt*PX.speed:dt);render(dt);if(!G&&(S.tab==='fleet'||!$('pickS').classList.contains('hide')))drawThumbs(dt);hudT-=dt;if(hudT<=0){hud();hudT=.05;dpsT2+=1;if(dpsT2>=5){dpsT2=0;dpsUI()}}}catch(err){console.error(err);errRep(err&&err.message,'frame',0,0,err&&err.stack)}
  requestAnimationFrame(frame)}
 
@@ -5411,6 +5440,9 @@ body:has(#over:not(.hide)) .blbl,body:has(#pause:not(.hide)) .blbl{display:none!
 /* ============ Steering hint (training flight, first seconds) ============ */
 #steerH{position:fixed;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:10px;pointer-events:none;z-index:3}
 body.steer #steerH{display:flex}
+#steerH span{display:none}
+@media(max-width:560px){body:has(#hud:not(.hide)) #coach{padding:9px 10px 9px 11px;gap:10px;row-gap:4px;border-radius:14px}body:has(#hud:not(.hide)) #coach b{font-size:14px}body:has(#hud:not(.hide)) #coach div>span{font-size:12.5px;line-height:1.3}body:has(#hud:not(.hide)) #coach button{padding:6px 10px}}
+@media(pointer:coarse){body.tut #zm{display:none}}
 #steerH span{padding:6px 13px;border-radius:99px;background:var(--g1);border:1px solid var(--hairc);font-size:13px;font-weight:600;color:#e9fbff;white-space:nowrap}
 .shT{position:relative;width:132px;height:132px;border-radius:50%;border:2px dashed rgba(61,240,255,.5);display:none}
 .shT i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(61,240,255,.4);box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 20px rgba(61,240,255,.8);animation:shM 2.4s var(--ease) infinite}

@@ -9,7 +9,7 @@ ap.add_argument('--secs',type=float,default=14);ap.add_argument('--weap',default
 ap.add_argument('--scene',default='swarm',help='swarm|boss|horde');ap.add_argument('--ups',type=int,default=0);ap.add_argument('--zoom',type=float,default=0.72);ap.add_argument('--cam',default='normal');ap.add_argument('--map',type=int,default=-1);ap.add_argument('--root',default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 a=ap.parse_args();os.makedirs(a.out,exist_ok=True)
 ROOT=a.root
-src=open(ROOT+'/game.html').read().replace('let G=null;','let G=null;window.__A={S:()=>S,G:()=>G,ng:(...x)=>newGame(...x),pro:()=>{PRO.local=Date.now()+864e5},th:()=>toHangar(),ol:()=>openLevel(),sp:(t,n,r0,r1)=>{const p=G.p;for(let i=0;i<n;i++){const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0);spawn(t,p.x+Math.cos(a)*r,p.y+Math.sin(a)*r)}},sz:z=>setZoom(z,1)};',1)
+src=open(ROOT+'/game.html').read().replace('let G=null;','let G=null;window.__A={S:()=>S,G:()=>G,ng:(...x)=>newGame(...x),pro:()=>{PRO.local=Date.now()+864e5},th:()=>toHangar(),ol:()=>openLevel(),sp:(t,n,r0,r1)=>{const p=G.p;for(let i=0;i<n;i++){const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0);spawn(t,p.x+Math.cos(a)*r,p.y+Math.sin(a)*r)}},sz:z=>setZoom(z,1),tb:()=>drawTB()};',1)
 tmp=ROOT+'/__reel.html';open(tmp,'w').write(src)
 VCLOCK="""(()=>{let t=performance.now(),q=[];const real=performance.now.bind(performance);
 performance.now=()=>t;window.requestAnimationFrame=f=>{q.push(f);return q.length};window.cancelAnimationFrame=()=>{};
@@ -29,7 +29,7 @@ try:
   pg.evaluate("([t,mp])=>__A.ng('run',{mi:(mp>=0?mp:Math.min(7,t+1)),tier:t})",[a.tier,a.map]);pg.evaluate("()=>__step(5,33.3)")
   pg.evaluate("([z])=>{__A.sz(z);const G=__A.G();G.p.maxHp*=400;G.p.hp=G.p.maxHp}",[a.zoom])
   w=dict(x.split(':') for x in a.weap.split(',') if x)
-  pg.evaluate("([w])=>{const G=__A.G();for(const k in w)G.weap[k]=+w[k];const st=document.createElement('style');st.textContent='#dpsW,#zm,#sk{display:none!important}';document.head.appendChild(st)}",[w])
+  pg.evaluate("([w])=>{const G=__A.G();for(const k in w)G.weap[k]=+w[k];const st=document.createElement('style');st.textContent='#dpsW,#zm,#sk,#hpt{display:none!important}';document.head.appendChild(st);try{__A.tb()}catch(_){}}",[w])
   heal="const G=__A.G();if(G&&G.p){if(G.p.hp<G.p.maxHp*.9)G.p.hp=G.p.maxHp;if(G.state==='level'){G.pend=1;__A.ol()}}document.querySelectorAll('.tipB,.coach,#toastM,#coachB').forEach(e=>e.remove());"
   for _ in range(int(a.warm*30)):pg.evaluate("()=>{__step(1,33.3);"+heal+"}")
   if a.scene=='swarm':pg.evaluate("()=>{const G=__A.G();G.swarmT=0.05}")

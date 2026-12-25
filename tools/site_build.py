@@ -4,7 +4,7 @@ import os, html, re as _re, json as _json
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('LF_OUT') or os.path.dirname(TOOLS)  # repo root = the deployed site
 SITE = 'https://lootfleet.com'
-UPDATED = 'December 14, 2026'
+UPDATED = 'December 24, 2026'
 
 ICONS = {
  'play':'<path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/>',
@@ -156,7 +156,8 @@ _FB_FALLBACK = ['shot-combat.webp','shot-boss.webp','shot-arena.webp','shot-gala
 def fb_cards():
     try: posts = _json.load(open(os.path.join(TOOLS,'reel','log.json'))).get('posts', [])
     except Exception: posts = []
-    posts = [p for p in posts if p.get('hook')][::-1][:12]  # newest first
+    # a reel that is only scheduled gets its card once it is posted and has its url
+    posts = [p for p in posts if p.get('hook') and not (p.get('scheduled_for') and not p.get('url'))][::-1][:12]  # newest first
     out = []
     for i,p in enumerate(posts):
         url = p.get('url') or FB_PAGE + '/reels/'
@@ -378,7 +379,7 @@ page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Downl
 # ------------------------------------------------------------------ guide
 ship_rows = ''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td class="m">{cl}</td><td class="m">{r}</td><td class="m">{credits(cost)}</td><td class="m">{sig}</td></tr>' for k,n,cl,r,cost,c,sig in SHIPS)
 GUIDE = f'''<div class="wrap doc">
-<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Command and Tour</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Missions and Tour</a><a href="#breach">Titan Breach</a><a href="#chat">Fleet chat</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
 <article class="prose">
 {crumbs("Player guide")}<span class="kick">Player guide</span>
 <h1>How to play Loot Fleet</h1>
@@ -410,7 +411,7 @@ GUIDE = f'''<div class="wrap doc">
 <figure><img src="img/shot-combat.webp" alt="Combat on a neon grid" loading="lazy" width="1600" height="900"></figure>
 
 <h2 id="weapons">Weapons and level-up cards</h2>
-<p>Every level, pick one of three cards. Reroll if nothing fits.</p>
+<p>Every level, pick one of three cards. While a weapon slot is free, your first pick of a run always includes a new weapon. Reroll if nothing fits.</p>
 <ul><li><b>New weapon:</b> fills an empty weapon slot. There are 19 weapons, from seeker missiles and arc lasers to rail lances, napalm trails, storm blades and void vortices.</li>
 <li><b>Weapon level:</b> picking a weapon you own makes it stronger, up to level 5.</li>
 <li><b>Weapon mods:</b> once you own a weapon, its own upgrade cards join the deck: every weapon has 2 or 3 mods, each up to 3 ranks (4 for your ship's specialty).</li>
@@ -420,12 +421,12 @@ GUIDE = f'''<div class="wrap doc">
 <p>Each ship has a <b>specialty weapon</b> (marked with a star) that gains extra power from its Fleet upgrades. Once your slots are full, new weapons stop appearing and you'll see mods for the weapons you own instead.</p>
 
 <h2 id="sectors">Campaign: planets and sectors</h2>
-<p>The Campaign tab is a 3D galaxy of 18 worlds in four regions: the Outer Rim, the Mid Expanse, the Inner Reach and, at the centre, the Singularity, a black hole. You start on Neon Verge at the rim. Hyperlanes join neighbouring worlds, and conquering a world opens every lane out of it, so you can push in any direction. Worlds get harder the closer they are to the centre; each one shows its threat level from 1 to 9.</p>
+<p>Campaign, the first tab under Command, is a 3D galaxy of 18 worlds in four regions: the Outer Rim, the Mid Expanse, the Inner Reach and, at the centre, the Singularity, a black hole. You start on Neon Verge at the rim. Hyperlanes join neighbouring worlds, and conquering a world opens every lane out of it, so you can push in any direction. Worlds get harder the closer they are to the centre; each one shows its threat level from 1 to 9.</p>
 <ul><li><b>Three sectors per planet:</b> Outpost (survive 1:30, then destroy the Outpost Warden), Stronghold (2:30 against heavier waves, then the Commander) and the Planet core (3:30, then the planet boss). Clear them in order.</li>
 <li><b>Conquer a world</b> to open the hyperlanes to its neighbours. Some worlds also add a weapon card, an active skill or a perk.</li>
 <li><b>The Singularity</b> opens once you have conquered three of the five Inner Reach worlds. Its gravity drags you toward the event horizon at the centre of the arena, and touching it tears your hull.</li>
 <li><b>Enemies scale</b> with a world's threat level. Lancers join from threat 2 and brutes from threat 3. Rim worlds are tuned for big, satisfying swarms: lots of enemies that go down fast and hit softer. From threat 5, elites carry shields that soak most damage, and from threat 7 they also move faster.</li>
-<li><b>Campaign Tiers, no cap.</b> Conquer the Singularity and the next tier opens: the whole galaxy again with enemies about 1.55× tougher and rewards about 1.5× richer each tier. Pick any unlocked tier at the top of the Campaign panel.</li></ul>
+<li><b>Campaign Tiers, no cap.</b> Conquer the Singularity and the next tier opens: the whole galaxy again, much harder. Tier 2 doubles enemy hull and damage, and every tier after that is five times the one before, while rewards grow about 1.5× a tier. Pick any unlocked tier at the top of the Campaign panel.</li></ul>
 <h3>Your card deck</h3>
 <p>You start with Seeker Pods, Arc Coil and Halo Orbs (plus your ship's own starting weapon). Each conquered planet adds a weapon: Ricochet Star, Sentry Drop, Cluster Rack, Mortar Battery, Siphon Field and Shock Ring. Pilot levels add ten more: Rail Lance (level 3), Flak Burst (4), Needle Swarm (5), Plasma Mines (6), Cryo Pulse (8), Prism Shard (10), Storm Blades (12), Ion Beam (14), Napalm Trail (16) and Void Vortex (18). Clearing a planet's Stronghold adds an advanced ship-system card such as Split barrel or Targeting AI. Conquering Void Spire gives you 4 card choices per level, and conquering The Core adds a weapon slot to every ship.</p>
 <h3>Idle Endless</h3>
@@ -446,12 +447,13 @@ GUIDE = f'''<div class="wrap doc">
 <p>The Galaxy tab unlocks when you clear the Outpost on Neon Verge. It's one shared 3D hex map of 468 systems in 12 rings around the Home Citadel, and every signed-in pilot plays on it live. Ring <i>N</i> of rings 1–8 opens when you have cleared <i>N</i> campaign Outposts, and its natural citadel can be claimed once you have conquered <i>N</i> worlds. Rings 9–12 are the Deep Rim: they open after you conquer 10 worlds, at pilot levels 14, 18, 22 and 26. You can hold 8 systems, plus 3 for every world you conquer and 6 more once the Deep Rim opens (up to 60, plus 10 with Pro).</p>
 <ul><li><b>Who owns what:</b> your systems glow cyan with a light column, other pilots' systems burn red with a pulsing beacon, and AI factions keep their own colors. A dome marks any system that is still shielded.</li>
 <li><b>Claim:</b> tap a system and warp in. You pay a credits warp fee, survive, and destroy the garrison. The system is yours for everyone to see, with a 6-hour capture shield nobody can attack through, its old owner included.</li>
+<li><b>First foothold:</b> on the shared map the inner rings fill up. If you hold no systems and every system in the rings you have opened is taken, the nearest ring with a free system opens to you until you claim one, at your own ring's warp fee and with enemies from the campaign world you have reached.</li>
 <li><b>Attack a pilot:</b> their system's sheet shows who holds it, their flagship and power. You fight a copy of that flagship, so they don't need to be online. If two pilots win at the same moment, the first claim to reach the server counts.</li>
 <li><b>Regroup cooldown:</b> lose a siege and you can't warp to that same system for 10 minutes.</li>
 <li><b>Income:</b> each system pays credits every hour, even while you're offline (up to 12 hours, or 24 with Pro). Rare systems, boss systems and natural citadels pay more.</li>
 <li><b>Citadels:</b> build one on a system you own and rank it up to 5. Each rank multiplies output and makes the system harder for other pilots to siege.</li>
 <li><b>Blocks:</b> 4 or more touching systems form a Cluster, 10 a Compact and 20 a Dominion, each adding a flat bonus to every system in it.</li>
-<li><b>Losing a system:</b> if a pilot takes one of yours, you get a toast and a feed line, and you can strike back when its shield drops.</li>
+<li><b>Losing a system:</b> if a pilot takes one of yours, a war report lands in your Fleet Mail and the capture shows in fleet chat. You can strike back when its shield drops.</li>
 <li><b>Holding systems:</b> AI factions expand and fight each other, but they never take your systems. Only another pilot can, by winning a siege after the 6-hour capture shield drops.</li>
 <li><b>Sealed regions:</b> a system with every neighbor held by one owner can't be attacked. Break in through a border system first.</li></ul>
 <figure><img src="img/shot-galaxy.webp" alt="Galaxy view with the system panel" loading="lazy" width="1600" height="900"></figure>
@@ -463,11 +465,28 @@ GUIDE = f'''<div class="wrap doc">
 <li>Placement pays credits and moves your arena rating. Top-3 finishes count toward Arena missions.</li></ul>
 
 <h2 id="tour">Missions and Tour of Duty</h2>
-<p>The Missions tab holds the season, your orders and the daily supply beacon.</p>
-<ul><li><b>Orders:</b> three daily orders and three weekly operations pay credits and parts. Claiming one also adds Tour XP (50 for a daily, 150 for a weekly). Tap <b>Go</b> on any order to jump straight to the campaign, galaxy or arena.</li>
+<p>The Missions tab holds the season, your missions and the daily supply beacon.</p>
+<ul><li><b>Four sets:</b> five daily missions, five weekly, six monthly, and lifetime milestones that never reset. Each pays credits and pilot XP; weekly and monthly missions also add a part. Tap <b>Go</b> on any mission to jump straight to the campaign, galaxy or arena.</li>
+<li><b>Sweep bonus:</b> finish every mission in a set and claim an extra payout of credits and a part. The monthly sweep is the biggest.</li>
+<li><b>Lifetime milestones:</b> long-haul totals such as enemies destroyed, bosses defeated and sectors cleared. Each has five steps that pay more as they go, and the last two add a part.</li>
 <li><b>Supply beacon:</b> collect once a day for credits and 20 Tour XP. Keep the streak going; every third day adds a rare part.</li>
-<li><b>Tour of Duty:</b> seasons last 8 weeks and have 50 levels on a horizontal reward rail. Daily orders alone take you about two thirds of the way; weekly operations close the gap.</li>
+<li><b>Tour of Duty:</b> seasons last 8 weeks and have 50 levels on a horizontal reward rail. Claiming a daily mission adds 50 Tour XP, a weekly 150 and a monthly 300.</li>
 <li><b>Tracks:</b> Enlisted (free), Commissioned (20,000 credits per season) and Admiralty (included with Pro). Tracks stack, so you claim every track you own on each level. Level 25 unlocks the season ship paint on paid tracks, level 50 pays legendary parts, and every 250 XP past 50 is a bonus cache.</li></ul>
+
+<h2 id="breach">Titan Breach and Fleet Mail</h2>
+<p>The Event tab in Command runs one server-wide event a day. You need a free account to enter.</p>
+<ul><li><b>The run:</b> hold the breach through 19 waves. On wave 20, Vorath, the Breach Titan, tears through, and everything you hit it for in the next 3 minutes is your score.</li>
+<li><b>Frenzy:</b> every 60 seconds the titan doubles its damage, so the last minute is the dangerous one.</li>
+<li><b>One attempt a day,</b> flown in your active ship. The ranking shows the day's best scores and resets daily.</li>
+<li><b>Rewards:</b> the top five pilots each day receive a cache of credits and a high-tier part, delivered by Fleet Mail.</li>
+<li><b>Fleet Mail:</b> the envelope button at the top of the hangar, once you're signed in. Event rewards, galaxy war reports and system notices arrive there, and messages are kept for 30 days.</li></ul>
+
+<h2 id="chat">Fleet chat</h2>
+<p>The hangar has one live channel for every pilot. It carries the galaxy feed (conquests, system captures, rare drops, Titan Breach results) and whatever pilots have to say to each other.</p>
+<ul><li><b>Where:</b> on a computer it sits beside the menu; on a phone, tap the round chat button above the menu.</li>
+<li><b>Who can post:</b> anyone can read. To post you need a free account and pilot level 3.</li>
+<li><b>Rules:</b> be respectful, and keep links and personal details out of it. Messages are filtered and moderated, and they clear after 14 days.</li>
+<li><b>Report or block:</b> tap <b>⋯</b> on any message to report it or to block its pilot. Blocked pilots can be unblocked from the gear button in the chat.</li></ul>
 
 <h2 id="pro">Loot Fleet Pro</h2>
 <p>An optional subscription at $19.99 a month, bought inside the game after you sign in. Pro gives:</p>
@@ -494,7 +513,7 @@ page('guides.html',_GUIDE_TITLE,_GUIDE_DESC,'guide', GUIDE,'<script type="applic
 
 # ------------------------------------------------------------------ support
 SUPPORT = f'''<div class="wrap doc">
-<nav class="toc" aria-label="On this page"><a href="#account">Account and saves</a><a href="#play">Playing</a><a href="#pro">Pro and billing</a><a href="#contact">Contact us</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#account">Account and saves</a><a href="#play">Playing</a><a href="#chat">Fleet chat</a><a href="#pro">Pro and billing</a><a href="#contact">Contact us</a></nav>
 <article class="prose">
 {crumbs("Support")}<span class="kick">Support</span>
 <h1>How can we help?</h1>
@@ -512,6 +531,12 @@ SUPPORT = f'''<div class="wrap doc">
 <h3>I want to see the tutorial again.</h3><p>Open Pilot, then Coaching, then Training flight. You can also replay all the one-time tips there.</p>
 <h3>Is the Arena against real players?</h3><p>Empty seats are filled by AI pilots tuned to your ship's power.</p>
 <p>See the <a href="guides.html">player guide</a> for how every system works.</p>
+
+<h2 id="chat">Fleet chat</h2>
+<h3>Who can use fleet chat?</h3><p>Everyone can read it in the hangar. Posting needs a free account and pilot level 3. Chat is in the browser game for now.</p>
+<h3>How do I report or block someone?</h3><p>Tap <b>⋯</b> on their message, then <b>Report</b> or <b>Block pilot</b>. A reported message is hidden for you straight away and reviewed by a moderator. You can unblock pilots from the gear button in the chat. For anything urgent, email <a href="mailto:support@lootfleet.com?subject=Chat%20report">support@lootfleet.com</a>.</p>
+<h3>Why was my message not sent?</h3><p>The chat removes links and blocks contact details, personal questions, hate and scams, and it has a short wait between messages. Rephrase and send again.</p>
+<h3>Can I remove what I said?</h3><p>Yes. Open the gear button in the chat and choose <b>Erase</b>. Messages also clear on their own after 14 days.</p>
 
 <h2 id="pro">Pro and billing</h2>
 <h3>How do I subscribe?</h3><p>Sign in, then tap <b>Go Pro</b> at the top of the hangar. Checkout opens in a new tab, and Pro switches on within a minute of payment.</p>
@@ -580,7 +605,9 @@ PRIV_GAME = '''<h2 id="gamedata">03a. Game features and your data</h2>
 <ul><li><b>Saves on your device.</b> A local copy of your save, your personal-best ghost routes and any unsaved Idle Endless rewards are stored in your browser's local storage. They stay on that device unless you create an account.</li>
 <li><b>Account saves.</b> With an account, your save is stored with our database provider (Supabase) so it syncs across devices.</li>
 <li><b>Invite links.</b> Your invite link contains your account ID. When a friend signs up with it, we record which account invited which, and when, so we can give both of you the reward. We don't share this with anyone.</li>
-<li><b>Analytics.</b> Our website and game use Vercel Web Analytics and Google Analytics to count visits and a few in-game milestones (for example, finishing the training flight, creating an account or conquering a planet). Google Analytics sets first-party cookies to tell visits apart; in the EEA, UK and Switzerland it runs without analytics cookies by default. We do not use advertising cookies, we do not share analytics with advertisers, and you can block analytics with your browser's privacy settings or an extension.</li></ul>'''
+<li><b>Fleet chat.</b> If you post in the in-game chat, your message is shown to other players together with your callsign, pilot level and ship, and is stored with our database provider (Supabase). Messages are deleted after 14 days. If a message is reported, we keep a copy of it with the report so we can review it. You can erase your own messages at any time from the chat settings, and deleting your account removes them. The pilots you block are stored with your account so the block follows you to other devices. The chat has no private messages. It blocks links and common contact details automatically, and you should not post personal details in it.</li>
+<li><b>Analytics.</b> Our website and game use Vercel Web Analytics and Google Analytics to count visits and a few in-game milestones (for example, finishing the training flight, creating an account or conquering a planet). Google Analytics sets first-party cookies to tell visits apart; in the EEA, UK and Switzerland it runs without analytics cookies by default. We do not use advertising cookies, we do not share analytics with advertisers, and you can block analytics with your browser's privacy settings or an extension.</li>
+<li><b>Error reports.</b> If the game runs into a technical error in your browser, it sends us the error message, the game version and your browser type so we can fix it. Error reports are not linked to your account and are deleted after 30 days.</li></ul>'''
 legal('privacy.html','privacy.html','Privacy Policy','How Loot Fleet collects, uses and protects your data, including accounts, game saves and Loot Fleet Pro payments.',
  'This policy explains what we collect when you play Loot Fleet, why we collect it, and the choices you have over your data. We keep it plain: no dark patterns, and we never sell your information.',
  COMMON+[('When you buy in-game coins or other items, payment is processed by','When you subscribe to Loot Fleet Pro or make another purchase, payment is processed by'),

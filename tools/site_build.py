@@ -379,7 +379,7 @@ page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Downl
 # ------------------------------------------------------------------ guide
 ship_rows = ''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td class="m">{cl}</td><td class="m">{r}</td><td class="m">{credits(cost)}</td><td class="m">{sig}</td></tr>' for k,n,cl,r,cost,c,sig in SHIPS)
 GUIDE = f'''<div class="wrap doc">
-<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Missions and Tour</a><a href="#breach">Titan Breach</a><a href="#chat">Fleet chat</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#copilot">Copilot</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Missions and Tour</a><a href="#breach">Titan Breach</a><a href="#chat">Fleet chat</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
 <article class="prose">
 {crumbs("Player guide")}<span class="kick">Player guide</span>
 <h1>How to play Loot Fleet</h1>
@@ -440,6 +440,15 @@ GUIDE = f'''<div class="wrap doc">
 <h2 id="ships">Ships</h2>
 <p>Ships unlock with your pilot rank and are bought with credits. Upgrade hull, shields, weapons, fire rate, engines, reactor and the ship's specialty in the Fleet tab. Upgrades belong to each ship. Carriers launch four-wing strike fighters that hunt across a wide range and, when the area is clear, fly out to fetch parts and crystals for you.</p>
 <div class="tblw"><table class="tbl"><thead><tr><th>Ship</th><th>Class</th><th>Rank</th><th>Cost</th><th>Signature</th></tr></thead><tbody>{ship_rows}</tbody></table></div>
+<h3 id="copilot">Copilot (pilot level 50)</h3>
+<p>From pilot level 50, one of your other ships can fly beside you as your copilot. Open the Fleet tab and choose it at the top. It then joins every flight: campaign sectors, galaxy sieges, the Arena, Titan Breach, Endless and Idle Endless. Your hangar shows both ships.</p>
+<ul><li><b>Its own guns, at 20%.</b> The copilot fires its auto cannon, its fitted weapon, its specialty weapon and any built-in fighters, torpedoes or broadsides. Each hit does 20% of what that ship would do if you flew it yourself. It has its own row in the damage report.</li>
+<li><b>It levels with you.</b> For every two levels you gain in a flight, your copilot gains an upgrade of its own: first its weapons, up to level 5, then its mods. They are the same upgrades you would pick for that ship.</li>
+<li><b>Wing bonus.</b> The copilot's specialty weapon deals +10% damage on both ships, plus 1% for every Specialty upgrade level on the copilot's hull (up to +20%). A missile ship as copilot also boosts Seeker Pods on your own ship, so pairs that share a weapon get the most from it.</li>
+<li><b>Upgrades count.</b> Weapon systems, Fire control, Flight deck and Specialty upgrades on the copilot's hull raise what it brings. Its hull, shields and engines only matter when you fly that ship yourself.</li>
+<li><b>It cannot be shot down.</b> Enemies ignore the copilot. A Titan cannot fly as a copilot, but a Titan can bring one.</li>
+<li><b>Swapping seats.</b> Choose "Fly this" on your copilot's ship and the two swap.</li></ul>
+<p>Arena rivals are tuned to your whole wing, so a copilot does not make a match one-sided. When you capture a galaxy system, your copilot's firepower is part of the defender you leave behind.</p>
 
 <h2 id="loadout">Loot and loadout</h2>
 <p>Parts drop in ten tiers: Common, Uncommon, Rare, Epic, Legendary, Mythic, Relic, Exotic, Ascendant and Cosmic. Each tier needs a deep enough world: Rare from threat 2, Epic from threat 3, Legendary from threat 5, Mythic from threat 7, then Relic on Tier 2, Exotic on Tier 3, Ascendant on Tier 4 and Cosmic only on Tier 6 near the galaxy's centre. Past Legendary each tier is roughly five times rarer than the last, and the Loot tab shows the whole ladder with your odds. Equip parts in the Loot tab. Green arrows mark parts that beat what you have on, and <b>Auto-equip</b> picks your best set in one tap. Salvage spare parts for credits.</p>

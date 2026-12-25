@@ -1145,7 +1145,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.14.0';
+const LF_BUILD='2.15.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2256,7 +2256,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyT'&&G){const m=S.dps||'open';dpsM
  const vh=()=>window.innerHeight,minPx=()=>{let h=0;for(const c of sd.children)if(c.id!=='panel'&&c.offsetParent!==null)h+=c.offsetHeight;return Math.max(120,h+12)},
   snaps=()=>[minPx(),vh()*(document.body.classList.contains('tabC')?.7:.46),vh()*.86];
  let d=null;const tabs=$('tabs');
- const start=(e,src)=>{if(!ph())return;d={y0:e.clientY,h0:sd.offsetHeight,src,moved:false,id:e.pointerId,t:performance.now(),yl:e.clientY,tl:performance.now(),v:0}};
+ const start=(e,src)=>{if(!ph()||src==='tabs')return;d={y0:e.clientY,h0:sd.offsetHeight,src,moved:false,id:e.pointerId,t:performance.now(),yl:e.clientY,tl:performance.now(),v:0}};
  const move=e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y0;if(!d.moved){if(Math.abs(dy)<(d.src==='tabs'?10:3))return;d.moved=true;sd.classList.add('drag');if(document.body.classList.contains('shMin')){document.body.classList.remove('shMin');sd.style.height=d.h0+'px'}try{(d.src==='tabs'?tabs:g).setPointerCapture(e.pointerId)}catch(_){}}
   const now=performance.now();if(now>d.tl){d.v=(e.clientY-d.yl)/(now-d.tl);d.yl=e.clientY;d.tl=now}
   const sn=snaps(),h=Math.max(sn[0]-20,Math.min(sn[2]+20,d.h0-dy));sd.style.height=h+'px';document.documentElement.style.setProperty('--shPx',h+'px');e.preventDefault()};
@@ -2270,7 +2270,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyT'&&G){const m=S.dps||'open';dpsM
  for(const el of [g,tabs])if(el){el.addEventListener('pointermove',move,{passive:false});el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
  window.addEventListener('pointermove',move,{passive:false});window.addEventListener('pointerup',end);
  document.addEventListener('click',e=>{if(e.target.closest('.tabs button')&&cur()==='min')set('mid')},true);
- addEventListener('resize',vars);setTimeout(()=>{try{set(S.sheet==='max'?'mid':S.sheet||'mid')}catch(_){set('mid')}},0)})();
+ addEventListener('resize',vars);sd.addEventListener('transitionend',e=>{if(e.target===sd&&e.propertyName==='height')vars()});setTimeout(()=>{try{set(S.sheet==='max'?'mid':S.sheet||'mid')}catch(_){set('mid')}},0)})();
 $('dpsShow').innerHTML=I('power')+'DPS';$('dpsT').querySelector('.dl').innerHTML=I('power');$('dpsT').querySelector('.chev').innerHTML=I('chev');
 function dpsUI(){if(!G)return;const all=dpsAll(),tot=Object.values(G.dt).reduce((a,b)=>a+b,0);
  $('dpsN').textContent=fmtK(all);$('dpsP').textContent=fmtK(G.peak);$('dpsA').textContent=fmtK(tot);
@@ -3870,7 +3870,27 @@ function renderMenu(){idleResume();ensureMis();tdSweep();setTimeout(renderNext,0
  {const r0=P.querySelector('.flRail');if(r0)FLV.rx=r0.scrollLeft}
  if(locked(S.tab)){P.innerHTML=lockHTML(S.tab);$('side').classList.add('nogo')}else if(S.tab==='gal')P.innerHTML=tabGal();else if(S.tab==='arena')P.innerHTML=tabArena();else if(S.tab==='event')P.innerHTML=tabEvent();else if(S.tab==='map')P.innerHTML=tabMap();else if(S.tab==='fleet'){P.innerHTML=tabFleet();const r=P.querySelector('.flRail'),c=r&&r.querySelector('.flS.on');if(r){r.scrollLeft=FLV.rx;if(c&&(c.offsetLeft<r.scrollLeft||c.offsetLeft+c.offsetWidth>r.scrollLeft+r.clientWidth))r.scrollLeft=Math.max(0,c.offsetLeft-(r.clientWidth-c.offsetWidth)/2);r.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&r.scrollWidth>r.clientWidth){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}}else if(S.tab==='load')P.innerHTML=tabLoad();else if(S.tab==='mis'){P.innerHTML=tabMis();const r=$('tdRail'),c=r&&r.querySelector('.rc.nx,.rc:last-child');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth*.4)}else if(S.tab==='set'){P.innerHTML=tabSettings();setStatus(AUTH.status)}else if(S.tab==='rank'){P.innerHTML=tabRank()}else{P.innerHTML=tabPilot();renderLB();setStatus(AUTH.status);cloudLB()}
  if(CMD.includes(S.tab)){const d=document.createElement('div');d.className='cmdSub';d.setAttribute('role','tablist');d.innerHTML=CMD.map(t=>`<button role="tab" class="${S.tab===t?'on':''} ${locked(t)?'lk':''}" aria-selected="${S.tab===t}" data-tabgo="${t}">${I(CMDN[t][0])}${CMDN[t][1]}${locked(t)?I('lock','lki'):t==='gal'&&dots_gal()?'<span class="dot">!</span>':cmdNw(t)?'<span class="dot nw" aria-label="new"></span>':''}</button>`).join('');P.prepend(d)}
+ jmpBar(P);
  applyMap(S.sel.map)}
+// ---- long tabs: a sticky row of section chips. Tap one to jump there; the chip of the section in view is lit. ----
+const JMPN={'SHIP SYSTEMS':'Systems','LOOT TIERS':'Loot tiers','INVENTORY':'Inventory','ACTIVE SKILL':'Skill','SUPPLY BEACON':'Beacon','PILOT ACADEMY':'Academy','BRING A FRIEND':'Invite','PILOT RECORD':'Record','RANK LADDER':'Rank ladder','LEADERBOARD':'Leaderboard','ACCOUNT':'Account','COMMUNITY':'Discord','GAME':'Game','EMAIL':'Email','ATTACK ALERTS':'Alerts','COACHING':'Tips','GRAPHICS':'Graphics'};
+const jmpTop=(P,el)=>el.getBoundingClientRect().top-P.getBoundingClientRect().top+P.scrollTop;
+function jmpBar(P){P.__jmp=null;if(!['load','mis','pilot','set'].includes(S.tab)||locked(S.tab))return;
+ const secs=[];for(const el of P.querySelectorAll('h3.sh,.spath,.season,.mtabs')){let n;
+  if(el.matches('h3.sh')){const t=(el.firstChild&&el.firstChild.nodeType===3?el.firstChild.nodeValue:el.textContent).split('·')[0].trim().toUpperCase();n=JMPN[t]||t.charAt(0)+t.slice(1).toLowerCase()}
+  else n=el.matches('.spath')?'Starter path':el.matches('.season')?'Tour of Duty':'Orders';secs.push([n,el])}
+ if(secs.length<3)return;
+ if(S.tab==='pilot'&&P.firstElementChild&&jmpTop(P,secs[0][1])>60)secs.unshift(['Profile',P.firstElementChild]);   // the card above the first heading
+ const bar=document.createElement('div');bar.className='cmdSub jmp';bar.setAttribute('role','navigation');bar.setAttribute('aria-label','Sections on this page');
+ bar.innerHTML=secs.map(([n],i)=>`<button data-jmp="${i}">${n}</button>`).join('');
+ const top=P.querySelector('.setTop');if(top)top.after(bar);else P.prepend(bar);   // Settings keeps its Back row above the chips
+ P.__jmp={bar,secs};jmpSpy(P)}
+function jmpSpy(P){const j=P.__jmp;if(!j||!j.bar.isConnected)return;const y=P.scrollTop+j.bar.offsetHeight+24;let on=0;j.secs.forEach(([n,el],i)=>{if(jmpTop(P,el)<=y)on=i});
+ if(P.scrollTop>0&&P.scrollTop+P.clientHeight>=P.scrollHeight-2)on=Math.max(on,j.secs.findIndex(([n,el])=>jmpTop(P,el)>=P.scrollTop)===-1?on:j.secs.length-1);
+ if(j.on===on&&j.bar.children[on].classList.contains('on'))return;j.on=on;[...j.bar.children].forEach((b,i)=>{b.classList.toggle('on',i===on);b.setAttribute('aria-current',i===on?'true':'false')});
+ const b=j.bar.children[on];if(b.offsetLeft<j.bar.scrollLeft||b.offsetLeft+b.offsetWidth>j.bar.scrollLeft+j.bar.clientWidth)j.bar.scrollLeft=Math.max(0,b.offsetLeft-(j.bar.clientWidth-b.offsetWidth)/2)}
+function jmpGo(P,i){const j=P.__jmp;if(!j||!j.secs[i])return;const y=Math.max(0,jmpTop(P,j.secs[i][1])-j.bar.offsetHeight-10);try{P.scrollTo({top:y,behavior:RM?'auto':'smooth'})}catch(_){P.scrollTop=y}}
+$('panel').addEventListener('scroll',()=>jmpSpy($('panel')),{passive:true});
 const dots_gal=()=>S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id];
 function statBars(k){const s=shipStats(k),fp=s.dmg*s.rate*(s.multi+.5*s.pierce)+(s.bay*.25)+(SHIPS[k].broad?.6:0)+(SHIPS[k].payload?.9:0);
  const row=(ic,c,label,w)=>`<span style="color:${c}">${I(ic)}</span><span>${label}</span><div><i style="width:${Math.min(100,w)}%;background:${c}"></i></div>`;
@@ -4180,7 +4200,7 @@ function tabSettings(){const ps=pushState();
  <div class="setRow" style="margin-top:10px"><div><b>Auto battle</b><span class="mut">${proOn()?'Your ship flies and picks upgrades for your build':'Pro feature: your ship fights and upgrades itself'}</span></div><button class="btn ${S.autoF&&proOn()?'g':''}" data-sset="auto">${proOn()?(S.autoF?'On':'Off'):'★ Pro'}</button></div></div>
  ${AUTH.uid?`<h3 class="sh">EMAIL</h3><div class="card2 setRow"><div><b>Daily space report</b><span class="mut">Rankings, what happened in the galaxy and new updates, once a day</span></div><button class="btn ${S.mailOff?'':'g'}" data-sset="mail">${S.mailOff?'Off':'On'}</button></div>`:''}
  <h3 class="sh">ATTACK ALERTS</h3><div class="card2 setRow"><div><b>Notifications</b><span class="mut">${ps==='na'?(AUTH.uid?'Not supported on this browser':'Sign in to get alerts when a pilot attacks your systems'):ps==='blocked'?'Blocked: allow notifications for lootfleet.com in your browser settings':'Tells you when a pilot takes one of your systems'}</span></div>${ps==='na'||ps==='blocked'?'':`<button class="btn ${ps==='on'?'g':''}" data-sset="push">${ps==='on'?'On':'Off'}</button>`}</div>
- <h3 class="sh">COACHING</h3><div class="card2 coachSet"><div><b>Coaching tips</b><span class="mut">One-time tips in battle and in the hangar</span></div><button class="btn ${coachOn()?'g':''}" data-coachset="tog">${coachOn()?'On':'Off'}</button><button class="btn" data-coachset="reset">Replay tips</button><button class="btn" data-coachset="train">Training flight</button></div><h3 class="sh">GRAPHICS</h3><div class="card2 coachSet"><div><b>Quality</b><span class="mut">${(S.gfx||'auto')==='auto'?`Auto adjusts on slower devices${GFX.lvl<2?' · currently reduced':''}`:S.gfx==='low'?'Lower resolution, fewer enemies on screen':'Full resolution'}</span></div>${['auto','high','low'].map(m=>`<button class="btn ${(S.gfx||'auto')===m?'g':''}" data-gfx="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><p class="mut" style="font-size:12px;margin-top:14px">Loot Fleet ${LF_BUILD} · <a href="/support" target="_blank" rel="noopener">Support</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>`}
+ <h3 class="sh">COACHING</h3><div class="card2 coachSet"><div><b>Coaching tips</b><span class="mut">One-time tips in battle and in the hangar</span></div><button class="btn ${coachOn()?'g':''}" data-coachset="tog">${coachOn()?'On':'Off'}</button><button class="btn" data-coachset="reset">Replay tips</button><button class="btn" data-coachset="train">Training flight</button></div><h3 class="sh">GRAPHICS</h3><div class="card2 coachSet"><div><b>Quality</b><span class="mut">${(S.gfx||'auto')==='auto'?`Auto adjusts on slower devices${GFX.lvl<2?' · currently reduced':''}`:S.gfx==='low'?'Lower resolution, fewer enemies on screen':'Full resolution'}</span></div>${['auto','high','low'].map(m=>`<button class="btn ${(S.gfx||'auto')===m?'g':''}" data-gfx="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><p class="mut setFt" style="font-size:12px;margin-top:14px">Loot Fleet ${LF_BUILD} · <a href="/support" target="_blank" rel="noopener">Support</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>`}
 /* ===================== RANKINGS ===================== */
 const RK={by:'power',rows:null,at:0,busy:0,pro:new Set(),sel:null};
 const RKBY={power:['Fleet power','power'],arena:['Arena','arena'],ct:['Campaign','hi'],lvl:['Pilot level','lvl']};
@@ -4238,6 +4258,7 @@ $('panel').addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let el,keep=true;
  if(S.tab==='gal'&&galClick(e))return;
  if(el=q('[data-pt]')){ptTrain(el.dataset.pt);return}
+ if(el=q('[data-jmp]')){jmpGo($('panel'),+el.dataset.jmp);return}
  if(el=q('[data-tabgo]')){S.tab=el.dataset.tabgo;save();renderMenu();$('panel').scrollTop=0;return}
  if(el=q('[data-fseg]')){FLV.seg=el.dataset.fseg;FLV.for=S.view;FLV.yx=false;renderMenu();$('panel').scrollTop=0;return}
  if(el=q('[data-rkby]')){RK.by=el.dataset.rkby;RK.rows=null;renderMenu();return}
@@ -5566,6 +5587,29 @@ body.bossOn:has(#obj.boss) #boss{top:50px}
 .flE{margin:10px 2px}.flFoot{margin:14px 2px 0;font-size:12.5px;text-align:center}
 @media (max-height:700px) and (max-width:520px){.flS{min-height:88px!important;padding-top:5px}.flS canvas.thumb{width:72px!important;height:45px!important}.flRail{padding-bottom:6px}}
 @media (max-width:520px){.flDh{grid-template-columns:96px 1fr;gap:10px}.flDh canvas.thumb{width:96px;height:60px}.flDh .hd b{font-size:18px}.flS{width:96px;min-height:100px}.flS canvas.thumb{width:84px;height:52px}.flYr{grid-template-columns:64px 1fr auto;gap:8px}.flYr canvas.thumb{width:64px;height:40px}.flYr .btn{padding:8px 10px}.flAct>*{font-size:14.5px}}
+/* section chips on long tabs (Loot, Missions, Pilot, Settings) */
+.cmdSub.jmp{display:flex;overflow-x:auto;gap:5px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;background:rgba(12,8,28,.95);position:sticky}
+.cmdSub.jmp::-webkit-scrollbar{display:none}
+.cmdSub.jmp button{flex:1 0 auto;min-height:40px;padding:9px 13px;font-size:13px}
+#panel{padding-top:0}#panel>:first-child{margin-top:4px}   /* sticky bars rest flush with the top of the page: nothing scrolls past above them */
+.setFt a{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;color:var(--cy)}
+/* the level badge never gives up its place in the top bar */
+@media (max-width:640px){.pil{min-width:32px}}
+@media (max-width:380px){.pil{flex:0 0 32px}.pil>b,.pil .xb{display:none}.proPill{padding:0 6px!important;gap:0!important}.proPill .ppt{display:none}.cur{gap:8px!important;font-size:13.5px!important}.cur .inc{display:none}}
+@media (max-width:640px) and (orientation:portrait){
+ /* bottom navigation: the tab bar sits at the bottom edge, under the launch dock, in the same place on every tab and sheet height */
+ #side>#grab{order:0}#side>#panel{order:1}#side>.go{order:2}#side>#tabs{order:3}
+ #side>#tabs{margin:0;padding:5px 6px max(5px,env(safe-area-inset-bottom));border-bottom:0;border-top:1px solid rgba(255,255,255,.08);background:rgba(8,5,20,.72)}
+ #side>#tabs button{min-height:50px}
+ @media (max-height:700px){#side>#tabs button{min-height:46px}#side>#tabs{padding-top:3px}}
+ #side>.go{padding-bottom:8px}
+ body.shMin #side>.go{border-top:0}
+ #side>#panel{padding-top:0}#side>#panel>:first-child{margin-top:6px}   /* a sticky bar then rests flush with the top of the page, with nothing showing above it */
+ /* chips are thumb-sized */
+ .cmdSub button{min-height:44px}.cmdSub.jmp button{min-height:44px}
+ .flt button{min-height:44px;padding:8px 13px}
+ .mtabs .mtab{min-height:48px}
+}
 /* boss arrival */
 #bossIn{position:fixed;left:0;right:0;top:clamp(120px,19vh,176px);pointer-events:none;opacity:0;background:none;text-align:center}
 #bossIn.biOn{animation:biF 2.2s ease both}

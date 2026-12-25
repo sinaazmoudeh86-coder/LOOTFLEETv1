@@ -1144,7 +1144,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.13.0';
+const LF_BUILD='2.13.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1372,7 +1372,9 @@ scene.add(new THREE.LineSegments(gridGeo,gridMat));
 const wallMats=[];
 {const s=ARENA,pts=[[-s,-s],[s,-s],[s,s],[-s,s],[-s,-s]].map(([x,z])=>new THREE.Vector3(x,0,z));
  for(const y of[0,18,36]){const m=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:y?.5:1});m.userData.k=y?.9:1.6;wallMats.push(m);scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(v=>v.clone().setY(y))),m))}}
-const CC={};const C=(s,k=1)=>{const key=s+k;return CC[key]||(CC[key]=new THREE.Color(s).multiplyScalar(k))};
+// Colours are cached per (colour, brightness). Brightness is snapped to a fine grid first: several effects fade it every
+// frame, and an exact key per frame grew this cache by about 2.7 entries a frame for as long as a fight was on screen.
+const CC={};const C=(s,k=1)=>{const q=k>=.25?Math.round(k*256)/256:Math.round(k*4096)/4096,key=s+q;return CC[key]||(CC[key]=new THREE.Color(s).multiplyScalar(q))};
 let curMap=-1;
 // black-hole floor for the Singularity: accretion disk around a void at the arena centre
 const bhMat=new THREE.ShaderMaterial({transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,uniforms:{uT:{value:0}},vertexShader:`varying vec2 vU;void main(){vU=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,

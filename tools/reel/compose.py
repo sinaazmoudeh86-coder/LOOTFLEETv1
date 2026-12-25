@@ -6,7 +6,7 @@ import argparse,os,subprocess,glob,textwrap
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 ap=argparse.ArgumentParser();ap.add_argument('frames');ap.add_argument('out')
 ap.add_argument('--hook',required=True);ap.add_argument('--kicker',default='');ap.add_argument('--cta',default='Play free · lootfleet.com')
-ap.add_argument('--sub',default='Make a free account to keep your fleet');ap.add_argument('--thumb',default='',help='homepage carousel thumbnail; default <root>/img/fb/<out name>.webp');ap.add_argument('--root',default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+ap.add_argument('--sub',default='Make a free account to keep your fleet');ap.add_argument('--thumb',default='',help='homepage carousel thumbnail; default <root>/img/fb/<out name>.webp');ap.add_argument('--small',action='store_true',help='fallback only: old 1.65 Mbps cap (~3 MB) if an upload is rejected for size');ap.add_argument('--hq',action='store_true',help='high bitrate (~8 Mbps); use when the upload path accepts files over 4 MB');ap.add_argument('--root',default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 a=ap.parse_args();W,H=1080,1920
 FB='/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf';FM='/usr/share/fonts/truetype/google-fonts/Poppins-Medium.ttf'
 tmp=a.out+'.parts';os.makedirs(tmp,exist_ok=True)
@@ -46,8 +46,12 @@ d.rounded_rectangle([(W-w)/2,y,(W+w)/2,y+130],radius=65,fill=(61,240,255));d.tex
 textblock(d,a.sub,y+190,50,(255,201,74),font=FM,width=34,stroke=0)
 card.convert('RGB').save(tmp+'/end.jpg',quality=94)
 n=len(frames);secs=n/30;hook_end=min(3.2,secs*.3);kick_at=max(hook_end+.8,secs*.55)
-# capped bitrate: the finished reel must stay under ~3.6 MB so it can be uploaded through the browser tool
-enc=['-c:v','libx264','-preset','veryfast','-crf','24','-maxrate','1650k','-bufsize','3300k','-pix_fmt','yuv420p','-r','30']
+# Bullet-hell footage (particles, bloom, hundreds of sprites) needs bitrate. Default: ~3.2 Mbps, ~6 MB for 15 s,
+# tuned with -preset slow + tune animation so detail survives. --hq: ~8 Mbps for the sharpest result.
+# Facebook re-encodes anyway, so a soft upload becomes a blurry reel: never go back to the old 1.65 Mbps cap.
+if a.small:enc=['-c:v','libx264','-preset','slow','-tune','animation','-crf','23','-maxrate','1650k','-bufsize','3300k','-pix_fmt','yuv420p','-r','30']
+elif a.hq:enc=['-c:v','libx264','-preset','slow','-tune','animation','-crf','17','-maxrate','8M','-bufsize','16M','-profile:v','high','-pix_fmt','yuv420p','-r','30']
+else:enc=['-c:v','libx264','-preset','slow','-tune','animation','-crf','20','-maxrate','3200k','-bufsize','6400k','-profile:v','high','-pix_fmt','yuv420p','-r','30']
 subprocess.run(['ffmpeg','-y','-v','error','-framerate','30','-i',a.frames+'/f%04d.jpg','-loop','1','-framerate','30','-i',tmp+'/hook.png','-loop','1','-framerate','30','-i',tmp+'/kick.png','-filter_complex',
  f"[0:v]scale={W}:{H}[b];[1:v]format=rgba,fade=t=out:st={hook_end-.4:.2f}:d=0.4:alpha=1[h];[2:v]format=rgba,fade=t=in:st={kick_at:.2f}:d=0.3:alpha=1[k];[b][h]overlay=0:0:shortest=1:enable='lte(t,{hook_end:.2f})'[x];[x][k]overlay=0:0:enable='gte(t,{kick_at:.2f})',format=yuv420p",
  *enc,'-t',str(secs),tmp+'/a.mp4.tmp.mp4'],check=True);os.replace(tmp+'/a.mp4.tmp.mp4',tmp+'/a.mp4')

@@ -6,7 +6,7 @@ Makes vertical 1080x1920 gameplay Reels from the real game, then posts them.
 2. `python3 tools/reel/capture.py /tmp/reelN --ship razor --tier 3 --secs 12 --warm 1.5 --scene horde --weap arc:5,missile:4,cluster:3,flak:3`
    (about 2 s per frame on a 2-core box: 12 s of video ≈ 12-14 min; run it in the background)
 3. `python3 tools/reel/compose.py /tmp/reelN /home/claude/lootfleetv1/reel_N.mp4 --hook "..." --kicker "..."`
-   Output stays under ~3.6 MB so the browser upload tool accepts it. Keep the mp4 under /home/claude (not /tmp) for uploading.
+   Default encode is ~3.2 Mbps (~6 MB); `--hq` ~8 Mbps (~12 MB) is sharpest. Only if Facebook/the upload tool rejects the file for size, re-compose with `--small` (old ~3 MB cap, visibly blocky) and note it in PLAYBOOK. Keep the mp4 under /home/claude (not /tmp) for uploading.
 4. Post on Facebook as the LootFleet.com page: facebook.com/reels/create → upload to the hidden file input → caption → Next → Post.
    compose.py also writes the homepage thumbnail `img/fb/reel_N.webp` (540x960, ~40 KB).
 5. After posting, copy the reel's link (Share → Copy link, or the reel's address, e.g. https://www.facebook.com/reel/123…)

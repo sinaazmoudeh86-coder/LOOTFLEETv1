@@ -9,7 +9,7 @@ ap.add_argument('--secs',type=float,default=14);ap.add_argument('--weap',default
 ap.add_argument('--scene',default='swarm',help='swarm|boss|horde');ap.add_argument('--ups',type=int,default=0);ap.add_argument('--zoom',type=float,default=0.72);ap.add_argument('--cam',default='normal');ap.add_argument('--map',type=int,default=-1);ap.add_argument('--root',default=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 a=ap.parse_args();os.makedirs(a.out,exist_ok=True)
 ROOT=a.root
-src=open(ROOT+'/game.html').read().replace('let G=null;','let G=null;window.__A={S:()=>S,G:()=>G,ng:(...x)=>newGame(...x),pro:()=>{PRO.local=Date.now()+864e5},th:()=>toHangar(),ol:()=>openLevel(),sp:(t,n,r0,r1)=>{const p=G.p;for(let i=0;i<n;i++){const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0);spawn(t,p.x+Math.cos(a)*r,p.y+Math.sin(a)*r)}},sz:z=>setZoom(z,1),tb:()=>drawTB()};',1)
+src=open(ROOT+'/game.html').read().replace('let G=null;','let G=null;window.__A={S:()=>S,G:()=>G,ng:(...x)=>newGame(...x),pro:()=>{PRO.local=Date.now()+864e5},th:()=>toHangar(),ol:()=>openLevel(),sp:(t,n,r0,r1)=>{const p=G.p;for(let i=0;i<n;i++){const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0);spawn(t,p.x+Math.cos(a)*r,p.y+Math.sin(a)*r)}},sz:z=>setZoom(z,1),tb:()=>drawTB(),pr:()=>renderer.getPixelRatio(),gl:()=>GFX.lv()};',1)
 tmp=ROOT+'/__reel.html';open(tmp,'w').write(src)
 VCLOCK="""(()=>{let t=performance.now(),q=[];const real=performance.now.bind(performance);
 performance.now=()=>t;window.requestAnimationFrame=f=>{q.push(f);return q.length};window.cancelAnimationFrame=()=>{};
@@ -23,7 +23,7 @@ try:
   pg.goto(f'http://127.0.0.1:{a.port}/__reel.html');
   for _ in range(60):pg.evaluate("()=>__step(3,33.3)");time.sleep(.05)
   pg.evaluate("()=>{const g=document.getElementById('lgGu');g&&g.click()}");pg.evaluate("()=>__step(20,33.3)")
-  pg.evaluate("""([sh,cam])=>{const S=__A.S();S.tutDone=1;S.coach=0;S.saveAsk=99;S.nagT=Date.now()+864e5;S.fleet[sh]=S.fleet[sh]||{up:{}};S.fleet[sh].up={hull:8,shd:8,wpn:8,rate:8};S.dps=0;S.ship=sh;S.view=sh;S.lvl=45;S.autoF=1;S.cam=cam;S.mute=1;S.tips=new Proxy({},{get:()=>1});__A.pro();__A.th();
+  pg.evaluate("""([sh,cam])=>{const S=__A.S();S.tutDone=1;S.coach=0;S.saveAsk=99;S.nagT=Date.now()+864e5;S.fleet[sh]=S.fleet[sh]||{up:{}};S.fleet[sh].up={hull:8,shd:8,wpn:8,rate:8};S.dps=0;S.ship=sh;S.view=sh;S.lvl=45;S.autoF=1;S.cam=cam;S.mute=1;S.tips=new Proxy({},{get:()=>1});S.gfx='high';__A.pro();__A.th();dispatchEvent(new Event('resize'));
    document.querySelectorAll('#pickS,.ov.modal').forEach(m=>m.classList.add('hide'))}""",[a.ship,a.cam])
   pg.evaluate("()=>__step(10,33.3)")
   pg.evaluate("([t,mp])=>__A.ng('run',{mi:(mp>=0?mp:Math.min(7,t+1)),tier:t})",[a.tier,a.map]);pg.evaluate("()=>__step(5,33.3)")
@@ -40,7 +40,7 @@ try:
    pg.evaluate("()=>{__step(1,33.3);"+heal+"}")
    if i and i%75==0:pg.evaluate("()=>{const G=__A.G();if(G&&G.en&&G.en.length<90){__A.sp('drone',45,300,620);__A.sp('spitter',8,350,650);__A.sp('lancer',4,350,650)}}")
    pg.screenshot(path=f'{a.out}/f{i:04d}.jpg',type='jpeg',quality=92)
-  st=pg.evaluate("()=>{const G=__A.G();return G?{kills:G.kills,lvl:G.lvl,weap:G.weap,state:G.state}:null}")
+  st=pg.evaluate("()=>{const G=__A.G();return G?{pr:__A.pr(),gfx:__A.gl(),kills:G.kills,lvl:G.lvl,weap:G.weap,state:G.state}:null}")
   json.dump({'stats':st,'errors':errs[:5],'frames':n},open(a.out+'/meta.json','w'));print(json.dumps(st),errs[:3])
   b.close()
 finally:

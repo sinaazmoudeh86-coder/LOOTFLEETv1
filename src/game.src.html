@@ -1145,7 +1145,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.15.0';
+const LF_BUILD='2.15.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1156,7 +1156,7 @@ const cfg=window.LOOTFLEET||{};
 const cloudReady=()=>!SANDBOX&&!!(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase&&window.supabase.createClient);
 const weight=s=>s?((s.lvl||1)*1e6+(s.xp||0)+((s.st&&s.st.runs)||0)*50+(s.cr||0)*.01):0;
 function cleanName(n){return String(n||'').replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,24)}
-function setStatus(st){AUTH.status=st;{const gp=$('gSave');if(gp)gp.classList.toggle('hide',!(AUTH.cloud&&!AUTH.uid))}const els=[...document.querySelectorAll('#syncD,.syncS')];for(const e of els)if(e.classList.contains('syncS'))e.style.minWidth='108px';if(!els.length)return;const M={local:['Guest · saved on this device','#a39bcc'],saving:['Saving…','#ffe95a'],saved:['Cloud saved','#7dff6a'],error:['Offline · will retry','#ff6a8a'],conflict:['Synced from another device','#3df0ff']};const[t,c]=M[st]||M.local;for(const el of els){el.textContent=t;el.style.color=c}}
+function setStatus(st){AUTH.status=st;{const gp=$('gSave');if(gp){gp.classList.toggle('hide',!(AUTH.cloud&&!AUTH.uid));try{fitTopSoon()}catch(_){}}}const els=[...document.querySelectorAll('#syncD,.syncS')];for(const e of els)if(e.classList.contains('syncS'))e.style.minWidth='108px';if(!els.length)return;const M={local:['Guest · saved on this device','#a39bcc'],saving:['Saving…','#ffe95a'],saved:['Cloud saved','#7dff6a'],error:['Offline · will retry','#ff6a8a'],conflict:['Synced from another device','#3df0ff']};const[t,c]=M[st]||M.local;for(const el of els){el.textContent=t;el.style.color=c}}
 
 /* ---- one active copy per pilot ----
    A copy of the game the pilot opens becomes the active one. The copy that was active (another device, browser or tab on the
@@ -3844,10 +3844,20 @@ const STN={hull:'Max hull',shield:'Shields',armor:'Armor',speed:'Speed',power:'P
 function misCount(){ensureMis();return misAll().filter(misReady).length+(supReady()?1:0)}
 const newCount=()=>S.inv.filter(i=>i.nw).length;
 function betterFor(it){const cur=S.inv.find(i=>i.id===S.equip[it.slot]);return!cur||partScore(it)>partScore(cur)}
+// Phone top bar: fold only as far as needed, so the level badge and the numbers are never cut off. Wide screens wrap and need nothing.
+// The row may not run into the bar's own right padding either, so the right edge of the numbers is what is measured.
+function fitTop(){const t=document.querySelector('header.top'),c=t&&t.querySelector('.cur');if(!c)return;const L=t.classList;L.remove('tf1','tf2','tf3','tf4');if(!t.clientWidth)return;
+ const pr=parseFloat(getComputedStyle(t).paddingRight)||0,lim=t.getBoundingClientRect().right-pr+.5;for(const k of['tf1','tf2','tf3','tf4']){if(c.getBoundingClientRect().right<=lim)break;L.add(k)}
+ // a squeezed rank name and XP bar read as a stray dot: show them only when there is room for them
+ const pl=t.querySelector('.pil');if(pl)L.toggle('tfp',pl.getBoundingClientRect().width<76)}
+// Measuring forces a layout, so it waits for the next frame: a layout in the middle of a menu redraw (new page in, section chips not yet)
+// lets the browser's scroll anchoring move the page when the chips arrive.
+function fitTopSoon(){if(fitTopSoon.q)return;fitTopSoon.q=requestAnimationFrame(()=>{fitTopSoon.q=0;try{fitTop()}catch(_){}})}
+addEventListener('resize',fitTopSoon);try{document.fonts&&document.fonts.ready.then(fitTopSoon)}catch(_){}
 function renderTop(){try{chatBtn()}catch(_){}
  {const v=$('verP');if(v)v.textContent='v'+LF_BUILD;document.body.classList.toggle('signedIn',!!(AUTH&&AUTH.uid))}
  $('rkL').textContent=S.lvl;$('rkN').textContent=rankName(S.lvl);$('rkX').style.width=(S.xp/xpNeed(S.lvl)*100)+'%';
- {const mu=mailUnread();const h=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+(AUTH.uid?`<button class="cogB mailB" data-mail aria-label="Fleet Mail${mu?', '+mu+' unread':''}">${I('mail')}${mu?`<span class="mailN">${mu>9?'9+':mu}</span>`:''}</button>`:'')+proPill();const pt=$('proT');if(pt.__h!==h){pt.__h=h;pt.innerHTML=h}}$('crN').innerHTML=I('cred')+cnum(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${cnum(galIncome())}/h</em>`:'');$('crN').title=num(S.cr)+' credits';$('pwN').innerHTML=I('power')+cnum(power(S.ship));
+ {const mu=mailUnread();const h=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+(AUTH.uid?`<button class="cogB mailB" data-mail aria-label="Fleet Mail${mu?', '+mu+' unread':''}">${I('mail')}${mu?`<span class="mailN">${mu>9?'9+':mu}</span>`:''}</button>`:'')+proPill();const pt=$('proT');if(pt.__h!==h){pt.__h=h;pt.innerHTML=h}}$('crN').innerHTML=I('cred')+cnum(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${cnum(galIncome())}/h</em>`:'');$('crN').title=num(S.cr)+' credits';$('pwN').innerHTML=I('power')+cnum(power(S.ship));fitTopSoon();
  const k=S.view,s=SHIPS[k],st=shipStats(k);
  $('tgC').textContent=s.cls.toUpperCase()+(S.fleet[k]?(S.ship===k?' · ACTIVE':k===coKey()?' · COPILOT':' · OWNED'):' · NOT OWNED');
  {const el=$('tgCo'),ck=coKey(),on=k===S.ship&&coOpen()&&!G;let h='';if(on&&ck){const cs=SHIPS[ck];h=`<button class="cpChip" data-cp style="--c:${cs.col}" aria-label="Copilot ${cs.name}. Change copilot">${I('wing')}<span><i>COPILOT</i><b>${cs.name}</b></span><em>+${Math.round(coBonus(ck)*100)}% ${SPEC[cs.spec].sys}</em></button>`}else if(on&&coList().length)h=`<button class="cpChip add" data-cp>${I('wing')}<span><i>COPILOT</i><b>Add a copilot</b></span></button>`;if(el.__h!==h){el.__h=h;el.innerHTML=h}}
@@ -5595,7 +5605,12 @@ body.bossOn:has(#obj.boss) #boss{top:50px}
 .setFt a{display:inline-flex;align-items:center;min-height:40px;padding:0 6px;color:var(--cy)}
 /* the level badge never gives up its place in the top bar */
 @media (max-width:640px){.pil{min-width:32px}}
-@media (max-width:380px){.pil{flex:0 0 32px}.pil>b,.pil .xb{display:none}.proPill{padding:0 6px!important;gap:0!important}.proPill .ppt{display:none}.cur{gap:8px!important;font-size:13.5px!important}.cur .inc{display:none}}
+/* the phone top bar folds only as far as it has to (classes set by fitTop): hourly income first, then the Save pill's dot and the gaps, then the Pro label, then smaller numbers */
+.top.tf1 .cur .inc{display:none}.top.tf1 .cur{gap:8px}
+.top.tf2{gap:6px}.top.tf2 .gsave{padding:0 3px;gap:0}.top.tf2 .gsave i{display:none}.top.tf2 .cogB{margin-right:2px}
+.top.tf3 .proPill{padding:0 6px;gap:0}.top.tf3 .proPill .ppt{display:none}
+.top.tfp .pil>b,.top.tfp .pil .xb{visibility:hidden}
+.top.tf4 .pil{flex:0 0 32px}.top.tf4 .pil>b,.top.tf4 .pil .xb{display:none}.top.tf4 .cur{font-size:12.5px;gap:5px}.top.tf4{gap:5px}
 @media (max-width:640px) and (orientation:portrait){
  /* bottom navigation: the tab bar sits at the bottom edge, under the launch dock, in the same place on every tab and sheet height */
  #side>#grab{order:0}#side>#panel{order:1}#side>.go{order:2}#side>#tabs{order:3}

@@ -1025,17 +1025,17 @@ const upCost=(k,l)=>{const v=500*Math.pow(1.6,l)*(SHIPS[k].titan?Math.pow(SHIPK.
    the nearest enemy and fires its own fitted and specialty weapons through weapons(dt,cx), the same code as the pilot's
    guns, at CO.DMG of the damage it would deal as the primary. It gains an upgrade every CO.PACE run levels (coPlan, coLevel). It also
    lifts its specialty weapon for both ships (coBonus: 10%, +1% per Specialty upgrade level on the copilot hull).
-   It cannot be shot down and enemies ignore it. Titans cannot fly escort. */
+   It cannot be shot down and enemies ignore it. Any owned hull can fly escort, Titans included (while Pro is active). */
 const CO={LV:50,DMG:.2,B0:.1,B1:.01,SC:.8,PACE:2,TEASE:25,KIT:['arc','missile','cluster','comet','siphon','mortar','ring']};
 function coOpen(){return S.lvl>=CO.LV}
-function coOK(k){return!!(k&&k!==S.ship&&S.fleet[k]&&SHIPS[k]&&!SHIPS[k].titan)}
+function coOK(k){return!!(k&&k!==S.ship&&S.fleet[k]&&SHIPS[k]&&(!SHIPS[k].titan||proOn()))}
 function coKey(){return coOpen()&&coOK(S.copilot)?S.copilot:null}
 function coBonus(k){return CO.B0+CO.B1*Math.min(10,((S.fleet[k]||{}).up||{}).spec||0)}
 function coKit(k){const sh=SHIPS[k],w={};for(const x in sh.start||{})if(CO.KIT.includes(x))w[x]=1;if(CO.KIT.includes(sh.spec))w[sh.spec]=1;return w}
 function coGuns(k){const sh=SHIPS[k];return['cannon',...Object.keys(coKit(k)),...(sh.bay?['fighters']:[]),...(sh.payload?['payload']:[]),...(sh.broad?['broad']:[])]}
 function coPow(eq,k){k=k||coKey();if(!k)return 0;const s=shipStats(k,eq),sh=SHIPS[k];return Math.round(CO.DMG*(s.dmg*s.rate*120*(s.multi+.5*s.pierce)*(1+s.crit)+(s.splash-1)*200+s.bay*45*(sh.fdm||1)+(sh.broad?90:0)+(sh.payload?140:0)))}
 // owned hulls that can fly escort: those whose bonus the pilot's ship can use first, then by what they bring
-function coList(){return SHIPK.filter(k=>coOK(k)).sort((a,b)=>(coFits(b)-coFits(a))||coPow(null,b)-coPow(null,a))}
+function coList(){return[...SHIPK,...TITANS].filter(k=>coOK(k)).sort((a,b)=>(coFits(b)-coFits(a))||coPow(null,b)-coPow(null,a))}
 function coSet(k){if(!coOpen()||(k&&!coOK(k)))return;const was=coKey();S.copilot=k||null;S.coSeen=1;save();try{pushSave();pushLB()}catch(_){}
  if(k){sfx('buy');ripple(0,0,1.4);toastMenu(`${SHIPS[k].name} is your copilot. +${Math.round(coBonus(k)*100)}% ${SPEC[SHIPS[k].spec].sys} damage for both ships.`);track('copilot_set',{ship:k,primary:S.ship})}
  else if(was){sfx('pick');toastMenu('Flying solo. Your copilot is back in the hangar.');track('copilot_clear',{ship:was})}}
@@ -1153,7 +1153,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.13.1';
+const LF_BUILD='2.13.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2021,7 +2021,7 @@ function newGame(mode,opt){
  applyMap(mi);useShip(S.ship);camera.clearViewOffset();
  const p={x:0,y:0,vx:0,vy:0,r:sh.r,ang:-Math.PI/2,bank:0,maxHp:st.hp,spd:st.spd,dmg:st.dmg,rate:st.rate,armor:st.armor,mag:st.mag,regen:st.regen,multi:st.multi,pierce:st.pierce,crit:st.crit,cdr:st.cdr,xpb:st.xp,crb:st.cred,bay:st.bay,fdm:sh.fdm||1,broad:sh.broad,payload:sh.payload,inv:1,fireT:0,skillT:0,surge:0,aegis:0,col:sh.col,hurtT:0,shMax:st.sh,sh:st.sh,shReg:st.shreg,shDelay:3.5,shT:9,shHit:0,leech:0,splash:st.splash,splashD:1,shNova:0};if(sh.titan){p.crb+=.2;p.titan=sh}
  p.hp=p.maxHp;
- const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?TDMG(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:ex||mode==='siege'?Math.min(8,tier):Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:(m.swarm||1)*(ex||mode==='siege'?Math.min(4,1+.5*(tier-1)):1),spd:(m.spd||1)*(ex||mode==='siege'?TSPD(tier):1+.015*(tier-1)),mix:m.mix};
+ const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?SGD(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:ex||mode==='siege'?Math.min(8,tier):Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:(m.swarm||1)*(ex||mode==='siege'?Math.min(4,1+.5*(tier-1)):1),spd:(m.spd||1)*(ex?TSPD(tier):mode==='siege'?SGS(tier):1+.015*(tier-1)),mix:m.mix};
  G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?80:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(tier<=1&&md===0&&G.tutS==null){G.dm.dmg*=.8;if(G.bossHp)G.bossHp*=.8}if(G.tutS!=null){G.dm.hp*=.6;G.dm.dmg*=.5;G.bossHp=(G.bossHp||1)*.6}lastHitBy=null;if(mode==='arena')arenaSetup();if(mode==='breach'){G.br={ph:'waves',wave:0,gap:0,next:1,waveT:0,last:0,dmg:0,tT:BR.TT,hp0:G.dm.hp,dmg0:G.dm.dmg};G.bossT=1e9}
  for(const k in sh.start||{})G.weap[k]=sh.start[k];
  for(let i=0;i<p.bay;i++)G.fgt.push({x:rand(-40,40),y:rand(-40,40),vx:0,vy:0,cd:rand(0,.6),t:null});coSetup();
@@ -2433,10 +2433,12 @@ function attackCheck(id){const t=TBY[id],o=ownerOf(id),riv=o!=null&&o!=='me',fee
 function siegeCfg(id,defend){const t=TBY[id],o=defend?S.gx.raid.f:ownerOf(id),riv=o!=null&&o!=='me',pr=isP(o)?pRow(id):null;
  const kind=defend?'defend':pr?'pilot':riv?'rival':t.type;
  const C={field:[70,.28,'Garrison commander'],combat:[70,.34,'Warlord'],boss:[90,.6,RMP(t.n).boss],cit:[100,1.4,'Citadel core'],rival:[80,.5+.1*((S.gx.rcit[id])||0),(o!=null&&o!=='me'&&!isP(o)?FAC[o].n:'')+' flagship'],pilot:[75,pr?clamp(.55*(pr.power||1)/Math.max(1,power(S.ship)),.45,1.6)*(1+.1*(pr.citadel_lv||0)):.6,pr?`${pr.owner_name||'Pilot'}'s guardian`:'Guardian'],defend:[60,.3,(o!=null&&!isP(o)?FAC[o].n:'Raid')+' raid leader']}[kind];
+ // whoever holds a system, it still fields what it fielded unclaimed: a natural citadel taken by a weak pilot is not a soft target
+ if(kind==='pilot'||kind==='rival'){const own={field:[70,.28],combat:[70,.34],boss:[90,.6],cit:[100,1.4]}[t.type];C[0]=Math.max(C[0],own[0]);C[1]=Math.max(C[1],own[1]*(pr?1+.1*(pr.citadel_lv||0):1))}
  const tier=1+(t.type==='boss'?1:0)+(t.type==='cit'?3:0)+(riv?1:0)+Math.max(0,t.n-GX.PR);
  return{id,kind,bt:C[0],hp:C[1],boss:C[2],tier:Math.min(12,tier),mi:Math.min(7,t.n-1,!defend&&footOn(t)?Math.max(0,outposts()-1):7),col:riv?ownerCol(o):null,owner:pr?pr.owner_id:null,clone:pr?{ship:pr.ship,name:pr.owner_name||'Pilot',build:pr.build||null,power:pr.power||0}:null,title:(defend?'Defend ':'Siege · ')+t.name}}
 function startSiege(id,defend){const chk=defend?{fee:0,why:[]}:attackCheck(id);if(chk.why.length)return;S.cr-=chk.fee;save();const c=siegeCfg(id,defend);newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
-function buildSnap(id){if(!G||!G.p)return null;const p=G.p,w={};for(const k in G.weap||{})if(G.weap[k])w[k]=G.weap[k];let wt=0;try{wt=Math.round(baseRate(TBY[id]))}catch(_){}return{lvl:G.lvl,weap:w,f:{t:Math.round(G.t),k:G.kills,w:wt,cl:G.clone?G.clone.lvl:0},hp:Math.round(p.maxHp),sh:Math.round(p.shMax),dmg:+(p.dmg+(G.co?G.co.dmg:0)).toFixed(2),rate:+p.rate.toFixed(2),crit:+(p.crit||0).toFixed(2),spd:Math.round(p.spd),armor:+(p.armor||0).toFixed(2),ship:S.ship}}
+function buildSnap(id){if(!G||!G.p)return null;const p=G.p,w={};for(const k in G.weap||{})if(G.weap[k])w[k]=G.weap[k];let wt=0;try{wt=Math.round(baseRate(TBY[id]))}catch(_){}return{lvl:G.lvl,weap:w,f:{t:Math.round(G.t),k:G.kills,w:wt,cl:G.clone?G.clone.lvl:0},hp:Math.round(p.maxHp),sh:Math.round(p.shMax),dmg:+(p.dmg+(G.co?G.co.dmg:0)).toFixed(2),rate:+p.rate.toFixed(2),crit:+(p.crit||0).toFixed(2),spd:Math.round(p.spd),armor:+(p.armor||0).toFixed(2),ship:S.ship,v:LF_BUILD}}
 // ---- pilot clone: the ship that took this system, in the leveled state it won with ----
 function spawnClone(){const c=G.sg.clone,bd=c.build||{},k=SHIPS[c.ship]?c.ship:SHIPS[bd.ship]?bd.ship:'razor',s=SHIPS[k],bs=G.boss;
  const lv=clamp(bd.lvl||Math.round(4+G.tier*1.5),1,60),nw=clamp(Object.keys(bd.weap||{}).length||2,1,6),wl=Object.values(bd.weap||{}).reduce((a,b)=>a+b,0)||nw;
@@ -2733,7 +2735,7 @@ function tileSheet(id){if(id==='home')return sheetHome();const t=TBY[id],o=owner
  h+=`<div class="gkey"><div class="gk1"><small>WORTH</small><b>+${cnum(out)}<em>/h</em></b><span>${me?'credits per hour':'credits per hour once yours'}</span></div><div class="gk2"><small>OWNER</small><b style="color:${col}">${esc(ownerName(o))}</b><span>${st}</span></div></div>`;
  // 4) details
  if(pr)h+=`<div class="gpil">${I('skull')}<div><b>Held by ${esc(pr.owner_name||'Pilot')}</b><span>Flagship ${(SHIPS[pr.ship]||SHIPS.razor).name} · ${I('power')}${num(pr.power||0)} · captured ${dur2(Date.now()-Date.parse(pr.captured_at||pr.updated_at))} ago. You fight a copy of their flagship; they don't need to be online.</span></div></div>`;
- if(sc){const rp=recPow(sc.mi,sc.tier),pw=power(S.ship);h+=`<div class="gsiege"><b>${I('dmg')} Siege</b><span>Survive ${sc.bt}s, then destroy ${sc.kind==='pilot'?'':'the '}${esc(sc.boss)}. ${MAPS[sc.mi].name} T${sc.tier} · ${I('power')}${num(rp)} recommended (you ${num(pw)}).</span></div>`}
+ if(sc){const rp=recPow(sc.mi,sc.tier),pw=power(S.ship);h+=`<div class="gsiege"><b>${I('dmg')} Siege</b><span>Survive ${sc.bt}s, then destroy ${sc.kind==='pilot'?'':'the '}${esc(sc.boss)}. ${MAPS[sc.mi].name} · Tier ${sc.tier}${sc.tier>1?`, enemy damage ×${+SGD(sc.tier).toFixed(1)}`:''} · ${I('power')}${num(rp)} recommended (you ${num(pw)}).</span></div>`}
  if(riv&&sealed(id,o)){const ds=doors(id,o);h+=`<div class="gdoors"><b>Break a door first</b>${ds.map(d=>`<button class="btn" data-gsel="${d}">${TBY[d].name}</button>`).join('')||'<span class="mut">No reachable border right now.</span>'}</div>`}
  const tm=[];if(rtL)tm.push(`${I('lock')}Your retry ${dur2(rtL)}`);if(lkL)tm.push(`${I('lock')}Retake lock ${dur2(lkL)}`);if(me&&sealed(id,'me'))tm.push(`${I('shield')}Sealed: can't be attacked`);if(tm.length)h+=`<div class="chipz">${tm.map(x=>`<span>${x}</span>`).join('')}</div>`;
  if(me){const rd=S.gx.raid&&S.gx.raid.id===id;if(rd)h+=`<div class="graid">${I('skull')}<div><b>${FAC[S.gx.raid.f].n} is attacking</b><span>If you don't respond, defenses hold ${Math.round(resist(id)*100)}% of the time.</span></div></div>`;
@@ -2803,7 +2805,10 @@ const outposts=()=>MAPS.filter(m=>campOf(m.id)>=1).length;
 // difficulty per campaign tier: Tier 2 doubles enemy hull and damage, every tier after that is 5x the one before (x2, x10, x50, x250...)
 const TSCL=T=>T<=1?1:2*Math.pow(5,T-2);
 const tierMul=(T,k)=>k==='rw'?Math.pow(TG.rw,T-1):TSCL(T);
-const TDMG=T=>TSCL(T);
+// Galaxy sieges keep their own scale. A siege tier is the system's type, ring and owner added together (a held natural citadel is Tier 5, Tier 8 in
+// the Deep Rim), so it climbs much faster than a campaign tier and can't ride the campaign's x5 a step. Enemy damage doubles at Tier 2 and adds
+// +150% of base for each tier after it (x2, x3.5, x5, x6.5 ... x12.5 at Tier 9); enemy speed stops at x1.5, which every ship can still outrun.
+const SGD=T=>T<=1?1:2+1.5*(T-2),SGS=T=>T<=1?1:Math.min(1.5,1.35+.05*(T-2));
 // enemy speed rises too, but gently: x1.35 at Tier 2, +15% a tier after, capped at x2 so the swarm stays dodgeable
 const TSPD=T=>T<=1?1:Math.min(2,1.35*Math.pow(1.15,T-2));
 function wUnlocked(){const s=new Set(W_BASE);for(const m of MAPS)if(W_UNLOCK[m.id]&&campOf(m.id)>=3)s.add(W_UNLOCK[m.id]);for(const k of W_NEW)if(S.lvl>=WEAP[k].plv)s.add(k);return s}
@@ -4131,7 +4136,7 @@ function rkProfile(r){const p=r.profile||{},isMe=r.me||r.user_id===AUTH.uid,pro=
  const UPN={hull:'Hull',shd:'Shields',wpn:'Weapons',rate:'Fire rate',eng:'Engines',re:'Reactor',arm:'Armor',crit:'Targeting'},ups=Object.entries(p.up||{}).filter(([,v])=>v>0).map(([k,v])=>`<div class="rkU"><span>${UPN[k]||k}</span><i><em style="width:${v*10}%"></em></i><b>${v}/10</b></div>`).join('')||'<p class="mut">No upgrades yet.</p>';
  const a=p.ar;const el=$('rankM');
  el.innerHTML=`<div class="proB rkP"><div class="rkPTop"><div><div class="rkName big"><b>${esc(r.name||'Pilot')}</b>${badgesHTML({arena:ar},pro)}</div><div class="rkSub">Lv ${r.lvl||1} · ${rankName(r.lvl||1)}</div></div><button class="btn" data-rkclose>Close</button></div>
-  <div class="rkShipCard" style="--c:${s.col||'#9ff3ff'}"><span class="gi2">${sp.ic?I(sp.ic):''}</span><div><small>ACTIVE SHIP</small><b>${esc(s.name)}</b><span>${esc(sp.n||'')}${p.co&&SHIPS[p.co]&&!SHIPS[p.co].titan?` · copilot ${esc(SHIPS[p.co].name)}`:''}</span></div><strong>${I('power')}${num(r.power||0)}</strong></div>
+  <div class="rkShipCard" style="--c:${s.col||'#9ff3ff'}"><span class="gi2">${sp.ic?I(sp.ic):''}</span><div><small>ACTIVE SHIP</small><b>${esc(s.name)}</b><span>${esc(sp.n||'')}${p.co&&SHIPS[p.co]?` · copilot ${esc(SHIPS[p.co].name)}`:''}</span></div><strong>${I('power')}${num(r.power||0)}</strong></div>
   <div class="kv"><div><b>T${p.ct||1}</b><span>Campaign · ${p.pl||0}/${MAPS.length} worlds</span></div><div><b>${ar??'—'}</b><span>${ar!=null?rtName(ar)[1]+' arena':'Arena unranked'}</span></div><div><b>${p.ships||1}</b><span>Ships owned</span></div><div><b>${p.gx||0}</b><span>Galaxy systems</span></div></div>
   ${a&&a.m?`<h4>ARENA</h4><div class="kv"><div><b>${a.m}</b><span>Matches</span></div><div><b>${a.w}</b><span>Wins</span></div><div><b>${a.m?Math.round(a.w/a.m*100):0}%</b><span>Win rate</span></div><div><b>${a.peak||ar}</b><span>Peak rating</span></div></div>`:''}
   <h4>PILOT ACADEMY</h4><div class="rkTree">${ptRows}</div>
@@ -4187,7 +4192,7 @@ $('panel').addEventListener('click',e=>{
  else if(el=q('[data-buy]')){const k=el.dataset.buy;if(!S.fleet[k]&&S.cr>=SHIPS[k].cost&&(SHIPS[k].hero?heroOpen(k):S.lvl>=SHIPS[k].rank)&&!(SHIPS[k].art&&(S.ar?S.ar.rt:0)<SHIPS[k].art)){S.cr-=SHIPS[k].cost;S.fleet[k]={up:{}};S.ship=k;S.view=k;sfx('buy');ripple(0,0,2);if(savePromptOK()&&Date.now()-(S.nagT||0)>2*60000){S.nagT=Date.now();setTimeout(()=>{save();openSignup('ship')},900)}}}
  else if(el=q('[data-fly]')){const nk=el.dataset.fly;if(SHIPS[nk].titan&&!proOn()){showPro('titan');return}
   // flying the copilot hull yourself swaps the two seats
-  if(coKey()===nk){const old=S.ship;S.copilot=SHIPS[old].titan?null:old;if(S.copilot)toastMenu(`Swapped seats. ${SHIPS[old].name} is now your copilot.`)}S.ship=nk;S.view=S.ship;ripple(0,0,1)}
+  if(coKey()===nk){const old=S.ship;S.copilot=old;toastMenu(`Swapped seats. ${SHIPS[old].name} is now your copilot.`)}S.ship=nk;S.view=S.ship;ripple(0,0,1)}
  else if(q('[data-cp]')){showCo();return}
  else if(el=q('[data-cpset]')){coSet(el.dataset.cpset)}
  else if(q('[data-cpclr]')){coSet(null)}
@@ -4251,10 +4256,14 @@ function update(dt){
  G.en=G.en.filter(e=>!e.dead);
  if(G.pend>0&&G.state==='play'&&!G.pickOpen)openLevel();else if(G.pickOpen&&G.pend>0)$('lvlH').textContent=`Level ${G.lvl}${G.pend>1?` (+${G.pend-1} more)`:''} · pick 1–3 · the match keeps going`}
 // ---- copilot in flight ----
+// Drawn radius of hull k flying escort to hull pk: a little smaller than its own size, and always smaller than the primary.
+// Sizes are drawn sizes (radius x the hull's visual scale), so a Titan in the copilot seat is still the smaller ship.
+function coSize(k,pk){const nv=SHIPS[k].r*(SHIPS[k].vs||1),pv=SHIPS[pk].r*(SHIPS[pk].vs||1);return Math.min(nv,clamp(nv*CO.SC,pv*.6,pv*.85))}
 function coSetup(){G.co=null;const k=coKey();if(!k||G.tutS!=null)return;const sh=SHIPS[k],st=shipStats(k),u=S.fleet[k].up||{},p=G.p;
- const c={k,name:sh.name,col:sh.col,r:Math.min(sh.r,clamp(sh.r*CO.SC,p.r*.6,p.r*.85)),x:p.x-70,y:p.y+50,vx:0,vy:0,ang:p.ang,bank:0,spd:p.spd,oa:rand(0,TAU),tT:0,tg:null,
+ const c={k,name:sh.name,col:sh.col,r:coSize(k,S.ship),x:p.x-70,y:p.y+50,vx:0,vy:0,ang:p.ang,bank:0,spd:p.spd,oa:rand(0,TAU),tT:0,tg:null,
   dmg:st.dmg*CO.DMG,rate:st.rate,multi:st.multi,pierce:st.pierce,cdr:st.cdr,splash:st.splash,broad:sh.broad,payload:sh.payload,fdm:sh.fdm||1,fireT:.5,
-  spec:sh.spec,specL:u.spec||0,weap:coKit(k),T:{},mods:{},lv:1,np:0,seen:0,bonus:coBonus(k),bay:0,bay0:st.bay,fd:0,wake:{e:[],l:[],r:[],t:0}};
+  spec:sh.spec,specL:u.spec||0,weap:coKit(k),T:{},mods:{},lv:1,np:0,seen:0,bonus:coBonus(k),bay:0,bay0:st.bay,fd:0,wake:{e:[],l:[],r:[],t:0},aR:0,aD:sh.auraD||0,aT:0};
+ if(sh.titan)c.aR=sh.auraR*c.r/(sh.r*(sh.vs||1)); // the aura disc is part of the model, so it shrinks with it
  // a siphon field on the copilot feeds the pilot's shield, at the copilot's share
  Object.defineProperty(c,'sh',{get:()=>G.p.sh,set:v=>{const q=G.p;if(v>q.sh)q.sh=Math.min(q.shMax,q.sh+(v-q.sh)*CO.DMG)}});Object.defineProperty(c,'shMax',{get:()=>G.p.shMax});
  c.m=id=>c.mods[id]||0;c.sm=x=>c.spec===x?1+.08*c.specL:1;c.sx=x=>c.spec===x?(c.specL>=5?1:0)+(c.specL>=10?1:0):0;
@@ -4293,14 +4302,15 @@ function coTick(dt){const c=G.co;if(!c)return;const p=G.p;if(!c.seen){c.seen=1;c
  for(let i=n0[1];i<G.mis.length;i++){const m=G.mis[i];m.dmg*=pm[m.cl?'cluster':'missile']||1;m.co=1}
  for(let i=n0[2];i<G.tor.length;i++){const m=G.tor[i];m.dmg*=pm.payload||1;m.co=1}
  for(let i=n0[3];i<G.mort.length;i++){const m=G.mort[i];m.dmg*=pm.mortar||1;m.co=1}
- for(let i=n0[4];i<G.com.length;i++){const m=G.com[i];m.dmg*=pm.comet||1;m.co=1}}
+ for(let i=n0[4];i<G.com.length;i++){const m=G.com[i];m.dmg*=pm.comet||1;m.co=1}
+ if(c.aR){c.aT+=dt;if(c.aT>=.25){const st=c.aT;c.aT=0;SRC='co';for(const e of G.en){if(!e.dead&&(e.x-c.x)**2+(e.y-c.y)**2<(c.aR+e.r)**2)hitE(e,c.aD*c.dmg*st*(e.type==='boss'?.6:1),false)}}}}
 function coDraw(p,dt){const c=G.co;if(!c)return;const cm=shipModel(c.k),on=p.hp>0&&G.state!=='revive';cm.visible=on;if(!on)return;
  const thr=Math.min(1,Math.hypot(c.vx,c.vy)/Math.max(1,p.spd)),u=cm.userData,cc=C(c.col,1);
- cm.scale.setScalar(c.r*1.1*(SHIPS[c.k].vs||1)*VZ(.32));cm.position.set(c.x,12+c.r*.35+Math.sin(clock*3+1.9)*2,c.y);cm.rotation.set(c.bank,-c.ang,Math.sin(clock*1.7+1.2)*.025,'YXZ');
+ cm.scale.setScalar(c.r*1.1*VZ(.32));cm.position.set(c.x,12+c.r*.35+Math.sin(clock*3+1.9)*2,c.y);cm.rotation.set(c.bank,-c.ang,Math.sin(clock*1.7+1.2)*.025,'YXZ');
  u.lm.color.copy(cc);u.em.color.copy(C(c.col,1.5));for(const f of u.flames)f.material.color.copy(cc);animShip(cm,thr,dt);fx2Ship(cm,c,thr);
  fxA(c.x,2,c.y,clock*.4,c.r*5,c.r*5,FXF.RET,1,cc.r*.18,cc.g*.18,cc.b*.18,1,0)}
 // hangar: the copilot holds a slot off the primary's wing and turns with it on the deck
-function coHangar(k,sc,dt){const ck=k===S.ship?coKey():null;if(!ck)return null;const cs=SHIPS[ck],cm=shipModel(ck),u=cm.userData,cc=C(cs.col,1),csc=clamp((22+cs.r*1.5)*CO.SC,sc*.6,sc*.85),th=clock*.35,ro=sc*1.35+csc*1.05,lx=-.42*ro,lz=.9*ro;
+function coHangar(k,sc,dt){const ck=k===S.ship?coKey():null;if(!ck)return null;const cs=SHIPS[ck],cm=shipModel(ck),u=cm.userData,cc=C(cs.col,1),csc=clamp((22+cs.r*1.5)*CO.SC,sc*.6,sc*(cs.titan?.62:.85)),th=clock*.35,ro=sc*1.35+csc*(cs.titan?2.1:1.05),lx=-.42*ro,lz=.9*ro;
  cm.visible=true;cm.scale.setScalar(csc);cm.position.set(lx*Math.cos(th)+lz*Math.sin(th),csc*.55+sc*.12+Math.sin(clock*1.6+1.3)*3,-lx*Math.sin(th)+lz*Math.cos(th));cm.rotation.set(Math.sin(clock*.8+.7)*.06,th,0,'YXZ');
  u.lm.color.copy(cc);u.em.color.copy(C(cs.col,1.5));for(const f of u.flames)f.material.color.copy(cc);animShip(cm,.45,dt);return{cm,csc,col:cs.col}}
 function weapons(dt,cx){
@@ -4662,8 +4672,9 @@ function labObj(b,m,bn,bt){
  $('objP').style.width=P==null?'0':(P*100).toFixed(1)+'%'}
 // Boss arrival: letterbox, name plate, a beat of slow motion.
 function bossIntro(nm){const el=$('bossIn');if(!el){banner(nm.toUpperCase()+' APPROACHES');return}
- el.innerHTML=`<i class="lb t"></i><i class="lb b"></i><div class="bint"><small>WARNING · BOSS APPROACHING</small><b>${esc(nm).toUpperCase()}</b><span></span></div>`;
- el.classList.remove('go');void el.offsetWidth;el.classList.add('go');if(!RM&&G)G.slow=Math.max(G.slow||0,.5)}
+ // a title under the boss bar and nothing else: no fill, no bars, so the fight stays in view while it plays
+ el.innerHTML=`<div class="bint"><small>WARNING · BOSS APPROACHING</small><b>${esc(nm).toUpperCase()}</b><span></span></div>`;
+ el.classList.remove('biOn');void el.offsetWidth;el.classList.add('biOn');if(!RM&&G)G.slow=Math.max(G.slow||0,.5)}
 // Off-screen indicators: Dreadnoughts (threat) and rare loot you have not collected yet.
 const INDS=[];
 function labInd(){const box=$('inds');if(!box)return;let n=0;
@@ -5430,19 +5441,17 @@ h3.sh .autoBtn .ibT b{font-size:15px;text-shadow:0 0 10px rgba(125,255,106,.6)}h
 body.bossOn:has(#obj.boss) #boss{top:50px}
 @media (max-width:1199px){body.bossOn #dps,body.bossOn #dpsShow{top:158px}}
 /* boss arrival */
-#bossIn{position:fixed;inset:0;pointer-events:none;opacity:0}
-#bossIn.go{animation:biF 2.7s ease both}
-#bossIn .lb{position:absolute;left:0;right:0;height:16vh}
-#bossIn .lb.t{top:0;background:linear-gradient(180deg,rgba(5,3,13,.92),rgba(5,3,13,0))}
-#bossIn .lb.b{bottom:0;background:linear-gradient(0deg,rgba(5,3,13,.92),rgba(5,3,13,0))}
-#bossIn .bint{position:absolute;left:0;right:0;top:31%;padding:16px 12px 14px;text-align:center;background:linear-gradient(90deg,rgba(255,46,99,0),rgba(120,10,40,.55) 22%,rgba(120,10,40,.55) 78%,rgba(255,46,99,0))}
-#bossIn.go .bint{animation:biS 2.7s var(--ease) both}
-#bossIn .bint small{display:block;font-size:11px;font-weight:700;letter-spacing:.36em;color:#ffb3c6}
-#bossIn .bint b{display:block;margin-top:4px;font-size:clamp(28px,7vw,58px);line-height:1.02;letter-spacing:.05em;color:#fff;text-shadow:0 0 24px #ff2e63,0 0 3px #ff2e63}
-#bossIn .bint span{display:block;height:2px;margin:10px auto 0;width:min(460px,72vw);background:linear-gradient(90deg,transparent,#ff2e63,transparent)}
-@keyframes biF{0%{opacity:0}7%{opacity:1}84%{opacity:1}100%{opacity:0}}
-@keyframes biS{0%{transform:scaleX(1.3) scaleY(.6);opacity:0}9%{transform:none;opacity:1}100%{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){#bossIn.go .bint{animation:none}}
+#bossIn{position:fixed;left:0;right:0;top:clamp(120px,19vh,176px);pointer-events:none;opacity:0;background:none;text-align:center}
+#bossIn.biOn{animation:biF 2.2s ease both}
+#bossIn .bint{display:inline-block;max-width:92vw;padding:2px 14px 0}
+#bossIn.biOn .bint{animation:biS 2.2s var(--ease) both}
+#bossIn .bint small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.34em;color:#ffd0db;text-shadow:0 1px 2px #05030d,0 0 10px #05030d}
+#bossIn .bint b{display:block;margin-top:3px;font-size:clamp(22px,5.6vw,44px);line-height:1.04;letter-spacing:.05em;color:#fff;text-shadow:0 2px 3px #05030d,0 0 14px rgba(5,3,13,.9),0 0 22px #ff2e63}
+#bossIn .bint span{display:block;height:2px;margin:8px auto 0;width:min(360px,62vw);background:linear-gradient(90deg,transparent,#ff2e63,transparent)}
+@keyframes biF{0%{opacity:0}8%{opacity:1}80%{opacity:1}100%{opacity:0}}
+@keyframes biS{0%{transform:scaleX(1.25) scaleY(.7);opacity:0}10%{transform:none;opacity:1}100%{transform:none;opacity:1}}
+@media (max-height:480px){#bossIn .bint small{display:none}#bossIn .bint b{font-size:22px;margin-top:0}#bossIn .bint span{margin-top:4px}}
+@media (prefers-reduced-motion:reduce){#bossIn.biOn .bint{animation:none}}
 /* off-screen indicators */
 #inds{position:fixed;inset:0;pointer-events:none}
 .ind{position:absolute;left:0;top:0;width:34px;height:34px;display:none;color:var(--c)}

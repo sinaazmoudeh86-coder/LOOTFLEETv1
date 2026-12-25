@@ -446,7 +446,8 @@ GUIDE = f'''<div class="wrap doc">
 <li><b>It levels with you.</b> For every two levels you gain in a flight, your copilot gains an upgrade of its own: first its weapons, up to level 5, then its mods. They are the same upgrades you would pick for that ship.</li>
 <li><b>Wing bonus.</b> The copilot's specialty weapon deals +10% damage on both ships, plus 1% for every Specialty upgrade level on the copilot's hull (up to +20%). A missile ship as copilot also boosts Seeker Pods on your own ship, so pairs that share a weapon get the most from it.</li>
 <li><b>Upgrades count.</b> Weapon systems, Fire control, Flight deck and Specialty upgrades on the copilot's hull raise what it brings. Its hull, shields and engines only matter when you fly that ship yourself.</li>
-<li><b>It cannot be shot down.</b> Enemies ignore the copilot. A Titan cannot fly as a copilot, but a Titan can bring one.</li>
+<li><b>Any ship you own.</b> Every ship you have unlocked can be your copilot, Titans included. A Titan copilot keeps a small version of its aura; its Titan skill stays with the ship you fly.</li>
+<li><b>It cannot be shot down.</b> Enemies ignore the copilot.</li>
 <li><b>Swapping seats.</b> Choose "Fly this" on your copilot's ship and the two swap.</li></ul>
 <p>Arena rivals are tuned to your whole wing, so a copilot does not make a match one-sided. When you capture a galaxy system, your copilot's firepower is part of the defender you leave behind.</p>
 
@@ -459,6 +460,7 @@ GUIDE = f'''<div class="wrap doc">
 <li><b>Claim:</b> tap a system and warp in. You pay a credits warp fee, survive, and destroy the garrison. The system is yours for everyone to see, with a 6-hour capture shield nobody can attack through, its old owner included.</li>
 <li><b>First foothold:</b> on the shared map the inner rings fill up. If you hold no systems and every system in the rings you have opened is taken, the nearest ring with a free system opens to you until you claim one, at your own ring's warp fee and with enemies from the campaign world you have reached.</li>
 <li><b>Attack a pilot:</b> their system's sheet shows who holds it, their flagship and power. You fight a copy of that flagship, so they don't need to be online. If two pilots win at the same moment, the first claim to reach the server counts.</li>
+<li><b>Siege tier:</b> every system's sheet shows its siege tier and the power it recommends. An unclaimed system in rings 1–8 is Tier 1. Add one tier if a pilot or faction holds it, one for a boss system, three for a natural citadel and one for each Deep Rim ring. Enemies hit twice as hard at Tier 2 and gain another 1.5× of their base damage with each tier after that (×6.5 on a held natural citadel), and more of them arrive. A held system keeps the guardian it had unclaimed, however weak its owner is.</li>
 <li><b>Regroup cooldown:</b> lose a siege and you can't warp to that same system for 10 minutes.</li>
 <li><b>Income:</b> each system pays credits every hour, even while you're offline (up to 12 hours, or 24 with Pro). Rare systems, boss systems and natural citadels pay more.</li>
 <li><b>Citadels:</b> build one on a system you own and rank it up to 5. Each rank multiplies output and makes the system harder for other pilots to siege.</li>

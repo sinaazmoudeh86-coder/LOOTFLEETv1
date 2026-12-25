@@ -100,6 +100,21 @@ body.tour #nextS{visibility:visible!important}
 #login #lgGu{min-height:46px;margin-top:10px;font-size:15.5px}
 #login .lfoot{display:none}
 #login .lnote{margin-top:10px;padding:8px 10px;font-size:12px}
+/* save prompt for a guest: their fleet instead of the logo */
+#login.sv .lgc>img,#login.sv #lgCarry{display:none}
+#lgFleet{display:flex;align-items:center;gap:12px;margin:0 0 2px;padding:10px 12px 10px 6px;border-radius:16px;text-align:left;background:linear-gradient(135deg,rgba(61,240,255,.1),rgba(255,201,74,.05));border:1px solid rgba(61,240,255,.22)}
+#lgFleet.hide,#lgBen.hide,#login.lgin #lgFleet,#login.lgin #lgBen{display:none}
+#lgFleet canvas{flex:none;width:118px;height:74px;border:0;border-radius:0;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--sc,#3df0ff) 22%,transparent),transparent 68%);transform:scale(1.35);pointer-events:none}
+#lgFleet>div{min-width:0;flex:1}
+#lgFleet b{display:block;font-size:18px;line-height:1.15;letter-spacing:.01em}
+#lgFleet .lfS{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:5px;font-size:12.5px;color:#c9d1ee}
+#lgFleet .lfS span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}#lgFleet .lfS .ic{width:13px;height:13px;color:#9fe9f3}
+#lgFleet .lfW{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#ffc94a}
+#lgFleet .lfW i{width:7px;height:7px;border-radius:50%;background:#ffc94a;box-shadow:0 0 8px rgba(255,201,74,.8)}
+.lben{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;font-size:12.5px;color:#b9c3e6}
+.lben span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.lben .ic{width:14px;height:14px;color:#7dff6a}
+#login.sv .lsub{margin-bottom:8px}
+@media (max-height:700px){#lgFleet{padding:5px 10px 5px 4px}#lgFleet canvas{width:88px;height:55px}#lgFleet b{font-size:16px}#lgFleet .lfS{margin-top:3px;font-size:12px}#lgFleet .lfW{margin-top:3px;font-size:11px}#login .lben{display:none}#login.sv .lgc h2{margin-top:8px}}
 @media (max-height:700px){#login .lgc img{width:76px;height:76px}#login .lgc h2{font-size:19px;margin-top:10px}}
 @media (min-height:860px) and (min-width:700px){#login .lgc img{width:150px;height:150px}#login .lfoot{display:block;margin-top:12px}}
 /* phone landscape: two columns */
@@ -110,15 +125,18 @@ body.tour #nextS{visibility:visible!important}
  #login .lseg{grid-area:seg;margin-top:6px}#login .lgc h2{grid-area:h;font-size:18px;margin:8px 0 0}#login .lsub{grid-area:sub;margin:0 0 8px}
  #login .lsoc{grid-area:soc}#login #lgGu{grid-area:gu;margin-top:8px}#login .lor1{grid-area:or;margin:6px 0 0;align-self:end}
  #login form{grid-area:form}#login .lmsg{grid-area:msg}#login .lnote{grid-area:note}
+ #login #lgFleet{grid-area:logo;margin:0;padding:6px 10px 6px 4px}#login #lgFleet canvas{width:84px;height:52px}#login #lgFleet .lfW{display:none}#login #lgBen{display:none}
  #login .lgc input{min-height:44px}#login .lbtn.p{min-height:46px}}
 </style>
 <div id="login" class="hide" role="dialog" aria-modal="true" aria-labelledby="lgH">
  <div class="lgc">
   <img src="logo.webp" alt="Loot Fleet" width="190" height="190">
   <div class="lbuild" id="lgBuild">BUILD</div>
+  <div id="lgFleet" class="hide"></div>
   <div class="lseg" role="tablist"><button id="lgTabC" class="on" role="tab" aria-selected="true">Create account</button><button id="lgTabL" role="tab" aria-selected="false">Log in</button></div>
   <h2 id="lgH">Create your free account</h2>
   <p class="lsub" id="lgSub">One account syncs your fleet across every device.</p><p id="lgCarry" class="lnote hide">Your guest progress on this device moves into your new account.</p>
+  <div id="lgBen" class="lben hide"></div>
   <div class="lsoc">
   <button class="lbtn g" id="lgG"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="lgGt">Sign up with Google</span></button>
   <button class="lbtn a" id="lgA"><svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff"><path d="M16.37 12.6c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.23 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.81 1.4-.03 2.28-1.27 3.13-2.52.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.05-2.71-4.13zM13.8 4.96c.71-.86 1.19-2.06 1.06-3.26-1.03.04-2.27.69-3.01 1.55-.66.76-1.24 1.98-1.08 3.15 1.14.09 2.31-.58 3.03-1.44z"/></svg><span id="lgAt">Sign up with Apple</span></button>
@@ -1114,7 +1132,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.11.0';
+const LF_BUILD='2.11.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1179,12 +1197,17 @@ async function verReload(){clearInterval(VUP.t);try{sessionStorage.setItem('lf_v
 if(!NATIVE){setTimeout(verCheck,8000);setInterval(verCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&AUTH.uid&&AUTH.dirty)pushSave()});
 function showLogin(){$('login').classList.remove('hide');$('menu').classList.add('hide');{const gu=$('lgGu'),hasGuest=(()=>{try{return weight(loadLocal(GUEST_KEY))>weight(normalize(null))+1}catch(_){return false}})();gu.classList.remove('hide');gu.textContent=AUTH.savePrompt?'Not now, keep playing →':AUTH.guest?'Back to my game →':'Play now, sign up later →';document.querySelectorAll('#login .lor2').forEach(x=>x.classList.remove('hide'));$('lgCarry').classList.toggle('hide',!(AUTH.cloud&&hasGuest))}$('lgBuild').textContent='BUILD '+LF_BUILD;
- const off=!AUTH.cloud;$('lgSand').classList.toggle('hide',!off);for(const id of['lgG','lgA','lgS'])$(id).disabled=off;$('lgE').disabled=off;$('lgP').disabled=off;setMode(AUTH.mode)}
+ const off=!AUTH.cloud;$('lgSand').classList.toggle('hide',!off);for(const id of['lgG','lgA','lgS'])$(id).disabled=off;$('lgE').disabled=off;$('lgP').disabled=off;saveCard(!!AUTH.savePrompt);setMode(AUTH.mode)}
 function hideLogin(){$('login').classList.add('hide')}
+// the guest's own fleet on the save sheet: ship, level, credits, parts
+function saveCard(on){const L=$('login'),fl=$('lgFleet'),bn=$('lgBen');on=!!(on&&AUTH.cloud&&S&&!AUTH.uid&&SHIPS[S.ship]);L.classList.toggle('sv',on);fl.classList.toggle('hide',!on);bn.classList.toggle('hide',!on);if(!on){fl.innerHTML='';return}
+ const sp=SHIPS[S.ship],np=(S.inv||[]).length,sh=Object.keys(S.fleet).length;
+ fl.innerHTML=`<canvas class="thumb" data-k="${S.ship}" width="236" height="148" style="--sc:${sp.col}" aria-hidden="true"></canvas><div><b style="color:${sp.col}">${esc(sp.name)}</b><div class="lfS"><span>${I('pilot')}Pilot level ${S.lvl}</span><span>${I('cred')}${num(S.cr)} credits</span>${np?`<span>${I('gear')}${np} part${np>1?'s':''}</span>`:''}${sh>1?`<span>${I('fleet')}${sh} ships</span>`:''}</div><div class="lfW"><i></i>On this device only</div></div>`;
+ bn.innerHTML=`<span>${I('check')}Keeps your fleet</span><span>${I('check')}Any device</span><span>${I('check')}Fleet chat</span>`}
 function setMode(m){AUTH.mode=m;const c=m==='create';$('lgTabC').classList.toggle('on',c);$('lgTabL').classList.toggle('on',!c);$('lgTabC').setAttribute('aria-selected',c);$('lgTabL').setAttribute('aria-selected',!c);
  $('lgH').textContent=c?'Create your free account':'Welcome back, pilot';$('lgSub').textContent=c?'Free. Takes seconds, then you\'re straight into your first flight.':'Pick up your fleet where you left off.';
  $('lgGt').textContent='Google';$('lgAt').textContent='Apple';$('lgG').setAttribute('aria-label',(c?'Sign up':'Continue')+' with Google');$('lgA').setAttribute('aria-label',(c?'Sign up':'Continue')+' with Apple');$('lgS').textContent=c?'Create Account':'Log In';
- $('lgP').autocomplete=c?'new-password':'current-password';$('lgFg').classList.toggle('hide',c);msg('')}
+ $('lgP').autocomplete=c?'new-password':'current-password';$('lgFg').classList.toggle('hide',c);$('login').classList.toggle('lgin',!c);if(c&&AUTH.savePrompt&&AUTH.spCopy){$('lgH').textContent=AUTH.spCopy[0];$('lgSub').textContent=AUTH.spCopy[1]}msg('')}
 function msg(t,ok){const m=$('lgM');m.textContent=t;m.classList.toggle('ok',!!ok)}
 function friendly(e){const s=String((e&&e.message)||e||'');
  if(/provider is not enabled|Unsupported provider/i.test(s))return'That sign-in option isn’t switched on yet. Use email or play as a guest.';
@@ -1215,7 +1238,7 @@ async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){se
  try{const r=localStorage.getItem(storeKey());local=r?JSON.parse(r):null}catch(_){}
  try{const{data,error}=await AUTH.client.rpc('save2_pull');if(error)throw error;if(data&&data.data&&Object.keys(data.data).length){cloud=data.data;AUTH.rev=data.rev}else AUTH.rev=-1}catch(e){AUTH.rev=-1;setStatus('error')}
  let pick=cloud&&local?(weight(local)>weight(cloud)?local:cloud):(cloud||local);
- if(!pick){const g=loadLocal(GUEST_KEY);if(weight(g)>weight(normalize(null))+1){pick=g;note='Your guest progress is now saved to your account.'}}
+ if(!pick){const g=loadLocal(GUEST_KEY);if(weight(g)>weight(normalize(null))+1){pick=g;note='Fleet saved. It now follows your account to any device.'}}
  S=normalize(pick);if(!S.callsign)S.callsign=cleanName(meta.full_name||meta.name||(AUTH.email.split('@')[0]))||'Pilot';ensureStarter();
  persist();clearTimeout(AUTH.pushT);await pushSave();hideLogin();galInit();galWelcome();enterGame();if(note)toastMenu(note);pushLB();fetchPro();refSync();if(NATIVE)iapRefresh(true)}
 function toastMenu(t){let box=$('mts');if(!box){box=document.createElement('div');box.id='mts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
@@ -1881,7 +1904,7 @@ function initThumbs(){if(thumbR)return;thumbR=new THREE.WebGLRenderer({antialias
  thumbS.add(new THREE.AmbientLight(0x8070b0,.8));const k1=new THREE.DirectionalLight(0xffffff,2.4);k1.position.set(5,4,6);thumbS.add(k1);const k2=new THREE.DirectionalLight(0x6fa8ff,1.6);k2.position.set(-6,2,-5);thumbS.add(k2);
  thumbCam=new THREE.PerspectiveCamera(30,1.6,.1,100);thumbCam.position.set(3.6,2.6,5.2);thumbCam.lookAt(0,.05,0)}
 function thumbModel(k){if(!thumbM[k]){const m=buildShip(k),c=SHIPS[k].col;m.userData.lm.color.copy(C(c,1));m.userData.em.color.copy(C(c,1.5));for(const f of m.userData.flames)f.material.color.copy(C(c,1));thumbS.add(m);thumbM[k]=m}return thumbM[k]}
-function drawThumbs(dt){thumbT+=dt;if(thumbT<1/30)return;thumbT=0;const cs=document.querySelectorAll('#panel canvas.thumb,#pickS canvas.thumb');if(!cs.length)return;initThumbs();
+function drawThumbs(dt){thumbT+=dt;if(thumbT<1/30)return;thumbT=0;const cs=document.querySelectorAll('#panel canvas.thumb,#pickS canvas.thumb,#lgFleet canvas.thumb');if(!cs.length)return;initThumbs();
  for(const cvs of cs){const rc=cvs.getBoundingClientRect();if(rc.bottom<0||rc.top>innerHeight)continue;const k=cvs.dataset.k;for(const key in thumbM)thumbM[key].visible=false;const m=thumbModel(k);m.visible=true;m.scale.setScalar(1.05);m.rotation.set(-.06,clock*.5+SHIPK.indexOf(k)*.9,0,'YXZ');animShip(m,.35,1/30);
   thumbR.render(thumbS,thumbCam);const g=cvs.getContext('2d');g.clearRect(0,0,cvs.width,cvs.height);g.drawImage(thumbR.domElement,0,0,cvs.width,cvs.height)}}
 const shipLight=new THREE.PointLight(0x3df0ff,9000,520,1.6);scene.add(shipLight);
@@ -3290,16 +3313,16 @@ function askSave(stage){if(!savePromptOK())return false;S.saveAsk=S.saveAsk||0;i
 function openSignup(why){if(!AUTH.cloud){AUTH.mode='login';showLogin();return}AUTH.savePrompt=why||'menu';AUTH.mode='create';showLogin();setMode('create');track('save_prompt',{stage:why});const sh=Object.keys(S.fleet).length;
  const C={1:['Save your fleet',`Your ${SHIPS[S.ship].name} is ready. Create a free account so your fleet follows you to any device.`],
   2:['Lock in your progress','You conquered a world. A free account keeps it safe and syncs it everywhere.'],
-  3:["Don't lose your fleet",`${num(S.cr)} credits, pilot level ${S.lvl} and ${sh} ship${sh>1?'s':''} live only in this browser. Clearing browser data wipes them.`],
+  3:["Don't lose your fleet",'It lives only in this browser, and clearing browser data wipes it. A free account keeps it safe.'],
   4:['Join the live turf war','A free account puts your systems on the shared galaxy map, saves your fleet in the cloud and puts you on the leaderboard.'],
   galaxy:['Join the live turf war','Real pilots fight over the shared galaxy. Create a free account to claim systems they can see, and take theirs.'],
   pro:['Create an account to go Pro','Pro is tied to your account so it works on every device.'],
   chat:['Join the fleet chat','Create a free account to talk with the pilots you fight. It also keeps your fleet safe on every device.'],
-  back:['Welcome back, pilot',`Your ${SHIPS[S.ship].name}, ${num(S.cr)} credits and pilot level ${S.lvl} are saved only on this device. A free account takes 10 seconds and keeps them safe on every device.`],
+  back:['Welcome back, pilot','Your fleet is saved only on this device. A free account takes 10 seconds and keeps it safe on every device.'],
   ship:['New ship, keep it safe',`Your ${SHIPS[S.ship].name} is only stored on this device. Create a free account so you never lose it.`],
   results:['Save this run',`This run's credits and XP are only on this device. A free account keeps them safe.`]};
- const c=C[why]||(typeof why==='number'&&why>4?C[3+(why%2)]:['Save your progress',`Pilot level ${S.lvl}, ${num(S.cr)} credits and ${sh} ship${sh>1?'s':''} are only on this device. A free account keeps them safe and syncs them everywhere.`]);
- $('lgH').textContent=c[0];$('lgSub').textContent=c[1];
+ const c=C[why]||(typeof why==='number'&&why>4?C[3+(why%2)]:['Save your progress','Your fleet is only on this device. A free account keeps it safe and syncs it everywhere.']);
+ AUTH.spCopy=c;$('lgH').textContent=c[0];$('lgSub').textContent=c[1];
  $('lgGu').textContent='Not now, keep playing →';$('lgFoot').textContent='Not now keeps your progress on this device. You can create an account any time from the Pilot tab.';return true}
 function saveLater(){AUTH.savePrompt=0;S.nagT=Date.now();save();hideLogin();$('lgGu').textContent='Continue as guest →';show('menu');renderMenu();if(S.st.runs<=2&&!S.hintro)setTimeout(hintroStart,400)}
 // nag ladder: first ship → first world conquered → 5 runs → pilot level 6, then every 6 runs; at most once per 15 minutes
@@ -4466,7 +4489,7 @@ function hud(){if(G&&G.p){const lw=G.state==='play'&&G.p.hp>0&&G.p.hp<G.p.maxHp*
  el.style.background=`conic-gradient(rgba(5,3,13,.82) ${fr*360}deg,rgba(61,240,255,.22) 0)`;el.style.opacity=fr>0?.75:1}
 let lastT=performance.now(),hudT=0,dpsT2=0;
 function frame(now){const dt=Math.min(.033,(now-lastT)/1000);GFX.tick(Math.min(.25,Math.max(0,(now-lastT)/1000)||0));lastT=now;
- try{coachTick(Math.min(.05,(now-lastT)/1000||.016));galTick();update(G&&G.mode!=='arena'&&G.mode!=='idle'&&S.ovd&&proOn()?dt*PX.speed:dt);render(dt);if(!G&&(S.tab==='fleet'||!$('pickS').classList.contains('hide')))drawThumbs(dt);hudT-=dt;if(hudT<=0){hud();hudT=.05;dpsT2+=1;if(dpsT2>=5){dpsT2=0;dpsUI()}}}catch(err){console.error(err);errRep(err&&err.message,'frame',0,0,err&&err.stack)}
+ try{coachTick(Math.min(.05,(now-lastT)/1000||.016));galTick();update(G&&G.mode!=='arena'&&G.mode!=='idle'&&S.ovd&&proOn()?dt*PX.speed:dt);render(dt);if(!G&&(S.tab==='fleet'||!$('pickS').classList.contains('hide')||$('login').classList.contains('sv')&&!$('login').classList.contains('hide')))drawThumbs(dt);hudT-=dt;if(hudT<=0){hud();hudT=.05;dpsT2+=1;if(dpsT2>=5){dpsT2=0;dpsUI()}}}catch(err){console.error(err);errRep(err&&err.message,'frame',0,0,err&&err.stack)}
  requestAnimationFrame(frame)}
 
 /* ===================== UI 2.8 LAYER: HUD 2.0, results, hangar sheet ===================== */

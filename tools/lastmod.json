@@ -25,7 +25,7 @@
  },
  "game": {
   "date": "2026-12-25",
-  "sha": "2dda3734a2e237711c13fd6517acaf27e2f43ef3512841703cde58ecf8d2e7e1"
+  "sha": "ad185e297743dcfec78a51793ab474f7883a9a65d2e3a7cfb15247bfca098ce9"
  },
  "games-like-vampire-survivors": {
   "date": "2026-12-25",
@@ -33,7 +33,7 @@
  },
  "guides": {
   "date": "2026-12-25",
-  "sha": "efa1cd64eabbfddea2d0d42f7130a750af210489acc81ea7c0c00000affebe8e"
+  "sha": "dac25924a9ab026000c5cef3de35441b592a2eeb41c140cc296b562313167a6b"
  },
  "idle-space-game": {
   "date": "2026-12-25",
@@ -73,10 +73,10 @@
  },
  "support": {
   "date": "2026-12-25",
-  "sha": "5e392dea9b8ee5744666fb85483bf9d203a67cb0a4c148b16e311dd40f4fbe03"
+  "sha": "7887d02382b4e4a26e7c15277df1ad598c8396603f0336291e64e1763f87ce00"
  },
  "terms": {
   "date": "2026-12-25",
-  "sha": "e1432727e6e750bbd0a5634da97bfe417c892b794707c2abf868e3e1443cd893"
+  "sha": "36614bd8e661b37ded091b205478125085094c86d1ed0ca5efd16350f4282b44"
  }
 }

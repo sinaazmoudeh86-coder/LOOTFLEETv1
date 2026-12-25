@@ -14,6 +14,9 @@ window.LOOTFLEET = {
   siteUrl:   'https://lootfleet.com',   // used for bring-a-friend invite links
   privacy:   '/privacy.html',
   terms:     '/terms.html',
+  // Black Market checkout (bm-shop-v2). false = the page is a shop window: ships and prices, price buttons say Soon.
+  // The Stripe key needs Checkout Sessions: Write, Payment Intents: Read, Charges and Refunds: Read (set Dec 25, 2026).
+  bmOpen:    true,
   // App push notifications. Turn on once the platform is set up (iOS: APNs key + Push capability; Android: Firebase google-services.json).
   pushIOS:     false,
   pushAndroid: false

@@ -470,15 +470,27 @@ GUIDE = f'''<div class="wrap doc">
 <li><b>Collect &amp; leave</b> banks everything. If you close the tab, your last saved bank is collected the next time you open the game.</li></ul>
 
 <h2 id="ships">Ships</h2>
-<p>Ships unlock with your pilot rank and are bought with credits. The Fleet tab has three pages: <b>My ships</b> (the ships you own, with Fly this and the selected ship's upgrades), <b>Shipyard</b> (ships you can buy now, then the ones that unlock later) and <b>Titans</b>. Upgrade hull, shields, weapons, fire rate, engines, reactor and the ship's specialty under My ships. Upgrades belong to each ship. Carriers launch four-wing strike fighters whose guns reach most of a sector. Two fighters in three fly out and circle their targets from a distance, the rest hold station around your ship and fire from there, and the wing spreads over targets instead of piling onto one. Level-up cards add fighters and damage, or load cryo rounds (slow), incendiary rounds (burn) and shock rounds (stun). A fighter tows dropped parts home from wherever they fall, and idle fighters fetch crystals near you. In the Arena the wing keeps its short leash, short guns and plain rounds, so matches stay even.</p>
+<p>Ships unlock with your pilot rank and are bought with credits. The Fleet tab has four pages: <b>My ships</b> (the ships you own, with Fly this and the selected ship's upgrades), <b>Shipyard</b> (ships you can buy now, then the ones that unlock later), <b>Titans</b> and <b>Market</b> (the <a href="#blackmarket">Black Market</a>, on the website). Upgrade hull, shields, weapons, fire rate, engines, reactor and the ship's specialty under My ships. Upgrades belong to each ship. Carriers launch four-wing strike fighters whose guns reach well past the edge of the screen. Two fighters in three fly out and circle their targets from a distance, the rest hold station around your ship and fire from there, and the wing spreads over targets instead of piling onto one. Level-up cards add fighters and damage, or load cryo rounds (slow), incendiary rounds (burn) and shock rounds (stun). A fighter tows dropped parts home from wherever they fall, and idle fighters fetch crystals near you. In the Arena the wing keeps its short leash, short guns and plain rounds, so matches stay even.</p>
 <div class="tblw"><table class="tbl"><thead><tr><th>Ship</th><th>Class</th><th>Rank</th><th>Cost</th><th>Signature</th></tr></thead><tbody>{ship_rows}</tbody></table></div>
+<h3 id="blackmarket">Black Market</h3>
+<p>The fourth page of the Fleet tab, <b>Market</b>, sells three ships that credits cannot buy. Each is a one-time purchase in US dollars with no subscription. You need a free account to buy one, because the ship is tied to your pilot account and then flies on every device you sign in on. The ships are sold on the website; the phone apps do not show the page yet, but a ship you bought on the website is in your fleet there once the app is up to date. Tap a ship on the page to see it in the hangar.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Ship</th><th>Price</th><th>Fights at</th><th>Fighters</th><th>Signature</th></tr></thead><tbody>
+<tr><td><b style="color:#39ff14">Nightshade</b></td><td class="m">$7</td><td class="m">Carrier level</td><td class="m">5</td><td class="m">Venom · drones fire 40% faster</td></tr>
+<tr><td><b style="color:#5cff1f">Hemlock</b></td><td class="m">$40</td><td class="m">Supercarrier level</td><td class="m">10</td><td class="m">Venom · Corrosion · drones fire 20% faster</td></tr>
+<tr><td><b style="color:#39ff14">Basilisk</b></td><td class="m">$189</td><td class="m">Titan level</td><td class="m">20</td><td class="m">Venom · Corrosion · Toxic Miasma aura · Plague Bloom</td></tr></tbody></table></div>
+<ul><li><b>Venom.</b> Every hit from the ship's cannon, its broadside turrets and its fighters leaves poison worth 25% of that hit. The poison works over a few seconds, shows as a green haze with bubbles on the target, and has its own row in the damage report. When a poisoned ship dies, 80% of the poison it still carried jumps to up to three ships close by, and a shot that kills outright passes its venom on the same way.</li>
+<li><b>Corrosion</b> (Hemlock and Basilisk). A poisoned ship takes 12% more damage from everything you fire.</li>
+<li><b>Venom drones.</b> The fighter wing of a Black Market ship: black, with a green haze under each one. Nightshade's five fire 40% faster than a carrier's fighters and Hemlock's ten fire 20% faster, so a small wing shoots as often as a large one. They take the same level-up cards as any fighter wing.</li>
+<li><b>Basilisk.</b> It flies by Titan rules, so it cannot enter the Arena, but it needs no Pro, no credits and no build time. Its aura, Toxic Miasma, damages, poisons and slows by a quarter everything inside it. Its Titan skill, Plague Bloom, hits, poisons and slows every enemy on screen, on a 24 second cooldown.</li>
+<li><b>How strong they are.</b> Each ship fights at the level of the best ship you can earn in its class: Nightshade with the Slipstream, Hemlock with the Sovereign, Basilisk between the Aurelion and the Nyxara. Upgrades are bought with credits as usual and cost what they cost on those ships.</li>
+<li><b>If a ship you bought is missing.</b> Sign in to the account you paid with, open Fleet, then Market, and tap <b>Restore purchases</b> at the bottom of the page.</li></ul>
 <h3 id="copilot">Copilot (pilot level 50)</h3>
 <p>From pilot level 50, one of your other ships can fly beside you as your copilot. Open the Fleet tab: under My ships, tap any ship you own and press <b>Make copilot</b>, or tap <b>Add copilot</b> in the row of ships. It then joins every flight: campaign sectors, galaxy sieges, the Arena, Titan Breach, Endless and Idle Endless. Your hangar shows both ships. In flight the copilot carries a white ring, with a COPILOT tag over it for the first few seconds.</p>
 <ul><li><b>Its own guns, at 20%.</b> The copilot fires its auto cannon, its fitted weapon, its specialty weapon and any built-in fighters, torpedoes or broadsides. Each hit does 20% of what that ship would do if you flew it yourself. It has its own row in the damage report.</li>
 <li><b>It levels with you.</b> For every two levels you gain in a flight, your copilot gains an upgrade of its own: first its weapons, up to level 5, then its mods. They are the same upgrades you would pick for that ship.</li>
 <li><b>Wing bonus.</b> The copilot's specialty weapon deals +10% damage on both ships, plus 1% for every Specialty upgrade level on the copilot's hull (up to +20%). A missile ship as copilot also boosts Seeker Pods on your own ship, so pairs that share a weapon get the most from it.</li>
 <li><b>Upgrades count.</b> Weapon systems, Fire control, Flight deck and Specialty upgrades on the copilot's hull raise what it brings. Its hull, shields and engines only matter when you fly that ship yourself.</li>
-<li><b>Any ship you own.</b> Every ship you have unlocked can be your copilot, Titans included. A Titan copilot keeps a small version of its aura; its Titan skill stays with the ship you fly.</li>
+<li><b>Any ship you own.</b> Every ship you have unlocked can be your copilot, Titans and Black Market ships included (a Black Market ship keeps its Venom). A Titan copilot keeps a small version of its aura; its Titan skill stays with the ship you fly.</li>
 <li><b>It cannot be shot down.</b> Enemies ignore the copilot.</li>
 <li><b>Swapping seats.</b> Choose "Fly this" on your copilot's ship and the two swap.</li>
 <li><b>Buying a ship from level 50.</b> A new ship joins your fleet without replacing the one you fly. Its card offers Fly this and Make copilot side by side.</li></ul>
@@ -588,6 +600,8 @@ SUPPORT = f'''<div class="wrap doc">
 <h3>How do I subscribe?</h3><p>Sign in, then tap <b>Go Pro</b> at the top of the hangar. Checkout opens in a new tab, and Pro switches on within a minute of payment.</p>
 <h3>I paid but Pro isn't active.</h3><p>Return to the game tab and reload, making sure you're signed in to the same account you paid with. If it still isn't active after a few minutes, email <a href="mailto:support@lootfleet.com?subject=Missing%20Pro">support@lootfleet.com</a> with your receipt.</p>
 <h3>How do I cancel?</h3><p>Open Pilot, then Account, then Manage subscription. Pro stays active until the end of the month you've paid for.</p>
+<h3>I bought a Black Market ship and it isn't in my fleet.</h3><p>Make sure you're signed in to the account you paid with, then open Fleet, Market and tap <b>Restore purchases</b> at the bottom of the page. If it still isn't there after a few minutes, email <a href="mailto:support@lootfleet.com?subject=Black%20Market%20purchase">support@lootfleet.com</a> with your receipt.</p>
+<h3>Is a Black Market ship a subscription?</h3><p>No. It is a single payment for one ship, and nothing renews.</p>
 <h3>Can I get a refund?</h3><p>See section 6 of our <a href="terms.html#refunds">Terms</a>, or email <a href="mailto:support@lootfleet.com?subject=Billing">support@lootfleet.com</a> and we'll take a look.</p>
 
 <h2 id="contact">Contact us</h2>
@@ -617,7 +631,7 @@ print('built')
 
 # ------------------------------------------------------------------ legal (carried over from v1, updated for v2 and Pro)
 import re
-def legal(src, out, title, desc, intro, subs, insert_after=None, insert_html='', extra_secs=()):
+def legal(src, out, title, desc, intro, subs, insert_after=None, insert_html='', extra_secs=(), updated=None):
     s = open(os.path.join(TOOLS, 'oldsite', src)).read()
     secs = re.findall(r'<section id="([a-z]+)"[^>]*>(.*?)</section>', s, re.S)
     toc, body = [], []
@@ -635,12 +649,14 @@ def legal(src, out, title, desc, intro, subs, insert_after=None, insert_html='',
         if insert_after == sid: body.append(insert_html)
         for (aft, eid, elabel, ehtml) in extra_secs:
             if aft == sid: body.append(ehtml)
-    if insert_after: toc.insert([i for i,(sid,_) in enumerate(secs) if sid==insert_after][0]+1, '<a href="#subscriptions">05a. Subscriptions (Pro)</a>')
+    if insert_after:
+        at=[i for i,(sid,_) in enumerate(secs) if sid==insert_after][0]+1;toc.insert(at, '<a href="#subscriptions">05a. Subscriptions (Pro)</a>')
+        if 'id="onetime"' in insert_html: toc.insert(at+1, '<a href="#onetime">05b. One-time purchases</a>')
     for (aft, eid, elabel, ehtml) in extra_secs:
         idx=[i for i,x in enumerate(toc) if f'href="#{aft}"' in x][0]
         toc.insert(idx+1, f'<a href="#{eid}">{elabel}</a>')
     html_ = f'''<div class="wrap doc"><nav class="toc" aria-label="Contents">{''.join(toc)}</nav><article class="prose">
-<span class="kick">Legal · Loot Fleet</span><h1>{title}</h1><p class="meta">Last updated: {UPDATED} · Effective: {UPDATED}</p><p>{intro}</p>{''.join(body)}</article></div>'''
+<span class="kick">Legal · Loot Fleet</span><h1>{title}</h1><p class="meta">Last updated: {updated or UPDATED} · Effective: {updated or UPDATED}</p><p>{intro}</p>{''.join(body)}</article></div>'''
     page(out, title + ' · Loot Fleet', desc, '', html_)
 
 COMMON = [('free, browser-based idle space-ARPG','free, browser-based 3D space shooter'),('free browser-based idle space-ARPG','free browser-based 3D space shooter'),
@@ -668,13 +684,21 @@ SUBS = '''<h2 id="subscriptions">05a. Subscriptions (Loot Fleet Pro)</h2>
 <li>When you cancel, Pro stays active until the end of the period you already paid for. We don't give partial refunds for unused time, except where the law requires it.</li>
 <li>We may change the price or the benefits of Pro. We'll tell you in advance of any price increase, and it takes effect at your next renewal.</li>
 <li>Pro is tied to your Loot Fleet account and needs you to be signed in. Purchases made through an app store are also subject to that store's terms.</li></ul>'''
-legal('terms.html','terms.html','Terms of Service','The agreement between you and Loot Fleet: accounts, the license to play, purchases, Loot Fleet Pro subscriptions, refunds and acceptable use.',
+SUBS += '''
+<h2 id="onetime">05b. One-time purchases (Black Market ships)</h2>
+<p>The Black Market sells individual ships for a single payment. The price is shown in US dollars before you confirm, the charge is made once, and nothing renews. By buying a ship you agree that:</p>
+<ul><li>The ship is a Virtual Item under section 05. It is added to the Loot Fleet account you were signed in to when you paid, and you need to be signed in to that account to fly it.</li>
+<li>Delivery is immediate: the ship is in your fleet as soon as the payment is confirmed. Section 06 (Refunds) applies.</li>
+<li>If a payment is refunded, reversed or disputed, the ship is removed from the account.</li>
+<li>We may rebalance a purchased ship as part of balancing the game, as with any other ship.</li>
+<li>A ship bought on the website is available wherever you sign in to the same account with an up-to-date version of the game. Purchases made through an app store are also subject to that store's terms.</li></ul>'''
+legal('terms.html','terms.html','Terms of Service','The agreement between you and Loot Fleet: accounts, the license to play, purchases, Loot Fleet Pro subscriptions, one-time ship purchases, refunds and acceptable use.',
  'These terms are the agreement between you and Loot Fleet. They cover your account, purchases and subscriptions, virtual items, how you may use the game, and the rights of everyone involved. By playing, you accept them.',
  COMMON+[('You may choose to buy in-game coins or other virtual items','You may choose to subscribe to Loot Fleet Pro or buy other virtual items'),
          ('Coins, gear, ships, currencies, and other in-game items','Credits, parts, ships, territory, and other in-game items'),
          ('use bots, scripts, or automation beyond the in-game idle features','use bots, scripts, or automation other than the game\'s own Idle Endless mode, or create extra accounts to collect invite rewards'),
          ('ship classes, gear, zones, and other content','ships, parts, sectors, seasons, and other content')],
- insert_after='purchases', insert_html=SUBS)
+ insert_after='purchases', insert_html=SUBS, updated='December 25, 2026')
 page('404.html','Lost in space · Loot Fleet','This page drifted out of range.','','''<section class="final" style="padding:120px 22px;text-align:center"><span class="kick">404 · Signal lost</span><h1 style="margin:10px 0">This sector is <em>empty</em></h1><p class="lead" style="margin:0 auto">The page you were looking for drifted out of range.</p><div class="acts" style="margin-top:22px;justify-content:center"><a class="btn pri lg" href="/game" data-cta="404">'''+I('play')+'''Play free now</a><a class="btn ghost lg" href="/">Back to home</a></div></section>''')
 # 404 is served at any depth, so make its links root-absolute
 _p=os.path.join(OUT,'404.html');_s=open(_p).read()

@@ -1,15 +1,28 @@
-// Loot Fleet v2 · Stripe webhook → pro_v2.stripe_until (trigger combines into pro_until)
+// Loot Fleet v2 · Stripe webhook
+//   Pro subscription  → pro_v2.stripe_until (a trigger combines it into pro_until)
+//   Black Market ship → bm_own_v2 (one-time payments made through bm-shop-v2; the session's metadata names the pilot and the ship)
 // Deploy: Supabase > Edge Functions > new function "stripe-webhook-v2", Verify JWT OFF.
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET (SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are built in).
-// Stripe events: checkout.session.completed, invoice.paid, customer.subscription.updated, customer.subscription.deleted
+// Stripe events: checkout.session.completed, invoice.paid, customer.subscription.updated, customer.subscription.deleted.
+// Optional, for Black Market refunds: add charge.refunded to the endpoint in Stripe and a fully refunded ship leaves the fleet by itself.
 import Stripe from "https://esm.sh/stripe@14.25.0?target=deno";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
 
-const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY")!, { apiVersion: "2024-04-10", httpClient: Stripe.createFetchHttpClient() });
+const stripe = new Stripe(Deno.env.get("STRIPE_SECRET_KEY") ?? "", { apiVersion: "2024-04-10", httpClient: Stripe.createFetchHttpClient() });
 const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 const GRACE = 24 * 3600; // one day of grace past the paid period, covers renewal lag
 const iso = (sec: number) => new Date((sec + GRACE) * 1000).toISOString();
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const BM_SKUS = new Set(["nightshade", "hemlock", "basilisk"]); // keep in step with bm-shop-v2
+
+// A paid Black Market checkout: one row per pilot and ship. bm-shop-v2 writes the same row when the pilot comes back from
+// Checkout, so whichever arrives second changes nothing.
+async function grantShip(s: Stripe.Checkout.Session) {
+  const m = s.metadata || {}, uid = String(m.uid || ""), sku = String(m.sku || "");
+  if (s.payment_status !== "paid" || !s.payment_intent || !UUID.test(uid) || !BM_SKUS.has(sku)) return;
+  const { error } = await db.from("bm_own_v2").upsert({ user_id: uid, sku, src: "stripe", ref: String(s.payment_intent), amount: s.amount_total ?? null }, { onConflict: "user_id,sku", ignoreDuplicates: true });
+  if (error) throw error;
+}
 
 async function setBySub(sub: Stripe.Subscription, userId?: string | null) {
   const until = sub.status === "canceled" || sub.status === "incomplete_expired"
@@ -34,11 +47,20 @@ Deno.serve(async (req) => {
     return new Response(`bad signature: ${(e as Error).message}`, { status: 400 });
   }
   try {
-    if (ev.type === "checkout.session.completed") {
+    if (ev.type === "checkout.session.completed" || ev.type === "checkout.session.async_payment_succeeded") {
       const s = ev.data.object as Stripe.Checkout.Session;
       const uid = s.client_reference_id;
-      if (s.mode === "subscription" && s.subscription && uid && UUID.test(uid)) {
+      if (s.mode === "payment" && s.metadata?.kind === "bm") {
+        await grantShip(s);
+      } else if (s.mode === "subscription" && s.subscription && uid && UUID.test(uid)) {
         await setBySub(await stripe.subscriptions.retrieve(String(s.subscription)), uid);
+      }
+    } else if (ev.type === "charge.refunded") {
+      // a fully refunded Black Market payment takes its ship back (only rows written for that exact payment)
+      const ch = ev.data.object as Stripe.Charge;
+      if (ch.refunded && ch.payment_intent) {
+        const { error } = await db.from("bm_own_v2").delete().eq("src", "stripe").eq("ref", String(ch.payment_intent));
+        if (error) throw error;
       }
     } else if (ev.type === "invoice.paid") {
       const inv = ev.data.object as any;

@@ -1087,6 +1087,45 @@ const WEAP={
  vortex:{name:'Void Vortex',col:'#7a5cff',plv:18,d:l=>`Opens a singularity that drags enemies together for 2s, then implodes.`}
 };
 const W_NEW=['rail','flak','needle','mines','cryo','prism','blade','ion','napalm','vortex'];
+/* ===== DEFENSIVE SYSTEMS (2.16.0) =====
+   Ten systems that take a weapon slot and level 1-5 from the same cards as weapons, with two mods each. They keep the ship alive
+   instead of adding firepower. The numbers live in DF so the logic, the card text and the card stat rows always agree.
+   State is in G.df. Damage intake goes through defHurt()/defFatal() inside hurt(); enemy fire is handled by defenses() before
+   projectiles() moves it; defDraw() draws what stays on screen. */
+Object.assign(IC,{
+ plating:'<path d="M4 7.5 12 3.5l8 4-8 4z"/><path d="M4 12l8 4 8-4M4 16.5l8 4 8-4"/>',
+ repair:'<rect x="7.5" y="8" width="9" height="8" rx="2.4"/><path d="M12 10.3v3.4M10.3 12h3.4"/><path d="M9.5 8 7.3 4.6M14.5 8l2.2-3.4M7.5 14.6 4.2 17M16.5 14.6l3.3 2.4"/>',
+ barrier:'<path d="M2.8 18.6a9.2 9.2 0 0 1 18.4 0z"/><path d="M9 18.6v-3.3l3-1.7 3 1.7v3.3M12 13.6V9.5"/>',
+ pdc:'<circle cx="11" cy="13" r="3"/><path d="M11 4.5v3.2M11 18.3v3.2M2.5 13h3.2M16.3 13h3.2"/><path d="M13.3 10.7 19.5 4.5"/><circle cx="20" cy="4" r="1.1"/>',
+ thorns:'<circle cx="12" cy="12" r="3.4"/><path d="M12 2.5v4.2M12 17.3v4.2M2.5 12h4.2M17.3 12h4.2M5.3 5.3l3 3M15.7 15.7l3 3M18.7 5.3l-3 3M8.3 15.7l-3 3"/>',
+ guard:'<circle cx="12" cy="12" r="2.6"/><path d="M12 2.8c2.6 0 4.9 1 6.6 2.7M21.2 11c.2 2.6-.6 5-2.2 6.9M13.6 21.1c-2.6.4-5.1-.3-7.1-1.9M3 13.9c-.6-2.5-.2-5 1-7.2"/>',
+ mirror:'<path d="M6 3v18"/><path d="M20 5.5 9.5 12 20 18.5"/><path d="M16.8 4.9 20 5.5l-.9 3.1"/>',
+ stasis:'<circle cx="12" cy="12" r="9.3" stroke-dasharray="3 2.7"/><path d="M7 9.2h10M8.6 12.2h6.8M10.4 15.2h3.2"/>',
+ phase:'<path d="M9 4.5 14 12l-5 7.5L4 12z"/><path d="M15 4.5 20 12l-5 7.5" stroke-dasharray="2.2 2.4"/>',
+ phoenix:'<path d="M12 21c-3.7-1.7-5.6-4.5-5.6-7.6 0-2.4 1.5-3.9 2.8-5.6.5 1.6 1.2 2.4 2 2.8-.2-2.6.4-5.6 2.6-7.6.2 2.8 3.8 5.2 3.8 9.6 0 3.7-2 6.7-5.6 8.4z"/><path d="M12 21c-1.3-1-2-2.3-2-3.6 0-1.3.9-2.2 2-3.4 1.1 1.2 2 2.1 2 3.4 0 1.3-.7 2.6-2 3.6z"/>'});
+const DEFK=['plating','repair','barrier','pdc','thorns','guard','mirror','stasis','phase','phoenix'];
+const DF={plate:l=>.08+.04*l,plateStack:.03,plateMax:4,plateT:8,plateCap:.6,          // share of every hit removed: 12% to 28%, +3% a stack
+ rep:l=>.011+.004*l,                                                             // hull repaired per second, as a share of max hull: 1.5% to 3.1%
+ bar:l=>.1+.05*l,barDelay:8,barMend:3,barFill:.3,barD:l=>6*(1+.3*(l-1)),              // barrier, as a share of hull + shields: 15% to 35%; rebuilds 8s after it breaks
+ pdcRate:l=>.8+.45*l,pdcR:l=>150+14*l,                                           // intercepts a second: 1.25 to 3.05
+ thD:l=>18*(1+.3*(l-1)),thR:l=>150+16*l,thCd:.6,
+ gN:l=>2+(l>>1),gDur:l=>2+l,gRe:6,                                               // plates 2,3,3,4,4; hits each 3 to 7
+ mir:l=>.1+.06*l,mirD:l=>20*(1+.3*(l-1)),                                        // reflect chance 16% to 40%
+ stR:l=>130+16*l,stB:l=>.58-.07*l,stE:l=>.1+.04*l,                               // shots keep 51% to 23% of their speed; enemies lose 14% to 30%
+ ph:l=>.07+.04*l,phD:l=>16*(1+.3*(l-1)),                                         // 11% to 27% of hits pass through
+ phxHp:l=>.2+.05*l,phxCd:l=>150-15*l,phxD:l=>180*(1+.3*(l-1)),phxR:320};
+const dfP=v=>Math.round(v*100),dfN1=v=>String(+v.toFixed(1));
+Object.assign(WEAP,{
+ plating:{name:'Reactive Armor',col:'#8fb8ff',def:1,plv:7,d:l=>`Every hit hurts ${dfP(DF.plate(l))}% less. Each hit hardens the armor by another 3% for a few seconds, up to four times.`},
+ repair:{name:'Repair Bots',col:'#52ffb8',def:1,plv:9,d:l=>`Bots weld your hull back together: ${dfN1(DF.rep(l)*100)}% of it every second, and twice as fast below 40%.`},
+ barrier:{name:'Hardlight Barrier',col:'#ffd84a',def:1,plv:11,d:l=>`A wall of hard light in front of your shields, worth ${dfP(DF.bar(l))}% of your hull and shields. When it breaks it throws enemies back, then rebuilds ${DF.barDelay}s later.`},
+ pdc:{name:'Point Defense',col:'#8dff5a',def:1,plv:13,d:l=>`A laser turret shoots incoming enemy fire down before it lands. Fire rate: ${dfN1(DF.pdcRate(l))} a second.`},
+ thorns:{name:'Thorn Mantle',col:'#ff7445',def:1,plv:15,d:l=>`Every hit you take throws a ring of spikes back at everything within ${DF.thR(l)} range.`},
+ guard:{name:'Bulwark Plates',col:'#ffb84a',def:1,plv:17,d:l=>`${DF.gN(l)} armor plates circle your ship. They block the shots they meet, and shove and slow the small ships they touch. Each takes ${DF.gDur(l)} hits, then reforms.`},
+ mirror:{name:'Mirror Veil',col:'#c8f4ff',def:1,plv:20,d:l=>`${dfP(DF.mir(l))}% of the shots about to hit you are thrown back at the enemy instead.`},
+ stasis:{name:'Inertia Field',col:'#8ea2ff',def:1,plv:23,d:l=>`A field around your ship drags on everything hostile. Enemy shots inside lose ${dfP(1-DF.stB(l))}% of their speed, enemies ${dfP(DF.stE(l))}%.`},
+ phase:{name:'Flicker Drive',col:'#c9a6ff',def:1,plv:26,d:l=>`Your ship flickers out of phase: ${dfP(DF.ph(l))}% of hits pass straight through you.`},
+ phoenix:{name:'Phoenix Protocol',col:'#ff9438',def:1,plv:30,d:l=>`A hit that would destroy you triggers a rebirth instead: ${dfP(DF.phxHp(l))}% hull, full shields and a firestorm. Recharges in ${DF.phxCd(l)}s.`}});
 // weapon mastery: one card per weapon, offered once it reaches level 5
 const XM={rail:['Overcharge','Slugs detonate on every enemy they pass through.'],flak:["Dragon's breath",'Pellets set enemies on fire for 2 seconds.'],needle:['Hemorrhage','Bleeding enemies burst into 3 needles when they die.'],
  mines:['Seeker mines','Armed mines drift toward nearby enemies.'],cryo:['Absolute zero','Pulses slow by 70% and deal double damage to slowed enemies.'],prism:['Refraction','Shards bend toward targets.'],
@@ -1145,7 +1184,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.15.1';
+const LF_BUILD='2.16.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2118,13 +2157,14 @@ function kill(e){
  else if(Math.random()<.004)G.gems.push({x:e.x,y:e.y+8,v:.2,k:'h',sp0:0});
  else if(Math.random()<.0012*PL())dropPart(e.x,e.y);
 }
-function hurt(d){const p=G.p;if(p.inv>0||p.aegis>0||G.state!=='play')return;p.shT=0;
+function hurt(d){const p=G.p;if(p.inv>0||p.aegis>0||G.state!=='play')return;d=defHurt(d);if(d<=0)return;p.shT=0;
  if(p.sh>0){const a=Math.min(p.sh,d);p.sh-=a;d-=a;p.shHit=.3;sfx('shield');ripple(p.x,p.y,.3);G.shake=Math.max(G.shake,5);
   if(p.sh<=0){burst(p.x,p.y,'#3df0ff',26,320,220,20);ringFx(p.x,p.y,p.r*2+30,C('#3df0ff',2),.4);if(!G.idle)toast('Shields down','#3df0ff');tip('shdown','Shields down','Your hull takes damage now. Back off for 3 seconds and shields refill.');
    if(p.shNova){const R=230*p.splash;for(const e of G.en)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){SRC='feedback';hitE(e,70*p.dmg,true);knock(e,p.x,p.y,600)}ringFx(p.x,p.y,R,C('#3df0ff',2.5),.5);ripple(p.x,p.y,1.6)}}
   if(d<=0){p.inv=.15;return}}
  p.hp-=d*(1-p.armor);p.inv=.6;p.hurtT=.45;G.shake=Math.max(G.shake,11);sfx('hurt');burst(p.x,p.y,'#ff3d8b',8);hurtFx(p);ripple(p.x,p.y,.6);
  if(p.hp<=0&&G.tutS!=null&&!G.boss){p.hp=1;p.inv=2;toast('Training shield caught you. Shields first, then hull.','#ffc94a')}
+ if(p.hp<=0&&defFatal(p))return;
  if(p.hp<=0&&G.arena){playerDown();return}
  if(p.hp<=0&&G.mode==='idle'){idleDown();return}
  if(p.hp<=0&&reviveOK()){offerRevive();return}
@@ -2179,6 +2219,17 @@ const WMOD={
  payload:{n:'Siege torpedoes',ic:'missile',col:'#b88cff',m:[['pAoe','Siege yield','+25% torpedo blast radius.'],['pCd','Rapid tubes','Torpedoes reload 20% faster.']]},
  broad:{n:'Broadside',ic:'turret',col:'#ff6a3d',m:[['bN','Extra battery','Broadsides hit 2 more targets.'],['bD','Heavy broadside','+25% broadside damage.']]}
 };
+Object.assign(WMOD,{
+ plating:{n:'Reactive Armor',ic:'plating',col:'#8fb8ff',m:[['dpA','Layered plates','Every hit hurts 5% less.'],['dpH','Work hardening','The armor hardens one more time and stays hard 2s longer.']]},
+ repair:{n:'Repair Bots',ic:'repair',col:'#52ffb8',m:[['drN','Extra bot','One more bot: +15% repair speed.'],['drE','Shield tenders','Bots also restore 1% of your shields every second, even under fire.']]},
+ barrier:{n:'Hardlight Barrier',ic:'barrier',col:'#ffd84a',m:[['dbC','Dense weave','+20% barrier strength.'],['dbR','Fast rebuild','Rebuilds 10% sooner and 15% faster.']]},
+ pdc:{n:'Point Defense',ic:'pdc',col:'#8dff5a',m:[['dcN','Twin emitters','+0.5 shots a second.'],['dcR','Long-range tracking','+20% intercept range.']]},
+ thorns:{n:'Thorn Mantle',ic:'thorns',col:'#ff7445',m:[['dtD','Barbs','+35% spike damage.'],['dtR','Shock mantle','+12% reach, and enemies it hits are slowed for 1.5s.']]},
+ guard:{n:'Bulwark Plates',ic:'guard',col:'#ffb84a',m:[['dgN','Extra plate','+1 plate.'],['dgT','Tempered plates','Plates take 2 more hits and reform 20% faster.']]},
+ mirror:{n:'Mirror Veil',ic:'mirror',col:'#c8f4ff',m:[['dmC','Polished','+5% chance to reflect.'],['dmD','Focused return','Reflected shots hit 30% harder and jump to one more enemy.']]},
+ stasis:{n:'Inertia Field',ic:'stasis',col:'#8ea2ff',m:[['dsR','Wide field','+20% field radius.'],['dsS','Heavy drag','Shots lose 8% more speed and enemies 6% more.']]},
+ phase:{n:'Flicker Drive',ic:'phase',col:'#c9a6ff',m:[['dhC','Tuned drive','+5% chance to flicker.'],['dhE','Echo','A flicker releases a blast that hits everything close. Each rank adds 40% damage.']]},
+ phoenix:{n:'Phoenix Protocol',ic:'phoenix',col:'#ff9438',m:[['dxC','Rekindle','Recharges 15% faster.'],['dxB','Burning wings','+40% firestorm damage and 15% more reach.']]}});
 const MODOF={};for(const w in WMOD)for(const[id,n,d]of WMOD[w].m)MODOF[id]={w,n,d};
 const mo=id=>(G&&G.mod[id])||0;
 const specMul=k=>G.spec===k?1+.08*G.specL:1, specX=k=>G.spec===k?(G.specL>=5?1:0)+(G.specL>=10?1:0):0;
@@ -2187,13 +2238,14 @@ const MODMAX=3;
 function sysOwned(){const p=G.p,o=['cannon',...Object.keys(G.weap)];if(p.bay)o.push('fighters');if(p.payload)o.push('payload');if(p.broad)o.push('broad');return o}
 function rollCards(){
  const pool=[],owned=Object.keys(G.weap).length,wu=wUnlocked();
- for(const k in WEAP){const l=G.weap[k]||0,sp=ptRank(k)>=5?2:1;if(!l&&!wu.has(k))continue;if(l>0&&l<5)pool.push({kind:'w',k,w:3*sp});else if(!l&&owned<G.cap)pool.push({kind:'w',k,w:2.2*sp})}
+ const dfN=defOwned(),guns=owned-dfN;
+ for(const k in WEAP){const l=G.weap[k]||0,df=WEAP[k].def,sp=!df&&ptRank(k)>=5?2:1;if(!l&&!wu.has(k))continue;if(l>0&&l<5)pool.push({kind:'w',k,w:3*sp});else if(!l&&owned<G.cap&&(!df||(guns>=1&&dfN<defCap())))pool.push({kind:'w',k,w:df?1.5:2.2*sp})}
  for(const w of sysOwned())for(const[id]of WMOD[w].m){const l=G.mod[id]||0,mx=MODMAX+(G.spec===w?1:0);if(l<mx)pool.push({kind:'m',k:id,w:G.spec===w?3:2.2})}
  for(const k in G.weap)if(XM[k]&&G.weap[k]>=5&&!G.mast[k])pool.push({kind:'x',k,w:4});
  for(const k in STATS){const l=G.stat[k]||0;if(!sUnlocked(k))continue;if(l<STATS[k].max)pool.push({kind:'s',k,w:STATS[k].risky?.5:1.3})}
  const out=[],nc=perkOn('spire')?4:3;while(out.length<nc&&pool.length){let s=pool.reduce((a,b)=>a+b.w,0)*Math.random(),i=0;for(;i<pool.length-1;i++){if((s-=pool[i].w)<=0)break}out.push(pool.splice(i,1)[0])}
- if(!G.picks&&owned<G.cap&&out.length){const i=out.findIndex(c=>c.kind==='w'&&!G.weap[c.k]);if(i>0)out.unshift(out.splice(i,1)[0]);else if(i<0){const nw=Object.keys(WEAP).filter(k=>!G.weap[k]&&wu.has(k));if(nw.length){out.pop();out.unshift({kind:'w',k:nw[Math.floor(Math.random()*nw.length)]})}}}
- if(G.mode==='idle'&&G.prio&&G.prio.length&&owned<G.cap&&out.length){const want=G.prio.find(k=>WEAP[k]&&!G.weap[k]&&wu.has(k));if(want&&!out.some(c=>c.kind==='w'&&c.k===want)){out.pop();out.unshift({kind:'w',k:want})}}
+ if(!G.picks&&owned<G.cap&&out.length){const i=out.findIndex(c=>c.kind==='w'&&!G.weap[c.k]&&!WEAP[c.k].def);if(i>0)out.unshift(out.splice(i,1)[0]);else if(i<0){const nw=Object.keys(WEAP).filter(k=>!G.weap[k]&&wu.has(k)&&!WEAP[k].def);if(nw.length){out.pop();out.unshift({kind:'w',k:nw[Math.floor(Math.random()*nw.length)]})}}}
+ if(G.mode==='idle'&&G.prio&&G.prio.length&&owned<G.cap&&out.length){const want=G.prio.find(k=>WEAP[k]&&!G.weap[k]&&wu.has(k)&&(!WEAP[k].def||(guns>=1&&dfN<defCap())));if(want&&!out.some(c=>c.kind==='w'&&c.k===want)){out.pop();out.unshift({kind:'w',k:want})}}
  if(!out.length)out.push({kind:'heal'});return out}
 function openLevel(){if(G.mode==='idle'||autoOn()){idlePick();return}G.cards=rollCards();sfx('level');ripple(G.p.x,G.p.y,1);if(G.arena){G.pickOpen=true;drawCards();const l=$('lvl');l.classList.add('live');l.classList.remove('hide');return}G.state='level';drawCards();show('lvl')}
 const picking=()=>G&&(G.state==='level'||G.pickOpen);
@@ -2202,12 +2254,12 @@ function drawCards(){
  const owned=Object.keys(G.weap).length,whys=G.cards.map(cardWhy);let bi=-1,bs=1.15;whys.forEach((w,i)=>{if(w.sc>bs){bs=w.sc;bi=i}});
  $('cards').innerHTML=G.cards.map((c,i)=>{let n,d,tg,cl,ico,lv='',spec=false;
   if(c.kind==='w'){const l=G.weap[c.k]||0,w=WEAP[c.k];n=w.name;d=w.d(l+1);cl=w.col;ico=c.k;spec=G.spec===c.k;
-   tg=l?`WEAPON · LEVEL ${l+1}`:`NEW WEAPON · SLOT ${owned+1}/${G.cap}`;lv=pips(l+1,5,cl)}
+   tg=w.def?(l?`DEFENSE · LEVEL ${l+1}`:`NEW DEFENSE · SLOT ${owned+1}/${G.cap}`):l?`WEAPON · LEVEL ${l+1}`:`NEW WEAPON · SLOT ${owned+1}/${G.cap}`;lv=pips(l+1,5,cl)}
   else if(c.kind==='m'){const md=MODOF[c.k],W2=WMOD[md.w],l=G.mod[c.k]||0,mx=MODMAX+(G.spec===md.w?1:0);n=md.n;d=md.d;cl=W2.col;ico=W2.ic;spec=G.spec===md.w;tg=`${W2.n.toUpperCase()} MOD`;lv=pips(l+1,mx,cl)}
   else if(c.kind==='x'){const W2=WMOD[c.k];n=XM[c.k][0];d=XM[c.k][1];cl=W2.col;ico=W2.ic;tg=`${W2.n.toUpperCase()} MASTERY`;lv='<span class="lp mast">★ ONE PER RUN</span>'}
   else if(c.kind==='s'){const s=STATS[c.k],l=G.stat[c.k]||0;n=s.name;d=s.d;tg=s.risky?'RISKY SYSTEM':'SHIP SYSTEM';cl=s.risky?'#ff3d8b':'#a39bcc';ico=s.ic;lv=pips(l+1,s.max,cl)}
   else{n='Field repair';d='Restore 40% hull and full shields.';tg='REPAIR';cl='#7dff6a';ico='hull'}
-  return`<button class="card ${c.kind} ${i===bi?'isrec':''}" data-i="${i}" style="--c:${cl}"><kbd>${i+1}</kbd><span class="ci">${I(ico)}</span><div class="tg">${tg}${spec?' <b class="spc">★ SPECIALTY</b>':''}${i===bi?' <span class="rec">RECOMMENDED</span>':''}</div><h3>${n}</h3><p>${d}</p>${cardStats(c)}${lv}${whys[i].why?`<p class="why">${whys[i].why}</p>`:''}</button>`}).join('');
+  return`<button class="card ${c.kind} ${(c.kind==='w'&&WEAP[c.k].def)||(c.kind==='m'&&WEAP[MODOF[c.k].w]&&WEAP[MODOF[c.k].w].def)?'df':''} ${i===bi?'isrec':''}" data-i="${i}" style="--c:${cl}"><kbd>${i+1}</kbd><span class="ci">${I(ico)}</span><div class="tg">${tg}${spec?' <b class="spc">★ SPECIALTY</b>':''}${i===bi?' <span class="rec">RECOMMENDED</span>':''}</div><h3>${n}</h3><p>${d}</p>${cardStats(c)}${lv}${whys[i].why?`<p class="why">${whys[i].why}</p>`:''}</button>`}).join('');
  const rb=$('rrB');rb.textContent=`Reroll (${G.rerolls})`;rb.disabled=G.rerolls<=0;rb.style.opacity=G.rerolls>0?1:.4;
  $('lvlTB').innerHTML=tbHTML();$('lvlH').textContent=G.arena?`Level ${G.lvl}${G.pend>1?` (+${G.pend-1} more)`:''} · pick 1–3 · the match keeps going`:`Level ${G.lvl} · choose one`;
  const f=$('cards').querySelector('.card');if(f&&!G.arena&&!('ontouchstart' in window))f.focus({preventScroll:true})}
@@ -2217,7 +2269,7 @@ function pickCard(i){
  else if(c.kind==='m'){G.mod[c.k]=(G.mod[c.k]||0)+1;if(c.k==='fN')for(let j=0;j<2;j++)G.fgt.push({x:p.x,y:p.y,vx:0,vy:0,cd:.3,t:null})}
  else if(c.kind==='x'){G.mast[c.k]=1;banner(XM[c.k][0].toUpperCase());ripple(p.x,p.y,1.4)}
  else if(c.kind==='s'){G.stat[c.k]=(G.stat[c.k]||0)+1;STATS[c.k].f(p)}else{p.hp=Math.min(p.maxHp,p.hp+p.maxHp*.4);p.sh=p.shMax}
- drawTB();G.picks++;if(Object.keys(G.weap).length>=G.cap&&c.kind==='w')tip('slots','Weapon slots full','New weapons stop appearing now. You get mods for the weapons you own instead.');G.pend--;if(G.pend>0){G.cards=rollCards();drawCards()}else if(G.arena){G.pickOpen=false;$('lvl').classList.add('hide')}else{G.state='play';show('hud');p.inv=Math.max(p.inv,.5)}}
+ drawTB();G.picks++;if(Object.keys(G.weap).length>=G.cap&&c.kind==='w')tip('slots','Weapon slots full','New weapons stop appearing now. You get mods for the weapons you own instead.');if(c.kind==='w'&&WEAP[c.k].def&&G.weap[c.k]===1){tip('defsys','Defensive system fitted','It takes a weapon slot and works on its own. Level it with cards like any weapon.');track('defense_fit',{k:c.k})};G.pend--;if(G.pend>0){G.cards=rollCards();drawCards()}else if(G.arena){G.pickOpen=false;$('lvl').classList.add('hide')}else{G.state='play';show('hud');p.inv=Math.max(p.inv,.5)}}
 function reroll(){if(!picking()||G.rerolls<=0)return;G.rerolls--;G.cards=rollCards();drawCards()}
 $('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)pickCard(+b.dataset.i)});
 $('rrB').addEventListener('click',reroll);
@@ -2318,7 +2370,7 @@ function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.
  {const an=assistResult(win);if(an)notes.push(an)}ghEnd(win,notes);
  {const ig=NANO?ingotsFor(win,AR,plc):0;if(ig){nanoS();S.ing+=ig;G.ingE=ig;notes.push([`◭ +${ig} Prism Ingots`,'#9ff3ff'])}}
  const labX0=S.xp/xpNeed(S.lvl);S.cr+=credits;S.xp+=pxp;const oldL=S.lvl;while(S.xp>=xpNeed(S.lvl)){S.xp-=xpNeed(S.lvl);S.lvl++}
- if(S.lvl>oldL){notes.push([`Promoted to pilot level ${S.lvl} · ${rankName(S.lvl)}`,'#ffe95a']);for(const k of W_NEW)if(WEAP[k].plv>oldL&&WEAP[k].plv<=S.lvl)notes.push([`New weapon card in your deck: ${WEAP[k].name}`,WEAP[k].col]);for(const k of SHIPK)if(SHIPS[k].rank>oldL&&SHIPS[k].rank<=S.lvl)notes.push([`${SHIPS[k].cls} ${SHIPS[k].name} can now be purchased`,SHIPS[k].col]);if(oldL<CO.LV&&S.lvl>=CO.LV)notes.push(['Copilot unlocked: a second ship can now fly beside you. Open Fleet to choose it.','#9ff3ff'])}
+ if(S.lvl>oldL){notes.push([`Promoted to pilot level ${S.lvl} · ${rankName(S.lvl)}`,'#ffe95a']);for(const k of W_NEW)if(WEAP[k].plv>oldL&&WEAP[k].plv<=S.lvl)notes.push([`New weapon card in your deck: ${WEAP[k].name}`,WEAP[k].col]);for(const k of DEFK)if(WEAP[k].plv>oldL&&WEAP[k].plv<=S.lvl)notes.push([`New defense card in your deck: ${WEAP[k].name}`,WEAP[k].col]);for(const k of SHIPK)if(SHIPS[k].rank>oldL&&SHIPS[k].rank<=S.lvl)notes.push([`${SHIPS[k].cls} ${SHIPS[k].name} can now be purchased`,SHIPS[k].col]);if(oldL<CO.LV&&S.lvl>=CO.LV)notes.push(['Copilot unlocked: a second ship can now fly beside you. Open Fleet to choose it.','#9ff3ff'])}
  // loot
  const parts=G.got.map(r=>Object.assign(genPart(null,r,1+G.d*8+G.tier*(G.mode==='run'?7:4)),{nw:1}));
  for(const it of parts){S.inv.push(it)}
@@ -2477,7 +2529,7 @@ function siegeCfg(id,defend){const t=TBY[id],o=defend?S.gx.raid.f:ownerOf(id),ri
  const tier=1+(t.type==='boss'?1:0)+(t.type==='cit'?3:0)+(riv?1:0)+Math.max(0,t.n-GX.PR);
  return{id,kind,bt:C[0],hp:C[1],boss:C[2],tier:Math.min(12,tier),mi:Math.min(7,t.n-1,!defend&&footOn(t)?Math.max(0,outposts()-1):7),col:riv?ownerCol(o):null,owner:pr?pr.owner_id:null,clone:pr?{ship:pr.ship,name:pr.owner_name||'Pilot',build:pr.build||null,power:pr.power||0}:null,title:(defend?'Defend ':'Siege · ')+t.name}}
 function startSiege(id,defend){const chk=defend?{fee:0,why:[]}:attackCheck(id);if(chk.why.length)return;S.cr-=chk.fee;save();const c=siegeCfg(id,defend);newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
-function buildSnap(id){if(!G||!G.p)return null;const p=G.p,w={};for(const k in G.weap||{})if(G.weap[k])w[k]=G.weap[k];let wt=0;try{wt=Math.round(baseRate(TBY[id]))}catch(_){}return{lvl:G.lvl,weap:w,f:{t:Math.round(G.t),k:G.kills,w:wt,cl:G.clone?G.clone.lvl:0},hp:Math.round(p.maxHp),sh:Math.round(p.shMax),dmg:+(p.dmg+(G.co?G.co.dmg:0)).toFixed(2),rate:+p.rate.toFixed(2),crit:+(p.crit||0).toFixed(2),spd:Math.round(p.spd),armor:+(p.armor||0).toFixed(2),ship:S.ship,v:LF_BUILD}}
+function buildSnap(id){if(!G||!G.p)return null;const p=G.p,w={};for(const k in G.weap||{})if(G.weap[k]&&!(WEAP[k]&&WEAP[k].def))w[k]=G.weap[k];let wt=0;try{wt=Math.round(baseRate(TBY[id]))}catch(_){}return{lvl:G.lvl,weap:w,f:{t:Math.round(G.t),k:G.kills,w:wt,cl:G.clone?G.clone.lvl:0},hp:Math.round(p.maxHp),sh:Math.round(p.shMax),dmg:+(p.dmg+(G.co?G.co.dmg:0)).toFixed(2),rate:+p.rate.toFixed(2),crit:+(p.crit||0).toFixed(2),spd:Math.round(p.spd),armor:+(p.armor||0).toFixed(2),ship:S.ship,v:LF_BUILD}}
 // ---- pilot clone: the ship that took this system, in the leveled state it won with ----
 function spawnClone(){const c=G.sg.clone,bd=c.build||{},k=SHIPS[c.ship]?c.ship:SHIPS[bd.ship]?bd.ship:'razor',s=SHIPS[k],bs=G.boss;
  const lv=clamp(bd.lvl||Math.round(4+G.tier*1.5),1,60),nw=clamp(Object.keys(bd.weap||{}).length||2,1,6),wl=Object.values(bd.weap||{}).reduce((a,b)=>a+b,0)||nw;
@@ -2850,7 +2902,7 @@ const tierMul=(T,k)=>k==='rw'?Math.pow(TG.rw,T-1):TSCL(T);
 const SGD=T=>T<=1?1:2+1.5*(T-2),SGS=T=>T<=1?1:Math.min(1.5,1.35+.05*(T-2));
 // enemy speed rises too, but gently: x1.35 at Tier 2, +15% a tier after, capped at x2 so the swarm stays dodgeable
 const TSPD=T=>T<=1?1:Math.min(2,1.35*Math.pow(1.15,T-2));
-function wUnlocked(){const s=new Set(W_BASE);for(const m of MAPS)if(W_UNLOCK[m.id]&&campOf(m.id)>=3)s.add(W_UNLOCK[m.id]);for(const k of W_NEW)if(S.lvl>=WEAP[k].plv)s.add(k);return s}
+function wUnlocked(){const s=new Set(W_BASE);for(const m of MAPS)if(W_UNLOCK[m.id]&&campOf(m.id)>=3)s.add(W_UNLOCK[m.id]);for(const k of W_NEW)if(S.lvl>=WEAP[k].plv)s.add(k);for(const k of DEFK)if(S.lvl>=WEAP[k].plv)s.add(k);return s}
 function sUnlocked(k){for(const id in S_LOCKED)if(S_LOCKED[id]===k)return campOf(id)>=2;return true}
 const perkOn=id=>campOf(id)>=3;
 // which enemy types a planet fields, and which elite traits
@@ -2961,7 +3013,7 @@ function tabMap(){const T=tierP(),mi=S.sel.map,m=MAPS[mi],c=progOf(m.id),done=c>
  <details class="more"><summary>Enemy intel and arsenal</summary>
   <div class="intel">${ROSTER.map(([k,n])=>`<span class="${ros[k]?'':'off'}" style="--c:${EDEF[k].col}"><i></i>${n}</span>`).join('')}${af.shield?`<span style="--c:#3df0ff"><i></i>Shielded elites</span>`:''}${af.haste?`<span style="--c:#ffe95a"><i></i>Haste elites</span>`:''}${m.tags.map(t=>`<span style="--c:#a39bcc"><i></i>${t}</span>`).join('')}</div>
   <div class="arsenal" style="margin-top:10px">${Object.keys(WEAP).map(k=>{const on=wu.has(k),src=Object.keys(W_UNLOCK).find(id=>W_UNLOCK[id]===k),pl=WEAP[k].plv,req=pl?`Lv ${pl}`:src?MAPS.find(x=>x.id===src).name.split(' ').pop():'';return`<span class="${on?'on':''}" style="--c:${WEAP[k].col}" title="${WEAP[k].name}${on?'':pl?` · reach pilot level ${pl}`:` · conquer ${MAPS.find(x=>x.id===src).name}`}">${I(k)}<small>${on?WEAP[k].name.split(' ')[0]:req}</small></span>`}).join('')}</div>
-  <p class="mut" style="font-size:12px;margin:8px 0 0">${wu.size}/${Object.keys(WEAP).length} weapon cards in your deck · ${tot}/${NM} worlds conquered</p></details>`+(S.ctMax>1?'':`<div class="ctLine">${I('chev')}<b>Campaign Tier 1</b><span>${tc}/${NM} worlds</span><i><u style="width:${tc/NM*100}%"></u></i><em>Tier 2 unlocks at the Singularity</em></div>`)}
+  <p class="mut" style="font-size:12px;margin:8px 0 0">${wu.size}/${Object.keys(WEAP).length} weapon and defense cards in your deck · ${tot}/${NM} worlds conquered</p></details>`+(S.ctMax>1?'':`<div class="ctLine">${I('chev')}<b>Campaign Tier 1</b><span>${tc}/${NM} worlds</span><i><u style="width:${tc/NM*100}%"></u></i><em>Tier 2 unlocks at the Singularity</em></div>`)}
 
 /* ===================== ARENA: 5-pilot free-for-all ===================== */
 const ARENA_T=240,BOTN=['Vanta','Rook','Nyra','Kade','Sable','Orin','Juno','Talon','Hexa','Ember','Corvid','Lyra'],BOTC=['#ff5e7a','#ffd84a','#7dff6a','#c77dff','#ff9a3d','#5ec8ff'];
@@ -3338,7 +3390,9 @@ function revEnd(){if(!G||G.state!=='revive')return;revTok++;G.state='play';G.p.h
 function cardWhy(c){const tot=Object.values(G.dt).reduce((a,b)=>a+b,0),p=G.p,owned=Object.keys(G.weap).length,low=p.hp<p.maxHp*.45;let top=null;
  if(tot>0)for(const k in G.dt){if(!(WEAP[k]||WMOD[k]))continue;if(!top||G.dt[k]>G.dt[top])top=k}
  const sh=top?Math.round(G.dt[top]/tot*100):0,tn=top?(WEAP[top]||WMOD[top]).name||(WMOD[top]&&WMOD[top].n):'';let sc=1,why='';
+ if(c.kind==='w'&&WEAP[c.k].def){const l=G.weap[c.k]||0,T=G.tier||1,guns=owned-defOwned();if(low){sc=l?2.5:2.8;why='Your hull is low. This keeps you alive.'}else if(!l&&guns<2){sc=.7;why='Takes a weapon slot. Fit more guns first.'}else{sc=(l?1.25:1.15)+Math.min(.5,.12*(T-1));why=l?`Strengthens your ${WEAP[c.k].name}.`:'Takes a weapon slot and keeps you alive longer.'}return{sc,why}}
  if(c.kind==='w'){const l=G.weap[c.k]||0;if(!l){sc=owned<2?3:owned<G.cap?1.7:0;why='Fills an empty weapon slot. More guns firing means more damage.'}else if(c.k===top&&sh>=25){sc=2.4+sh/100;why=`${WEAP[c.k].name} deals ${sh}% of your damage. This makes it hit harder.`}else{sc=1.3;why='Levels up a weapon you already fly.'}}
+ else if(c.kind==='m'&&WEAP[MODOF[c.k].w]&&WEAP[MODOF[c.k].w].def){sc=low?2.2:1.1;why=`Upgrades your ${WMOD[MODOF[c.k].w].n}.`;return{sc,why}}
  else if(c.kind==='m'){const w=MODOF[c.k].w;if(w===top&&sh>=25){sc=2.3+sh/100;why=`Synergy: ${WMOD[w].n} deals ${sh}% of your damage.`}else{sc=1.1;why=`Upgrades your ${WMOD[w].n}.`}}
  else if(c.kind==='x'){sc=3.4;why=`Mastery: transforms your ${WMOD[c.k].n} for the rest of the run.`}
  else if(c.kind==='s'){const s=STATS[c.k];if(s.risky){sc=.3;why='Risky: strong, with a downside.'}else if(low&&['hull','shield','regen','shreg','siphon'].includes(s.ic)){sc=2.9;why='Your hull is low. This keeps you alive.'}else if(['dmg','rate'].includes(s.ic)){sc=1.5;why='Boosts every weapon at once.'}else if(['hull','shield'].includes(s.ic)){sc=1.2;why='More room for mistakes.'}}
@@ -3518,17 +3572,17 @@ function idleFam(){const sh=SHIPS[S.ship]||{},st=Object.keys(sh.start||{}).filte
  for(const k of st)out.push({k,t:'fit'});for(const k in WEAP)if(!st.includes(k)&&wu.has(k))out.push({k,t:'new'});return out}
 const idleFree=fam=>Math.max(0,((SHIPS[S.ship]||{}).slots||3)-fam.filter(x=>x.t==='fit').length);
 // the saved order, minus anything this ship can no longer use and any new weapon beyond its free slots
-function idlePrio(){const fam=idleFam(),free=idleFree(fam);let n=0;return((S.idleW&&S.idleW[S.ship])||[]).filter((k,i,a)=>{const f=fam.find(x=>x.k===k);if(!f||a.indexOf(k)!==i)return false;if(f.t==='new'){if(n>=free)return false;n++}return true})}
+function idlePrio(){const fam=idleFam(),free=idleFree(fam),dc=idleDefCap();let n=0,dn=0;return((S.idleW&&S.idleW[S.ship])||[]).filter((k,i,a)=>{const f=fam.find(x=>x.k===k);if(!f||a.indexOf(k)!==i)return false;if(f.t==='new'){if(n>=free)return false;if(WEAP[k]&&WEAP[k].def){if(dn>=dc)return false;dn++}n++}return true})}
 const idleNm=k=>WEAP[k]?WEAP[k].name:WMOD[k].n;
 function showIdleW(full){const fam=idleFam(),pr=idlePrio(),sh=SHIPS[S.ship]||{},cap=sh.slots||3,fit=fam.filter(x=>x.t==='fit').length,free=idleFree(fam),used=pr.filter(k=>fam.find(x=>x.k===k).t==='new').length,tag={in:'Built in',fit:'Fitted',new:''};
  const el=$('idleS'),g0=el.querySelector('.iwg'),sc=[el.scrollTop,g0?g0.scrollTop:0];
  el.innerHTML=`<div class="pkc idc"><small>IDLE ENDLESS · WEAPON PRIORITY</small><h2>What should it build first?</h2><p class="mut">Tap weapons in the order you want. Your ship fits them as slots open and spends its upgrades on them first.</p>
- <div class="iwg" role="group" aria-label="Weapon priority">${fam.map(x=>{const i=pr.indexOf(x.k),lock=i<0&&x.t==='new'&&used>=free;return`<button class="iwc${i>=0?' on':''}${lock?' lk':''}" data-iw="${x.k}" aria-pressed="${i>=0}" style="--c:${WMOD[x.k].col}"><span class="iwn">${i>=0?i+1:'+'}</span><span class="iwi">${I(WMOD[x.k].ic)}</span><span class="iwt"><b>${idleNm(x.k)}</b>${tag[x.t]?`<small>${tag[x.t]}</small>`:''}</span></button>`}).join('')}</div>
- <p class="iwh${full?' warn':''}">${full?'Every free slot is planned. Tap a numbered weapon to take it out first.':(pr.length?`Order: ${pr.map(idleNm).join(' › ')}.`:'No order yet: the ship picks for itself.')+` ${sh.name||'This ship'}: ${cap} weapon slot${cap>1?'s':''}, ${fit} fitted, ${free-used} free to plan.`}</p>
+ <div class="iwg" role="group" aria-label="Weapon priority">${fam.map(x=>{const i=pr.indexOf(x.k),isD=WEAP[x.k]&&WEAP[x.k].def,lock=i<0&&x.t==='new'&&(used>=free||(isD&&pr.filter(q=>WEAP[q]&&WEAP[q].def).length>=idleDefCap()));return`<button class="iwc${i>=0?' on':''}${lock?' lk':''}" data-iw="${x.k}" aria-pressed="${i>=0}" style="--c:${WMOD[x.k].col}"><span class="iwn">${i>=0?i+1:'+'}</span><span class="iwi">${I(WMOD[x.k].ic)}</span><span class="iwt"><b>${idleNm(x.k)}</b>${tag[x.t]||isD?`<small>${tag[x.t]||'Defense'}</small>`:''}</span></button>`}).join('')}</div>
+ <p class="iwh${full?' warn':''}">${full===2?`${sh.name||'This ship'} can carry ${idleDefCap()} defensive system${idleDefCap()>1?'s':''}. Tap a numbered one to take it out first.`:full?'Every free slot is planned. Tap a numbered weapon to take it out first.':(pr.length?`Order: ${pr.map(idleNm).join(' › ')}.`:'No order yet: the ship picks for itself.')+` ${sh.name||'This ship'}: ${cap} weapon slot${cap>1?'s':''}, ${fit} fitted, ${free-used} free to plan.`}</p>
  <div class="mb"><button class="pri" data-idle="go">${I('clock')}Start idling</button>${pr.length?'<button data-idle="clr">Clear order</button>':''}<button data-idle="back">Back</button></div></div>`;
  el.classList.remove('hide');el.scrollTop=sc[0];const g1=el.querySelector('.iwg');if(g1)g1.scrollTop=sc[1]}
 function idleTap(k){const fam=idleFam(),f=fam.find(x=>x.k===k);if(!f)return;const pr=idlePrio(),i=pr.indexOf(k);
- if(i>=0)pr.splice(i,1);else{if(f.t==='new'&&pr.filter(q=>fam.find(x=>x.k===q).t==='new').length>=idleFree(fam)){showIdleW(1);return}pr.push(k)}
+ if(i>=0)pr.splice(i,1);else{if(f.t==='new'&&pr.filter(q=>fam.find(x=>x.k===q).t==='new').length>=idleFree(fam)){showIdleW(1);return}if(WEAP[k]&&WEAP[k].def&&pr.filter(q=>WEAP[q]&&WEAP[q].def).length>=idleDefCap()){showIdleW(2);return}pr.push(k)}
  (S.idleW=S.idleW||{})[S.ship]=pr;save();sfx('pick');showIdleW()}
 $('idleS').addEventListener('click',e=>{const t=e.target.closest('[data-it]');if(t){S.idleK=+t.dataset.it;showIdle();return}const w=e.target.closest('[data-iw]');if(w){idleTap(w.dataset.iw);return}const b=e.target.closest('[data-idle]');if(!b)return;
  const wk=$('idleWake');if(wk)S.idleWake=wk.checked?1:0;
@@ -4177,7 +4231,7 @@ function misTabs(){const tb=S.misTab||'d',D=S.mis.daily,W=S.mis.weekly,M=S.mis.m
 // One course at a time (Pro: two). Bonuses apply to that weapon's damage in Campaign, Galaxy, idle and endless runs (not Arena).
 const PT_RANKS=[
  {lv:10,cost:250e3,h:2,dmg:.08},{lv:20,cost:1e6,h:8,dmg:.16},{lv:30,cost:4e6,h:24,dmg:.26},{lv:45,cost:16e6,h:72,dmg:.38},{lv:60,cost:64e6,h:168,dmg:.55}];
-const ptW=()=>['cannon',...Object.keys(WEAP)];
+const ptW=()=>['cannon',...Object.keys(WEAP).filter(k=>!WEAP[k].def)];
 const ptName=k=>k==='cannon'?'Auto Cannon':WEAP[k]?WEAP[k].name:k,ptCol=k=>k==='cannon'?'#3df0ff':WEAP[k]?WEAP[k].col:'#fff';
 const ptS=()=>S.pt||(S.pt={r:{},q:[]});
 const ptRank=k=>(S.pt&&S.pt.r[k])||0;
@@ -4355,7 +4409,7 @@ function update(dt){
  p.bank+=(clamp(-turn/dt*.09,-.6,.6)-p.bank)*Math.min(1,dt*8);{const fs=p.vx*Math.cos(p.ang)+p.vy*Math.sin(p.ang),fa=(fs-(p.fsp??fs))/Math.max(dt,.004);p.fsp=fs;p.pitch=(p.pitch||0)+(clamp(fa*.0011,-.2,.24)-(p.pitch||0))*Math.min(1,dt*4)}
  p.hp=Math.min(p.maxHp,p.hp+p.regen*dt);p.shT+=dt;p.shHit-=dt;G.bt+=dt;if(G.bt>=1){G.bt-=1;G.hist.push(G.db);if(G.hist.length>5)G.hist.shift();G.db={};const cur=dpsAll();G.spark.push(cur);if(G.spark.length>40)G.spark.shift();G.peak=Math.max(G.peak,cur)}G.lb=Math.min(p.shMax*.05,(G.lb||0)+p.shMax*.05*dt);if(p.shT>p.shDelay&&p.sh<p.shMax)p.sh=Math.min(p.shMax,p.sh+p.shMax*p.shReg*dt);p.inv-=dt;p.hurtT-=dt;p.skillT-=dt;p.surge-=dt;p.aegis-=dt;
  G.tutD+=Math.hypot(p.vx,p.vy)*dt;
- weapons(dt);weapons2(dt);coTick(dt);fighters(dt);skillsTick(dt);director(dt);enemies(dt);projectiles(dt);hazards(dt);gems(dt);if(G.arena)arenaTick(dt);if(G.state!=='play')return;
+ weapons(dt);weapons2(dt);defenses(dt);coTick(dt);fighters(dt);skillsTick(dt);director(dt);enemies(dt);projectiles(dt);hazards(dt);gems(dt);if(G.arena)arenaTick(dt);if(G.state!=='play')return;
  G.en=G.en.filter(e=>!e.dead);
  if(G.pend>0&&G.state==='play'&&!G.pickOpen)openLevel();else if(G.pickOpen&&G.pend>0)$('lvlH').textContent=`Level ${G.lvl}${G.pend>1?` (+${G.pend-1} more)`:''} · pick 1–3 · the match keeps going`}
 // ---- copilot in flight ----
@@ -4674,7 +4728,7 @@ function render(dt){
  // ship
  activeShip.visible=(G.state==='over'||G.state==='respawn')&&p.hp<=0?false:!(p.inv>0&&p.inv<5&&Math.floor(t*20)%2);
  activeShip.scale.setScalar(p.r*1.1*(SHIPS[S.ship].vs||1)*VZ(.32));activeShip.position.set(p.x,12+p.r*.35+Math.sin(clock*3)*2,p.y);ghDraw();locDraw(p);activeShip.rotation.set(p.bank,-p.ang,(p.pitch||0)+Math.sin(clock*1.7)*.025,'YXZ');
- activeShip.userData.lm.color.copy(p.surge>0?C('#ffe95a',1.4):C(p.col,1));animShip(activeShip,Math.min(1,Math.hypot(p.vx,p.vy)/p.spd)*(p.surge>0?1.4:1),dt);if(activeShip.visible)fx2Ship(activeShip,p,Math.min(1,Math.hypot(p.vx,p.vy)/p.spd)*(p.surge>0?1.4:1));coDraw(p,dt);
+ activeShip.userData.lm.color.copy(p.surge>0?C('#ffe95a',1.4):C(p.col,1));animShip(activeShip,Math.min(1,Math.hypot(p.vx,p.vy)/p.spd)*(p.surge>0?1.4:1),dt);if(activeShip.visible)fx2Ship(activeShip,p,Math.min(1,Math.hypot(p.vx,p.vy)/p.spd)*(p.surge>0?1.4:1));coDraw(p,dt);defDraw(p,dt);
  key.intensity=1.5;rim.intensity=1.9;key.position.set(p.x+500,420,p.y+600);key.target.position.set(p.x,0,p.y);key.target.updateMatrixWorld();bloom.strength=.5;bloom.threshold=.5;bloom.radius=.2;shipLight.position.set(p.x,40+p.r,p.y);shipLight.intensity=3600;shipLight.distance=420+p.r*4;
  aegM.visible=p.aegis>0;if(aegM.visible){aegM.position.copy(activeShip.position);aegM.scale.setScalar(p.r*1.9+14);aegM.rotation.y=clock;aegM.material.uniforms.uT.value=clock;aegM.material.color.copy(C('#3df0ff',1.2+Math.sin(clock*20)*.3))}
  // enemies
@@ -4741,7 +4795,7 @@ const c={drone:0,spitter:0,brute:0,lancer:0,tank:0,gunship:0};let hc=0,ac=0,b=nu
 function hud(){if(G&&G.p){const lw=G.state==='play'&&G.p.hp>0&&G.p.hp<G.p.maxHp*.3;if(lw!==hud.lw){hud.lw=lw;document.body.classList.toggle('lowhp',lw);if(lw&&G.mode!=='arena')tip('lowhull','Hull critical','Back away from the swarm and let your shields recharge. Green repair orbs restore hull.')}}else if(hud.lw){hud.lw=false;document.body.classList.remove('lowhp')}
  if(!G){document.body.classList.remove('bossOn');arenaHud();$('hurt').style.opacity=0;$('flash').style.opacity=0;$('bar').classList.add('hide');for(const el of numEls)el.style.display='none';return}
  const p=G.p;
- {const hw=(p.hp/p.maxHp*100)+'%';$('hpf').style.width=hw;$('hpl').style.width=hw;const ht=Math.ceil(p.hp)+' / '+p.maxHp;if(hud.ht!==ht){hud.ht=ht;$('hpt').innerHTML=Math.ceil(p.hp)+'<small> / '+p.maxHp+'</small>'}$('sbf').style.width=(p.sh/p.shMax*100)+'%';$('sbt').textContent=Math.ceil(p.sh);$('hud').classList.toggle('shDown',p.shMax>0&&p.sh<=0)}
+ {const hw=(p.hp/p.maxHp*100)+'%';$('hpf').style.width=hw;$('hpl').style.width=hw;const ht=Math.ceil(p.hp)+' / '+p.maxHp;if(hud.ht!==ht){hud.ht=ht;$('hpt').innerHTML=Math.ceil(p.hp)+'<small> / '+p.maxHp+'</small>'}$('sbf').style.width=(p.sh/p.shMax*100)+'%';$('sbt').textContent=Math.ceil(p.sh);{const D=G.df,bf=D&&G.weap.barrier&&D.barMax?Math.round(D.bar/D.barMax*50)/50:0,sb=$('sbf').parentNode;if(sb.__bf!==bf){sb.__bf=bf;sb.style.setProperty('--brf',bf)}}$('hud').classList.toggle('shDown',p.shMax>0&&p.sh<=0)}
  {const xp=clamp(G.xp/G.next*100,0,100);$('lv').textContent=G.lvl;$('lvR').style.setProperty('--xp',xp.toFixed(1));$('xpf').style.width=xp+'%';if(hud.lvl!==G.lvl||hud.g!==G){if(hud.g===G&&G.lvl>hud.lvl){const r=$('lvR');r.classList.remove('up');void r.offsetWidth;r.classList.add('up')}hud.lvl=G.lvl;hud.g=G}}
  $('tm').textContent=fmt(G.t);$('kc').textContent=num(G.kills)+' kills';
  const b=G.boss,m=MAPS[G.mi],bn=bossName(),bt=G.sg?G.sg.bt:G.bossT||BOSS_T;arenaHud();ghHud();if(G.idle)idleHud();autoUI();
@@ -5015,6 +5069,142 @@ const WROW={
  broad:(l,m,p,s)=>[['Damage',16*p.dmg*(1+.25*m('bD'))*s.sm],['Targets',4+2*m('bN')+2*s.sx],['Reload',1.15/p.rate,'s']]
 };
 const WTAG={missile:['Homing','Area'],cluster:['Area'],mortar:['Area','Finds packs'],arc:['Chain','Instant'],siphon:['Aura','Feeds shields'],orbs:['Orbit','Knockback'],turret:['Deployable'],comet:['Bounces'],ring:['Area','Knockback'],rail:['Pierces all'],flak:['Close range'],needle:['Homing','Bleed'],mines:['Trap','Area'],cryo:['Area','Slow'],prism:['Splits'],blade:['Orbit'],ion:['Beam','Slow'],napalm:['Trail','Burn'],vortex:['Pull','Area']};
+// ---- defensive systems: damage sources, card rows, behaviour and effects ----
+Object.assign(SRCM,{barrier:['Hardlight Barrier','barrier','#ffd84a'],thorns:['Thorn Mantle','thorns','#ff7445'],mirror:['Mirror Veil','mirror','#c8f4ff'],guard:['Bulwark Plates','guard','#ffb84a'],phase:['Flicker echo','phase','#c9a6ff'],phoenix:['Phoenix Protocol','phoenix','#ff9438']});
+const dfSk=(l,m)=>Math.min(.85,1-DF.stB(l)+.08*m('dsS')),dfSr=(l,m)=>DF.stR(l)*(1+.2*m('dsR')),dfBots=(l,m)=>Math.min(4,1+m('drN')+(l>=3?1:0));
+Object.assign(WROW,{
+ plating:(l,m)=>[['Less damage per hit',100*(DF.plate(l)+.05*m('dpA')),'%'],['Hardens up to',DF.plateMax+m('dpH'),'×'],['Stays hard',DF.plateT+2*m('dpH'),'s']],
+ repair:(l,m,p)=>[['Hull repair',p.maxHp*DF.rep(l)*(1+.15*m('drN')),'/s'],['Below 40% hull','×2'],['Bots',dfBots(l,m)],['Shields restored',p.shMax*.01*m('drE'),'/s']],
+ barrier:(l,m,p)=>[['Barrier',(p.maxHp+p.shMax)*DF.bar(l)*(1+.2*m('dbC'))],['Rebuilds after',DF.barDelay*(1-.1*m('dbR')),'s'],['Rebuild time',1/(DF.barFill*(1+.15*m('dbR'))),'s']],
+ pdc:(l,m)=>[['Shots down',DF.pdcRate(l)+.5*m('dcN'),'/s'],['Range',DF.pdcR(l)*(1+.2*m('dcR'))]],
+ thorns:(l,m,p)=>[['Spike damage',DF.thD(l)*p.dmg*(1+.35*m('dtD'))],['Reach',DF.thR(l)*(1+.12*m('dtR'))]],
+ guard:(l,m)=>[['Plates',DF.gN(l)+m('dgN')],['Hits per plate',DF.gDur(l)+2*m('dgT')],['Reforms in',DF.gRe*(1-.2*m('dgT')),'s']],
+ mirror:(l,m,p)=>[['Reflect chance',100*(DF.mir(l)+.05*m('dmC')),'%'],['Return damage',DF.mirD(l)*p.dmg*(1+.3*m('dmD'))],['Targets',1+m('dmD')]],
+ stasis:(l,m)=>[['Field radius',dfSr(l,m)],['Shots slowed',100*dfSk(l,m),'%'],['Enemies slowed',100*(DF.stE(l)+.06*m('dsS')),'%']],
+ phase:(l,m,p)=>[['Flicker chance',100*(DF.ph(l)+.05*m('dhC')),'%'],['Works on','every hit'],['Cover after a flicker',.5,'s'],['Echo damage',m('dhE')?DF.phD(l)*p.dmg*(1+.4*(m('dhE')-1)):0]],
+ phoenix:(l,m,p)=>[['Recharge',DF.phxCd(l)*(1-.15*m('dxC')),'s'],['Hull restored',100*DF.phxHp(l),'%'],['Firestorm damage',DF.phxD(l)*p.dmg*(1+.4*m('dxB'))]]});
+Object.assign(WTAG,{plating:['Defense','Every hit'],repair:['Defense','Heals hull'],barrier:['Defense','Extra layer'],pdc:['Defense','Shoots fire down'],thorns:['Defense','Strikes back'],guard:['Defense','Blocks fire'],mirror:['Defense','Returns fire'],stasis:['Defense','Slows'],phase:['Defense','Dodge'],phoenix:['Defense','Second life']});
+const dfS=()=>G.df||(G.df={st:0,stT:0,bar:0,barMax:0,barT:9,barInit:0,barHit:0,pdc:0,pdcA:0,repOn:0,repFx:0,thT:0,gA:0,gp:[],gT:0,szT:0,phx:0,phxMax:0,phxFl:0,mirHit:0,phHit:0,plHit:0});
+// how many defensive systems a build may carry: the slots beyond the first two, so there is always firepower
+const defCap=()=>Math.max(1,G.cap-2),defOwned=()=>DEFK.reduce((a,k)=>a+(G.weap[k]?1:0),0),idleDefCap=()=>Math.max(1,((SHIPS[S.ship]||{}).slots||3)-2);
+// a blast centred on the ship: damage, knockback, optional slow. The damage source is put back afterwards.
+function dfNova(p,src,dmg,R,slow,kb){const s0=SRC;SRC=src;for(const e of G.en){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y;if(dx*dx+dy*dy<(R+e.r)**2){hitE(e,dmg,true);if(!e.dead){knock(e,p.x,p.y,kb||520);if(slow)slowE(e,.4,1.5)}}}SRC=s0}
+// ---- effects ----
+function dfHexPulse(p,col,n,k){const c=C(col,1.25);for(let i=0;i<n;i++){const o=fxS(FXF.HEX,0,p.x,p.y,p.r*.5+14,.26+.06*i,p.r*(1.3+.5*i)+10,p.r*(3+.9*i)+26,c.r,c.g,c.b,.9*k);o.hot=.5;o.rot=.52;o.dl=i*.05;o.fp=1.5}}
+function dfPlateFx(p){const c=C('#8fb8ff',1.3),hz=p.r*.5+14,R=p.r*1.2+10;dfHexPulse(p,'#8fb8ff',FXQ()?3:2,1);
+ for(let i=0;i<6;i++){const a=i*TAU/6+.52,o=fxS(FXF.HEX,0,p.x+Math.cos(a)*R,p.y+Math.sin(a)*R,hz,.3,p.r*.85+9,p.r*1.05+12,c.r,c.g,c.b,.95);o.hot=.6;o.rot=.52;o.dl=i*.02}   // honeycomb cells
+ fxSparks(p.x,p.y,FXQ()?7:3,C('#cfe0ff',1.5),160,380,14,.26,hz);dfS().plHit=.3}
+function dfThornFx(p,R){const c=C('#ff7445',1.35),w=C('#ffe2c8',1.6),n=FXQ()?22:12;fxShock(p.x,p.y,R*.22,R,'#ff7445',.3,.5);fxShock(p.x,p.y,R*.1,R*.62,'#ffd0a8',.2,.35);
+ for(let i=0;i<n;i++){const a=i*TAU/n+rand(-.07,.07),v=R*rand(2.7,3.5),k=i&1,o=fxS(FXF.SHARD,1,p.x+Math.cos(a)*p.r,p.y+Math.sin(a)*p.r,14,rand(.28,.38),k?52:38,k?20:14,k?c.r:w.r,k?c.g:w.g,k?c.b:w.b,1);o.vx=Math.cos(a)*v;o.vz=Math.sin(a)*v;o.rot=a;o.ar=.26;o.dr=.9;o.hot=1}
+ if(FXQ())for(let i=0;i<n;i++){const a=(i+.5)*TAU/n,v=R*rand(1.5,2.1),o=fxS(FXF.SPARK,1,p.x+Math.cos(a)*p.r,p.y+Math.sin(a)*p.r,13,.3,26,10,c.r,c.g,c.b,.9);o.vx=Math.cos(a)*v;o.vz=Math.sin(a)*v;o.rot=a;o.ar=.3;o.dr=.92;o.dl=.04}
+ fxLight(p.x,p.y,R*.8,C('#ff7445',1),.12);sfx('zap');G.shake=Math.max(G.shake,6)}
+function dfBarFx(p,broke){const D=dfS(),R=p.r*1.7+28;D.barHit=.3;fxShock(p.x,p.y,R*.75,R*1.3,'#ffd84a',.22,.65,p.r*.4+8);
+ if(!broke)return;const c=C('#ffd84a',1.35),n=FXQ()?16:8;
+ for(let i=0;i<n;i++){const a=i*TAU/n+rand(-.15,.15),v=rand(170,430),o=fxS(FXF.HEX,0,p.x+Math.cos(a)*R,p.y+Math.sin(a)*R,p.r*.5+rand(6,26),rand(.45,.75),p.r*.55+10,5,c.r,c.g,c.b,1);o.vx=Math.cos(a)*v;o.vz=Math.sin(a)*v;o.vh=rand(50,170);o.gv=430;o.vr=rand(-9,9);o.hot=.6;o.dr=.95}
+ fxShock(p.x,p.y,R*.5,p.r*2+150,'#fff3cf',.38,.9);fxShock(p.x,p.y,R*.4,(p.r*2+150)*.7,'#ffd84a',.3,.6);fxSparks(p.x,p.y,FXQ()?14:6,c,200,470,20,.36);ripple(p.x,p.y,1.1);sfx('shield');G.shake=Math.max(G.shake,7);if(!G.idle)toast('Hardlight Barrier down','#ffd84a')}
+function dfBarUpFx(p){const R=p.r*1.7+28;fxShock(p.x,p.y,R*1.9,R,'#ffd84a',.36,.7,p.r*.4+8);sfx('pick')}
+function dfPhaseFx(p){const c=C('#c9a6ff',1.4),bx=-Math.cos(p.ang||0),by=-Math.sin(p.ang||0),hz=p.r*.5+14;let o=fxS(FXF.SWIRL,1,p.x,p.y,6,.45,p.r*2,p.r*7,c.r,c.g,c.b,.85);o.vr=7;o.hot=.4;
+ for(let i=1;i<=4;i++){o=fxS(FXF.GLOW,0,p.x+bx*i*p.r*.85,p.y+by*i*p.r*.85,hz,.28+.07*i,p.r*2.5,p.r*1.1,c.r*.6,c.g*.6,c.b*.6,.8);o.dl=.03*i}
+ o=fxS(FXF.FLARE,0,p.x,p.y,hz,.16,p.r*3,p.r*6,c.r,c.g,c.b,.95);o.hot=.8;o=fxS(FXF.RING,1,p.x,p.y,5,.3,p.r*6,p.r*1.6,c.r,c.g,c.b,.4);o=fxS(FXF.HEX,0,p.x,p.y,hz,.3,p.r*4.4,p.r*2.2,c.r,c.g,c.b,.7);o.vr=4;
+ for(let i=0;i<9;i++){const L=p.r*rand(3,5.4);o=fxS(FXF.BEAM,0,p.x+rand(-1,1)*p.r,p.y,hz-p.r*.9+i*p.r*.23,rand(.14,.28),L,L*.85,c.r,c.g,c.b,1);o.ar=rand(.05,.1);o.hot=1;o.dl=rand(0,.14);o.vx=(i&1?1:-1)*rand(140,340)}   // glitch slices
+ fxSparks(p.x,p.y,FXQ()?9:4,c,160,390,18,.3,hz);sfx('zap');dfS().phHit=.55}
+function dfPdcFx(p,b){const c=C('#8dff5a',1.6),hz=p.r*.5+18,dx=b.x-p.x,dy=b.y-p.y,l=Math.hypot(dx,dy)||1;let o=fxS(FXF.BEAM,1,p.x+dx/2,p.y+dy/2,15,.11,l,l,c.r,c.g,c.b,1);o.rot=Math.atan2(dy,dx);o.ar=5/l;o.hot=.9;
+ o=fxS(FXF.BEAM,1,p.x+dx/2,p.y+dy/2,15,.2,l,l,c.r*.35,c.g*.35,c.b*.35,1);o.rot=Math.atan2(dy,dx);o.ar=14/l;o.fp=2;
+ o=fxS(FXF.GLOW,0,b.x,b.y,14,.2,10,40,c.r,c.g,c.b,1);o.hot=1;o=fxS(FXF.RET,1,b.x,b.y,13,.2,46,20,c.r,c.g,c.b,.9);o.vr=6;
+ o=fxS(FXF.FLARE,0,p.x,p.y,hz,.1,16,26,c.r,c.g,c.b,.9);o.hot=.8;if(FXQ())fxSparks(b.x,b.y,4,c,120,320,12,.22);sfx('fgt')}
+function dfMirror(p,b,l){const c=C('#c8f4ff',1.8),s0=SRC;let dmg=DF.mirD(l)*p.dmg*(1+.3*mo('dmD')),fx=b.x,fy=b.y;const ex=new Set(),n=1+mo('dmD'),ba=Math.atan2(b.y-p.y,b.x-p.x);
+ let o=fxS(FXF.FLARE,0,b.x,b.y,16,.17,26,76,c.r,c.g,c.b,1);o.hot=1;o=fxS(FXF.SLASH,1,p.x+Math.cos(ba)*(p.r+8),p.y+Math.sin(ba)*(p.r+8),15,.26,p.r*2.6+30,p.r*3.4+44,c.r,c.g,c.b,.95);o.rot=ba-Math.PI/2;o.hot=.6;
+ SRC='mirror';for(let i=0;i<n;i++){const e=nearest(fx,fy,720,ex);if(!e)break;ex.add(e);const dx=e.x-fx,dy=e.y-fy,len=Math.hypot(dx,dy)||1,a=Math.atan2(dy,dx);o=fxS(FXF.BEAM,1,fx+dx/2,fy+dy/2,15,.18,len,len,c.r,c.g,c.b,1);o.rot=a;o.ar=7/len;o.hot=1;
+  o=fxS(FXF.BEAM,1,fx+dx/2,fy+dy/2,15,.3,len,len,c.r*.3,c.g*.3,c.b*.3,1);o.rot=a;o.ar=20/len;o.fp=2;fx=e.x;fy=e.y;hitE(e,dmg,true);hitFx(fx,fy,a,c,4);dmg*=.7}
+ SRC=s0;sfx('crit');dfS().mirHit=.3}
+function dfGuardFx(g,broke){const c=C('#ffb84a',1.6);let o=fxS(FXF.FLARE,0,g.x,g.y,16,.13,20,56,c.r,c.g,c.b,1);o.hot=.9;if(FXQ()||broke)fxSparks(g.x,g.y,broke?(FXQ()?10:5):3,c,140,broke?400:320,broke?17:12,broke?.38:.22);g.f=.25;
+ if(broke){fxShock(g.x,g.y,6,52,'#ffb84a',.26,.75,14);o=fxS(FXF.HEX,0,g.x,g.y,15,.3,28,60,c.r,c.g,c.b,.8);o.vr=5;sfx('shield')}}
+function dfPhoenixFx(p,R){const T=G.tl||(G.tl=[]),x=p.x,y=p.y,g=C('#ff9438',1.5),w=C('#fff3cf',2),hz=p.r*.5+14;flash(.5);G.shake=26;sfx('big');ripple(x,y,2.6);
+ let o=fxS(FXF.STAR,0,x,y,hz,.6,p.r*4,R*1.6,w.r,w.g,w.b,1);o.hot=1;o.fp=2;o.vr=.8;
+ fxShock(x,y,R*.1,R,'#ffffff',.45,1);fxShock(x,y,R*.1,R*1.35,'#ffb347',.6,.9);fxShock(x,y,R*.05,R*1.8,'#ff5a1a',.85,.55);fxBall(x,y,Math.min(110,R*.4),'#ffb347',2,hz);fxLight(x,y,R*1.4,C('#ffb347',1),.3,.6);
+ // two wings of fire unfold behind the ship, then embers rise around it
+ for(const s of[-1,1])for(let i=0;i<6;i++){const a=(p.ang||0)+s*(1.05+i*.2),d=p.r*1.3+i*7;o=fxS(FXF.SLASH,1,x+Math.cos(a)*d,y+Math.sin(a)*d,16+i*5,.62+i*.06,p.r*2.4,p.r*5.6+i*20,g.r,g.g,g.b,.9);o.rot=a-Math.PI/2;o.hot=.7;o.dl=.04*i;o.e=1;o.er=1;o.eg=.22;o.eb=.04}
+ const n=FXQ()?24:12;for(let i=0;i<n;i++){const a=i*TAU/n+rand(-.2,.2),d=p.r*rand(.8,2.4);o=fxS(FXF.FIRE,0,x+Math.cos(a)*d,y+Math.sin(a)*d,8,rand(.7,1.25),p.r*.9+9,p.r*.4,g.r,g.g,g.b,.95);o.vh=rand(70,200);o.vx=Math.cos(a)*rand(20,90);o.vz=Math.sin(a)*rand(20,90);o.hot=.8;o.dl=rand(0,.25);o.e=1;o.er=1;o.eg=.3;o.eb=.06}
+ T.push({t:.18,fn:()=>{fxShock(x,y,R*.2,R*1.1,'#ffe9a8',.4,.8);fxSparks(x,y,FXQ()?26:12,g,260,620,26,.5);burst(x,y,'#ff9438',FXQ()?70:30,520,560,p.r)}})}
+// ---- damage intake: called at the top of hurt(). Returns what is left of the hit (0 = nothing lands). ----
+function defHurt(d){const W=G.weap;if(!(W.plating||W.barrier||W.phase||W.thorns))return d;const p=G.p,D=dfS();
+ // flicker drive: the hit passes through
+ if(W.phase&&Math.random()<DF.ph(W.phase)+.05*mo('dhC')){p.inv=Math.max(p.inv,.5);dfPhaseFx(p);const r=mo('dhE');if(r){const R=170;dfNova(p,'phase',DF.phD(W.phase)*p.dmg*(1+.4*(r-1)),R);fxShock(p.x,p.y,R*.2,R,'#c9a6ff',.28,.7)}return 0}
+ // reactive armor: every hit is smaller, and each one hardens the armor
+ if(W.plating){d*=1-Math.min(DF.plateCap,DF.plate(W.plating)+.05*mo('dpA')+DF.plateStack*D.st);D.st=Math.min(DF.plateMax+mo('dpH'),D.st+1);D.stT=DF.plateT+2*mo('dpH');dfPlateFx(p)}
+ // thorn mantle answers every hit that reaches the ship
+ if(W.thorns&&D.thT<=0){D.thT=DF.thCd;const R=DF.thR(W.thorns)*(1+.12*mo('dtR'));dfNova(p,'thorns',DF.thD(W.thorns)*p.dmg*(1+.35*mo('dtD')),R,mo('dtR')>0);dfThornFx(p,R)}
+ // hardlight barrier: soaks what it can, in front of the shields
+ if(W.barrier&&D.bar>0){const a=Math.min(D.bar,d);D.bar-=a;d-=a;D.barT=0;const br=D.bar<=0;dfBarFx(p,br);if(br){D.bar=0;dfNova(p,'barrier',DF.barD(W.barrier)*p.dmg,p.r*2+150,false,640)}if(d<=0){p.inv=Math.max(p.inv,.25);return 0}}
+ return d}
+// ---- a hit that would destroy the ship: the Phoenix Protocol takes it instead, if it is charged ----
+function defFatal(p){const l=G.weap.phoenix,D=dfS();if(!l||D.phx>0)return false;
+ D.phx=D.phxMax=DF.phxCd(l)*(1-.15*mo('dxC'));p.hp=Math.max(1,Math.round(p.maxHp*DF.phxHp(l)));p.sh=p.shMax;p.inv=Math.max(p.inv,2.5);p.hurtT=0;D.phxFl=2.5;for(const b of G.eb)b.dead=1;G.eb=[];
+ const k=1+.4*mo('dxB'),R=DF.phxR*(1+.15*mo('dxB'));dfNova(p,'phoenix',DF.phxD(l)*p.dmg*k,R,false,900);dfPhoenixFx(p,R);banner('PHOENIX PROTOCOL');if(!RM)G.slow=Math.max(G.slow||0,.9);return true}
+// ---- every frame of play: recharge, repair, and deal with enemy fire near the ship ----
+function defenses(dt){const W=G.weap,p=G.p;if(!G.dfOn){if(!defOwned())return;G.dfOn=1}const D=dfS();
+ if(D.thT>0)D.thT-=dt;if(D.st>0){D.stT-=dt;if(D.stT<=0)D.st=0}if(D.phxFl>0)D.phxFl-=dt;
+ if(D.phx>0){D.phx-=dt;if(D.phx<=0){D.phx=0;if(W.phoenix&&p.hp>0){const c=C('#ff9438',1.4);fxShock(p.x,p.y,p.r*4.5,p.r*1.2,'#ff9438',.42,.85);fxSparks(p.x,p.y,8,c,120,300,16,.4);if(!G.idle)toast('Phoenix Protocol ready','#ff9438');sfx('level')}}}
+ if(W.barrier){const mx=(p.maxHp+p.shMax)*DF.bar(W.barrier)*(1+.2*mo('dbC'));D.barMax=mx;if(!D.barInit){D.barInit=1;D.bar=mx}D.barT+=dt;
+  // broken: it comes back on its own clock, hits or not. Standing but dented: it mends after a few quiet seconds.
+  if(D.bar<mx&&D.barT>=(D.bar>0?DF.barMend:DF.barDelay*(1-.1*mo('dbR')))){const was=D.bar;D.bar=Math.min(mx,D.bar+mx*DF.barFill*(1+.15*mo('dbR'))*dt);if(was<=0)dfBarUpFx(p)}else if(D.bar>mx)D.bar=mx}
+ if(W.repair&&p.hp>0){if(p.hp<p.maxHp){p.hp=Math.min(p.maxHp,p.hp+p.maxHp*DF.rep(W.repair)*(1+.15*mo('drN'))*(p.hp<p.maxHp*.4?2:1)*dt);D.repOn=.3}
+  const st=mo('drE');if(st&&p.sh<p.shMax){p.sh=Math.min(p.shMax,p.sh+p.shMax*.01*st*dt);D.repOn=.3}}
+ if(D.repOn>0)D.repOn-=dt;
+ const edt=dt*(G.slow>0?.3:1);
+ // bulwark plates: they turn, reform, and shove what they touch
+ let gr=0;if(W.guard){const n=DF.gN(W.guard)+mo('dgN'),dur=DF.gDur(W.guard)+2*mo('dgT');gr=p.r*2+42;D.gA+=dt*2.1;while(D.gp.length<n)D.gp.push({hp:dur,t:0,f:.4,x:p.x,y:p.y});D.gp.length=n;
+  D.gp.forEach((g,i)=>{const a=D.gA+i*TAU/n;g.x=p.x+Math.cos(a)*gr;g.y=p.y+Math.sin(a)*gr;g.a=a;if(g.t<=0&&g.hp>=(g.max||dur))g.hp=dur;g.max=dur;if(g.f>0)g.f-=dt;if(g.t>0){g.t-=dt;if(g.t<=0){g.hp=dur;g.f=.4;fxShock(g.x,g.y,40,10,'#ffb84a',.25,.7,14)}}});
+  D.gT-=dt;if(D.gT<=0){D.gT=.15;const lim=(gr+70)**2,s0=SRC;SRC='guard';for(const e of G.en){if(e.dead||e.type==='boss')continue;const dx=e.x-p.x,dy=e.y-p.y;if(dx*dx+dy*dy>lim+e.r*e.r*4)continue;for(const g of D.gp){if(g.t>0)continue;if((e.x-g.x)**2+(e.y-g.y)**2<(e.r+24)**2){hitE(e,5*p.dmg*(1+.3*(W.guard-1)),false);if(!e.dead){knock(e,p.x,p.y,440);slowE(e,.5,1)}g.f=Math.max(g.f,.15);break}}}SRC=s0}}
+ // inertia field: enemies inside lose speed (their shots are handled with the rest of the fire below)
+ let sr=0,sk=0;if(W.stasis){sr=dfSr(W.stasis,mo);sk=dfSk(W.stasis,mo);D.szT-=dt;if(D.szT<=0){D.szT=.12;const am=DF.stE(W.stasis)+.06*mo('dsS');for(const e of G.en){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y;if(dx*dx+dy*dy<(sr+e.r)**2)slowE(e,am,.25)}}}
+ const eb=G.eb;if(!eb.length||!(W.pdc||sr||gr||W.mirror))return;
+ const pr=W.pdc?DF.pdcR(W.pdc)*(1+.2*mo('dcR')):0,mc=W.mirror?DF.mir(W.mirror)+.05*mo('dmC'):0;if(W.pdc)D.pdc=Math.min(2,D.pdc+(DF.pdcRate(W.pdc)+.5*mo('dcN'))*dt);
+ let best=null,bd=pr*pr,cut=0;
+ for(const b of eb){if(b.dead)continue;const dx=b.x-p.x,dy=b.y-p.y,d2=dx*dx+dy*dy;
+  if(sr&&d2<sr*sr){b.x-=b.vx*edt*sk;b.y-=b.vy*edt*sk;b.stz=1;                                                          // the field holds it back
+   if(b.life<=edt*2&&!b.fz){b.fz=1;const c=C('#8ea2ff',1.3),o=fxS(FXF.RING,1,b.x,b.y,13,.3,b.r*2,b.r*7,c.r,c.g,c.b,.8);o.hot=.3;fxS(FXF.PUFF,0,b.x,b.y,13,.35,b.r*3,b.r*6,c.r*.5,c.g*.5,c.b*.5,.7)}}
+  if(gr&&d2<(gr+b.r+20)**2&&d2>(gr-b.r-20)**2){let hit=null;for(const g of D.gp)if(g.t<=0&&(b.x-g.x)**2+(b.y-g.y)**2<(b.r+19)**2){hit=g;break}
+   if(hit){b.dead=1;cut=1;hit.hp--;const br=hit.hp<=0;if(br)hit.t=hit.re=DF.gRe*(1-.2*mo('dgT'));dfGuardFx(hit,br);continue}}
+  if(mc&&!b.mr&&d2<(b.r+p.r*.7+30)**2){b.mr=1;if(Math.random()<mc){b.dead=1;cut=1;dfMirror(p,b,W.mirror);continue}}                    // one roll per shot
+  if(pr&&d2<bd&&(b.home||dx*b.vx+dy*b.vy<0)){bd=d2;best=b}}                                                             // point defense takes the nearest shot still coming in
+ if(best&&D.pdc>=1){D.pdc-=1;best.dead=1;cut=1;D.pdcA=Math.atan2(best.y-p.y,best.x-p.x);dfPdcFx(p,best)}
+ if(cut)G.eb=eb.filter(b=>!b.dead)}
+// ---- what stays on screen: drawn every frame from the render pass ----
+function defDraw(p,dt){if(!G||!G.dfOn||p.hp<=0||G.state==='revive')return;const W=G.weap,D=dfS(),t=clock,hz=p.r*.5+14,q=FXQ();
+ if(D.barHit>0)D.barHit-=dt;if(D.plHit>0)D.plHit-=dt;if(D.mirHit>0)D.mirHit-=dt;if(D.phHit>0)D.phHit-=dt;
+ if(W.stasis){const R=dfSr(W.stasis,mo),c=C('#8ea2ff',1),k=.8+.2*Math.sin(t*1.6);
+  fxA(p.x,2,p.y,t*.1,R*2.15,R*2.15,FXF.RET,1,c.r*.5*k,c.g*.5*k,c.b*.5*k,1,0);fxA(p.x,1.6,p.y,-t*.22,R*1.9,R*1.9,FXF.SWIRL,1,c.r*.03,c.g*.03,c.b*.03,1,0);
+  const n=q?8:5;for(let i=0;i<n;i++){const a=t*(.16+i*.025)+i*2.4,d=R*(.3+.085*i);fxA(p.x+Math.cos(a)*d,9+5*Math.sin(t*1.3+i),p.y+Math.sin(a)*d,0,6,6,FXF.DISC,0,c.r*.55,c.g*.55,c.b*.55,1,.25)}
+  for(const b of G.eb)if(b.stz){b.stz=0;fxA(b.x,13,b.y,0,b.r*5.5,b.r*5.5,FXF.GLOW,0,c.r*.7,c.g*.7,c.b*.7,1,.3);fxA(b.x,13,b.y,t*3,b.r*5,b.r*5,FXF.RING,1,c.r*.8,c.g*.8,c.b*.8,1,.1)}}
+ if(W.thorns){const c=C('#ff7445',1),grow=D.thT>0?1-D.thT/DF.thCd:1,k=.6+.2*Math.sin(t*3),n=q?8:6,L=(p.r*.55+11)*(.3+.7*grow);
+  fxA(p.x,2.5,p.y,t*.5,p.r*5.2,p.r*5.2,FXF.RET,1,c.r*.22,c.g*.22,c.b*.22,1,0);
+  for(let i=0;i<n;i++){const a=t*.5+i*TAU/n,d=p.r*1.05+6+L*.5;fxA(p.x+Math.cos(a)*d,hz-5,p.y+Math.sin(a)*d,a,L*1.9,L*.62,FXF.SHARD,1,c.r*k,c.g*k,c.b*k,1,.35)}}
+ if(W.mirror){const c=C('#c8f4ff',1),k=D.mirHit>0?2.2:.55,R=p.r*1.7+22;
+  for(let i=0;i<2;i++){const a=t*1.15+i*Math.PI;fxA(p.x+Math.cos(a)*R*.42,hz-3,p.y+Math.sin(a)*R*.42,a-Math.PI/2,R*1.7,R*1.7,FXF.SLASH,1,c.r*.55*k,c.g*.55*k,c.b*.55*k,1,.22*k)}
+  const gs=(t*.8)%1,ga=t*1.15+(Math.floor(t*.8)%2)*Math.PI+(gs-.5)*1.3,gk=Math.sin(gs*Math.PI);fxA(p.x+Math.cos(ga)*R*1.02,hz,p.y+Math.sin(ga)*R*1.02,t,11,11,FXF.STAR,0,c.r*gk,c.g*gk,c.b*gk,1,.7*gk)}
+ if(W.phase){const c=C('#c9a6ff',1),on=D.phHit>0,k=on?1.6:.3+.1*Math.sin(t*5);fxA(p.x,2,p.y,-t*1.4,p.r*4.4,p.r*4.4,FXF.SWIRL,1,c.r*.3*k,c.g*.3*k,c.b*.3*k,1,0);
+  if(on||Math.sin(t*23)>.35){const bx=-Math.cos(p.ang||0),by=-Math.sin(p.ang||0),g=on?.55:.14;fxA(p.x+bx*p.r*1.2,hz,p.y+by*p.r*1.2,0,p.r*2.6,p.r*2.6,FXF.GLOW,0,c.r*g,c.g*g,c.b*g,1,0)}
+  if(on)fxA(p.x,hz,p.y,t*6,p.r*4.6,p.r*4.6,FXF.HEX,0,c.r*.6,c.g*.6,c.b*.6,D.phHit*1.8,.3)}
+ if(W.plating){const c=C('#8fb8ff',1),n=D.st,R=p.r+12;{const k=.2+.05*Math.sin(t*2.2);fxA(p.x,hz,p.y,.52,p.r*2.7+12,p.r*2.7+12,FXF.HEX,0,c.r*k,c.g*k,c.b*k,1,0)}for(let i=0;i<n;i++){const a=-t*2+i*TAU/Math.max(1,n);fxA(p.x+Math.cos(a)*R,hz,p.y+Math.sin(a)*R,a+Math.PI/2,15,7,FXF.SHARD,1,c.r,c.g,c.b,1,.55)}
+  if(n>=DF.plateMax+mo('dpH')){const k=.3+.1*Math.sin(t*4);fxA(p.x,hz,p.y,.52,p.r*3.3+16,p.r*3.3+16,FXF.HEX,0,c.r*k,c.g*k,c.b*k,1,.1)}
+  if(D.plHit>0)fxA(p.x,hz,p.y,.52,p.r*3+14,p.r*3+14,FXF.HEX,0,c.r*.9,c.g*.9,c.b*.9,D.plHit*3,.4)}
+ if(W.barrier){const f=D.barMax?D.bar/D.barMax:0,c=C('#ffd84a',1),R=p.r*1.7+28,n=8,lit=Math.ceil(f*n-.001),hs=p.r*.6+10,hk=D.barHit>0?1+D.barHit*5:1;
+  if(f>0)fxA(p.x,2.5,p.y,t*.2,R*2.15,R*2.15,FXF.RING,1,c.r*.28*f*hk,c.g*.28*f*hk,c.b*.28*f*hk,1,.04);
+  for(let i=0;i<n;i++){const a=t*.5+i*TAU/n,on=i<lit,k=on?(.6+.18*Math.sin(t*3+i*1.7))*hk:.09;const px=p.x+Math.cos(a)*R,py=p.y+Math.sin(a)*R,ph=hz+2.5*Math.sin(t*2+i);fxA(px,ph,py,.52,hs,hs,FXF.HEX,0,c.r*k,c.g*k,c.b*k,1,on?.22*hk:0);if(on)fxA(px,ph,py,0,hs*.8,hs*.8,FXF.DISC,0,c.r*.16*k,c.g*.16*k,c.b*.16*k,1,0)}}
+ if(W.guard){const c=C('#ffb84a',1);for(const g of D.gp){if(g.a==null)continue;
+   if(g.t>0){const u=1-g.t/(g.re||DF.gRe),k=.1+.16*u,s=12+16*u;fxA(g.x,15,g.y,.52,s,s,FXF.HEX,0,c.r*k,c.g*k,c.b*k,1,0);continue}
+   const k=(.5+.5*g.hp/(g.max||1))*(g.f>0?1+g.f*6:1);fxA(g.x,15,g.y,g.a+Math.PI/2,38,18,FXF.SHARD,1,c.r*k,c.g*k,c.b*k,1,.5*k);fxA(g.x,15,g.y,.52,27,27,FXF.HEX,0,c.r*.5*k,c.g*.5*k,c.b*.5*k,1,.1);fxA(g.x,3,g.y,0,42,42,FXF.GLOW,1,c.r*.13,c.g*.13,c.b*.13,1,0)}}
+ if(W.pdc){const c=C('#8dff5a',1),a=D.pdcA||0,d=p.r*.55+5;fxA(p.x+Math.cos(a)*d,hz+7,p.y+Math.sin(a)*d,0,7,7,FXF.DISC,0,c.r,c.g,c.b,1,.6);fxA(p.x+Math.cos(a)*d,hz+7,p.y+Math.sin(a)*d,0,20,20,FXF.GLOW,0,c.r*.3,c.g*.3,c.b*.3,1,0);fxA(p.x+Math.cos(a)*d,hz+7,p.y+Math.sin(a)*d,t*2.4,17,17,FXF.RET,0,c.r*.7,c.g*.7,c.b*.7,1,0)}
+ if(W.repair){const n=dfBots(W.repair,mo),c=C('#52ffb8',1),R=p.r*1.15+26,on=D.repOn>0;
+  for(let i=0;i<n;i++){const a=-t*1.3+i*TAU/n,x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R,h=20+5*Math.sin(t*3+i*2);fxA(x,h,y,t*4,10,10,FXF.DISC,0,c.r*.9,c.g*.9,c.b*.9,1,.5);fxA(x,h,y,t*2,17,17,FXF.HEX,0,c.r*.5,c.g*.5,c.b*.5,1,0);fxA(x,h,y,0,28,28,FXF.GLOW,0,c.r*.3,c.g*.3,c.b*.3,1,.1);
+   if(on){const dx=p.x-x,dy=p.y-y,l=Math.hypot(dx,dy)||1,fl=.6+.4*Math.sin(t*40+i),wx=p.x-dx/l*p.r*.45,wy=p.y-dy/l*p.r*.45;fxA((x+wx)/2,(h+hz)/2,(y+wy)/2,Math.atan2(dy,dx),l-p.r*.45,5,FXF.BEAM,1,c.r*fl,c.g*fl,c.b*fl,1,.8*fl);fxA(wx,hz,wy,t*9+i,10+6*fl,10+6*fl,FXF.FLARE,0,c.r,c.g,c.b,1,.9*fl)}}
+  if(on){fxA(p.x,hz,p.y,0,p.r*3.4,p.r*3.4,FXF.GLOW,0,c.r*.16,c.g*.16,c.b*.16,1,0);D.repFx-=dt;if(D.repFx<=0){D.repFx=.14;const a=rand(0,TAU),d=rand(0,p.r*.7);let o=fxS(FXF.STAR,0,p.x+Math.cos(a)*d,p.y+Math.sin(a)*d,hz,.55,9,3,c.r,c.g,c.b,.95);o.vh=rand(34,70);o.hot=.6;if(q){o=fxS(FXF.SPARK,1,p.x+Math.cos(a)*d,p.y+Math.sin(a)*d,hz,.16,12,4,c.r,c.g,c.b,1);o.rot=rand(0,TAU);o.ar=.25;o.hot=.9}}}}
+ if(W.phoenix){const c=C('#ff9438',1);
+  if(D.phxFl>0){const u=Math.min(1,D.phxFl);for(let i=0;i<6;i++){const a=t*2.2+i*TAU/6,fl=(.7+.3*Math.sin(t*19+i*2))*u;fxA(p.x+Math.cos(a)*(p.r+10),hz+4+4*Math.sin(t*7+i),p.y+Math.sin(a)*(p.r+10),Math.sin(t*5+i)*.3,p.r*1.3+12,p.r*1.8+16,FXF.FIRE,0,c.r*fl,c.g*fl,c.b*fl,1,.5*fl)}fxA(p.x,hz,p.y,0,p.r*5,p.r*5,FXF.GLOW,0,c.r*.3*u,c.g*.3*u,c.b*.3*u,1,0)}
+  if(D.phx<=0){const fl=.75+.25*Math.sin(t*17)+.1*Math.sin(t*31),bx=-Math.cos(p.ang||0),by=-Math.sin(p.ang||0);
+   fxA(p.x+bx*p.r*.5,hz+p.r*.7+8,p.y+by*p.r*.5,Math.sin(t*5)*.15,p.r*.9+9,p.r*1.3+13,FXF.FIRE,0,c.r*fl,c.g*fl,c.b*fl,1,.6*fl);fxA(p.x,hz,p.y,0,p.r*4,p.r*4,FXF.GLOW,0,c.r*.12,c.g*.12,c.b*.12,1,0)}
+  else{const f=1-D.phx/(D.phxMax||1),n=12,lit=Math.floor(f*n);for(let i=0;i<n;i++){const a=-Math.PI/2+i*TAU/n,k=i<lit?.55:.09;fxA(p.x+Math.cos(a)*(p.r*1.5+14),2.5,p.y+Math.sin(a)*(p.r*1.5+14),0,5,5,FXF.DISC,1,c.r*k,c.g*k,c.b*k,1,0)}}}}
 const STROW={power:p=>[['All damage','×'+(p.dmg).toFixed(2),'×'+(p.dmg*1.15).toFixed(2)]],rate:p=>[['Fire rate','×'+p.rate.toFixed(2),'×'+(p.rate*1.14).toFixed(2)]],thrust:p=>[['Speed',Math.round(p.spd),Math.round(p.spd*1.09)]],
  afterburn:p=>[['Speed',Math.round(p.spd),Math.round(p.spd*1.12)],['Fire rate','×'+p.rate.toFixed(2),'×'+(p.rate*1.08).toFixed(2)]],plate:p=>[['Max hull',Math.round(p.maxHp),Math.round(p.maxHp*1.2)]],cap:p=>[['Max shields',Math.round(p.shMax),Math.round(p.shMax*1.2)]],
  demo:p=>[['Splash radius','×'+p.splash.toFixed(2),'×'+(p.splash*1.25).toFixed(2)]],split:p=>[['Gun shots',p.multi,p.multi+1]],core:p=>[['Gun pierce',p.pierce,p.pierce+1]],tractor:p=>[['Pickup range','×'+p.mag.toFixed(2),'×'+(p.mag*1.35).toFixed(2)]],
@@ -5625,6 +5815,10 @@ body.bossOn:has(#obj.boss) #boss{top:50px}
  .flt button{min-height:44px;padding:8px 13px}
  .mtabs .mtab{min-height:48px}
 }
+/* defensive systems: card accent and the barrier charge on the shield bar */
+#lvl:not(.live) .card.df .ci{border-radius:50%;background:radial-gradient(circle at 50% 38%,color-mix(in srgb,var(--c) 26%,transparent),color-mix(in srgb,var(--c) 7%,transparent) 70%);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,transparent),0 0 0 3px color-mix(in srgb,var(--c) 14%,transparent),0 0 16px color-mix(in srgb,var(--c) 30%,transparent)}
+#lvl.live .card.df .ci{border-radius:50%;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 60%,transparent)}
+.hp.sb::after{content:'';position:absolute;left:0;top:0;height:3px;width:calc(var(--brf,0)*100%);background:linear-gradient(90deg,#fff0b0,#ffd84a);box-shadow:0 0 6px #ffd84a;border-radius:0 2px 2px 0;transition:width .15s linear;pointer-events:none}
 /* boss arrival */
 #bossIn{position:fixed;left:0;right:0;top:clamp(120px,19vh,176px);pointer-events:none;opacity:0;background:none;text-align:center}
 #bossIn.biOn{animation:biF 2.2s ease both}

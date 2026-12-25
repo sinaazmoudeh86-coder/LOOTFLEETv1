@@ -6,7 +6,7 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Track / status | Notes |
 |---|---|---|---|---|
-| 2026-12-25 | 2.0.5 (code 2007) | 2.15.0 | internal (uploaded) | Production promotion pending: no Chrome in this run. Supersedes 2.0.4 (never promoted). In Play Console, promote 2.0.5 to production (full rollout) once 2.0.3's review is done, and send for review. |
+| 2026-12-25 | 2.0.5 (code 2007) | 2.15.0 | production, sent for Google review (10:28 CT) | 2.0.3 was live, so 2.0.5 was promoted by hand in Play Console: new production release from the library bundle 2007, release notes from What's New below, full rollout, sent for review. Managed publishing is off, so it goes live when Google approves it. Supersedes 2.0.4 (never promoted). The internal track still shows 2.0.5 as a paused draft; that does not matter. |
 | 2026-12-24 | 2.0.4 (code 2006) | 2.6.2 | internal (uploaded) | Production promotion pending: no Chrome in this run. In Play Console, promote to production (full rollout) once 2.0.3's review is done, and send for review. |
 | 2026-12-23 | 2.0.3 (code 2005) | 2.0.2 | production, sent for Google review | Promoted from internal to production by hand in Play Console and sent for review (full rollout). |
 | 2026-12-23 (earlier) | 2.0.3 (code 2005) | 2.0.2 | internal, draft | Production upload refused: "The caller does not have permission". The Play service account needs release access to production, or the app needs its first production release set up in Play Console. The internal release is a draft, so it has to be rolled out in Play Console. |

@@ -379,7 +379,7 @@ page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Downl
 # ------------------------------------------------------------------ guide
 ship_rows = ''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td class="m">{cl}</td><td class="m">{r}</td><td class="m">{credits(cost)}</td><td class="m">{sig}</td></tr>' for k,n,cl,r,cost,c,sig in SHIPS)
 GUIDE = f'''<div class="wrap doc">
-<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#copilot">Copilot</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Missions and Tour</a><a href="#breach">Titan Breach</a><a href="#chat">Fleet chat</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#defense">Defensive systems</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#copilot">Copilot</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Missions and Tour</a><a href="#breach">Titan Breach</a><a href="#chat">Fleet chat</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
 <article class="prose">
 {crumbs("Player guide")}<span class="kick">Player guide</span>
 <h1>How to play Loot Fleet</h1>
@@ -419,6 +419,18 @@ GUIDE = f'''<div class="wrap doc">
 <li><b>Mods:</b> weapon-specific upgrades, such as more missiles per volley or more laser jumps.</li>
 <li><b>Ship systems:</b> fire rate, shields, crits, speed and more.</li></ul>
 <p>Each ship has a <b>specialty weapon</b> (marked with a star) that gains extra power from its Fleet upgrades. Once your slots are full, new weapons stop appearing and you'll see mods for the weapons you own instead.</p>
+<h3 id="defense">Defensive systems</h3>
+<p>From pilot level 7 the same cards also offer ten defensive systems. They follow the weapon rules: a card fits one in a free weapon slot, later cards level it up to 5, and each has two mods of its own. They protect your ship instead of shooting, so the trade is firepower for staying power. The first card of a run is always a gun, and guns keep their place: a 2- or 3-slot hull can carry one defensive system, a 6-slot hull four.</p>
+<ul><li><b>Reactive Armor</b> (pilot level 7): every hit hurts 12% to 28% less, and each hit hardens the armor a little more for a few seconds.</li>
+<li><b>Repair Bots</b> (9): weld back 1.5% to 3.1% of your hull every second, twice as fast below 40%.</li>
+<li><b>Hardlight Barrier</b> (11): a wall of hex panels in front of your shields, worth 15% to 35% of your hull and shields. When it breaks it throws enemies back, then rebuilds 8 seconds later. A gold strip on your shield bar shows its charge.</li>
+<li><b>Point Defense</b> (13): a laser turret that shoots incoming enemy fire down, about 1 to 3 shots a second.</li>
+<li><b>Thorn Mantle</b> (15): every hit you take throws a ring of spikes back at everything close.</li>
+<li><b>Bulwark Plates</b> (17): 2 to 4 armor plates circle your ship, block the shots they meet, and shove and slow the small ships they touch. A plate breaks after 3 to 7 hits and reforms in 6 seconds.</li>
+<li><b>Mirror Veil</b> (20): 16% to 40% of the shots about to hit you are thrown back at the nearest enemy.</li>
+<li><b>Inertia Field</b> (23): enemy shots inside the field lose 49% to 77% of their speed, and enemies 14% to 30%.</li>
+<li><b>Flicker Drive</b> (26): 11% to 27% of hits pass straight through you.</li>
+<li><b>Phoenix Protocol</b> (30): a hit that would destroy you triggers a rebirth instead: 25% to 45% hull, full shields and a firestorm around you. It recharges in 135 to 75 seconds.</li></ul>
 
 <h2 id="sectors">Campaign: planets and sectors</h2>
 <p>Campaign, the first tab under Command, is a 3D galaxy of 18 worlds in four regions: the Outer Rim, the Mid Expanse, the Inner Reach and, at the centre, the Singularity, a black hole. You start on Neon Verge at the rim. Hyperlanes join neighbouring worlds, and conquering a world opens every lane out of it, so you can push in any direction. Worlds get harder the closer they are to the centre; each one shows its threat level from 1 to 9.</p>
@@ -428,7 +440,7 @@ GUIDE = f'''<div class="wrap doc">
 <li><b>Enemies scale</b> with a world's threat level. Lancers join from threat 2 and brutes from threat 3. Rim worlds are tuned for big, satisfying swarms: lots of enemies that go down fast and hit softer. From threat 5, elites carry shields that soak most damage, and from threat 7 they also move faster.</li>
 <li><b>Campaign Tiers, no cap.</b> Conquer the Singularity and the next tier opens: the whole galaxy again, much harder. Tier 2 doubles enemy hull and damage, and every tier after that is five times the one before, while rewards grow about 1.5× a tier. Pick any unlocked tier at the top of the Campaign panel.</li></ul>
 <h3>Your card deck</h3>
-<p>You start with Seeker Pods, Arc Coil and Halo Orbs (plus your ship's own starting weapon). Each conquered planet adds a weapon: Ricochet Star, Sentry Drop, Cluster Rack, Mortar Battery, Siphon Field and Shock Ring. Pilot levels add ten more: Rail Lance (level 3), Flak Burst (4), Needle Swarm (5), Plasma Mines (6), Cryo Pulse (8), Prism Shard (10), Storm Blades (12), Ion Beam (14), Napalm Trail (16) and Void Vortex (18). Clearing a planet's Stronghold adds an advanced ship-system card such as Split barrel or Targeting AI. Conquering Void Spire gives you 4 card choices per level, and conquering The Core adds a weapon slot to every ship.</p>
+<p>You start with Seeker Pods, Arc Coil and Halo Orbs (plus your ship's own starting weapon). Each conquered planet adds a weapon: Ricochet Star, Sentry Drop, Cluster Rack, Mortar Battery, Siphon Field and Shock Ring. Pilot levels add ten more: Rail Lance (level 3), Flak Burst (4), Needle Swarm (5), Plasma Mines (6), Cryo Pulse (8), Prism Shard (10), Storm Blades (12), Ion Beam (14), Napalm Trail (16) and Void Vortex (18). The ten defensive systems join the deck between pilot levels 7 and 30. Clearing a planet's Stronghold adds an advanced ship-system card such as Split barrel or Targeting AI. Conquering Void Spire gives you 4 card choices per level, and conquering The Core adds a weapon slot to every ship.</p>
 <h3>Idle Endless</h3>
 <p>Tap <b>Idle</b> next to Launch and pick a difficulty tier (one per planet you've conquered). Your ship flies itself, picks its own level-up cards and fights waves that reset every 4 minutes. Touch or steer at any time to take over; the autopilot resumes after a couple of seconds.</p>
 <ul><li><b>Weapon priority:</b> before the round starts you choose which weapons it builds first. Tap them in order: the ship fits them as slots open and spends its upgrades on them first. The order is remembered per ship, and with no order the ship picks for itself.</li>

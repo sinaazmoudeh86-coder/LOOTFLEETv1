@@ -1145,7 +1145,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.13.3';
+const LF_BUILD='2.14.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3830,7 +3830,7 @@ function renderNext(){const el=$('nextS');if(!el)return;if(G||S.tab==='gal'||!co
  el.innerHTML=`<button class="nsH" data-ns="toggle"><b>${I('chev')}FLIGHT PLAN</b><span>${L.length}</span></button>${(open?L:innerWidth<900?L.slice(0,1):[]).map((s,i)=>`<button class="nsR" data-ns="${i}" style="--c:${s.c}"><span class="nsI">${I(s.ic)}</span><span><b>${s.t}</b><small>${s.d}</small></span>${I('chev','nsA')}</button>`).join('')}`;
  el._L=L}
 function nsGo(a){if(a==='go'){newGame('run');return}if(a==='galfirst'){galGoFirst();return}if(a==='idle'){showIdle();return}if(a==='account'){openSignup('menu');return}if(a==='tour'){S.tab='mis';S.msv='tour'}
- else{const[k,v,w]=a.split(':');if(k==='tab'){S.tab=v;if(v==='mis')S.msv='ops'}else if(k==='gal'){S.tab='gal';galFocus(v)}else if(k==='ship'){S.tab='fleet';S.view=v}else if(k==='map'){S.tab='map';selectPlanet(+v)}else if(k==='camp'){S.tab='map';selectPlanet(+v);S.sel.sec=+w}else if(k==='ctier'){S.tab='map';S.ctSel=+v;const n=campNext(+v);if(n){selectPlanet(n.mi);S.sel.sec=n.sec}}else if(k==='tier'){S.tab='map';S.sel.map=+v;S.sel.tier=+w}}
+ else{const[k,v,w]=a.split(':');if(k==='tab'){S.tab=v;if(v==='mis')S.msv='ops'}else if(k==='gal'){S.tab='gal';galFocus(v)}else if(k==='ship'){S.tab='fleet';S.view=v;FLV.seg=null}else if(k==='map'){S.tab='map';selectPlanet(+v)}else if(k==='camp'){S.tab='map';selectPlanet(+v);S.sel.sec=+w}else if(k==='ctier'){S.tab='map';S.ctSel=+v;const n=campNext(+v);if(n){selectPlanet(n.mi);S.sel.sec=n.sec}}else if(k==='tier'){S.tab='map';S.sel.map=+v;S.sel.tier=+w}}
  save();renderMenu();$('panel').scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(!b)return;const a=b.dataset.ns,el=$('nextS');if(a==='toggle'){S.nsOpen=el.classList.contains('shut')?1:0;save();renderNext();return}const s=el._L&&el._L[+a];if(s){sfx('pick');nsGo(s.go)}});
 
@@ -3867,7 +3867,8 @@ function renderMenu(){idleResume();ensureMis();tdSweep();setTimeout(renderNext,0
  const P=$('panel');
  $('menu').classList.toggle('galv',S.tab==='gal'||S.tab==='map');$('galH').classList.toggle('hide',S.tab!=='gal');$('side').classList.toggle('nogo',S.tab==='gal'||S.tab==='arena'||S.tab==='event');document.body.classList.toggle('tabC',!CMD.includes(S.tab));if(window.__shV){window.__shV();setTimeout(window.__shV,260)}
  if(CMD.includes(S.tab))S.cmdSub=S.tab;
- if(locked(S.tab)){P.innerHTML=lockHTML(S.tab);$('side').classList.add('nogo')}else if(S.tab==='gal')P.innerHTML=tabGal();else if(S.tab==='arena')P.innerHTML=tabArena();else if(S.tab==='event')P.innerHTML=tabEvent();else if(S.tab==='map')P.innerHTML=tabMap();else if(S.tab==='fleet')P.innerHTML=tabFleet();else if(S.tab==='load')P.innerHTML=tabLoad();else if(S.tab==='mis'){P.innerHTML=tabMis();const r=$('tdRail'),c=r&&r.querySelector('.rc.nx,.rc:last-child');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth*.4)}else if(S.tab==='set'){P.innerHTML=tabSettings();setStatus(AUTH.status)}else if(S.tab==='rank'){P.innerHTML=tabRank()}else{P.innerHTML=tabPilot();renderLB();setStatus(AUTH.status);cloudLB()}
+ {const r0=P.querySelector('.flRail');if(r0)FLV.rx=r0.scrollLeft}
+ if(locked(S.tab)){P.innerHTML=lockHTML(S.tab);$('side').classList.add('nogo')}else if(S.tab==='gal')P.innerHTML=tabGal();else if(S.tab==='arena')P.innerHTML=tabArena();else if(S.tab==='event')P.innerHTML=tabEvent();else if(S.tab==='map')P.innerHTML=tabMap();else if(S.tab==='fleet'){P.innerHTML=tabFleet();const r=P.querySelector('.flRail'),c=r&&r.querySelector('.flS.on');if(r){r.scrollLeft=FLV.rx;if(c&&(c.offsetLeft<r.scrollLeft||c.offsetLeft+c.offsetWidth>r.scrollLeft+r.clientWidth))r.scrollLeft=Math.max(0,c.offsetLeft-(r.clientWidth-c.offsetWidth)/2);r.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&r.scrollWidth>r.clientWidth){r.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false})}}else if(S.tab==='load')P.innerHTML=tabLoad();else if(S.tab==='mis'){P.innerHTML=tabMis();const r=$('tdRail'),c=r&&r.querySelector('.rc.nx,.rc:last-child');if(r&&c)r.scrollLeft=Math.max(0,c.offsetLeft-r.clientWidth*.4)}else if(S.tab==='set'){P.innerHTML=tabSettings();setStatus(AUTH.status)}else if(S.tab==='rank'){P.innerHTML=tabRank()}else{P.innerHTML=tabPilot();renderLB();setStatus(AUTH.status);cloudLB()}
  if(CMD.includes(S.tab)){const d=document.createElement('div');d.className='cmdSub';d.setAttribute('role','tablist');d.innerHTML=CMD.map(t=>`<button role="tab" class="${S.tab===t?'on':''} ${locked(t)?'lk':''}" aria-selected="${S.tab===t}" data-tabgo="${t}">${I(CMDN[t][0])}${CMDN[t][1]}${locked(t)?I('lock','lki'):t==='gal'&&dots_gal()?'<span class="dot">!</span>':cmdNw(t)?'<span class="dot nw" aria-label="new"></span>':''}</button>`).join('');P.prepend(d)}
  applyMap(S.sel.map)}
 const dots_gal=()=>S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id];
@@ -3879,15 +3880,14 @@ function statBars(k){const s=shipStats(k),fp=s.dmg*s.rate*(s.multi+.5*s.pierce)+
 function coFits(k){const ps=SHIPS[S.ship],sp=SHIPS[k].spec;return sp==='cannon'||sp===ps.spec||!!(ps.start||{})[sp]||(sp==='fighters'&&!!ps.bay)||(sp==='payload'&&!!ps.payload)}
 function coWhy(k){const ps=SHIPS[S.ship],sp=SHIPS[k].spec;return coFits(k)?`Boosts your ${ps.name} too`:WEAP[sp]?`Boosts your ${ps.name} once it fits ${WEAP[sp].name}`:`Your ${ps.name} carries no ${sp==='payload'?'torpedoes':'fighters'}, so only the copilot gains`}
 const coGunsN=k=>coGuns(k).map(g=>WMOD[g].n).join(', ');
-function wingCard(){const ps=SHIPS[S.ship];
- if(!coOpen())return S.lvl<CO.TEASE?'':`<h3 class="sh">COPILOT<span class="mut">${I('lock')} Pilot Lv ${CO.LV}</span></h3><div class="card2 wgL"><span class="wgI">${I('wing')}</span><div class="wgT"><b>Fly with a second ship</b><span>At pilot level ${CO.LV} one of your other ships joins every flight as your copilot, with its own guns and a damage bonus for both ships.</span><div class="wgP"><i style="width:${Math.round(S.lvl/CO.LV*100)}%"></i></div><em>Pilot level ${S.lvl} of ${CO.LV}</em></div></div>`;
- const ck=coKey(),list=coList();
- if(!ck)return`<h3 class="sh">COPILOT<span class="mut">New at pilot Lv ${CO.LV}</span></h3><button class="card2 wg add" data-cp ${list.length?'':'disabled'}><span class="wgI">${I('wing')}</span><span class="wgT"><b>${list.length?'Add a copilot':'Buy a second ship to add a copilot'}</b><span>A second ship from your fleet flies beside your ${ps.name}: its own guns at ${CO.DMG*100}% damage, plus a damage bonus for both ships.</span></span>${list.length?`<span class="btn p">Choose</span>`:''}</button>`;
- const cs=SHIPS[ck],b=Math.round(coBonus(ck)*100);
- return`<h3 class="sh">COPILOT<span class="mut">${I('power')}+${cnum(coPow())} fleet power</span></h3><div class="card2 wg" style="--sc:${cs.col}"><div class="wgR"><canvas class="thumb" data-k="${ck}" width="240" height="150" aria-label="${cs.name} preview"></canvas><div class="wgT"><div class="hd"><b style="color:${cs.col}">${cs.name}</b><span class="mut">${cs.cls}</span></div>
-  <ul class="wgB"><li>${I(SPEC[cs.spec].ic)}<span><b>+${b}% ${SPEC[cs.spec].sys} damage</b> for both ships</span></li><li>${I('dmg')}<span>${coGunsN(ck)} at ${CO.DMG*100}% damage</span></li><li>${I('arrowUp')}<span>Levels up with you in every flight</span></li></ul></div></div>
-  <div class="ft"><button class="btn" data-view="${ck}">${I('arrowUp')}Upgrade it</button><span><button class="btn" data-cpclr>Fly solo</button><button class="btn p" data-cp>Change</button></span></div></div>`}
-function coRow(k2){const s=SHIPS[k2],is=coKey()===k2;return`<div class="cpRow" style="--c:${s.col}">${I('wing')}<span><b>${is?'Flying as your copilot.':'As your copilot:'}</b> +${Math.round(coBonus(k2)*100)}% ${SPEC[s.spec].sys} damage for both ships. ${coGunsN(k2)} at ${CO.DMG*100}% damage.</span><button class="btn${is?'':' p'}" ${is?'data-cpclr':`data-cpset="${k2}"`}>${is?'Remove':'Set as copilot'}</button></div>`}
+// what the copilot seat means for hull k, in one line for its Fleet card
+function flCoLine(k){if(!coOpen())return'';const ck=coKey(),s=SHIPS[k],d=CO.DMG*100;
+ if(k===S.ship){if(ck){const cs=SHIPS[ck];return`<b>${cs.name} is on your wing.</b> +${Math.round(coBonus(ck)*100)}% ${SPEC[cs.spec].sys} damage for both ships. ${coGunsN(ck)} at ${d}% damage. It levels up with you in every flight.`}
+  return`<b>${coList().length?'No copilot yet.':'Buy a second ship to add a copilot.'}</b> A second ship from your fleet flies beside your ${s.name}: its own guns at ${d}% damage, plus a damage bonus for both ships.`}
+ if(!coOK(k))return'';
+ return`<b>${k===ck?'Flying as your copilot.':'As your copilot:'}</b> +${Math.round(coBonus(k)*100)}% ${SPEC[s.spec].sys} damage for both ships. ${coGunsN(k)} at ${d}% damage.${k===ck?'':' '+coWhy(k)+'.'}`}
+// between the teaser level and the unlock: what is coming, and how far away it is
+function coTease(){return`<h3 class="sh">COPILOT<span class="mut">${I('lock')} Pilot Lv ${CO.LV}</span></h3><div class="card2 wgL"><span class="wgI">${I('wing')}</span><div class="wgT"><b>Fly with a second ship</b><span>At pilot level ${CO.LV} one of your other ships joins every flight as your copilot, with its own guns and a damage bonus for both ships.</span><div class="wgP"><i style="width:${Math.round(S.lvl/CO.LV*100)}%"></i></div><em>Pilot level ${S.lvl} of ${CO.LV}</em></div></div>`}
 function showCo(){if(!coOpen())return;const el=$('coS'),ck=coKey(),ps=SHIPS[S.ship],list=coList();S.coSeen=1;
  el.innerHTML=`<div class="pkc idc cpc"><small>COPILOT</small><h2>Who flies on your wing?</h2><p class="mut">Your copilot flies beside your ${ps.name} in every mode. It fires its own guns at ${CO.DMG*100}% damage, levels up with you during the flight, and boosts its specialty weapon for both ships.</p>
  <div class="cpl" role="group" aria-label="Ships that can fly as your copilot">${list.map(k=>{const s=SHIPS[k],sp=SPEC[s.spec],on=k===ck;
@@ -3896,15 +3896,46 @@ function showCo(){if(!coOpen())return;const el=$('coS'),ck=coKey(),ps=SHIPS[S.sh
 $('coS').addEventListener('click',e=>{const r=e.target.closest('[data-cpk]'),b=e.target.closest('[data-cpact]');if(!r&&!b)return;if(r)coSet(r.dataset.cpk);else if(b.dataset.cpact==='clr')coSet(null);$('coS').classList.add('hide');save();if(!G)renderMenu()});
 $('tag').addEventListener('click',e=>{if(e.target.closest('[data-cp]')&&!G)showCo()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('coS').classList.contains('hide')){$('coS').classList.add('hide');save();if(!G)renderMenu()}});
+// ---- Fleet tab: My ships | Shipyard | Titans ----
+// Three pages under one sticky bar, so the ships a pilot owns, the ships for sale and the Titan yard never share a scroll.
+//   My ships: a rail of owned hulls (flying first, copilot second, the rest by power) and one card for the selected ship. Its two
+//             decisions are always in view: fly it, or put it on the wing. That ship's upgrades follow.
+//   Shipyard: ships not owned yet as compact rows, the ones the pilot can buy now first. Tap a row to open it.
+//   Titans:   the Titan yard.
+// FLV.seg is the page; it follows S.view when something outside the tab changes the viewed ship (FLV.for remembers which ship it was set for).
+const FLV={seg:null,for:null,det:false,yx:true,rx:0};
+const flSegOf=k=>S.fleet[k]?'own':SHIPS[k]&&SHIPS[k].titan?'titan':'yard';
+const flLock=k=>{const s=SHIPS[k];return s.hero?!heroOpen(k):S.lvl<s.rank||!!(s.art&&(S.ar?S.ar.rt:0)<s.art)};
+const flLockWhy=k=>{const s=SHIPS[k];return s.hero?'Conquer the Singularity':s.art&&(S.ar?S.ar.rt:0)<s.art?arBadge(s.art,15)+' '+rtName(s.art)[1]+' arena rank':'Pilot Lv '+s.rank};
+const flCanBuy=k=>!S.fleet[k]&&!flLock(k)&&(SHIPS[k].hero||S.cr>=SHIPS[k].cost);
 function tabFleet(){
- const k=S.view,own=S.fleet[k];let up='';
- if(own){const u=own.up,rb=bestUp(k);up=`<h3 class="sh">UPGRADES · ${SHIPS[k].name.toUpperCase()}${rb?`<button class="btn g bestup" data-bestup="1">${I('arrowUp')}Best upgrade · ${I('cred')}${num(rb.c)}</button>`:`<span class="mut">${I('cred')}${num(S.cr)}</span>`}</h3>${k===coKey()?`<p class="cpNote">${I('wing')}<span>Flying as your copilot. Weapon systems, Fire control${SHIPS[k].bay?', Flight deck':''} and Specialty raise what it brings, and each Specialty level adds 1% to the wing bonus. Hull, shields and engines only count when you fly it yourself.</span></p>`:''}<div class="card2">`+Object.entries(UPG).filter(([id,d])=>!d.carrier||SHIPS[k].bay).map(([id,d0])=>{const l=u[id]||0,c=upCost(k,l),sp=SPEC[SHIPS[k].spec],d=id==='spec'?{n:'★ '+sp.n,d:`+8% ${sp.sys} damage per level · levels 5 and 10: ${sp.x}`,ic:sp.ic}:d0;
-  return`<div class="upr ${rb&&rb.id===id?'rec':''}"><span class="ui">${I(d.ic)}</span><div><b>${d.n}</b>${rb&&rb.id===id?`<span class="bu">${I('arrowUp')}Best value</span>`:''} <span class="mut">· ${d.d}</span><div class="pips" style="margin-top:6px">${Array.from({length:10},(_,i)=>`<i class="${i<l?'f':''}"></i>`).join('')}</div></div><button class="btn" data-up="${id}" ${l>=10||S.cr<c?'disabled':''} aria-label="Upgrade ${d.n}">${l>=10?'Max':I('cred')+num(c)}</button></div>`}).join('')+`</div>`}
- const ck=coKey(),list=SHIPK.map(k2=>{const s=SHIPS[k2],o=S.fleet[k2],act=S.ship===k2,lock=s.hero?!heroOpen(k2):S.lvl<s.rank||(s.art&&(S.ar?S.ar.rt:0)<s.art),on=S.view===k2;
-  let btn;if(act)btn=`<span class="ok" style="display:flex;gap:4px;align-items:center;font-weight:700">${I('check')}Flying</span>`;else if(o)btn=`<button class="btn p" data-fly="${k2}">Fly this</button>`;else if(lock)btn=`<span class="mut" style="display:flex;gap:4px;align-items:center">${I('lock')}${s.hero?'Conquer the Singularity':s.art&&(S.ar?S.ar.rt:0)<s.art?arBadge(s.art,15)+' '+rtName(s.art)[1]+' arena rank':'Pilot Lv '+s.rank}</span>`;else if(s.hero)btn=`<button class="btn g" data-buy="${k2}">Claim free</button>`;else btn=`<button class="btn ${S.cr>=s.cost?'g':''}" data-buy="${k2}" ${S.cr<s.cost?'disabled':''}>${I('cred')}${num(s.cost)}</button>`;
-  const sp=SPEC[s.spec];
-  return`<div class="card2 shp ${on?'on':''}" data-view="${k2}" role="button" tabindex="0" aria-pressed="${on}" style="--sc:${s.col}"><div class="shg"><canvas class="thumb" data-k="${k2}" width="240" height="150" aria-label="${s.name} preview"></canvas><div><div class="hd"><b style="color:${s.col}">${s.name}</b><span class="mut">${k2===ck?`<b class="cpTag">${I('wing')}Copilot</b> `:''}${s.cls}</span></div><div class="roles" style="color:${s.col}">${s.roles.map(r=>`<span>${r}</span>`).join('')}</div><div class="sfx">${I('gear')}${s.slots} weapon slots <span>${I(sp.ic)}★ ${sp.n}</span></div></div></div>${on?`<p class="mut" style="margin:8px 0 0">${s.desc}</p>${statBars(k2)}${o&&!act&&coOpen()&&coOK(k2)?coRow(k2):''}`:''}<div class="ft"><span class="mut" style="font-size:13px">${s.sig}</span>${btn}</div></div>`}).join('');
- return`${coOpen()?wingCard():''}${up}${SHIPS[k].titan||!NANO?'':nanoCard(k)}<h3 class="sh">SHIPYARD<span class="mut">${Object.keys(S.fleet).filter(k=>!SHIPS[k]||!SHIPS[k].titan).length}/${SHIPK.length} owned</span></h3>${list}${coOpen()?'':wingCard()}<div style="margin-top:18px">${titanCards()}</div>`}
+ if(!SHIPS[S.view])S.view=S.ship;
+ if(!FLV.seg||FLV.for!==S.view){FLV.seg=flSegOf(S.view);FLV.for=S.view;FLV.yx=true}
+ const seg=FLV.seg,nOwn=Object.keys(S.fleet).filter(k=>SHIPS[k]).length,buy=SHIPK.some(flCanBuy);
+ const tabs=[['own','fleet','My ships',`<em>${nOwn}</em>`],['yard','cred','Shipyard',buy?'<span class="dot nw" aria-label="a ship you can buy"></span>':''],['titan','star','Titans','']];
+ return`<div class="cmdSub flSeg" role="tablist" aria-label="Fleet pages">${tabs.map(([id,ic,n,x])=>`<button role="tab" class="${seg===id?'on':''}" aria-selected="${seg===id}" data-fseg="${id}">${I(ic)}${n}${x}</button>`).join('')}</div>`+(seg==='yard'?flYard():seg==='titan'?`<div style="margin-top:4px">${titanCards()}</div>`:flMine())}
+function flMine(){const ck=coKey(),k=S.fleet[S.view]?S.view:S.ship,own=S.fleet[k],list=coOpen()?coList():[];
+ const order=[S.ship,...(ck?[ck]:[]),...Object.keys(S.fleet).filter(x=>SHIPS[x]&&x!==S.ship&&x!==ck).sort((a,b)=>power(b)-power(a))];
+ const rail=order.map(x=>{const s=SHIPS[x],fly=x===S.ship,co=x===ck;return`<button class="flS${x===k?' on':''}${fly?' fly':co?' co':''}" data-view="${x}" aria-pressed="${x===k}" style="--sc:${s.col}"><canvas class="thumb" data-k="${x}" width="240" height="150" aria-hidden="true"></canvas><b>${s.name}</b><em>${fly?I('check')+'Flying':co?I('wing')+'Copilot':I('power')+cnum(power(x))}</em></button>`});
+ if(coOpen()&&!ck)rail.splice(1,0,`<button class="flS add" data-cp ${list.length?'':'disabled'}>${I('wing')}<b>Add copilot</b><em>${list.length?'Choose a ship':'Needs a 2nd ship'}</em></button>`);
+ else if(!coOpen()&&S.lvl>=CO.TEASE)rail.push(`<div class="flS lk">${I('lock')}<b>Copilot</b><em>Pilot Lv ${CO.LV}</em></div>`);
+ const s=SHIPS[k],sp=SPEC[s.spec],fly=k===S.ship,co=k===ck,line=flCoLine(k);let act;
+ if(fly)act=`<span class="flOn">${I('check')}Flying now</span>`+(coOpen()?ck?`<button class="btn flCb" data-cp aria-label="Copilot: ${SHIPS[ck].name}. Change">${I('wing')}<span><small>COPILOT</small><b>${SHIPS[ck].name}</b></span><em>Change</em></button>`:`<button class="btn p" data-cp ${list.length?'':'disabled'}>${I('wing')}Add a copilot</button>`:'');
+ else act=`<button class="btn p" data-fly="${k}">${s.titan?'Fly this titan':'Fly this'}</button>`+(coOpen()&&coOK(k)?co?`<button class="btn" data-cpclr>${I('wing')}Remove copilot</button>`:`<button class="btn" data-cpset="${k}">${I('wing')}Make copilot</button>`:'');
+ const u=own.up,rb=bestUp(k);
+ const up=`<h3 class="sh">UPGRADES · ${s.name.toUpperCase()}${rb?`<button class="btn g bestup" data-bestup="1">${I('arrowUp')}Best upgrade · ${I('cred')}${num(rb.c)}</button>`:`<span class="mut">${I('cred')}${num(S.cr)}</span>`}</h3>${co?`<p class="cpNote">${I('wing')}<span>Flying as your copilot. Weapon systems, Fire control${s.bay?', Flight deck':''} and Specialty raise what it brings, and each Specialty level adds 1% to the wing bonus. Hull, shields and engines only count when you fly it yourself.</span></p>`:''}<div class="card2">`+Object.entries(UPG).filter(([id,d])=>!d.carrier||s.bay).map(([id,d0])=>{const l=u[id]||0,c=upCost(k,l),d=id==='spec'?{n:'★ '+sp.n,d:`+8% ${sp.sys} damage per level · levels 5 and 10: ${sp.x}`,ic:sp.ic}:d0;
+  return`<div class="upr ${rb&&rb.id===id?'rec':''}"><span class="ui">${I(d.ic)}</span><div><b>${d.n}</b>${rb&&rb.id===id?`<span class="bu">${I('arrowUp')}Best value</span>`:''} <span class="mut">· ${d.d}</span><div class="pips" style="margin-top:6px">${Array.from({length:10},(_,i)=>`<i class="${i<l?'f':''}"></i>`).join('')}</div></div><button class="btn" data-up="${id}" ${l>=10||S.cr<c?'disabled':''} aria-label="Upgrade ${d.n}">${l>=10?'Max':I('cred')+num(c)}</button></div>`}).join('')+`</div>`;
+ return`<div class="flRail" role="group" aria-label="Your ships">${rail.join('')}</div>
+ <div class="card2 flD" style="--sc:${s.col}"><div class="flDh"><canvas class="thumb" data-k="${k}" width="240" height="150" aria-label="${s.name} preview"></canvas><div><div class="hd"><b style="color:${s.col}">${s.name}</b><span class="mut">${I('power')}${cnum(power(k))}</span></div><div class="flCls">${co?`<b class="cpTag">${I('wing')}Copilot</b>`:''}<span>${s.cls} · ${s.slots} weapon slots</span></div><div class="sfx"><span>${I(sp.ic)}★ ${sp.n}</span></div></div></div>
+  <div class="flAct">${act}</div>${line?`<p class="flCo">${I('wing')}<span>${line}</span></p>`:''}
+  <button class="flMore" data-fdet aria-expanded="${FLV.det}"><span>${FLV.det?'Hide ship details':'Ship details and stats'}</span>${I('chev')}</button>${FLV.det?`<div class="flx"><p class="mut">${s.desc}</p><div class="roles" style="color:${s.col}">${s.roles.map(r=>`<span>${r}</span>`).join('')}</div>${statBars(k)}<p class="mut flSig">${s.sig}</p></div>`:''}</div>
+ ${up}${s.titan||!NANO?'':nanoCard(k)}${!coOpen()&&S.lvl>=CO.TEASE?coTease():''}`}
+function flYard(){const rest=SHIPK.filter(k=>!S.fleet[k]),open=rest.filter(k=>!flLock(k)),lk=rest.filter(flLock),nOwn=SHIPK.filter(k=>S.fleet[k]).length;
+ const row=k=>{const s=SHIPS[k],sp=SPEC[s.spec],on=S.view===k&&FLV.yx,lock=flLock(k);
+  const btn=lock?`<span class="flLk">${I('lock')}<span>${flLockWhy(k)}</span></span>`:s.hero?`<button class="btn g" data-buy="${k}">Claim free</button>`:`<button class="btn ${S.cr>=s.cost?'g':''}" data-buy="${k}" ${S.cr<s.cost?'disabled':''} aria-label="Buy ${s.name} for ${num(s.cost)} credits">${I('cred')}${num(s.cost)}</button>`;
+  return`<div class="card2 flY${on?' on':''}${lock?' lk':''}" data-view="${k}" role="button" tabindex="0" aria-expanded="${on}" style="--sc:${s.col}"><div class="flYr"><canvas class="thumb" data-k="${k}" width="240" height="150" aria-hidden="true"></canvas><div class="flYt"><b style="color:${s.col}">${s.name}</b><span>${s.cls} · ${s.slots} weapon slots</span><span class="flYs">${I(sp.ic)}${sp.n}</span></div>${btn}</div>${on?`<div class="flx"><p class="mut">${s.desc}</p><div class="roles" style="color:${s.col}">${s.roles.map(r=>`<span>${r}</span>`).join('')}</div>${statBars(k)}<p class="mut flSig">${s.sig}</p>${!lock&&!s.hero&&S.cr<s.cost?`<p class="flNeed">${I('cred')}<span>${num(s.cost-S.cr)} more credits and it is yours.</span></p>`:''}</div>`:''}</div>`};
+ if(!rest.length)return`<p class="mut flE">You own every ship in the shipyard. The Titan yard is the next step.</p><button class="btn" data-fseg="titan" style="margin-top:8px">${I('star')}See the Titans</button>`;
+ return`<h3 class="sh">READY TO BUY<span class="mut">${I('cred')}${num(S.cr)}</span></h3>${open.map(row).join('')||`<p class="mut flE">Nothing new at pilot level ${S.lvl}. The next ship opens at level ${Math.min(...lk.filter(k=>!SHIPS[k].hero&&!SHIPS[k].art).map(k=>SHIPS[k].rank),999)}.</p>`}${lk.length?`<h3 class="sh">UNLOCKS LATER<span class="mut">${lk.length} ship${lk.length>1?'s':''}</span></h3>${lk.map(row).join('')}`:''}<p class="mut flFoot">You own ${nOwn} of ${SHIPK.length} ships.</p>`}
 
 // ---- Titan shipyard ----
 const TI={days:0,orders:{},off:0,ok:0,arm:null,busy:0};
@@ -4202,12 +4233,13 @@ function autoEquip(){for(const sl of SLOTS){let best=S.inv.find(i=>i.id===S.equi
 document.addEventListener('click',e=>{if(e.target.closest('[data-rkclose]')||e.target.id==='rankM'){$('rankM').classList.add('hide')}});
 document.addEventListener('click',e=>{const t=e.target.closest('.arPill.arTopP');if(!t||G)return;S.tab='arena';selItem=null;save();renderMenu();$('panel').scrollTop=0});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-set]');if(!b||G)return;if(S.tab==='set'){S.tab=S.setFrom||'pilot'}else{S.setFrom=S.tab;S.tab='set';selItem=null;if(TOUCHDEV){document.body.classList.remove('shMin');document.body.classList.add('shMax')}}save();renderMenu();$('panel').scrollTop=0});
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;S.tab=t==='cmd'?(CMD.includes(S.tab)?S.tab:(CMD.includes(S.cmdSub)?S.cmdSub:'map')):t;selItem=null;save();renderMenu();$('panel').scrollTop=0});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;const t=b.dataset.tab;if(t==='fleet'&&S.tab!=='fleet')FLV.seg=null;S.tab=t==='cmd'?(CMD.includes(S.tab)?S.tab:(CMD.includes(S.cmdSub)?S.cmdSub:'map')):t;selItem=null;save();renderMenu();$('panel').scrollTop=0});
 $('panel').addEventListener('click',e=>{
  const q=s=>e.target.closest(s);let el,keep=true;
  if(S.tab==='gal'&&galClick(e))return;
  if(el=q('[data-pt]')){ptTrain(el.dataset.pt);return}
  if(el=q('[data-tabgo]')){S.tab=el.dataset.tabgo;save();renderMenu();$('panel').scrollTop=0;return}
+ if(el=q('[data-fseg]')){FLV.seg=el.dataset.fseg;FLV.for=S.view;FLV.yx=false;renderMenu();$('panel').scrollTop=0;return}
  if(el=q('[data-rkby]')){RK.by=el.dataset.rkby;RK.rows=null;renderMenu();return}
  if(el=q('[data-rkp]')){const v=el.dataset.rkp;rkProfile(v==='me'?rkMe():RK.rows[+v]);return}
  if(q('[data-setback]')){S.tab=S.setFrom||'pilot';save();renderMenu();$('panel').scrollTop=0;return}
@@ -4228,7 +4260,7 @@ $('panel').addEventListener('click',e=>{
  else if(el=q('[data-pronag]')){showPro(el.dataset.pronag)}
  else if(el=q('[data-torder]')){const k=el.dataset.torder,sx=SHIPS[k];if(TI.busy||S.cr<sx.cost)return;if(TI.arm!==k){TI.arm=k;setTimeout(()=>{if(TI.arm===k){TI.arm=null;if(!G)renderMenu()}},4000)}else{TI.arm=null;TI.busy=1;(async()=>{try{const{data,error}=await AUTH.client.rpc('titan_order_v2',{p_ship:k});if(error)throw error;S.cr-=sx.cost;save();try{pushSave()}catch(_){}TI.orders[k]={at:new Date(tNow()).toISOString(),ready:data};sfx('buy');toastMenu(`${sx.name} is in the dry dock. Ready in ${fmtDur(Date.parse(data)-tNow())}.`);track('titan_order',{ship:k});titanFetch()}catch(e){toastMenu('Order failed: '+String(e.message||e).slice(0,80))}TI.busy=0;if(!G)renderMenu()})()}}
  else if(el=q('[data-tlaunch]')){const k=el.dataset.tlaunch,o=TI.orders[k];if(o&&Date.parse(o.ready)<=tNow()&&!S.fleet[k]){S.fleet[k]={up:{}};S.ship=k;S.view=k;save();try{pushSave()}catch(_){}sfx('level');banner&&0;toastMenu(`${SHIPS[k].name} has launched. Welcome to the Titan class.`);track('titan_launch',{ship:k})}}
- else if(el=q('[data-buy]')){const k=el.dataset.buy;if(!S.fleet[k]&&S.cr>=SHIPS[k].cost&&(SHIPS[k].hero?heroOpen(k):S.lvl>=SHIPS[k].rank)&&!(SHIPS[k].art&&(S.ar?S.ar.rt:0)<SHIPS[k].art)){S.cr-=SHIPS[k].cost;S.fleet[k]={up:{}};S.ship=k;S.view=k;sfx('buy');ripple(0,0,2);if(savePromptOK()&&Date.now()-(S.nagT||0)>2*60000){S.nagT=Date.now();setTimeout(()=>{save();openSignup('ship')},900)}}}
+ else if(el=q('[data-buy]')){const k=el.dataset.buy;if(!S.fleet[k]&&S.cr>=SHIPS[k].cost&&(SHIPS[k].hero?heroOpen(k):S.lvl>=SHIPS[k].rank)&&!(SHIPS[k].art&&(S.ar?S.ar.rt:0)<SHIPS[k].art)){S.cr-=SHIPS[k].cost;S.fleet[k]={up:{}};if(coOpen())toastMenu(`${SHIPS[k].name} joined your fleet. Fly it, or make it your copilot.`);else S.ship=k;S.view=k;FLV.seg='own';FLV.for=k;keep=false;sfx('buy');ripple(0,0,2);if(savePromptOK()&&Date.now()-(S.nagT||0)>2*60000){S.nagT=Date.now();setTimeout(()=>{save();openSignup('ship')},900)}}}
  else if(el=q('[data-fly]')){const nk=el.dataset.fly;if(SHIPS[nk].titan&&!proOn()){showPro('titan');return}
   // flying the copilot hull yourself swaps the two seats
   if(coKey()===nk){const old=S.ship;S.copilot=old;toastMenu(`Swapped seats. ${SHIPS[old].name} is now your copilot.`)}S.ship=nk;S.view=S.ship;ripple(0,0,1)}
@@ -4236,7 +4268,8 @@ $('panel').addEventListener('click',e=>{
  else if(el=q('[data-cpset]')){coSet(el.dataset.cpset)}
  else if(q('[data-cpclr]')){coSet(null)}
  else if(el=q('[data-up]')){const k=S.view,id=el.dataset.up,u=S.fleet[k].up,l=u[id]||0,c=upCost(k,l);if(l<10&&S.cr>=c){S.cr-=c;u[id]=l+1;misBump('upgr');sfx('buy');ripple(0,0,.8)}}
- else if(el=q('[data-view]')){if(S.view===el.dataset.view)return;S.view=el.dataset.view;ripple(0,0,1)}
+ else if(q('[data-fdet]')){FLV.det=!FLV.det}
+ else if(el=q('[data-view]')){const v=el.dataset.view,yard=S.tab==='fleet'&&FLV.seg==='yard';if(S.view===v){if(!yard)return;FLV.yx=!FLV.yx}else{S.view=v;FLV.yx=true;ripple(0,0,1)}if(S.tab==='fleet')FLV.for=v}
  else if(el=q('[data-slot]')){const sl=el.dataset.slot;S.flt=S.flt===sl?'all':sl;selItem=null}
  else if(el=q('[data-flt]')){S.flt=el.dataset.flt;selItem=null}
  else if(q('[data-srt]')){S.srt={rar:'score',score:'new',new:'rar'}[S.srt]}
@@ -5489,6 +5522,50 @@ h3.sh .autoBtn .ibT b{font-size:15px;text-shadow:0 0 10px rgba(125,255,106,.6)}h
 #bf{position:absolute;inset:0 auto 0 0;height:auto;background:linear-gradient(90deg,#ff2e63,#ff7a59);box-shadow:0 0 12px #ff2e63}
 body.bossOn:has(#obj.boss) #boss{top:50px}
 @media (max-width:1199px){body.bossOn #dps,body.bossOn #dpsShow{top:158px}}
+/* Fleet tab: three pages. A rail of owned hulls, one card for the selected ship, compact shipyard rows. */
+.flSeg{background:rgba(12,8,28,.95)}
+.flSeg button em{font-style:normal;font-size:11px;line-height:1;font-weight:700;min-width:18px;padding:3px 5px;border-radius:99px;background:rgba(255,255,255,.1);color:#d9d3f5}
+.flSeg button.on em{background:rgba(61,240,255,.24);color:#fff}
+.flRail{position:relative;display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#3a3166 transparent;overscroll-behavior-x:contain}
+.flS{flex:none;width:104px;min-height:104px;display:grid;justify-items:center;align-content:start;gap:3px;padding:7px 6px 8px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.035);color:inherit;font:inherit;cursor:pointer;scroll-snap-align:start;text-align:center}
+.flS canvas.thumb{width:90px;height:56px;border:0;background:radial-gradient(ellipse at 50% 65%,color-mix(in srgb,var(--sc) 30%,transparent),transparent 75%)}
+.flS b{font-size:13px;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flS em{font-style:normal;font-size:11.5px;line-height:1.1;color:var(--dim);display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.flS em .ic{width:12px;height:12px}
+.flS.on{border-color:var(--cy);background:rgba(61,240,255,.08);box-shadow:0 0 12px rgba(61,240,255,.2)}
+.flS.fly em{color:#7dff6a;font-weight:700}.flS.co em{color:#9ff3ff;font-weight:700}
+.flS.add,.flS.lk{align-content:center}
+.flS.add{border-style:dashed;border-color:rgba(61,240,255,.5);background:rgba(61,240,255,.06)}
+.flS.add>.ic,.flS.lk>.ic{width:26px;height:26px;margin-bottom:4px;color:var(--cy)}
+.flS.add:disabled{opacity:.6;cursor:default}
+.flS.lk{cursor:default;opacity:.72}.flS.lk>.ic{color:var(--dim)}
+.flD{margin-top:2px;border-color:color-mix(in srgb,var(--sc) 36%,rgba(255,255,255,.1))}
+.flDh{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+.flDh .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.flDh .hd b{font-size:20px;line-height:1.1}
+.flDh .hd span{display:inline-flex;align-items:center;gap:3px;font-size:13px;white-space:nowrap}.flDh .hd span .ic{width:14px;height:14px}
+.flCls{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-top:3px;font-size:13px;color:var(--dim)}
+.flAct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+.flAct>*{min-height:48px;justify-content:center;font-size:15px;min-width:0}
+.flAct>:only-child{grid-column:1/-1}
+.flAct .btn{white-space:normal;line-height:1.15;text-align:center;padding:6px 10px}
+.flCb{justify-content:flex-start!important;text-align:left!important;gap:8px}.flCb>.ic{flex:none;color:var(--cy)}.flCb>span{display:grid;gap:2px;min-width:0;flex:1}.flCb small{font-size:10.5px;line-height:1;letter-spacing:.1em;font-weight:700;color:var(--dim)}.flCb b{font-size:15px;line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.flCb em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--cy);flex:none}
+.flOn{display:flex;align-items:center;gap:6px;border-radius:9px;border:1px solid rgba(125,255,106,.4);background:rgba(125,255,106,.08);color:#7dff6a;font-weight:700}
+.flCo{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--dim)}.flCo>.ic{flex:none;color:var(--sc);margin-top:2px}.flCo b{color:#e9fbff}
+.flMore{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:40px;margin-top:10px;padding:8px 2px 0;border:0;border-top:1px solid rgba(255,255,255,.07);background:none;color:var(--dim);font:600 13px/1 inherit;cursor:pointer}
+.flMore .ic{width:16px;height:16px;transform:rotate(-90deg);transition:transform .15s}.flMore[aria-expanded=true] .ic{transform:none}
+.flx{margin-top:8px}.flx>p{margin:0}.flx .roles{margin-top:8px}.flSig{margin-top:10px!important;font-size:13px}
+.flY{padding:8px 10px;cursor:pointer}.flY.on{border-color:var(--cy);box-shadow:0 0 14px rgba(61,240,255,.18)}
+.flYr{display:grid;grid-template-columns:76px 1fr auto;gap:10px;align-items:center}
+.flYr canvas.thumb{width:76px;height:48px}.flY.lk .flYr canvas.thumb{opacity:.55;filter:saturate(.5)}
+.flYt{min-width:0}.flYt b{display:block;font-size:16px;line-height:1.15}
+.flYt span{display:flex;gap:5px;align-items:center;font-size:12px;line-height:1.25;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.flYt .flYs{color:var(--gd);margin-top:2px}.flYt .ic{flex:none;width:13px;height:13px}
+.flYr .btn{min-height:44px}
+.flLk{display:inline-flex;align-items:center;gap:5px;max-width:128px;font-size:12px;line-height:1.2;color:var(--dim);text-align:right}.flLk .ic{flex:none;width:14px;height:14px}
+.flY .flx{padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}
+.flNeed{display:flex;gap:6px;align-items:center;margin:10px 0 0!important;font-size:13px;color:var(--gd)}
+.flE{margin:10px 2px}.flFoot{margin:14px 2px 0;font-size:12.5px;text-align:center}
+@media (max-height:700px) and (max-width:520px){.flS{min-height:88px!important;padding-top:5px}.flS canvas.thumb{width:72px!important;height:45px!important}.flRail{padding-bottom:6px}}
+@media (max-width:520px){.flDh{grid-template-columns:96px 1fr;gap:10px}.flDh canvas.thumb{width:96px;height:60px}.flDh .hd b{font-size:18px}.flS{width:96px;min-height:100px}.flS canvas.thumb{width:84px;height:52px}.flYr{grid-template-columns:64px 1fr auto;gap:8px}.flYr canvas.thumb{width:64px;height:40px}.flYr .btn{padding:8px 10px}.flAct>*{font-size:14.5px}}
 /* boss arrival */
 #bossIn{position:fixed;left:0;right:0;top:clamp(120px,19vh,176px);pointer-events:none;opacity:0;background:none;text-align:center}
 #bossIn.biOn{animation:biF 2.2s ease both}

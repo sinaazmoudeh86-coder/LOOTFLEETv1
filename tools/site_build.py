@@ -438,17 +438,18 @@ GUIDE = f'''<div class="wrap doc">
 <li><b>Collect &amp; leave</b> banks everything. If you close the tab, your last saved bank is collected the next time you open the game.</li></ul>
 
 <h2 id="ships">Ships</h2>
-<p>Ships unlock with your pilot rank and are bought with credits. Upgrade hull, shields, weapons, fire rate, engines, reactor and the ship's specialty in the Fleet tab. Upgrades belong to each ship. Carriers launch four-wing strike fighters that hunt across a wide range and, when the area is clear, fly out to fetch parts and crystals for you.</p>
+<p>Ships unlock with your pilot rank and are bought with credits. The Fleet tab has three pages: <b>My ships</b> (the ships you own, with Fly this and the selected ship's upgrades), <b>Shipyard</b> (ships you can buy now, then the ones that unlock later) and <b>Titans</b>. Upgrade hull, shields, weapons, fire rate, engines, reactor and the ship's specialty under My ships. Upgrades belong to each ship. Carriers launch four-wing strike fighters that hunt across a wide range and, when the area is clear, fly out to fetch parts and crystals for you.</p>
 <div class="tblw"><table class="tbl"><thead><tr><th>Ship</th><th>Class</th><th>Rank</th><th>Cost</th><th>Signature</th></tr></thead><tbody>{ship_rows}</tbody></table></div>
 <h3 id="copilot">Copilot (pilot level 50)</h3>
-<p>From pilot level 50, one of your other ships can fly beside you as your copilot. Open the Fleet tab and choose it at the top. It then joins every flight: campaign sectors, galaxy sieges, the Arena, Titan Breach, Endless and Idle Endless. Your hangar shows both ships.</p>
+<p>From pilot level 50, one of your other ships can fly beside you as your copilot. Open the Fleet tab: under My ships, tap any ship you own and press <b>Make copilot</b>, or tap <b>Add copilot</b> in the row of ships. It then joins every flight: campaign sectors, galaxy sieges, the Arena, Titan Breach, Endless and Idle Endless. Your hangar shows both ships.</p>
 <ul><li><b>Its own guns, at 20%.</b> The copilot fires its auto cannon, its fitted weapon, its specialty weapon and any built-in fighters, torpedoes or broadsides. Each hit does 20% of what that ship would do if you flew it yourself. It has its own row in the damage report.</li>
 <li><b>It levels with you.</b> For every two levels you gain in a flight, your copilot gains an upgrade of its own: first its weapons, up to level 5, then its mods. They are the same upgrades you would pick for that ship.</li>
 <li><b>Wing bonus.</b> The copilot's specialty weapon deals +10% damage on both ships, plus 1% for every Specialty upgrade level on the copilot's hull (up to +20%). A missile ship as copilot also boosts Seeker Pods on your own ship, so pairs that share a weapon get the most from it.</li>
 <li><b>Upgrades count.</b> Weapon systems, Fire control, Flight deck and Specialty upgrades on the copilot's hull raise what it brings. Its hull, shields and engines only matter when you fly that ship yourself.</li>
 <li><b>Any ship you own.</b> Every ship you have unlocked can be your copilot, Titans included. A Titan copilot keeps a small version of its aura; its Titan skill stays with the ship you fly.</li>
 <li><b>It cannot be shot down.</b> Enemies ignore the copilot.</li>
-<li><b>Swapping seats.</b> Choose "Fly this" on your copilot's ship and the two swap.</li></ul>
+<li><b>Swapping seats.</b> Choose "Fly this" on your copilot's ship and the two swap.</li>
+<li><b>Buying a ship from level 50.</b> A new ship joins your fleet without replacing the one you fly. Its card offers Fly this and Make copilot side by side.</li></ul>
 <p>Arena rivals are tuned to your whole wing, so a copilot does not make a match one-sided. When you capture a galaxy system, your copilot's firepower is part of the defender you leave behind.</p>
 
 <h2 id="loadout">Loot and loadout</h2>

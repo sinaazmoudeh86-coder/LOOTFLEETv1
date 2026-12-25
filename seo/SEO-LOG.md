@@ -143,3 +143,27 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
 - Next: first real GSC/GA4 pull + sitemap resubmit (needs a run with Chrome: turn on "Require this computer" for
   this task); then pick pages by impressions/CTR. Candidate new page: a ship-class / carrier angle only if GSC shows
   queries for it (avoid "space arena game": "Space Arena" is another studio's game name).
+
+## 2026-12-25 (daily routine run, 13:10)
+- Data: NOT AVAILABLE. No Chrome in this cloud run (no browser tools), so no Search Console or GA4 pull, and the
+  sitemap resubmit (now for /space-battle-game and /spaceship-upgrade-game) is still owed. Latest real data is still
+  the 2026-12-21 baseline (GA4 28d: 18 sessions, 100% Direct, 0 Organic).
+- Shipped (commit 401edeb on main, cherry-picked to v2-launch as 643e2bb; Vercel: success):
+  - New landing page /spaceship-upgrade-game, title "Spaceship Upgrade Game: Build Your Ship in 3D, Free · Loot Fleet".
+    SERP for "spaceship upgrade game free online browser" is all playable-game pages (itch.io, Playgama, portals), so
+    a game landing page fits intent. Covers the three upgrade layers, all checked in src/game.src.html: level-up cards
+    (19 weapons, levels to 5, mods, 10 masteries, 10 defensive systems from pilot level 7, ship systems, reroll),
+    per-ship upgrades (UPG: hull plating, shield generator, weapon systems, fire control, engines, reactor, specialty,
+    flight deck; cost rises per level; Best upgrade button), loot in ten tiers, 21 ships + copilot at pilot level 50.
+    Extra: "Every way to upgrade" table + hangar figure. Footer, More-ways chips, sitemap 19 → 20 URLs, contextual
+    links from /spaceship-games and /space-shooter-game.
+  - Page speed: page() now gives every in-article `<figure>` screenshot an 800w copy + srcset (`fig_srcset`). Guide
+    galaxy shot 181 → 55 KB on phones/1x screens; combat shot 67 → 25 KB.
+  - Accuracy: /space-shooter-game, /bullet-heaven-games and /roguelite-games said every weapon has a mastery card (and
+    "three mods"). Only the ten newer weapons have one (XM in the source), and weapons have 2–3 mods. Fixed.
+  - v2-launch is a separate, older line (game 2.8.x); SEO commits are cherry-picked there and the generated
+    sitemap/lastmod are rebuilt on that branch.
+- Watch: /spaceship-upgrade-game indexing; "spaceship upgrade game", "space shooter upgrades" queries.
+- Next: GSC/GA4 pull + sitemap resubmit (needs a run with Chrome: turn on "Require this computer" for this task);
+  candidate cluster "auto shooter game" (SERP is game pages; the game's weapons fire on their own) if it isn't
+  cannibalised by /bullet-heaven-games; fb-card fallback images are full-size (needed for 9:16 cover crop at 2x).

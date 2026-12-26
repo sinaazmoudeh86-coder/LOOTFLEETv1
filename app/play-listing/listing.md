@@ -50,12 +50,13 @@ Privacy Policy: https://lootfleet.com/privacy
 Terms of Use: https://lootfleet.com/terms
 Support: support@lootfleet.com
 
-## Release notes (360/500)
-The same text is in whatsnew/whatsnew-en-US, which the Android release workflow sends to Google Play with the build.
+## Release notes (417/500)
+The same text is in whatsnew/whatsnew-en-US, which the Android release workflow sends to Google Play with the build. This is the text that went to review with 2.0.6 (code 2011).
 
 The Black Market is open: three venom warships with drone wings of 5, 10 and 20.
 • Ten defensive systems join the upgrade cards
 • Cryo Pulse now freezes ships solid
+• Fighters are twice the size and trail a braid of light
 • Fighter wings take cryo, incendiary and shock rounds
 • Auto battle follows the build order you set
 • Clearer flight screen and level-up cards on phones

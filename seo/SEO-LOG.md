@@ -46,6 +46,8 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 | /free-space-games | free space games | online, no download |
 | /browser-games-no-download | browser games no download | free browser game |
 | /chromebook-games | chromebook games | runs in Chrome |
+| /spaceship-upgrade-game | spaceship upgrade game | ship upgrades, loot |
+| /auto-shooter-game | auto shooter game | auto-firing weapons |
 
 ## Baseline (2026-12-21)
 - GA4 (property 571157020), last 28 days: 18 sessions, 100% Direct, 0 Organic.
@@ -197,3 +199,26 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   seo/QUESTIONS.md player-question sheet; AI search checklist added to the strategy section above.
 - Not possible from the cloud run: GA4 AI Assistant channel, Vercel firewall setting, Bing Webmaster Tools,
   asking ChatGPT/Perplexity directly. Listed in the checklist for a run with Chrome.
+
+## 2026-12-26 (daily routine run, 13:10)
+- Data: NOT AVAILABLE. No Chrome in this cloud run (no browser tools), so no Search Console or GA4 pull. Sitemap
+  resubmit is owed for /space-battle-game, /spaceship-upgrade-game and now /auto-shooter-game. Latest real data is
+  still the 2026-12-21 baseline (GA4 28d: 18 sessions, 100% Direct, 0 Organic). lootfleet.com is blocked from the
+  run's network, so live checks go through Vercel commit statuses.
+- Shipped (commit 9b5ba3a on main, cherry-picked to v2-launch as 2fc938e; Vercel: success):
+  - New landing page /auto-shooter-game, title "Auto Shooter Game: Free 3D Space Shooter Online · Loot Fleet".
+    SERP for "auto shooter game free online browser" is playable-game pages (CrazyGames, itch.io), so a game page
+    fits intent. Angle kept distinct from /bullet-heaven-games: controls and automation (no aim or fire button,
+    WASD/arrows/drag, all 19 weapons target the nearest enemy, one skill on Space/round button, carrier wings,
+    Idle Endless, Pro auto battle), all checked in src/game.src.html. Footer, More-ways chips, sitemap 20 → 21,
+    contextual links from /bullet-heaven-games (FAQ) and /space-survivors. On v2-launch (game 2.8.1, no defensive
+    systems, iPhone app only) the copy drops the defensive-systems clause and the Android app mention.
+  - Homepage internal links: new "Play it as" row in the At a glance table linking 8 genre pages with descriptive
+    anchors (before this, landing pages were only linked from the footer on the homepage).
+  - Snippet hygiene: meta descriptions on 8 pages (home, guides, idle, galaxy conquest, roguelite, bullet heaven,
+    Vampire Survivors, no-download) were 161–172 chars and got cut off in results; now 146–155. Titles shortened:
+    "Games Like Vampire Survivors: Free 3D Space Game · Loot Fleet" (was 72 chars), "Bullet Heaven Game Online:
+    Free 3D Space Shooter · Loot Fleet" (dropped the repeated "bullet heaven").
+- Watch: /auto-shooter-game indexing and "auto shooter" queries; whether the trimmed snippets lift CTR once GSC has data.
+- Next: GSC/GA4 pull + sitemap resubmit (needs a run with Chrome: turn on "Require this computer" for this task);
+  then pick work by impressions/CTR. Monday 12-28 run owes the weekly AEO checks and a 7-day trend.

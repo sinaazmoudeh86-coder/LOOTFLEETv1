@@ -6,7 +6,7 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Track / status | Notes |
 |---|---|---|---|---|
-| 2026-12-26 | 2.0.7 (code 2014) | 2.19.5 | internal, draft (uploaded) | Run 51966564551. Adds the store rating sheet and links into the app. Production promotion pending: no Chrome in this run. In Play Console, promote the 2014 (2.0.7) bundle to production (full rollout; notes in app/play-listing/whatsnew/whatsnew-en-US) and send for review. 2.0.6 is live, so nothing blocks it. |
+| 2026-12-26 | 2.0.7 (code 2014) | 2.19.5 | production, sent for Google review (11:50 CT) | Run 51966564551. Adds the store rating sheet and links into the app. Promoted by hand in Play Console: new production release from library bundle 2014, two-line release notes (app/play-listing/whatsnew/whatsnew-en-US), full rollout. Sent in one submission with the new Data safety form; Play was still running its quick checks when it was sent. One warning, as on every build: no deobfuscation file. |
 | 2026-12-25 (evening) | 2.0.6 (code 2011) | 2.19.3 | production, LIVE: released by Google on Dec 25 at 23:48 CT (sent for review 23:41 CT) | Built on Sina's "Launch everything" order. The workflow's production upload was refused again ("The caller does not have permission"), so the bundle went to the internal track as a draft and was promoted by hand in Play Console: new production release from the library bundle, release name "2011 (2.0.6)", full rollout, release notes as in app/play-listing/whatsnew/whatsnew-en-US. Google's quick checks passed, the review took a few minutes, and with managed publishing off the release went out by itself: Play Console shows "Available on Google Play", 178 countries. One warning on the release, the usual one: no deobfuscation file. Code 2010 (game 2.19.1) was an earlier build the same evening and was not used. |
 | 2026-12-25 | 2.0.5 (code 2007) | 2.15.0 | production, sent for Google review (10:28 CT) | 2.0.3 was live, so 2.0.5 was promoted by hand in Play Console: new production release from the library bundle 2007, release notes from What's New below, full rollout, sent for review. Managed publishing is off, so it goes live when Google approves it. Supersedes 2.0.4 (never promoted). The internal track still shows 2.0.5 as a paused draft; that does not matter. |
 | 2026-12-24 | 2.0.4 (code 2006) | 2.6.2 | internal (uploaded) | Production promotion pending: no Chrome in this run. In Play Console, promote to production (full rollout) once 2.0.3's review is done, and send for review. |
@@ -27,20 +27,34 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 | 2026-12-22 | 2.0.2 | 1.7.9 | uploaded, not submitted | |
 | 2026-12-22 | 2.0.1 | — | Waiting for Review | |
 
-## Store work left open on 2026-12-25
+## Store work, state on 2026-12-26 at noon CT
 
-- Google Play listing: LIVE since 2026-12-26 (sent 06:25 CT, approved within minutes). Seven changes: app name, short description, full description, feature graphic, phone screenshots, 7-inch and 10-inch tablet screenshots. The "AI asset declaration" on the editor's Review step is set to "Don't label assets"; that was Sina's decision, given in chat that morning. The same day the category went from Adventure to Action (approved) and five tags were set (see app/play-listing/listing.md).
-- App 2.0.7 (game 2.19.5) was built and uploaded on 2026-12-26: Android code 2014 on the internal track as a draft, iOS build 2023 in App Store Connect. Both still need the store step in a browser (see the tables). An App Store in-app event needs this build, because the event must link to the Market page.
-- App Store: 2.0.6 (build 2021) was still Waiting for Review when last seen (Dec 25, 23:50 CT). The App Store Connect session on Sina's PC expired overnight, so its status was not read on Dec 26; Apple emails him when the review is complete.
-- App Store Connect shows two notices for China mainland distribution, both due by Jan 31, 2027: a security assessment and an AI-generated content (AIGC) services declaration. Sina's to decide.
-- Still Sina's calls from before: a new Play content-rating questionnaire (agreeing to IARC's terms), the Play data safety and target audience forms (last filled Jun 30, before chat and the Black Market), the trader status declaration, and the Korea rating number in App Store Connect.
+Sina's go-ahead for the items below: "Do everything you suggest" (chat, 2026-12-26 08:23 CT).
+
+Done on 2026-12-26:
+
+- Google Play listing: LIVE (sent 06:25 CT, approved within minutes). Seven changes: app name, short description, full description, feature graphic, phone screenshots, 7-inch and 10-inch tablet screenshots. AI asset declaration: "Don't label assets" (Sina's decision). Category Adventure to Action (approved) and five tags (see app/play-listing/listing.md).
+- Google Play update card (promotional content event 4830354762302123247): submitted 08:55 CT with "Don't label assets". Shown as Not started; runs 2026-12-30 13:11 UTC to 2027-01-27, 177 countries. No video on it: an event locks once submitted and the trailer was not on YouTube.
+- Google Play Loot Coins packs: the purchase options lc25, lc50, lc75 and lc100 were deactivated (09:00 CT). The four products (lc_25, lc_50, lc_75, lc_100) still exist with 0 active purchase options and can be reactivated. The current game never offers them.
+- Google Play Data safety: new form saved and sent for review 11:50 CT, with app 2.0.7. Answers are in app/play-listing/listing.md. Account deletion link: https://lootfleet.com/delete-account (new page).
+- Server: delete-account-v2 (version 7) now also removes the pilot's rows in the tables that have no foreign key to the account (event results, feed entries, leaderboard snapshots, mail, Pro history, titan orders, siege log). iap-android-debug-grant (version 11) is a stub that answers 410; it grants nothing. The self-test Google token was cleared from Sina's Pro record (Pro unchanged).
+
+Waiting on Sina:
+
+- Google Play content rating: the new questionnaire is filled in and saved as a draft (App content, Content ratings, "Incomplete questionnaire"). NOT submitted. One answer needs his decision: "Can these purchases include random items ... items that can improve the rate of earning random items (e.g., random drop boosts)" is Yes today, because Loot Fleet Pro gives +50% part drop chance. Preview with Yes: Brazil 18+, Australia Mature, Germany USK 12, Indonesia 15+, ESRB Everyone 10+, PEGI 7, and "In-Game Purchases (Includes Random Items)" everywhere. Preview if Pro had no drop boost (answer No): Brazil 14+, Australia PG, Germany USK 6, Indonesia 13+, ESRB Everyone 10+, PEGI 7, "In-Game Purchases". The other answers are listed in app/play-listing/listing.md.
+- Google Play public contact email: NOT changed. support@lootfleet.com and privacy@lootfleet.com cannot receive mail: lootfleet.com has no MX records (checked 2026-12-26). The site, the game, the Terms and both store listings give those addresses.
+- Deleting the fake Nightshade row on the sinatest account (bm_own_v2, ref test-not-a-real-purchase-token): Supabase asks the owner to confirm deletes and the question timed out unanswered.
+- App Store: 2.0.6 (build 2021) was Waiting for Review when last seen (Dec 25, 23:50 CT). App Store Connect on Sina's PC has been signed out since the night of Dec 25, so the review status, the App Privacy label, the age rating answers (they predate chat), taking the Loot Coins packs off sale, the promoted-purchase images and the previews all wait for his sign-in. Build 2023 (2.0.7) is uploaded and not submitted.
+- Trailers: both files were delivered to Sina; the YouTube upload (needed for the Play listing video) and the App Store preview upload are his, because the files are larger than the 3.8 MB the browser tool can upload.
+- App Store Connect shows two notices for China mainland distribution, both due by Jan 31, 2027: a security assessment and an AI-generated content (AIGC) services declaration.
+- Play target audience (18 and over only today, set Jun 30), the trader status declaration (due Feb 2027) and the Korea rating number in App Store Connect.
 
 ## What's New (2026-12-26, app 2.0.7 / game 2.19.5)
 
-- Links can now take you straight to a page in the game, like the Black Market
-- Enjoying Loot Fleet? Now and then, after a win, you can rate it without leaving the game
-- The in-game guide links straight to the Market
-- Clearer privacy policy and account deletion steps
+Google Play (as submitted; the text in app/play-listing/whatsnew/whatsnew-en-US):
+
+- Links can open a page of the game directly, like the Black Market
+- After a win, you can now rate Loot Fleet without leaving the game
 
 ## What's New (2026-12-25 evening, app 2.0.6 / game 2.19.3)
 

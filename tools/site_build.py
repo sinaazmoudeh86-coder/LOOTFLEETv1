@@ -32,6 +32,49 @@ ICONS = {
 }
 def I(k): return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[k]}</svg>'
 
+# ---- signing up from the site (Dec 2026) ----
+# Google and Apple open the same sign-in address the game's own buttons open (Supabase authorize, back to /game), so a visitor is one tap
+# from an account without loading the game first. Email goes to the game's sign-up sheet. The click is remembered for half an hour so the
+# game can report which page a new account came from (signup_from_site).
+SB_AUTH = 'https://emldvvlaanyivpmxyylr.supabase.co/auth/v1/authorize?provider={p}&amp;redirect_to=https%3A%2F%2Flootfleet.com%2Fgame'
+G_ICO = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>'
+A_ICO = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none"><path d="M16.37 12.6c-.03-2.6 2.12-3.85 2.22-3.91-1.21-1.77-3.09-2.01-3.76-2.04-1.6-.16-3.12.94-3.93.94-.81 0-2.06-.92-3.39-.9-1.74.03-3.35 1.01-4.25 2.57-1.81 3.14-.46 7.79 1.3 10.34.86 1.25 1.89 2.65 3.23 2.6 1.3-.05 1.79-.84 3.36-.84 1.57 0 2.01.84 3.38.81 1.4-.03 2.28-1.27 3.13-2.52.99-1.45 1.4-2.85 1.42-2.92-.03-.01-2.72-1.05-2.71-4.13zM13.8 4.96c.71-.86 1.19-2.06 1.06-3.26-1.03.04-2.27.69-3.01 1.55-.66.76-1.24 1.98-1.08 3.15 1.14.09 2.31-.58 3.03-1.44z"/></svg>'
+def su_row(where, label='Or start with a free account'):
+    return (f'<div class="su"><span class="suL">{label}</span><div class="suB">'
+            f'<a class="sub" href="{SB_AUTH.format(p="google")}" data-cta="{where}-google" data-su="{where}" rel="nofollow noopener" aria-label="Sign up with Google">{G_ICO}Google</a>'
+            f'<a class="sub" href="{SB_AUTH.format(p="apple")}" data-cta="{where}-apple" data-su="{where}" rel="nofollow noopener" aria-label="Sign up with Apple">{A_ICO}Apple</a>'
+            f'<a class="sub" href="game.html#signup" data-cta="{where}-email" data-su="{where}" aria-label="Sign up with email">{I("mail")}Email</a></div>'
+            f'<small class="suT">Signing up means you accept the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</small></div>')
+def _ship_names():
+    try:
+        src = open(os.path.join(TOOLS, '..', 'src', 'game.src.html'), encoding='utf-8').read()
+        return dict(_re.findall(r"SDEF\('([a-z0-9]+)','[a-z0-9]+',\{name:'([^']+)'", src))
+    except Exception:
+        return {}
+# Who is looking at the page? A pilot signed in on this device, a guest with a fleet saved in this browser, or someone new.
+# Runs before the first paint (right after the hero on the homepage) and again in the footer script on every page.
+WHO_JS = r"""function lfWho(){try{var L=localStorage,u=0,s=null,t=JSON.parse(L.getItem('sb-emldvvlaanyivpmxyylr-auth-token')||'null'),id=t&&t.user&&t.user.id;
+if(id){u=1;try{s=JSON.parse(L.getItem('lootfleet2::u_'+id)||'null')}catch(_){}}
+else if(L.getItem('lf2-guest')==='1'){var g=JSON.parse(L.getItem('photonSwarm2')||'null');if(g&&((g.st&&g.st.runs>0)||g.lvl>1))s=g}
+if(!u&&!s)return null;document.documentElement.classList.add(u?'is-user':'is-guest');return{u:u,s:s}}catch(_){return null}}"""
+def wb_js():
+    names = _json.dumps(_ship_names(), separators=(',', ':'))
+    imgs = _json.dumps(sorted(k for k in _ship_names() if os.path.exists(os.path.join(OUT, 'img', f'ship-{k}.webp'))), separators=(',', ':'))
+    play = I('play')
+    return WHO_JS + r"""
+(function(){var w=lfWho(),el=document.getElementById('wb');if(!w||!el)return;try{
+var s=w.s||{},NM=""" + names + r""",IM=""" + imgs + r""",esc=function(x){return String(x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})},
+num=function(n){n=+n||0;return n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?(n/1e3).toFixed(1)+'k':Math.round(n).toLocaleString('en-US')},
+k=typeof s.ship==='string'?s.ship:'',nm=NM[k],ships=s.fleet&&typeof s.fleet==='object'?Object.keys(s.fleet).length:0,st=[];
+if(s.lvl>0)st.push('Pilot level '+Math.floor(s.lvl));if(s.cr>0)st.push(num(s.cr)+' credits');if(ships>1)st.push(ships+' ships');
+var cs=w.u&&typeof s.callsign==='string'&&s.callsign.trim()?s.callsign.trim().slice(0,24):'pilot',img=IM.indexOf(k)>=0?'img/ship-'+k+'.webp':'logo.webp';
+el.innerHTML='<div class="wbC"><img class="wbI'+(IM.indexOf(k)>=0?'':' lg')+'" src="'+img+'" alt="" width="104" height="72"><div class="wbT"><span class="kick"><i></i>Welcome back, '+esc(cs)+'</span><b class="wbN">'+(nm?'Your '+esc(nm)+' is ready to launch':'Your fleet is ready to launch')+'</b>'+(st.length?'<span class="wbS">'+st.join(' · ')+'</span>':'')+'<span class="wbW">'+(w.u?'Saved to your account':'Saved in this browser only')+'</span></div></div>'
++'<div class="acts"><a class="btn pri lg" href="/game" data-cta="wb-continue">""" + play + r"""'+(w.u?'Continue your fleet':'Continue flying')+'</a>'+(w.u?'':'<a class="btn gold lg" href="/game#signup" data-cta="wb-save" data-su="wb">Save my fleet free</a>')+'</div>';
+var r=document.getElementById('wbSu');if(r&&!w.u)r.hidden=false}catch(_){}})();"""
+FOOT_WHO_JS = WHO_JS + r"""
+(function(){try{var w=lfWho();if(w)document.querySelectorAll('[data-pt]').forEach(function(e){e.textContent='Continue'});
+if(/[#&](access_token|error_description)=/.test(location.hash)&&!/^\/game/.test(location.pathname))location.replace('/game'+location.hash)}catch(_){}})();"""
+
 NAV = [('index.html#features','Features','features'),('index.html#galaxy','Galaxy','galaxy'),('index.html#arena','Arena','arena'),('index.html#ships','Ships','ships'),('index.html#pro','Pro','pro'),('guides.html','Guide','guide'),('support.html','Support','support')]
 
 def head(title, desc, path, extra=''):
@@ -74,7 +117,7 @@ def nav(active):
     return f'''<header class="nav"><div class="wrap">
  <a class="logo" href="index.html" aria-label="Loot Fleet home"><img src="logo.webp" alt="" width="34" height="34">LOOT <b>FLEET</b></a>
  <nav class="links" id="links" aria-label="Main">{links}</nav>
- <div class="cta"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="nav">{I('play')}Play free</a></div>
+ <div class="cta"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="nav">{I('play')}<span data-pt>Play free</span></a></div>
  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links">{I('menu')}</button>
 </div></header>
 '''
@@ -84,10 +127,12 @@ FOOT = f'''<footer><div class="wrap">
  <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
-<div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}Play free</a></div>
+<div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}<span data-pt>Play free</span></a></div>
 <script>
 document.documentElement.classList.remove('no-js');
-document.addEventListener('click',e=>{{const a=e.target.closest('[data-cta]');if(a)try{{va('event',{{name:'cta_click',where:a.dataset.cta}});gtag('event','cta_click',{{where:a.dataset.cta,link_url:a.getAttribute('href')}})}}catch(_){{}}}});
+document.addEventListener('click',e=>{{const a=e.target.closest('[data-cta]');if(a)try{{va('event',{{name:'cta_click',where:a.dataset.cta}});gtag('event','cta_click',{{where:a.dataset.cta,link_url:(a.getAttribute('href')||'').split('?')[0]}})}}catch(_){{}}
+const su=e.target.closest('a[data-su]');if(su)try{{localStorage.setItem('lf2-su-src',su.dataset.su+'|'+Date.now())}}catch(_){{}}}});
+{FOOT_WHO_JS}
 (()=>{{try{{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[0-9a-f-]{{36}}$/i.test(r))localStorage.setItem('lfRef',r)}}catch(_){{}}}})();
 (()=>{{const b=document.getElementById('burger'),l=document.getElementById('links');if(b)b.onclick=()=>{{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)}};
 l&&l.addEventListener('click',e=>{{if(e.target.closest('a')){{l.classList.remove('open');b&&b.setAttribute('aria-expanded',false)}}}});
@@ -222,15 +267,18 @@ INDEX = f'''
  <video class="hvid" id="hvid" muted loop playsinline preload="none" poster="img/hero-poster.webp?v=4" aria-label="Loot Fleet gameplay: combat with the damage meter, an arena level-up, a boss fight and the galaxy map"><source src="media/gameplay-720.mp4?v=4" type="video/mp4" media="(max-width: 760px)"><source src="media/gameplay.mp4?v=4" type="video/mp4"></video>
  <div class="hshade" aria-hidden="true"></div>
  <div class="wrap hcontent">
-  <span class="kick"><i></i>Play online · No download · Also on iPhone</span>
+  <span class="kick"><i></i>Play online · No download · Also on iPhone and Android</span>
   <h1><span style="display:block;font-size:.34em;letter-spacing:.1em;text-transform:uppercase;color:var(--cy);margin-bottom:.45em">Free 3D space shooter game</span>Build a fleet.<br><em>Take the galaxy.</em></h1>
   <p class="lead">Loot Fleet is a free neon 3D space shooter you play right in your browser. Level up in the middle of a fight, loot rare parts, claim territory that pays you every hour, and take on four rival pilots in the Arena.</p>
-  <div class="acts"><a class="btn pri lg" href="game.html" data-cta="hero">{I('play')}Play free now</a><a class="btn ghost lg" href="game.html#login" data-cta="hero-login">{I('user')}I have an account · Log in</a></div>
-  <p class="micro">No sign-up, no download. Tap Play and you're flying in seconds. On iPhone or iPad? <a href="https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473" data-cta="appstore" rel="noopener" style="color:var(--cy)">Get Loot Fleet on the App Store</a>.</p>
+  <div class="wb" id="wb"></div><div id="wbSu" hidden>{su_row('wb','Or save it in one tap')}</div>
+  <div class="hdef"><div class="acts"><a class="btn pri lg" href="game.html" data-cta="hero">{I('play')}Play free now</a></div>
+  {su_row('hero')}</div>
+  <p class="micro"><span class="nv1">No sign-up needed: tap Play and you're flying in seconds. </span><span class="nv2">Have an account already? <a href="game.html#login" data-cta="hero-login" style="color:var(--cy)">Log in</a>. </span>Also on the <a href="https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473" data-cta="appstore" rel="noopener" style="color:var(--cy)">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.lootfleet.app" data-cta="googleplay" rel="noopener" style="color:var(--cy)">Google Play</a>.</p>
   <div class="chips"><span>{I('check')}Free to play</span><span>{I('phone')}Phone, tablet or desktop</span><span>{I('check')}No sign-up to start</span><span>{I('cloud')}Free account saves your fleet</span></div>
  </div>
  <button class="vtog" id="vtog" aria-label="Pause background video">❚❚</button>
 </section>
+<script>{wb_js()}</script>
 <div class="wrap" style="margin-top:28px"><div class="ret rv"><p><b>Played the original Loot Fleet?</b> Your Google, Apple or email login still works. The new game starts a fresh fleet, and your original save stays untouched.</p><a class="btn gold" href="game.html#login">Log in</a></div></div>
 
 <section id="features"><div class="wrap center">
@@ -371,12 +419,23 @@ INDEX = f'''
  <div class="tblw" style="max-width:820px;margin:22px auto 0"><table class="tbl"><tbody>
   <tr><th scope="row">What it is</th><td>A free 3D space shooter in the survivors-like (bullet heaven) style, with a campaign, loot and a shared galaxy map</td></tr>
   <tr><th scope="row">Price</th><td>Free to play. Loot Fleet Pro is an optional $19.99/month subscription that speeds up progress; it never changes ship stats</td></tr>
-  <tr><th scope="row">Where to play</th><td>Any modern browser on PC, Mac, Chromebook, iPhone, iPad and Android, with no download; also an iPhone and iPad app</td></tr>
+  <tr><th scope="row">Where to play</th><td>Any modern browser on PC, Mac, Chromebook, iPhone, iPad and Android, with no download; also iPhone, iPad and Android apps</td></tr>
   <tr><th scope="row">Account</th><td>Not needed to start. A free account (Google, Apple or email) saves your fleet to the cloud</td></tr>
   <tr><th scope="row">How it plays</th><td>You steer and dodge; your weapons aim and fire on their own. Each level you pick 1 of 3 upgrade cards</td></tr>
   <tr><th scope="row">Content</th><td>18 campaign worlds, 21 hangar ships, 19 weapons, 10 defensive systems, loot in 10 tiers, Campaign Tiers with no cap</td></tr>
   <tr><th scope="row">Modes</th><td>Campaign, Idle Endless, a live 468-system galaxy turf war, a five-pilot Arena, 8-week Tour of Duty seasons</td></tr>
  </tbody></table></div>
+</div></section>
+
+<section id="account"><div class="wrap">
+ <div class="center"><span class="kick">Free account</span><h2>Keep the fleet <em>you build</em></h2><p class="lead">Play as a guest for as long as you like. A free account is what makes the fleet yours for good.</p></div>
+ <div class="acg">
+  <article class="acc rv"><div class="aci">{I('cloud')}</div><h3>Saved to the cloud</h3><p>A guest fleet lives in one browser, and clearing that browser's data wipes it. An account keeps it safe.</p></article>
+  <article class="acc rv"><div class="aci">{I('phone')}</div><h3>One fleet, every device</h3><p>Sign in on a phone, tablet or desktop, or in the iPhone and Android apps, and carry on where you stopped.</p></article>
+  <article class="acc rv"><div class="aci">{I('star')}</div><h3>Your name on the board</h3><p>Your callsign, fleet power and Arena rating go on the pilot rankings.</p></article>
+  <article class="acc rv"><div class="aci">{I('hex')}</div><h3>The live galaxy and fleet chat</h3><p>Take star systems from real pilots on the shared map, and post in fleet chat. Guests can read the chat but not post.</p></article>
+ </div>
+ <div class="acb rv">{su_row('account','Create yours in one tap')}<p class="micro" style="margin-top:10px">Already playing as a guest? Your progress on this device moves into the new account.</p></div>
 </div></section>
 
 <section id="faq"><div class="wrap">
@@ -385,7 +444,7 @@ INDEX = f'''
   <details><summary>Is Loot Fleet free?</summary><p>Yes. Every sector, all 21 hangar ships, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even.</p></details>
   <details><summary>Do I need to download anything?</summary><p>No. Loot Fleet runs in any modern browser on desktop, tablet or phone. You can also add it to your home screen from the browser menu.</p></details>
   <details><summary>Can I play on my phone?</summary><p>Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom. Upgrade cards and menus are built for touch.</p></details>
-  <details><summary>Is there an iPhone or Android app?</summary><p>Yes, on iPhone and iPad: <a href="https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473" rel="noopener" data-cta="appstore-faq" style="color:var(--cy)">Loot Fleet on the App Store</a>. The Android app update is on its way to Google Play. Your account and progress carry over between the app and the browser.</p></details>
+  <details><summary>Is there an iPhone or Android app?</summary><p>Yes, both: <a href="https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473" rel="noopener" data-cta="appstore-faq" style="color:var(--cy)">Loot Fleet on the App Store</a> for iPhone and iPad, and <a href="https://play.google.com/store/apps/details?id=com.lootfleet.app" rel="noopener" data-cta="googleplay-faq" style="color:var(--cy)">Loot Fleet on Google Play</a> for Android. Your account and progress carry over between the apps and the browser.</p></details>
   <details><summary>Does it work on a Chromebook or school laptop?</summary><p>Yes. Loot Fleet runs in Chrome on any Chromebook, with no download or install. It needs a reasonably modern device with graphics acceleration on.</p></details>
   <details><summary>What kind of game is Loot Fleet?</summary><p>A top-down 3D space shooter in the survivors-like (bullet heaven) style: you steer, your weapons fire on their own, and every level-up offers upgrade cards. On top of that sits a campaign of 18 worlds, loot in ten tiers, 21 ships, an idle auto-farm and a galaxy conquest map.</p></details>
   <details><summary>Do I need an account?</summary><p>No. Tap Play and you're flying straight away as a guest pilot. Your progress saves on that device, and a free account (Google, Apple or email) saves it to the cloud, follows you to every device, puts you on the leaderboard and lets you join the live galaxy turf war. When you sign up, your guest progress moves into your account.</p></details>
@@ -399,12 +458,13 @@ INDEX = f'''
  <span class="kick">Ready for launch</span>
  <h2>Your fleet is <em>waiting</em></h2>
  <p class="lead" style="margin:0 auto">Tap Play and you're in a 2-minute training flight within seconds. No sign-up needed to start.</p>
- <div class="acts"><a class="btn pri lg" href="game.html" data-cta="final">{I('play')}Play free now</a><a class="btn ghost lg" href="game.html#login" data-cta="final-login">{I('user')}Log in</a></div>
+ <div class="acts"><a class="btn pri lg" href="game.html" data-cta="final">{I('play')}<span data-pt>Play free now</span></a><a class="btn ghost lg" href="game.html#login" data-cta="final-login">{I('user')}Log in</a></div>
+ {su_row('final')}
 </div></div></section>
 '''
-LD = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Loot Fleet","url":"https://lootfleet.com/"},{"@type":"Organization","name":"Loot Fleet","url":"https://lootfleet.com/","logo":"https://lootfleet.com/icon-512.png","email":"support@lootfleet.com","sameAs":["https://www.facebook.com/lootfleet","https://lootfleet.itch.io/"]},{"@type":["VideoGame","WebApplication"],"name":"Loot Fleet","url":"https://lootfleet.com/","image":"https://lootfleet.com/img/og.jpg","description":"Free neon 3D space shooter game in the browser. Level up mid-fight, loot rare parts in ten tiers, fly 21 spaceships, conquer a live 468-system galaxy and battle in a five-pilot arena.","genre":["Space shooter","Action roguelite","Survivors-like","Idle"],"gamePlatform":["Web browser","PC","Mac","Chromebook","iOS","Android"],"operatingSystem":"Any (web browser)","applicationCategory":"GameApplication","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473","https://lootfleet.itch.io/loot-fleet","https://www.facebook.com/lootfleet"]},{"@type":"VideoObject","name":"Loot Fleet gameplay","description":"Gameplay of the free 3D space shooter Loot Fleet: combat with the damage meter, a level-up, a boss fight and the galaxy map.","thumbnailUrl":"https://lootfleet.com/img/hero-poster.jpg","contentUrl":"https://lootfleet.com/media/gameplay.mp4","uploadDate":"2026-12-15","duration":"PT30S"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Loot Fleet free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every sector, all 21 hangar ships, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even."}},{"@type":"Question","name":"Do I need to download anything?","acceptedAnswer":{"@type":"Answer","text":"No. Loot Fleet runs in any modern browser on desktop, tablet or phone."}},{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom."}},{"@type":"Question","name":"Is there an iPhone or Android app?","acceptedAnswer":{"@type":"Answer","text":"Yes, on iPhone and iPad: Loot Fleet is on the App Store. The Android app update is on its way to Google Play. Your account and progress carry over between the app and the browser."}},{"@type":"Question","name":"Does it work on a Chromebook or school laptop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Loot Fleet runs in Chrome on any Chromebook, with no download or install."}},{"@type":"Question","name":"What kind of game is Loot Fleet?","acceptedAnswer":{"@type":"Answer","text":"A top-down 3D space shooter in the survivors-like (bullet heaven) style: you steer, your weapons fire on their own, and every level-up offers upgrade cards. It adds an 18-world campaign, ten loot tiers, 21 ships, an idle auto-farm and a galaxy conquest map."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Tap Play and you are flying straight away as a guest. A free account saves your fleet to the cloud and lets you join the live galaxy turf war."}}]}]}</script>'''
+LD = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Loot Fleet","url":"https://lootfleet.com/"},{"@type":"Organization","name":"Loot Fleet","url":"https://lootfleet.com/","logo":"https://lootfleet.com/icon-512.png","email":"support@lootfleet.com","sameAs":["https://www.facebook.com/lootfleet","https://lootfleet.itch.io/"]},{"@type":["VideoGame","WebApplication"],"name":"Loot Fleet","url":"https://lootfleet.com/","image":"https://lootfleet.com/img/og.jpg","description":"Free neon 3D space shooter game in the browser. Level up mid-fight, loot rare parts in ten tiers, fly 21 spaceships, conquer a live 468-system galaxy and battle in a five-pilot arena.","genre":["Space shooter","Action roguelite","Survivors-like","Idle"],"gamePlatform":["Web browser","PC","Mac","Chromebook","iOS","Android"],"operatingSystem":"Any (web browser)","applicationCategory":"GameApplication","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473","https://lootfleet.itch.io/loot-fleet","https://www.facebook.com/lootfleet"]},{"@type":"VideoObject","name":"Loot Fleet gameplay","description":"Gameplay of the free 3D space shooter Loot Fleet: combat with the damage meter, a level-up, a boss fight and the galaxy map.","thumbnailUrl":"https://lootfleet.com/img/hero-poster.jpg","contentUrl":"https://lootfleet.com/media/gameplay.mp4","uploadDate":"2026-12-15","duration":"PT30S"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Loot Fleet free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every sector, all 21 hangar ships, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even."}},{"@type":"Question","name":"Do I need to download anything?","acceptedAnswer":{"@type":"Answer","text":"No. Loot Fleet runs in any modern browser on desktop, tablet or phone."}},{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom."}},{"@type":"Question","name":"Is there an iPhone or Android app?","acceptedAnswer":{"@type":"Answer","text":"Yes, both: Loot Fleet is on the App Store for iPhone and iPad, and on Google Play for Android. Your account and progress carry over between the apps and the browser."}},{"@type":"Question","name":"Does it work on a Chromebook or school laptop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Loot Fleet runs in Chrome on any Chromebook, with no download or install."}},{"@type":"Question","name":"What kind of game is Loot Fleet?","acceptedAnswer":{"@type":"Answer","text":"A top-down 3D space shooter in the survivors-like (bullet heaven) style: you steer, your weapons fire on their own, and every level-up offers upgrade cards. It adds an 18-world campaign, ten loot tiers, 21 ships, an idle auto-farm and a galaxy conquest map."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Tap Play and you are flying straight away as a guest. A free account saves your fleet to the cloud and lets you join the live galaxy turf war."}}]}]}</script>'''
 page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Download)',
- 'Play Loot Fleet free: a neon 3D space shooter game in your browser. Level up mid-fight, loot rare parts and fly 21 spaceships. No download, and also on iPhone.',
+ 'Play Loot Fleet free: a neon 3D space shooter game in your browser. Level up mid-fight, loot rare parts and fly 21 spaceships. No download, and also on iPhone and Android.',
  '', INDEX, LD)
 
 # ------------------------------------------------------------------ guide
@@ -819,7 +879,7 @@ LANDS = [
    ('A galaxy to conquer','Claim star systems on a shared 3D map. They earn credits every hour, even while you are away, and other pilots can try to take them once the capture shield drops.')],
   [('Are these space games really free?','Yes. Everything in Loot Fleet is free to play. An optional Pro subscription speeds up progress.'),
    ('Do I need to download anything?','No. It runs in Chrome, Safari, Edge and Firefox on desktop and mobile. There are also iPhone and Android apps.'),
-   ('Can kids play?','Loot Fleet is cartoon sci-fi combat with ships and robots, no blood and no chat with strangers.')]),
+   ('Can kids play?','Loot Fleet is cartoon sci-fi combat with ships and robots, with no blood. It has a fleet chat where pilots can talk to each other; posting needs a free account, and accounts are for ages 13 and up.')]),
  ('chromebook-games','Chromebook game','Free Chromebook Game: 3D Space Shooter, No Download · Loot Fleet',
   'A free game for Chromebook that runs in Chrome with no download or install. Loot Fleet is a 3D space shooter that works with a trackpad or touchscreen.',
   'A free <em>Chromebook game</em> that runs in Chrome',
@@ -879,7 +939,7 @@ LANDS = [
    ('A war for the whole galaxy','The campaign is a 3D galaxy of 18 worlds in four regions, ending at the Singularity at its centre. Past the campaign, claim systems on the live galaxy map: other pilots who attack a system you hold fight a copy of your ship. Or jump into the Arena, a four-minute, five-pilot free-for-all where AI pilots fill the empty seats.')],
   [('Is this space battle game free?','Yes. Every world, every mode and all 21 hangar ships are free. Loot Fleet Pro is optional and speeds up progress; Arena combat stays even.'),
    ('Do I control a whole fleet?','You fly one ship at a time. Carriers bring their own fighter wings into battle, and your best ship defends the systems you claim on the galaxy map.'),
-   ('Can I play space battles on my phone?','Yes. It runs in your mobile browser, and there is an iPhone app. Drag anywhere to steer and tap the round button for your skill.')]),
+   ('Can I play space battles on my phone?','Yes. It runs in your mobile browser, and there are iPhone and Android apps. Drag anywhere to steer and tap the round button for your skill.')]),
  ('spaceship-upgrade-game','Spaceship upgrade game','Spaceship Upgrade Game: Build Your Ship in 3D, Free · Loot Fleet',
   'A free spaceship upgrade game in your browser. Pick weapon and mod cards mid-fight, upgrade hull, shields and engines between runs, and equip loot in ten tiers.',
   'A <em>spaceship upgrade game</em> where every run makes your ship stronger',
@@ -892,7 +952,7 @@ LANDS = [
    ('Bigger ships, then a second one','When a hull is maxed out for your budget, buy the next one: 21 hangar ships, from the starter Razor interceptor through destroyers, battleships and dreadnoughts to supercarriers. From pilot level 50 a second ship you own flies beside you as a copilot and gets its own upgrades as you level up in flight.')],
   [('Is this spaceship upgrade game free?','Yes. All 21 hangar ships, every upgrade and every mode are free, paid for with credits you earn in battle. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.'),
    ('Do upgrades carry over between runs?','Level-up cards last for one run, which keeps every run fresh. Ship upgrades, equipped parts, the ships you buy and your pilot level are permanent.'),
-   ('Can I upgrade my ship on a phone?','Yes. Loot Fleet runs in your mobile browser and there is an iPhone app. Level-up cards, the Fleet tab and the Loot tab are built for touch.')]),
+   ('Can I upgrade my ship on a phone?','Yes. Loot Fleet runs in your mobile browser, and there are iPhone and Android apps. Level-up cards, the Fleet tab and the Loot tab are built for touch.')]),
 ]
 LAND_LINKS = [(k,n) for k,n,*_ in LANDS]
 # hangar roster (names, classes and blurbs copied from SDEF(...) in src/game.src.html; keep in sync)
@@ -945,7 +1005,7 @@ def land_html(k, name, h1, lead, img, alt, secs, faqs):
     fq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)
     _sm=_small(img); srcset=f' srcset="img/{_sm} 800w, img/{img} {_W}w" sizes="(max-width: 900px) 100vw, 760px"' if _sm else ''
     extra=EXTRA[k]() if k in EXTRA else ''
-    cta = f'<div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0"><a class="btn pri lg" href="game.html" data-cta="land-{k}">{I("play")}Play free now</a><a class="btn ghost lg" href="guides.html">Read the guide</a></div>'
+    cta = f'<div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0"><a class="btn pri lg" href="game.html" data-cta="land-{k}">{I("play")}Play free now</a><a class="btn ghost lg" href="guides.html">Read the guide</a></div>' + su_row(f'land-{k}')
     return f'''<div class="wrap doc">{toc}<article class="prose">
 {crumbs(name)}<span class="kick">{name} · Free · No download</span><h1>{h1}</h1><p class="lead">{lead}</p>{cta}
 <div class="shot"><img src="img/{img}"{srcset} alt="{alt}" width="{_W}" height="{_H}" loading="eager" fetchpriority="high"></div>

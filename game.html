@@ -1326,7 +1326,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.19.2';
+const LF_BUILD='2.19.3';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1467,7 +1467,9 @@ async function emailSubmit(ev){ev.preventDefault();if(!AUTH.cloud)return;const e
 async function forgot(){const email=$('lgE').value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return msg('Type your email above first.');
  const{error}=await AUTH.client.auth.resetPasswordForEmail(email,{redirectTo:NATIVE?WEB_GAME:location.origin+location.pathname});msg(error?friendly(error):'Reset link sent. Check your inbox.',!error)}
 function enterGuest(){try{if(!sessionStorage.getItem('lf2-ga-g')){sessionStorage.setItem('lf2-ga-g','1');track('guest_start')}}catch(_){}if(AUTH.pz){AUTH.pz=0;if(G&&G.state==='pause'){hideLogin();G.state='play';show('hud');return}}if(AUTH.savePrompt||AUTH.guest&&S){saveLater();return}AUTH.guest=true;AUTH.uid=null;try{localStorage.setItem('lf2-guest','1')}catch(_){}sesHello();S=loadLocal(GUEST_KEY);bmApply([],1);ensureStarter();hideLogin();setStatus('local');galInit();galWelcome();enterGame();pushLB();bmReturn()}
-async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){sessionStorage.setItem('lf2-ga-auth','1');const pv=(user.app_metadata||{}).provider||'email',nw=Date.now()-new Date(user.created_at).getTime()<300000;track(nw?'sign_up':'login',{method:pv})}}catch(_){}
+// a sign-up that began on a website button: say which one (the site leaves a note for half an hour)
+function suSrc(nw,pv){try{const[w,t]=(localStorage.getItem('lf2-su-src')||'').split('|');localStorage.removeItem('lf2-su-src');if(nw&&/^[a-z0-9-]{1,40}$/.test(w||'')&&Date.now()-(+t||0)<18e5)track('signup_from_site',{where:w,method:pv})}catch(_){}}
+async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){sessionStorage.setItem('lf2-ga-auth','1');const pv=(user.app_metadata||{}).provider||'email',nw=Date.now()-new Date(user.created_at).getTime()<300000;track(nw?'sign_up':'login',{method:pv});suSrc(nw,pv)}}catch(_){}
  if(AUTH.savePrompt){track('signup_from_prompt',{stage:AUTH.savePrompt});AUTH.savePrompt=0;$('lgGu').textContent='Continue as guest →'}if(G){G.state='over';G=null;show('menu')}$('trLog').classList.add('hide');AUTH.pz=0;
  AUTH.uid=user.id;AUTH.email=user.email||'';AUTH.provider=(user.app_metadata&&user.app_metadata.provider)||'email';AUTH.guest=false;try{localStorage.removeItem('lf2-guest')}catch(_){}
  sesHello();await sesClaim(); // take the session before reading the save, so a copy still open elsewhere cannot write after this
@@ -4852,6 +4854,9 @@ function fgtPick(f,p,st,L2){let b=null,bs=1e18;const calm=G.sv&&G.sv.calm,S2=(G.
  for(const e of G.en){if(e.dead)continue;const df=(e.x-f.x)**2+(e.y-f.y)**2;if(df>S2)continue;const dp=(e.x-p.x)**2+(e.y-p.y)**2;if(dp>L2)continue;if(calm&&(e.type==='drone'||e.type==='brute')&&!seen(e.x,e.y))continue;
   const s=Math.sqrt(df)+.5*Math.sqrt(dp)+(e.fqs===st?e.fq:0)*(e.type==='boss'||e.type==='tank'||e.elite?90:420);if(s<bs){bs=s;b=e}}
  if(b){if(b.fqs!==st){b.fqs=st;b.fq=0}b.fq++}return b}
+// How far a hull reaches from its centre as drawn: about 2.2 times its radius, times the visual scale of a Titan (a copilot's radius is
+// its drawn size already). Its own fighters circle outside that.
+const fgtHull=o=>o.r*(o===G.p?(SHIPS[S.ship].vs||1):1)*2.2;
 function fighters(dt){
  const p=G.p,n=G.fgt.length,rate=p.rate*(p.surge>0?2:1);if(!n)return;
  // how many fighters are already on each target, so a free fighter can pick an uncrowded one
@@ -4866,10 +4871,10 @@ function fighters(dt){
   if(tg&&!sal){if(G.arena){const a=G.t*2.4+i*TAU/n;gx=tg.x+Math.cos(a)*(tg.r+60);gy=tg.y+Math.sin(a)*(tg.r+60)}
    // circle from a distance, the guns reach: head for the ring where it is nearest and then run along it (never through the target); neighbours
    // take different lanes and directions so a wing on one target does not fly in a clump
-   else if(esc){const a=G.t*1.1+(f.co?ic-1:ip-1)*TAU/Math.max(1,f.co?ec:ep),o2=(f.co&&G.co)||p,R=o2.r+110;gx=o2.x+Math.cos(a)*R;gy=o2.y+Math.sin(a)*R} // an escort holds station around its ship
+   else if(esc){const a=G.t*1.1+(f.co?ic-1:ip-1)*TAU/Math.max(1,f.co?ec:ep),o2=(f.co&&G.co)||p,R=Math.max(o2.r+110,fgtHull(o2)+60);gx=o2.x+Math.cos(a)*R;gy=o2.y+Math.sin(a)*R} // an escort holds station around its ship
    else{const R=Math.max(tg.r+90,Math.min(tg.r+FWG.ORB+((i%3)-1)*45,FWG.FIRE-60)),th=Math.atan2(f.y-tg.y,f.x-tg.x)+(i%2?.5:-.5);gx=tg.x+Math.cos(th)*R;gy=tg.y+Math.sin(th)*R}}
   else if(f.it){gx=f.it.x;gy=f.it.y;if((f.it.x-f.x)**2+(f.it.y-f.y)**2<45*45){f.it.pull=1;f.it=null;ringFx(f.x,f.y,28,C(p.col,1.6),.25)}}
-  else{const a=G.t*1.4+i*TAU/n,o=(f.co&&G.co)||p,R=o.r+56+(i%2)*44;gx=o.x+Math.cos(a)*R;gy=o.y+Math.sin(a)*R} // two lanes, so a big wing at the 2.19.2 size has room
+  else{const a=G.t*1.4+i*TAU/n,o=(f.co&&G.co)||p,R=Math.max(o.r+56,fgtHull(o)+10)+(i%2)*44;gx=o.x+Math.cos(a)*R;gy=o.y+Math.sin(a)*R} // two lanes, so a big wing at the 2.19.2 size has room
   // long legs are flown on afterburner: up to 1200 a second when the goal is far, the old 520 once it is close
   const dx=gx-f.x,dy=gy-f.y,d=Math.hypot(dx,dy)||1,sp=Math.min((f.it?620:520)+Math.min(680,Math.max(0,d-420)*.6),d*4+120),k=Math.min(1,dt*4);f.vx+=(dx/d*sp-f.vx)*k;f.vy+=(dy/d*sp-f.vy)*k;f.x+=f.vx*dt;f.y+=f.vy*dt;
   {const ha=Math.atan2(f.vy,f.vx),pa=f.pa??ha,da=((ha-pa+Math.PI*3)%TAU)-Math.PI;f.pa=pa+da*Math.min(1,dt*10);f.bank=(f.bank||0)+(clamp(-da/Math.max(dt,.004)*.05,-1,1)-(f.bank||0))*Math.min(1,dt*6)}

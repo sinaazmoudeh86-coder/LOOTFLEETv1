@@ -1,82 +1,82 @@
 {
  "/": {
   "date": "2026-12-25",
-  "sha": "f7ae2ebf5344d8067901b7dcae7deed418ee87ca998e27085b3bb59c7b99589a"
+  "sha": "278824f0c3f01a277f879b707eab7f44f46a2b608e6d6546f382d80a86c92d7b"
  },
  "browser-games-no-download": {
   "date": "2026-12-25",
-  "sha": "e42af3b5d7bedf81885c596fb7fa3a0098dfc0620f154ad4a1fd73e8f617f486"
+  "sha": "878127efe89699fc20a3c9380614cc356749effbdbd4ead3bdb59f4b4b34bbdb"
  },
  "bullet-heaven-games": {
   "date": "2026-12-25",
-  "sha": "69178f645b3c5a0344b0f3d538ac236c086a96de25d2e647ba76727620597b35"
+  "sha": "c74c6105cd06c1a499aa5f0e3605786cff704e67cb472fbe77242d2d1de8170d"
  },
  "chromebook-games": {
   "date": "2026-12-25",
-  "sha": "e9618db66bbd55c66ee0eb8eb16caf74269196fa5ee094a9834cf340accb0d5a"
+  "sha": "d813d455bfee00de95202aafaa82f09a57c1b3ca89951b886b3480013755e73d"
  },
  "free-space-games": {
   "date": "2026-12-25",
-  "sha": "c8910a752d517317c6fe64bb6d39dde6faa612dab8b967a03281e93a0b60ca42"
+  "sha": "35a660efe64b2530919356e7f7301c8bbc02944dcaf739745dccf9222f92858d"
  },
  "galaxy-conquest-game": {
   "date": "2026-12-25",
-  "sha": "07fdb061c40334a67d9b189ed5398cfa111aee2f526cc23c0cde409082d62612"
+  "sha": "075a3b9de32947df3eb4c5c70fb0e88c268bd54d12499bbcb176a6c550590a57"
  },
  "game": {
   "date": "2026-12-25",
-  "sha": "465161e6eaf1fb44b93e3d9c9c84d61d185fddb644c0604eb5d653575be1c44b"
+  "sha": "85bff9780e959c2fd7e086bc225407560fde7322dbda15a4b49379f3114a9565"
  },
  "games-like-vampire-survivors": {
   "date": "2026-12-25",
-  "sha": "8481c6722e8803835fb9bd591820f7602dd96e35ff0a745619914484dd1d9a87"
+  "sha": "78948a63a7e5547b2d16506d91a74ef5c28113ed384ed88544cc9c9e2959557d"
  },
  "guides": {
   "date": "2026-12-25",
-  "sha": "7c7db8ea7b8ebe92a48be39f4e551156259b87fda2f37ea54a93b43e72c687b2"
+  "sha": "b7fbda7f77821c6c5e3f72ed2931bf27ccef6955a885d87671b710902541b65e"
  },
  "idle-space-game": {
   "date": "2026-12-25",
-  "sha": "509a082a4bd8481509d289333a433899841605382a4bf01a54247b81ce6ea852"
+  "sha": "a16077c308fd7faf16a58f318f26a7b5f847a669c586c606f1feedaf449581e4"
  },
  "privacy": {
   "date": "2026-12-25",
-  "sha": "709fbdfd4b7ecb27b7110ac305a5cdd1faf1b5d621c9a26b592a0d18d126a234"
+  "sha": "f933e48ab0d16db75e6fc00f5b0660049b4638996f62eecad45971707a328345"
  },
  "roguelite-games": {
   "date": "2026-12-25",
-  "sha": "4a0f8f3d0bdc010e293674ed5e20b5cdc77503808342bb57d50665be700747cb"
+  "sha": "fab5b8875dcebefcbbeea493578ca0314984a4b727c2af819f04235d9415f217"
  },
  "shoot-em-up-games": {
   "date": "2026-12-25",
-  "sha": "1532e7bcaef56134219481af7019f86c3dc309be242439d8518c70aa8d4a3956"
+  "sha": "da6b32803c9fdec079aaafccd37824617caa8a8d0b500f8a61ebc7f647b4efb9"
  },
  "space-battle-game": {
   "date": "2026-12-25",
-  "sha": "15692c80a78673e4521d6f57398373fe022aa6425a21890613c5187196503319"
+  "sha": "80b08d62cdcd8d9d5ad12a8f1e2b7c19fa5f52cdf0bfa66a82ebf6682976a4e3"
  },
  "space-shooter-game": {
   "date": "2026-12-25",
-  "sha": "9091a714f4f3944c341bf04261453f3117762e17b9ca0463e079ffb83c85724d"
+  "sha": "7a117d53812a7b6b6ced1d312323c7c1b839f3c15ecc96df2048622294816b47"
  },
  "space-survivors": {
   "date": "2026-12-25",
-  "sha": "3420bdaa02ee1ecf7251968a1b96041c74e77d6360df8ba19a389610b8bc7104"
+  "sha": "e489a53e9f79918da351dd748a867dfd77385eec4701cb779c0d7c1044b927d3"
  },
  "spaceship-games": {
   "date": "2026-12-25",
-  "sha": "e41dfb88f652cd2448cf5d86f03ccc19421c1d16a724c2613ddff51e9eccd465"
+  "sha": "c9bca13243ab0efaca9deb6bf0baf771ae4d19f8a24f4745378773e2133b0741"
  },
  "spaceship-upgrade-game": {
   "date": "2026-12-25",
-  "sha": "1bc2f32f9fa9c7b512352379c381d41539b6e6a52400aea432a4f8ca730afadb"
+  "sha": "5a658deae4926ff24d6ae84a3f09aac0f25539ee97751e97c9b29543d2168784"
  },
  "support": {
   "date": "2026-12-25",
-  "sha": "9411ee5d7d78c0621537b18406e80c73833f4508b0c57d15332113111f85b4cd"
+  "sha": "0db8ae0c3613b3c94f83e9d53f6300c2fd2f0e0a097d8784cff0cf41a08bc840"
  },
  "terms": {
   "date": "2026-12-25",
-  "sha": "748f0e0a1bbc210440c34a410169c285005402ccc13a852d42e2087f14643eae"
+  "sha": "bb2b9c8ed9856c1d6af3925b6bcf447db414435d287da916bcd9c1e40daf1b67"
  }
 }

@@ -657,7 +657,7 @@ SUPPORT = f'''<div class="wrap doc">
 <h3>I played the original Loot Fleet. Where is my fleet?</h3><p>Your login still works, but the new game starts a fresh fleet. Your original progress is kept separately and isn't changed.</p>
 <h3>My progress looks out of date on another device.</h3><p>Make sure you're signed in to the same account on both devices, then reload. The Pilot tab shows the sync status.</p>
 <h3>A sign-in button doesn't work.</h3><p>Sign-in sends you to Google or Apple and back. Make sure your browser allows cookies for lootfleet.com, or use email sign-in instead. Some private-browsing modes block this.</p>
-<h3>How do I delete my account?</h3><p>In the game, open the <b>Pilot</b> tab, tap <b>Settings</b> and choose <b>Delete account</b> under Account. It works the same on the website (<a href="game.html">lootfleet.com/game</a>) and in the iPhone and Android apps. The game asks you to confirm, then erases your sign-in, cloud save, ships, galaxy systems and leaderboard entry straight away. This cannot be undone. Purchase records we must keep by law are the only exception.</p><p>If you can't sign in, email <a href="mailto:support@lootfleet.com?subject=Delete%20my%20account">support@lootfleet.com</a> from the address on your account and we'll delete your personal data within 30 days.</p>
+<h3>How do I delete my account?</h3><p>In the game, open the <b>Pilot</b> tab, tap <b>Settings</b> and choose <b>Delete account</b> under Account. It works the same on the website (<a href="game.html">lootfleet.com/game</a>) and in the iPhone and Android apps. The game asks you to confirm, then erases your sign-in, cloud save, ships, galaxy systems and leaderboard entry straight away. This cannot be undone. The <a href="delete-account.html">account deletion page</a> lists exactly what is deleted and what is kept.</p><p>If you can't sign in, email <a href="mailto:support@lootfleet.com?subject=Delete%20my%20account">support@lootfleet.com</a> from the address on your account and we'll delete your personal data within 30 days.</p>
 
 <h2 id="play">Playing</h2>
 <h3>The game is slow or choppy.</h3><p>Close other heavy tabs, make sure hardware acceleration is on in your browser settings, and zoom the camera in a little with the + button. Loot Fleet runs best in an up-to-date Chrome, Edge, Safari or Firefox.</p>
@@ -702,6 +702,48 @@ _SUP_LD={'@context':'https://schema.org','@graph':[
  {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in _faq_from(SUPPORT)]}]}
 page('support.html','Loot Fleet Support: Saves, Sign-in, Pro and Billing Help',_SUP_DESC,
  'support', SUPPORT,'<script type="application/ld+json">'+_json.dumps(_SUP_LD)+'</script>')
+
+# ------------------------------------------------------------------ delete account
+# Google Play's data safety form links to this page. It must name the app, show the steps
+# prominently and say what is deleted and what is kept. Keep it in step with delete-account-v2.
+DELETE = f'''<div class="wrap doc">
+<nav class="toc" aria-label="On this page"><a href="#steps">How to delete</a><a href="#deleted">What is deleted</a><a href="#kept">What is kept</a><a href="#subs">Subscriptions</a></nav>
+<article class="prose">
+{crumbs("Delete your account")}<span class="kick">Account</span>
+<h1>Delete your Loot Fleet account</h1>
+<p>Loot Fleet (on Google Play as Loot Fleet: Space Shooter RPG) lets you delete your account and its data yourself, from inside the game. It takes about a minute and nobody has to approve it.</p>
+
+<h2 id="steps">How to delete your account</h2>
+<ol><li>Open Loot Fleet in the app, or on the web at <a href="game.html">lootfleet.com/game</a>, and sign in to the account you want to delete.</li>
+<li>Open the <b>Pilot</b> tab and tap <b>Settings</b>.</li>
+<li>Under <b>Account</b>, tap <b>Delete account</b>.</li>
+<li>Confirm, then type <b>DELETE</b> when the game asks.</li></ol>
+<p>The account is deleted straight away and cannot be restored.</p>
+<p>Lost your password? On the sign-in screen choose email sign-in, tap <b>Forgot password?</b> and follow the link we email you. If you signed up with Google or Apple, sign in the same way.</p>
+
+<h2 id="deleted">What is deleted</h2>
+<ul><li>Your sign-in: email address, name and, for Google sign-in, the address of your profile picture</li>
+<li>Your cloud save: pilot, ships, parts, credits and progress</li>
+<li>Your galaxy systems, leaderboard and arena entries, and event results</li>
+<li>Your chat messages, in-game mail and feed entries</li>
+<li>Alert tokens for your browser or phone, and your email settings</li>
+<li>Your Loot Fleet Pro status and Black Market ship ownership on our servers</li></ul>
+
+<h2 id="kept">What is kept</h2>
+<ul><li>Payment records held by Stripe, Apple or Google Play, and any purchase records we must keep for tax and accounting. These are kept for as long as the law requires.</li>
+<li>Reports other pilots filed about chat messages, with the reported message and callsign. These are kept for moderation.</li>
+<li>Error reports. These are never linked to an account and are deleted after 30 days.</li>
+<li>Posts already made on our public Discord server that mention your callsign.</li></ul>
+
+<h2 id="subs">Cancel a subscription first</h2>
+<p>Deleting your account does not cancel Loot Fleet Pro. Cancel it before you delete: open Loot Fleet Pro in the game (the PRO badge) and choose <b>Manage subscription</b>, or cancel it in your Apple or Google Play subscriptions.</p>
+<p>More about your data is in the <a href="privacy.html">privacy policy</a>.</p>
+</article></div>'''
+_DEL_DESC='How to delete your Loot Fleet account from inside the game, on the web or in the apps: the steps, what is deleted straight away and what is kept.'
+_DEL_LD={'@context':'https://schema.org','@graph':[
+ {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Delete your account','item':SITE+'/delete-account'}]}]}
+page('delete-account.html','Delete Your Loot Fleet Account and Data',_DEL_DESC,
+ 'support', DELETE,'<script type="application/ld+json">'+_json.dumps(_DEL_LD)+'</script>')
 print('built')
 
 # ------------------------------------------------------------------ legal (carried over from v1, updated for v2 and Pro)
@@ -750,7 +792,7 @@ PRIV_GAME = '''<h2 id="gamedata">03a. Game features and your data</h2>
 <li><b>Alerts.</b> If you turn on alerts, we store a notification token for your browser or phone with your account, together with the type of device and your time-zone offset. Alerts are delivered through your browser's push service, Apple's push service or Google's Firebase Cloud Messaging. You can turn alerts off at any time in Settings.</li>
 <li><b>Email.</b> If you have an account, we send a daily fleet report to your email address through our email delivery provider (Resend). Every report has a one-click unsubscribe link.</li>
 <li><b>What other players and the public can see.</b> Leaderboards, the arena, the galaxy map and the chat show your callsign, ship and game stats to other players. Notable events (for example taking a galaxy system, commissioning a capital ship or Titan Breach results) are also posted with your callsign in the game's live feed and on our public Discord server. Your email address is never shown or posted.</li>
-<li><b>Deleting your account.</b> You can delete your account yourself at any time: in the game, open the Pilot tab, tap Settings and choose Delete account under Account. It works on the website and in the phone apps, takes effect immediately and cannot be undone. Section 07 explains what we may have to keep.</li></ul>'''
+<li><b>Deleting your account.</b> You can delete your account yourself at any time: in the game, open the Pilot tab, tap Settings and choose Delete account under Account. It works on the website and in the phone apps, takes effect immediately and cannot be undone. The <a href="delete-account.html">account deletion page</a> lists what is deleted and what is kept.</li></ul>'''
 legal('privacy.html','privacy.html','Privacy Policy','How Loot Fleet collects, uses and protects your data, including accounts, game saves and Loot Fleet Pro payments.',
  'This policy explains what we collect when you play Loot Fleet, why we collect it, and the choices you have over your data. We keep it plain: no dark patterns, and we never sell your information.',
  COMMON+[('When you buy in-game coins or other items, payment is processed by','When you subscribe to Loot Fleet Pro or make another purchase, payment is processed by'),
@@ -1031,7 +1073,7 @@ for k,name,title,desc,h1,lead,img,alt,secs,faqs in LANDS:
 # sitemap + robots
 from datetime import date as _d
 _today=_d.today().isoformat()
-_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
+_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('delete-account',0.3,'yearly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
 # lastmod moves only when a page's HTML changes (hashes kept in tools/lastmod.json)
 import hashlib as _h
 _lmf=os.path.join(os.path.dirname(os.path.abspath(__file__)),'lastmod.json')

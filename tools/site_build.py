@@ -124,7 +124,7 @@ def nav(active):
 
 FOOT = f'''<footer><div class="wrap">
  <div><a class="logo" href="index.html"><img src="logo.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
- <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}<span data-pt>Play free</span></a></div>
@@ -423,6 +423,7 @@ INDEX = f'''
   <tr><th scope="row">Account</th><td>Not needed to start. A free account (Google, Apple or email) saves your fleet to the cloud</td></tr>
   <tr><th scope="row">How it plays</th><td>You steer and dodge; your weapons aim and fire on their own. Each level you pick 1 of 3 upgrade cards</td></tr>
   <tr><th scope="row">Content</th><td>18 campaign worlds, 21 hangar ships, 19 weapons, 10 defensive systems, loot in 10 tiers, Campaign Tiers with no cap</td></tr>
+  <tr><th scope="row">Play it as</th><td>A <a href="space-shooter-game.html">space shooter</a>, an <a href="auto-shooter-game.html">auto shooter</a>, a <a href="bullet-heaven-games.html">bullet heaven</a> or <a href="space-survivors.html">survivors-like</a> game, a <a href="roguelite-games.html">roguelite</a>, a <a href="spaceship-games.html">spaceship collector</a>, an <a href="idle-space-game.html">idle space game</a> or a <a href="galaxy-conquest-game.html">galaxy conquest game</a></td></tr>
   <tr><th scope="row">Modes</th><td>Campaign, Idle Endless, a live 468-system galaxy turf war, a five-pilot Arena, 8-week Tour of Duty seasons</td></tr>
  </tbody></table></div>
 </div></section>
@@ -464,7 +465,7 @@ INDEX = f'''
 '''
 LD = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Loot Fleet","url":"https://lootfleet.com/"},{"@type":"Organization","name":"Loot Fleet","url":"https://lootfleet.com/","logo":"https://lootfleet.com/icon-512.png","email":"support@lootfleet.com","sameAs":["https://www.facebook.com/lootfleet","https://lootfleet.itch.io/"]},{"@type":["VideoGame","WebApplication"],"name":"Loot Fleet","url":"https://lootfleet.com/","image":"https://lootfleet.com/img/og.jpg","description":"Free neon 3D space shooter game in the browser. Level up mid-fight, loot rare parts in ten tiers, fly 21 spaceships, conquer a live 468-system galaxy and battle in a five-pilot arena.","genre":["Space shooter","Action roguelite","Survivors-like","Idle"],"gamePlatform":["Web browser","PC","Mac","Chromebook","iOS","Android"],"operatingSystem":"Any (web browser)","applicationCategory":"GameApplication","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473","https://lootfleet.itch.io/loot-fleet","https://www.facebook.com/lootfleet"]},{"@type":"VideoObject","name":"Loot Fleet gameplay","description":"Gameplay of the free 3D space shooter Loot Fleet: combat with the damage meter, a level-up, a boss fight and the galaxy map.","thumbnailUrl":"https://lootfleet.com/img/hero-poster.jpg","contentUrl":"https://lootfleet.com/media/gameplay.mp4","uploadDate":"2026-12-15","duration":"PT30S"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Loot Fleet free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every sector, all 21 hangar ships, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even."}},{"@type":"Question","name":"Do I need to download anything?","acceptedAnswer":{"@type":"Answer","text":"No. Loot Fleet runs in any modern browser on desktop, tablet or phone."}},{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom."}},{"@type":"Question","name":"Is there an iPhone or Android app?","acceptedAnswer":{"@type":"Answer","text":"Yes, both: Loot Fleet is on the App Store for iPhone and iPad, and on Google Play for Android. Your account and progress carry over between the apps and the browser."}},{"@type":"Question","name":"Does it work on a Chromebook or school laptop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Loot Fleet runs in Chrome on any Chromebook, with no download or install."}},{"@type":"Question","name":"What kind of game is Loot Fleet?","acceptedAnswer":{"@type":"Answer","text":"A top-down 3D space shooter in the survivors-like (bullet heaven) style: you steer, your weapons fire on their own, and every level-up offers upgrade cards. It adds an 18-world campaign, ten loot tiers, 21 ships, an idle auto-farm and a galaxy conquest map."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"No. Tap Play and you are flying straight away as a guest. A free account saves your fleet to the cloud and lets you join the live galaxy turf war."}}]}]}</script>'''
 page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Download)',
- 'Play Loot Fleet free: a neon 3D space shooter game in your browser. Level up mid-fight, loot rare parts and fly 21 spaceships. No download, and also on iPhone and Android.',
+ 'Play Loot Fleet free: a neon 3D space shooter in your browser. Level up mid-fight, loot rare parts and fly 21 ships. No download; also on iPhone and Android.',
  '', INDEX, LD)
 
 # ------------------------------------------------------------------ guide
@@ -638,7 +639,7 @@ GUIDE = f'''<div class="wrap doc">
 <div class="final" style="margin-top:46px;padding:40px 22px"><h2 style="margin-top:0">Ready to fly?</h2><div class="acts" style="margin-top:16px"><a class="btn pri lg" href="game.html">{I('play')}Play free</a></div></div>
 </article></div>'''
 _GUIDE_TITLE='How to Play Loot Fleet: Ships, Weapons and Arena Guide'
-_GUIDE_DESC='How to play Loot Fleet: combat, weapons and level-up cards, sectors and tiers, all 21 ships, loot, the galaxy territory war, the Arena, Tour of Duty seasons and Pro.'
+_GUIDE_DESC='How to play Loot Fleet: combat, weapons and level-up cards, all 21 ships, loot tiers, the galaxy territory war, the Arena, Tour of Duty seasons and Pro.'
 _GUIDE_LD={'@context':'https://schema.org','@graph':[
  {'@type':'Article','headline':'How to play Loot Fleet','description':_GUIDE_DESC,'url':SITE+'/guides','mainEntityOfPage':SITE+'/guides','inLanguage':'en','author':{'@type':'Organization','name':'Loot Fleet','url':SITE+'/'},'publisher':{'@type':'Organization','name':'Loot Fleet','url':SITE+'/','logo':{'@type':'ImageObject','url':SITE+'/icon-512.png'}},'about':{'@type':'VideoGame','name':'Loot Fleet','url':SITE+'/'}},
  {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Player guide','item':SITE+'/guides'}]}]}
@@ -862,7 +863,7 @@ LANDS = [
    ('Do I have to pay for ships?','No. Twenty hangar ships are bought with in-game credits you earn by playing, and the Vesper hero ship is earned by conquering the Singularity. The titan class is separate: titans can only be ordered by long-time Loot Fleet Pro subscribers, and they are kept out of the Arena.'),
    ('Can I play this spaceship game online with other players?','Yes. The galaxy territory war is shared with real pilots, and the Arena is a five-pilot free-for-all where AI pilots fill empty seats.')]),
  ('idle-space-game','Idle space game','Idle Space Game with Real 3D Combat · Loot Fleet',
-  'An idle space game that is also a real 3D shooter. Let Idle Endless fight for you, earn credits from galaxy territory while you are away, and come back stronger.',
+  'An idle space game that is also a real 3D shooter. Let Idle Endless fight for you, earn credits from galaxy territory while away, and come back stronger.',
   'An <em>idle space game</em> that still feels like a shooter',
   'Play hands-on when you have time and let the fleet keep earning when you do not. Loot Fleet mixes real 3D combat with idle progress.',
   'shot-dps-report.webp','The Loot Fleet damage report showing which weapons did the most damage',
@@ -878,7 +879,7 @@ LANDS = [
   'A <em>survivors-like</em> space game in full 3D',
   'If you love games like Vampire Survivors, Brotato or Soulstone Survivors, this is that loop in space: dodge the swarm, stack weapons and watch the screen melt.',
   'shot-levelup.webp','The Loot Fleet level-up screen with three upgrade cards',
-  [('The bullet-heaven loop, in space','Your weapons fire on their own. You move, dodge and collect XP, and every level you choose one of three cards. Builds snowball fast: a homing needle swarm, a wall of mines, a cryo field that freezes the horde for your rail gun. Nineteen weapons, each with two or three mods and ten of them with a mastery card, make a lot of builds.'),
+  [('The bullet-heaven loop, in space','Your weapons fire on their own, as in any <a href="auto-shooter-game.html">auto shooter</a>. You move, dodge and collect XP, and every level you choose one of three cards. Builds snowball fast: a homing needle swarm, a wall of mines, a cryo field that freezes the horde for your rail gun. Nineteen weapons, each with two or three mods and ten of them with a mastery card, make a lot of builds.'),
    ('Bigger fights, bigger bosses','Each world has three sectors, and each sector ends with a boss. The deeper you go toward the galactic core, the denser the swarm and the tougher the bosses, until the final fight at the black hole pulls you toward its event horizon.'),
    ('A roguelite with a meta game','Between runs you keep what you earned: credits, ships and loot in ten tiers. Higher Campaign Tiers unlock after you clear the galaxy, with rarer drops for the pilots who go back in.'),
    ('Built for the browser','No download, no launcher. It runs on desktop and on phones, with touch controls designed for one-hand play.')],
@@ -886,7 +887,7 @@ LANDS = [
    ('How long is a run?','A sector takes a few minutes, and a planet has three sectors.'),
    ('Can I play it on mobile?','Yes. It runs in your phone browser with touch controls.')]),
  ('galaxy-conquest-game','Galaxy conquest game','Galaxy Conquest Game: Live Space Territory War · Loot Fleet',
-  'Conquer a live galaxy of 468 systems shared with real pilots and AI factions. Win sieges, hold territory behind shields and earn credits every hour. Free in your browser.',
+  'Conquer a live galaxy of 468 systems shared with real pilots and AI factions. Win sieges, hold territory and earn credits every hour. Free in your browser.',
   'A <em>galaxy conquest game</em> on one shared, live map',
   'One galaxy, 468 systems, real pilots and six AI factions. Every system you take pays you, and every system you hold can be taken.',
   'shot-galaxy-map.webp','The Loot Fleet galaxy map with territory held by pilots and AI factions',
@@ -897,8 +898,8 @@ LANDS = [
   [('Is the galaxy really shared with other players?','Yes. Ownership is stored on our servers and updates live. Real pilots and AI factions share the same map.'),
    ('Do I need an account to join the galaxy war?','Yes. A free account (Google, Apple or email) puts your systems on the shared map. You can try everything else as a guest.'),
    ('Can someone take my systems while I am offline?','After the six-hour capture shield ends, yes. That is the turf war. Stronger citadels make your systems harder to take.')]),
- ('games-like-vampire-survivors','Games like Vampire Survivors','Games Like Vampire Survivors: Free 3D Space Survivors-Like · Loot Fleet',
-  'Looking for games like Vampire Survivors? Loot Fleet is a free 3D survivors-like set in space: auto-firing weapons, level-up cards and huge swarms, right in your browser.',
+ ('games-like-vampire-survivors','Games like Vampire Survivors','Games Like Vampire Survivors: Free 3D Space Game · Loot Fleet',
+  'Looking for games like Vampire Survivors? Try Loot Fleet, a free 3D survivors-like in space with auto-firing weapons and level-up cards, in your browser.',
   'Looking for <em>games like Vampire Survivors</em>? Try it in space',
   'Loot Fleet takes the survivors formula you already love (auto-firing weapons, a screen full of enemies, a new upgrade every level) and puts it in a neon 3D space war. It is free and runs in your browser.',
   'shot-levelup.webp','Loot Fleet level-up screen offering three upgrade cards in the middle of a fight',
@@ -909,8 +910,8 @@ LANDS = [
   [('Is Loot Fleet a Vampire Survivors clone?','No. It shares the survivors-like loop of auto-firing weapons and level-up cards, but it is its own game: a 3D space shooter with ships, loot tiers, a campaign and a shared galaxy map. It is not affiliated with Vampire Survivors or its developer.'),
    ('Is it free?','Yes. Every world, every mode and all 21 hangar ships are free. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.'),
    ('Can I play it on a phone?','Yes. Drag anywhere to steer. It also works on iPhone, Android, Chromebook, Mac and PC browsers.')]),
- ('bullet-heaven-games','Bullet heaven game','Bullet Heaven Game Online: Free 3D Space Bullet Heaven · Loot Fleet',
-  'Play a free bullet heaven game online. In Loot Fleet you are the one filling the screen with fire: auto-aiming weapons, stacking upgrades and boss fights in 3D space.',
+ ('bullet-heaven-games','Bullet heaven game','Bullet Heaven Game Online: Free 3D Space Shooter · Loot Fleet',
+  'Play a free bullet heaven game online. In Loot Fleet you fill the screen with fire: auto-aiming weapons, stacking upgrades and boss fights in 3D space.',
   'A free <em>bullet heaven</em> game where the screen is yours',
   'In a bullet hell you dodge the bullets. In a bullet heaven, you are the bullets. Loot Fleet hands you a growing arsenal that fires on its own while you weave through the swarm.',
   'shot-dps.webp','Loot Fleet combat with the live damage meter showing damage per weapon',
@@ -918,7 +919,7 @@ LANDS = [
    ('Bosses that push back','Every few levels a boss dreadnought arrives with its own attack patterns. Elite waves bring armored enemies and shields that need the right weapon to crack.'),
    ('Progress that carries over','Runs end, but the loot comes home. Equip better parts, unlock bigger hulls and push into harder campaign tiers with rarer drops.'),
    ('Plays anywhere','It runs in the browser on PC, Mac, Chromebook, iPhone and Android with no download. Pick it up for one run or settle in for an hour.')],
-  [('What is a bullet heaven game?','A bullet heaven flips a bullet hell around: instead of dodging a screen full of enemy fire, you build up an arsenal until your own attacks fill the screen. Weapons usually fire automatically and you choose upgrades as you level.'),
+  [('What is a bullet heaven game?','A bullet heaven flips a bullet hell around: instead of dodging a screen full of enemy fire, you build up an arsenal until your own attacks fill the screen. Weapons usually fire automatically and you choose upgrades as you level, which is why the genre overlaps with the <a href="auto-shooter-game.html">auto shooter</a>.'),
    ('Is Loot Fleet free?','Yes. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even.'),
    ('Do I need an account?','No. Tap Play and you are flying as a guest. A free account saves your progress to the cloud.')]),
  ('free-space-games','Free space games','Free Space Games Online: Shoot, Loot and Conquer · Loot Fleet',
@@ -946,7 +947,7 @@ LANDS = [
    ('Is it free?','Yes. Pro is optional and speeds up progress.'),
    ('Does it need a fast Chromebook?','No. Auto quality adapts to the device, and you can lower graphics in Pilot settings if it feels slow.')]),
  ('browser-games-no-download','Browser game, no download','Free Browser Game, No Download: 3D Space Shooter · Loot Fleet',
-  'A free browser game with no download and no sign-up to start. Loot Fleet is a 3D space shooter with loot, 21 ships and a live galaxy war, playable on any device.',
+  'A free browser game with no download and no sign-up to start. Loot Fleet is a 3D space shooter with loot, 21 ships and a live galaxy war, on any device.',
   'A free <em>browser game</em>, no download needed',
   'Open the page, tap Play and you are in a fight. Loot Fleet runs on WebGL in any modern browser on PC, Mac, Chromebook, iPhone and Android.',
   'shot-boss.webp','A Loot Fleet sector boss dreadnought facing the player battleship',
@@ -958,7 +959,7 @@ LANDS = [
    ('Will I lose my progress if I close the tab?','No. It saves automatically. A free account backs it up to the cloud as well.'),
    ('Is there an app as well?','Yes. Loot Fleet is also on iPhone and Android, with the same account and progress.')]),
  ('roguelite-games','Roguelite game','Free Roguelite Game in Your Browser: 3D Space Runs · Loot Fleet',
-  'A free roguelite game you can play in your browser. Every Loot Fleet run builds a different ship from random upgrade cards, and your loot and ships carry over between runs.',
+  'A free roguelite game in your browser. Every Loot Fleet run builds a different ship from random upgrade cards, and your loot and ships carry over.',
   'A free <em>roguelite</em> where every run builds a new ship',
   'Each run deals you a different hand of upgrade cards, so no two builds play the same. When the run ends, the loot, credits and ships you earned stay with you.',
   'shot-dps-report.webp','Loot Fleet end-of-run damage report by weapon',
@@ -1005,7 +1006,19 @@ LANDS = [
    ('Bigger ships, then a second one','When a hull is maxed out for your budget, buy the next one: 21 hangar ships, from the starter Razor interceptor through destroyers, battleships and dreadnoughts to supercarriers. From pilot level 50 a second ship you own flies beside you as a copilot and gets its own upgrades as you level up in flight.')],
   [('Is this spaceship upgrade game free?','Yes. All 21 hangar ships, every upgrade and every mode are free, paid for with credits you earn in battle. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.'),
    ('Do upgrades carry over between runs?','Level-up cards last for one run, which keeps every run fresh. Ship upgrades, equipped parts, the ships you buy and your pilot level are permanent.'),
-   ('Can I upgrade my ship on a phone?','Yes. Loot Fleet runs in your mobile browser, and there are iPhone and Android apps. Level-up cards, the Fleet tab and the Loot tab are built for touch.')]),
+   ('Can I upgrade my ship on a phone?','Yes. Loot Fleet runs in your mobile browser, and there are iPhone and Android apps. Level-up cards, the Fleet tab and the Loot tab are built for touch.')]), ('auto-shooter-game','Auto shooter game','Auto Shooter Game: Free 3D Space Shooter Online · Loot Fleet',
+  'A free auto shooter game in your browser. In Loot Fleet your weapons aim and fire on their own: you steer, dodge the swarm and pick upgrades. No download.',
+  'An <em>auto shooter game</em> where you steer and the guns do the rest',
+  'Loot Fleet is a free 3D auto shooter set in space. Every weapon on your ship finds the nearest enemy and fires by itself, so your job is to move, dodge and choose what to bolt on next.',
+  'shot-combat.webp','A Loot Fleet ship whose weapons fire on their own into an enemy swarm',
+  [('How an auto shooter plays','There is no aim button and no fire button. Steer with WASD or the arrow keys, or drag anywhere on a touchscreen, and your weapons lock on to the closest targets and shoot as soon as they are ready. That leaves your attention for the part that decides a run: where you fly. Stay out of the swarm, pull enemies into a line for piercing shots and sweep up the XP crystals that wrecks leave behind.'),
+   ('Your choices are the build','Each time you level up, the game pauses and offers three cards: a new weapon, a level for one you own, a mod or a ship system. There are 19 weapons that all fire on their own, from auto cannons and arc lasers to homing needles, rail guns and a vortex that pulls enemies together, and from pilot level 7 the cards add defensive systems too. How the arsenal combines is up to you. See <a href="spaceship-upgrade-game.html">every way to upgrade a ship</a>.'),
+   ('One button when you want it','Each ship has a skill on a cooldown: press Space or tap the round button and it fires. Carriers add fighter wings that hunt ahead of the ship by themselves and tow loot home. Everything else is automatic.'),
+   ('Short runs, real progress','A sector takes a few minutes and ends with a boss dreadnought that telegraphs its beam attacks, so you have time to get out of the way. The loot you pick up and the credits you earn carry over: equip better parts, upgrade hulls and buy bigger ships from a hangar of 21.'),
+   ('When you want it fully hands-off','Idle Endless sends your ship into a wave that never ends; it flies on autopilot, picks cards for you and banks credits and loot until you call it back. Loot Fleet Pro adds auto battle, which flies, fires the skill and picks upgrades by itself in Campaign and Galaxy fights. Both are optional: the game is built to be played by hand. More on the <a href="idle-space-game.html">idle side of Loot Fleet</a>.')],
+  [('What is an auto shooter game?','An auto shooter is an action game where your weapons aim and fire automatically. You control movement and choose upgrades, so the skill is in positioning and building a strong loadout. Many bullet heaven and survivors-like games work this way.'),
+   ('Is Loot Fleet an auto shooter?','Yes. All 19 weapons fire on their own at the nearest enemies. You steer, dodge, collect XP and pick one of three upgrade cards at each level. The only button is your ship\'s skill.'),
+   ('Is it free, and do I need to download it?','It is free and runs in any modern browser on PC, Mac, Chromebook, iPhone and Android, with iPhone and Android apps too. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.')]),
 ]
 LAND_LINKS = [(k,n) for k,n,*_ in LANDS]
 # hangar roster (names, classes and blurbs copied from SDEF(...) in src/game.src.html; keep in sync)

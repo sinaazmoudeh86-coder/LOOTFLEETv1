@@ -29,6 +29,10 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | TouchArcade forums (iPhone/iPad Games) | READY TO POST (2026-12-25) | - |
 | Reddit r/iosgaming | DRAFT for Sina; Saturday only, [Dev] tag (2026-12-25) | - |
 | Bluesky (#gamedev #indiedev) | READY TO POST; signup may have a CAPTCHA (2026-12-25) | - |
+| Kongregate (submission form) | READY TO POST (2026-12-26) | - |
+| AddictingGames (Game Submissions ticket) | READY TO POST; assets built (2026-12-26) | - |
+| Indie Game Reviewer (contact form) | READY TO SEND (2026-12-26) | - |
+| GAMES.GG free listing | READY TO POST; free tier only, decline the $199 fast-track (2026-12-26) | - |
 
 ---
 
@@ -380,6 +384,79 @@ Still pending from earlier runs (all need a browser): Game Jolt account + page, 
 
 ### Reddit drafts for Sina
 - New: r/iosgaming (item 19), Saturdays only. Still waiting: r/WebGames (item 9).
+
+### Blocked on CAPTCHA/password
+- None hit (no browser). Still open: itch.io login for the Devlogs topic needs Sina's GitHub password (from 2026-12-24).
+
+---
+
+## 2026-12-26 (scheduled run, 13:44 UTC)
+
+No browser or Gmail tools in this cloud run (not linked to Sina's computer), the fourth run in a row. No accounts were made, nothing was posted, Gmail was not touched. Everything below is READY TO POST / READY TO SEND. GA4 referrers (property 571157020): not checked; no GA4 access in this session.
+
+Correction for all drafts: Android is now live on Google Play (https://play.google.com/store/apps/details?id=com.lootfleet.app, per the release log and the homepage). Where an earlier draft says "Android version is in the works", replace it with the Google Play link before posting.
+
+Still pending from earlier runs (all need a browser): Game Jolt account + page, IndieDB account + profile, Newgrounds upload, AlternativeTo, Y8 terms check, Product Hunt account, Alpha Beta Gamer contact, TIGSource post, Pocket Gamer email, TouchArcade thread, Bluesky account, itch.io Devlogs topic (blocked on itch login). Armor Games: emailed 2026-12-24; do not email again.
+
+New assets this run (committed): `portal-kit/ag-thumb-720x468.jpg` (crop of the 16:9 cover) and `portal-kit/ag-preview-275x157.mp4` (8 s, 125 KB, cut from `media/gameplay-720.mp4`), sized for AddictingGames.
+
+### 21. Kongregate: READY TO POST (Google Form)
+- How: Kongregate's "Kongregate Game Submissions" Google Form (https://docs.google.com/forms/d/e/1FAIpQLScJjPuHzV-B2GDetqFR_r4F7Nlc29TZ8RFcAUb9JUG0oIxkJg/viewform, "created inside of Kongregate.com"). No exclusivity, revenue-share or fee terms on the form. If they reply with a publishing offer or contract, stop and ask Sina.
+- Exact answers:
+  - Contact email: rafeekiwins@gmail.com
+  - Game name: Loot Fleet
+  - Company/Developer: Sina (solo developer)
+  - Description: `Loot Fleet is a neon 3D space shooter in the survivors-like (bullet heaven) style. You only steer; your weapons aim and fire on their own while swarms close in. Each level-up is a choice between upgrade cards, a run lasts about two minutes and ends with a sector boss. 21 ships with their own skills, 19 weapons, 10 loot tiers, an 18-world campaign, a galaxy map to take from AI factions, daily missions and an idle auto-farm.`
+  - Playable in a browser: Yes (https://lootfleet.com; HTML5 build ready as dist/lootfleet-itch.zip)
+  - Monetization: Other: `Free. Optional Pro upgrade on lootfleet.com and in the apps; the portal build has no ads, purchases or analytics.`
+  - Store links: https://lootfleet.itch.io/loot-fleet , https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473 , https://play.google.com/store/apps/details?id=com.lootfleet.app
+  - Video: https://lootfleet.com/media/gameplay.mp4
+
+### 22. AddictingGames: READY TO POST (Game Submissions ticket)
+- How (https://new.addictinggames.com/about/upload): zip the HTML5 files and open a "Game Submissions ticket" with 10 items. Rules: responsive to resizing, mobile controls, "remove all 3rd party tracking", no links to other sites unless declared (ads count), say if the game is available elsewhere. They mention "Developer Sponsorship"; no terms stated. If they offer sponsorship, exclusivity or a contract, stop and ask Sina. Page date not visible: check the ticket link still works.
+- Build: `python3 tools/build_portal.py itch` → `dist/lootfleet-itch.zip` (portal builds have no analytics, so the tracking rule is met).
+- Ticket fields:
+  1. Title: Loot Fleet
+  2. Dimensions: dynamic (fills the frame; designed at 1280×720)
+  3. Play online: https://lootfleet.itch.io/loot-fleet
+  4. HTML5 archive: dist/lootfleet-itch.zip (index.html at the zip root)
+  5. Thumbnail 720×468: portal-kit/ag-thumb-720x468.jpg
+  6. Video thumbnail 275×157 MP4 (≤1 MB): portal-kit/ag-preview-275x157.mp4
+  7. Description: the "Full description" from portal-kit/LISTING.md
+  8. Instructions: `Move with WASD or the arrow keys, or drag on touch screens. Your weapons aim and fire automatically. Space or the skill button fires your ship skill. Esc or P pauses. Pick an upgrade card at each level-up, survive the timer and beat the boss.`
+  9. Developer name: Sina (Loot Fleet)
+  10. Social: https://lootfleet.com
+  - Also available elsewhere: `Yes: lootfleet.com, itch.io, the App Store and Google Play. The build contains no external links or ads.`
+
+### 23. Indie Game Reviewer: READY TO SEND (contact form, one message)
+- How (https://indiegamereviewer.com/contact-indie-game-reviewer/, site updated 2026-12-01): contact form (name, email, subject, message). They want a full game, a download link or two codes, a trailer link and a short description. "IGR never charges for reviews." Real IGR staff write only from @indiegamereviewer.com addresses; ignore anyone else asking for money.
+- Exact message:
+
+> **Name:** Sina
+> **Email:** rafeekiwins@gmail.com
+> **Subject:** Review submission: Loot Fleet, a free neon 3D survivors-like space shooter
+>
+> Hi IGR team,
+>
+> I'm Sina, the solo developer of Loot Fleet, a free 3D space shooter in the survivors-like style. You only steer; your weapons aim and fire on their own, each level-up is a pick between upgrade cards, and a run is about two minutes before a sector boss. It's the full game, free with no codes needed:
+>
+> - Browser: https://lootfleet.com (also on itch.io: https://lootfleet.itch.io/loot-fleet, with a downloadable HTML5 build)
+> - iPhone/iPad: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+> - Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
+> - Gameplay clip: https://lootfleet.com/media/gameplay.mp4
+>
+> 21 ships with their own skills, 19 weapons, 10 loot tiers, an 18-world campaign, a galaxy map to take from AI factions and an idle auto-farm. Happy to send screenshots or answer questions.
+>
+> Thanks for considering it,
+> Sina
+
+### 24. GAMES.GG free listing: READY TO POST
+- How: free directory listing at partners.games.gg/free-listing, described as "no commitment or exclusivity", standard review about 3 weeks (per https://games.gg/news/indie-game-free-listing-platforms/, written by GAMES.GG itself). Use the FREE tier only: do not pick the $199 fast-track or the paid Indie Growth Program. Read the form's terms before submitting; stop and ask Sina if there's any licence, exclusivity or payment.
+- Fields: Name `Sina`; Email `rafeekiwins@gmail.com`; Studio `Loot Fleet (solo developer)`; Genre `Action / Shooter (survivors-like)`; Store link `https://lootfleet.com` (add App Store and Google Play if there are extra fields).
+- One-sentence description: `A free neon 3D survivors-like space shooter: you steer, your guns fire on their own, and every level-up is a pick between upgrade cards, in the browser, on iPhone and on Android.`
+
+### Reddit drafts for Sina
+- No new Reddit draft this run. Waiting: r/WebGames (item 9) and r/iosgaming (item 19; Saturdays only, today 2026-12-26 is a Saturday if the self-promo pin is up). Add the Google Play link to both.
 
 ### Blocked on CAPTCHA/password
 - None hit (no browser). Still open: itch.io login for the Devlogs topic needs Sina's GitHub password (from 2026-12-24).

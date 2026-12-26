@@ -1326,7 +1326,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.19.1';
+const LF_BUILD='2.19.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -4841,7 +4841,7 @@ function weapons2(dt){
 // Fighter wing (rebalanced in 2.19.0: 60 a shot and a reach of 1,900 / 5,600 made carriers out-fight the dreadnoughts above them; 2.19.1: guns reach 760, 60% less than the 1,900 of 2.18.0). D: damage a shot (AD: in the Arena). SEEK: how far from itself a fighter looks for a target. LEASH: how far from the ship a hunter's target may be.
 // ESC: the same limit for escorts. One fighter in three is an escort, so the ship always keeps part of its wing in sight; the rest hunt across the sector.
 // FIRE: how far a fighter shoots. ORB: how far out it circles its target. EL: the elemental round cards. SLOW/BURN/STUN: what one rank of each gives.
-const FWG={D:25,AD:6,SEEK:2800,LEASH:3600,FIRE:760,ORB:520,EL:['fCr','fIg','fSh'],SLOW:.15,BURN:.3,STUN:.07,NO:()=>0};
+const FWG={D:25,AD:6,SEEK:2800,LEASH:3600,FIRE:760,ORB:520,SZ:17,TL:1.6,TN:15,TQ:200,TW:128,TLEN:165,EL:['fCr','fIg','fSh'],SLOW:.15,BURN:.3,STUN:.07,NO:()=>0};
 // Arena matches keep the numbers from before 2.17.1 for the fighter wing, Sentry Drop and Napalm Trail, so they stay even: arK(k) is k in the Arena, 1 anywhere else.
 const arK=k=>G&&G.arena?k:1;
 // A part lying anywhere inside the leash gets one fighter to tow it home, even mid-fight (busy). Crystals are fetched only by idle fighters, near the ship.
@@ -4866,10 +4866,10 @@ function fighters(dt){
   if(tg&&!sal){if(G.arena){const a=G.t*2.4+i*TAU/n;gx=tg.x+Math.cos(a)*(tg.r+60);gy=tg.y+Math.sin(a)*(tg.r+60)}
    // circle from a distance, the guns reach: head for the ring where it is nearest and then run along it (never through the target); neighbours
    // take different lanes and directions so a wing on one target does not fly in a clump
-   else if(esc){const a=G.t*1.1+i*TAU/n,o2=(f.co&&G.co)||p,R=o2.r+110;gx=o2.x+Math.cos(a)*R;gy=o2.y+Math.sin(a)*R} // an escort holds station around its ship
-   else{const R=tg.r+FWG.ORB+((i%3)-1)*45,th=Math.atan2(f.y-tg.y,f.x-tg.x)+(i%2?.5:-.5);gx=tg.x+Math.cos(th)*R;gy=tg.y+Math.sin(th)*R}}
+   else if(esc){const a=G.t*1.1+(f.co?ic-1:ip-1)*TAU/Math.max(1,f.co?ec:ep),o2=(f.co&&G.co)||p,R=o2.r+110;gx=o2.x+Math.cos(a)*R;gy=o2.y+Math.sin(a)*R} // an escort holds station around its ship
+   else{const R=Math.max(tg.r+90,Math.min(tg.r+FWG.ORB+((i%3)-1)*45,FWG.FIRE-60)),th=Math.atan2(f.y-tg.y,f.x-tg.x)+(i%2?.5:-.5);gx=tg.x+Math.cos(th)*R;gy=tg.y+Math.sin(th)*R}}
   else if(f.it){gx=f.it.x;gy=f.it.y;if((f.it.x-f.x)**2+(f.it.y-f.y)**2<45*45){f.it.pull=1;f.it=null;ringFx(f.x,f.y,28,C(p.col,1.6),.25)}}
-  else{const a=G.t*1.4+i*TAU/n,o=(f.co&&G.co)||p;gx=o.x+Math.cos(a)*(o.r+56);gy=o.y+Math.sin(a)*(o.r+56)}
+  else{const a=G.t*1.4+i*TAU/n,o=(f.co&&G.co)||p,R=o.r+56+(i%2)*44;gx=o.x+Math.cos(a)*R;gy=o.y+Math.sin(a)*R} // two lanes, so a big wing at the 2.19.2 size has room
   // long legs are flown on afterburner: up to 1200 a second when the goal is far, the old 520 once it is close
   const dx=gx-f.x,dy=gy-f.y,d=Math.hypot(dx,dy)||1,sp=Math.min((f.it?620:520)+Math.min(680,Math.max(0,d-420)*.6),d*4+120),k=Math.min(1,dt*4);f.vx+=(dx/d*sp-f.vx)*k;f.vy+=(dy/d*sp-f.vy)*k;f.x+=f.vx*dt;f.y+=f.vy*dt;
   {const ha=Math.atan2(f.vy,f.vx),pa=f.pa??ha,da=((ha-pa+Math.PI*3)%TAU)-Math.PI;f.pa=pa+da*Math.min(1,dt*10);f.bank=(f.bank||0)+(clamp(-da/Math.max(dt,.004)*.05,-1,1)-(f.bank||0))*Math.min(1,dt*6)}
@@ -4878,7 +4878,7 @@ function fighters(dt){
    if(cr)ec.push('#8fe6ff');if(ig)ec.push('#ff8a3d');if(sh)ec.push('#fff08c'); // a wing with several kinds of rounds alternates their colours
    G.pb.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:far?FWG.FIRE/v+.3:.5,dmg:(o?o.fd:FWG.D*p.dmg*p.fdm*(1+.25*mo('fD'))*specMul('fighters'))*arK(FWG.AD/FWG.D),pierce:0,hit:new Set(),c:ec.length?C(ec[(f.sn=(f.sn||0)+1)%ec.length],2.3):C(o?o.col:p.col,2),w:ec.length?2.4:2,s:.6,src:o?'co':'fighters',
     home:far?1:0,tg:far?tg:null,fst:far?3:0,slw:FWG.SLOW*cr,ign:ig?1:0,ig:FWG.BURN*ig,stn:FWG.STUN*sh,vn:(o||p).vn,vnx:(o||p).vnx});if(!o)sfx('fgt')}
-  if(Math.random()<.35)G.fx.push({k:'p',x:f.x,y:f.y,h:22,vx:0,vy:0,vh:0,g:0,life:.2,max:.2,c:C(o?o.col:p.col,1)})})}
+ })}
 function skillsTick(dt){
  for(const w of G.wells){w.t-=dt;const wR=w.big?660:340,wD=w.big?110:28;for(const e of G.en){if(e.dead)continue;const dx=w.x-e.x,dy=w.y-e.y,d=Math.hypot(dx,dy)||1;if(d<wR){if(e.type!=='boss'){const s=Math.min(w.big?520:320,d*3);e.x+=dx/d*s*dt;e.y+=dy/d*s*dt}SRC=w.big?'sk_horizon':'sk_gravity';hitE(e,wD*G.p.dmg*dt,false)}}
   if(Math.random()<.8)G.fx.push({k:'p',x:w.x+rand(-300,300),y:w.y+rand(-300,300),h:rand(5,40),vx:0,vy:0,vh:0,g:0,life:.4,max:.4,c:C('#b88cff',1.4),well:w})}
@@ -5104,9 +5104,9 @@ const c={drone:0,spitter:0,brute:0,lancer:0,tank:0,gunship:0};let hc=0,ac=0,b=nu
  n=0;for(const q of G.mort){if(q.t<0)continue;const f=clamp(q.t/q.dur,0,1),rr=q.rad*p.splash;setI(mortM,n,q.px,q.ph,q.py,clock*5,clock*3,0,8,8,8,C('#c8ff5a',2));setI(markM,n++,q.x,3,q.y,0,0,0,rr,1,rr,C('#c8ff5a',.2+f*.6))}fin(mortM,n);fin(markM,0);
  shM.visible=p.sh>0&&activeShip.visible;if(shM.visible){shM.position.copy(activeShip.position);shM.material.uniforms.uT.value=clock;shM.scale.setScalar(p.r*1.75+12);shM.rotation.y=clock*.3;shM.material.color.copy(C('#3df0ff',.006+Math.max(0,p.shHit)*1.6+(p.sh/p.shMax)*.01))}
  siM.visible=false;if(siM.visible){const R=(110+18*G.weap.siphon)*p.splash*(1+.2*mo('siR'));siM.position.set(p.x,4,p.y);siM.scale.setScalar(R);siM.material.color.copy(C('#ff4dd2',.5+Math.sin(clock*6)*.2))}
- n=0;{let nv=0;for(const f of G.fgt){if(n+nv>=64)break;const a=f.pa??Math.atan2(f.vy,f.vx),h=26+Math.sin(clock*2.3+n+nv)*3,sc=8.5,o=f.co&&G.co?G.co:p;
+ n=0;{let nv=0;for(const f of G.fgt){if(n+nv>=64)break;const a=f.pa??Math.atan2(f.vy,f.vx),h=26+Math.sin(clock*2.3+n+nv)*3,sc=FWG.SZ,o=f.co&&G.co?G.co:p;fgtTrail(f,h,a,o,sc*(o.vn?1.12:1),G.fgt.length);
    if(o.vn){const vs=sc*1.12;setI(fgvM,nv,f.x,h,f.y,f.bank||0,-a,0,vs,vs,vs,BMH);setI(fgvW,nv++,f.x,h,f.y,f.bank||0,-a,0,vs,vs,vs,C(o.col,2.6)); // a venom drone: green haze under it, and it drips
-    fxA(f.x,h-3,f.y,0,34,34,FXF.GLOW,0,.03,.4,.03,1,0);if(G.state==='play'&&Math.random()<dt*1.1){const d=fxS(FXF.DROP,0,f.x,f.y,h-3,.5,4.6,2.6,.2,1.4,.1,.9);d.vh=-12;d.gv=150}}
+    fxA(f.x,h-3,f.y,0,62,62,FXF.GLOW,0,.03,.4,.03,1,0);if(G.state==='play'&&Math.random()<dt*1.1){const d=fxS(FXF.DROP,0,f.x,f.y,h-4,.5,7,4,.2,1.4,.1,.9);d.vh=-12;d.gv=150}}
    else{setI(fgtM,n,f.x,h,f.y,f.bank||0,-a,0,sc,sc,sc,C('#b9c2d6',1));setI(fgtW,n++,f.x,h,f.y,f.bank||0,-a,0,sc,sc,sc,C(o.col,1.9))}}fin(fgtM,n);fin(fgtW,n);fin(fgvM,nv);fin(fgvW,nv)}
  n=0;for(const s of G.strikes){const pr=clamp(s.t/s.delay,0,1),on=s.fired;setI(colM,n++,s.x,on?300:300,s.y,0,0,0,on?40:6+pr*6,600,on?40:6+pr*6,on?C(s.c||'#ffffff',2):C(s.c||'#9ff3ff',.3+pr))}fin(colM,n);
  wellG.visible=G.wells.length>0;if(wellG.visible){const w=G.wells[0];wellG.position.set(w.x,4,w.y);wellRings.forEach((r,i)=>{const s=((clock*.8+i/3)%1);r.scale.setScalar((w.big?660:340)*(1-s)+10);r.material.color.copy(C(w.big?'#9a5cff':'#b88cff',(w.big?2.4:1.6)*s))})}
@@ -5374,6 +5374,30 @@ function fx2Ship(sm,p,thr){const u=sm.userData,c=C(p.surge>0?'#ffe95a':p.col,1),
    fxA((x0+x1)/2,(a[i+1]+a[i+5])/2,(z0+z1)/2,Math.atan2(dz,dx),l+.25,w0*(.35+.65*(1-age)),FXF.BEAM,1,r*k*al,g*k*al,b*k*al,1,hot*k)}};
  if(sp>.12){rib(W.e,.45,sc*(p.surge>0?1.5:1.05),c.r,c.g,c.b,.6*Math.min(1,sp*1.4),.2);if(FXQ()>=1&&sp>.45){rib(W.l,.3,3.2,.7,.85,1,.42*sp,0);rib(W.r,.3,3.2,.7,.85,1,.42*sp,0)}}
  if(u.bm&&G.state==='play')bmTrail(sm,p)}
+// ---- fighter contrails (2.19.2) ----
+// Each fighter trails a braid: two strands in its carrier's colour that weave across each other behind the hull, with an engine light at the
+// tail. Nothing else in a fight draws a braid, so a wing can be told from shots and missiles at a glance.
+// A point is laid every 1/30 s but never closer than 12 units to the last. The braid is FWG.TLEN long at hunting speed and shorter when the
+// fighter is slow, so it stays a tail behind one fighter and escorts circling their ship do not join up into a ring. It fades along its length; a parked fighter's braid fades out in
+// FWG.TL seconds. A big wing gets shorter braids (FWG.TQ segments are shared out between the fighters); low graphics draws one plain streak.
+function fgtTrail(f,h,a,o,sc,nf){
+ const T=f.tr||(f.tr={a:[],t:-9,ph:Math.random()*TAU}),A=T.a,now=G.t,q=FXQ();let L=A.length;
+ if(L&&(now<T.t||(f.x-A[L-5])**2+(f.y-A[L-3])**2>300*300)){A.length=0;L=0} // a new flight or a jump: no streak across the map
+ const hl=L?Math.hypot(f.x-A[L-5],f.y-A[L-3]):0,hp=T.ph+Math.min(TAU*hl/FWG.TW,TAU/8);
+ if(!L||(now-T.t>=.033&&hl>=12)){T.t=now;T.ph=L?hp:T.ph;A.push(f.x,h,f.y,now,T.ph);if(A.length>5*FWG.TN)A.splice(0,A.length-5*FWG.TN);L=A.length}
+ const c=C(o.col,1),cr=c.r,cg=c.g,cb=c.b,tx=f.x-Math.cos(a)*sc*.9,tz=f.y-Math.sin(a)*sc*.9;
+ fxA(tx,h,tz,0,sc*1.15,sc*1.15,FXF.GLOW,0,cr*.75,cg*.75,cb*.75,1,.35); // engine light
+ const keep=Math.max(4,Math.min(FWG.TN,Math.round(FWG.TQ/Math.max(1,nf)))),ML=FWG.TLEN*Math.min(1,keep/10)*clamp(Math.hypot(f.vx,f.vy)/520,.35,1),amp=sc*.5,w=sc*.9,R2=sc*sc*.81,vb=o.vn?.72:1; // a slow escort trails a short braid, a hunter at speed the full one
+ let x1=tx,h1=h,z1=tz,p1=hp,run=0,sg=0;
+ for(let i=L-5;i>=0&&sg<keep;i-=5){const x0=A[i],z0=A[i+2];if((x0-f.x)**2+(z0-f.y)**2<R2)continue; // this point is still under the hull
+  const h0=A[i+1],age=(now-A[i+3])/FWG.TL;if(age>=1)break;const p0=A[i+4],dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz);
+  if(l>.5&&l<300){const fr=1-(run+l*.5)/ML;if(fr<=0)break;const k=Math.pow(fr,1.2)*Math.min(1,(1-age)*4),mx=(x0+x1)/2,mh=(h0+h1)/2,mz=(z0+z1)/2;
+   if(q<1)fxA(mx,mh,mz,Math.atan2(dz,dx),l+.4,w*.95*(.45+.55*fr),FXF.BEAM,1,cr*k*1.4*vb,cg*k*1.4*vb,cb*k*1.4*vb,1,.35*k*vb);
+   else{const nx=-dz/l,nz=dx/l,o0=Math.sin(p0)*amp,o1=Math.sin(p1)*amp,om=(o0+o1)*.5,od=o1-o0;
+    for(let sd=1;sd>=-1;sd-=2){const ex=dx+nx*od*sd,ez=dz+nz*od*sd;
+     fxA(mx+nx*om*sd,mh,mz+nz*om*sd,Math.atan2(ez,ex),Math.hypot(ex,ez)+.4,w*(.45+.55*fr),FXF.BEAM,1,cr*k*1.35*vb,cg*k*1.35*vb,cb*k*1.35*vb,1,.45*k*vb)}
+    if(q>=2||sg<4)fxA(mx,mh,mz,Math.atan2(dz,dx),l+.4,sc*2.6*(.6+.4*fr),FXF.BEAM,1,cr*k*.16*vb,cg*k*.16*vb,cb*k*.16*vb,1,0)}}
+  run+=l;sg++;x1=x0;h1=h0;z1=z0;p1=p0}}
 function fx2Hurt(dt){const p=G.p;if(G.state!=='play'||p.hp<=0||p.hp>p.maxHp*.3)return;G.smk=(G.smk||0)-dt;if(G.smk>0)return;G.smk=.07;const k=1-p.hp/(p.maxHp*.3),h=14+p.r*.4;
  let o=fxS(FXF.SMOKE,2,p.x+rand(-.3,.3)*p.r,p.y+rand(-.3,.3)*p.r,h,rand(.55,.9),p.r*1.1,p.r*(2.6+k),.05,.045,.05,.62+.2*k);o.fi=.15;o.vh=rand(20,45);o.vx=-p.vx*.3;o.vz=-p.vy*.3;o.rot=rand(0,TAU);o.vr=rand(-1,1);
  if(Math.random()<.45+.3*k){o=fxS(FXF.PUFF,0,p.x+rand(-.4,.4)*p.r,p.y+rand(-.4,.4)*p.r,h+2,rand(.16,.26),p.r*.5,p.r*1.1,1.5,.6,.12,.8);o.hot=.6;o.rot=rand(0,TAU);o.vx=-p.vx*.2;o.vz=-p.vy*.2}

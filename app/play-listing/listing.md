@@ -104,12 +104,12 @@ Play Console > App content > Data safety. Sent with app 2.0.7. Approved by Sina 
 - "Optional" because the game can be played as a guest with no account; error reports are sent for everyone.
 - Not collected: location, contacts, photos, files, calendar, web history, advertising ID. The apps carry no ads and no analytics SDK.
 
-## Content rating questionnaire (draft saved 2026-12-26, NOT submitted)
-Play Console > App content > Content ratings > Incomplete questionnaire. Contact email as on the June certificate. Category: Game.
+## Content rating questionnaire (submitted 2026-12-26 12:04 CT)
+Play Console > App content > Content ratings. Contact email as on the June certificate. Category: Game. Sent for review the same minute.
 - Violence: yes. Against humans (implied only: the pilot's own crewed ship is shot at): fantastical, not pixelated or childlike, unrealistic reactions, "implied but not seen", no blood, not a war setting, no innocents harmed, no fierce sounds or dark overtones. Against non-humans (the swarm's uncrewed ships): fantastical, unrealistic reactions, often seen from a distance, no blood, creatures not human-like, no real animals, no fierce sounds or dark overtones.
 - Fear, sexuality, gambling, language, controlled substances, crude humour: no.
 - Digital purchases: yes, purchases of digital goods. No cash rewards, no NFTs, no trading between players.
-- "Can these purchases include random items ... or items that can improve the rate of earning random items (e.g., random drop boosts)": Yes as the game stands, because Loot Fleet Pro gives +50% part drop chance. This one answer waits for Sina (see app/RELEASE-LOG.md).
+- "Can these purchases include random items ... or items that can improve the rate of earning random items (e.g., random drop boosts)": Yes, because Loot Fleet Pro gives +50% part drop chance. Sina chose to keep that perk (chat, 2026-12-26 12:02 CT) knowing the ratings it gives: Brazil 18+, Australia Mature, Germany USK 12 and the label "In-Game Purchases (Includes Random Items)". The resulting ratings are listed in app/RELEASE-LOG.md.
 - Users interact: yes (fleet chat). Block: yes. Report: yes. Chat moderation: yes. Friends-only mode: no.
 - No location sharing, Nazi symbols, content against Korea's national identity, terrorism, or realistic crime.
 

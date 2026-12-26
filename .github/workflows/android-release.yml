@@ -1,6 +1,7 @@
 # Builds the Loot Fleet Android app (com.lootfleet.app) from the live web game as a signed App Bundle,
 # and uploads it to Google Play when the Play secret is set.
 # Run it from GitHub: Actions > "Android release" > Run workflow.
+# The "What's new" text sent with the build is app/play-listing/whatsnew/whatsnew-en-US (500 characters at most).
 #
 # Repository secrets (Settings > Secrets and variables > Actions):
 #   ANDROID_UPLOAD_KEYSTORE_B64       base64 of the upload keystore (lootfleet-upload.jks)
@@ -23,6 +24,10 @@ on:
       upload:
         description: Upload the bundle to Google Play (false = build check only)
         default: 'true'
+        required: false
+      status:
+        description: Release status on that track (draft = finish the release in Play Console, completed = roll it out to everyone on the track)
+        default: 'draft'
         required: false
 jobs:
   build:
@@ -83,12 +88,30 @@ jobs:
           echo "$PLAY_JSON" > "$RUNNER_TEMP/play.json"
           echo "PLAY_JSON_FILE=$RUNNER_TEMP/play.json" >> "$GITHUB_ENV"
       - name: Send the bundle to Play
+        id: play
         if: env.PLAY_JSON_FILE != ''
+        continue-on-error: ${{ inputs.track == 'production' }}   # a refused production upload falls back to the internal track below
         uses: r0adkll/upload-google-play@v1
         with:
           serviceAccountJson: ${{ env.PLAY_JSON_FILE }}
           packageName: com.lootfleet.app
           releaseFiles: app/android/app/build/outputs/bundle/release/app-release.aab
           track: ${{ inputs.track }}
-          status: draft
+          status: ${{ inputs.status || 'draft' }}
+          whatsNewDirectory: app/play-listing/whatsnew
           releaseName: ${{ inputs.version }} (${{ github.run_number }})
+      - name: Production upload refused, so keep the bundle on the internal track as a draft (promote it in Play Console)
+        if: env.PLAY_JSON_FILE != '' && steps.play.outcome == 'failure'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: ${{ env.PLAY_JSON_FILE }}
+          packageName: com.lootfleet.app
+          releaseFiles: app/android/app/build/outputs/bundle/release/app-release.aab
+          track: internal
+          status: draft
+          whatsNewDirectory: app/play-listing/whatsnew
+          releaseName: ${{ inputs.version }} (${{ github.run_number }})
+      - name: Say where the bundle went
+        if: env.PLAY_JSON_FILE != ''
+        run: |
+          if [ "${{ steps.play.outcome }}" = "success" ]; then echo "PLAY RESULT: ${{ inputs.track }} track, status ${{ inputs.status || 'draft' }}"; else echo "PLAY RESULT: the ${{ inputs.track }} upload was refused; the bundle is a draft on the internal track"; fi

@@ -50,14 +50,18 @@ Privacy Policy: https://lootfleet.com/privacy
 Terms of Use: https://lootfleet.com/terms
 Support: support@lootfleet.com
 
-## Release notes (344/500)
+## Release notes (360/500)
+The same text is in whatsnew/whatsnew-en-US, which the Android release workflow sends to Google Play with the build.
+
 The Black Market is open: three venom warships with drone wings of 5, 10 and 20.
 • Ten defensive systems join the upgrade cards
-• Fighter wings fight from range and take cryo, incendiary and shock rounds
+• Cryo Pulse now freezes ships solid
+• Fighter wings take cryo, incendiary and shock rounds
 • Auto battle follows the build order you set
 • Clearer flight screen and level-up cards on phones
 • Fairer galaxy sieges on citadel systems
 
 ## Graphics
-- Phone screenshots (1242 x 2484): 01-fight.jpg to 08-basilisk.jpg in this folder, in that order
+- Phone screenshots (1242 x 2208, 9:16): 01-fight.jpg to 08-basilisk.jpg in this folder, in that order
+- 7-inch and 10-inch tablet screenshots (1620 x 2880, 9:16): tablet/01-fight.jpg to tablet/08-basilisk.jpg, same order (tablet captures of the same eight scenes)
 - Feature graphic (1024 x 500): feature-graphic.png

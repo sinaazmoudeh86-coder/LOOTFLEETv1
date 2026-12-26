@@ -1101,7 +1101,7 @@ const WEAP={
  flak:{name:'Flak Burst',col:'#ffc46b',plv:4,d:l=>`A close-range blast of ${6+2*l} pellets. Shreds anything that gets near.`},
  needle:{name:'Needle Swarm',col:'#c6ff3d',plv:5,d:l=>`${5+l} homing needles that make enemies bleed for 3s.`},
  mines:{name:'Plasma Mines',col:'#ff3dac',plv:6,d:l=>`Drops mines behind you. Up to ${4+l} armed at once; they blow when enemies touch them.`},
- cryo:{name:'Cryo Pulse',col:'#bfe9ff',plv:8,d:l=>G&&G.arena?`A freezing pulse every ${(4.2-.3*l).toFixed(1)}s. Enemies it hits move at half speed.`:`A wide ice pulse every ${(4.2-.3*l).toFixed(1)}s. It freezes enemy ships for ${(CRY.F0+CRY.F1*l).toFixed(1)}s and hurts the ones near you.`},
+ cryo:{name:'Cryo Pulse',col:'#bfe9ff',plv:8,d:l=>G&&G.arena?`A freezing pulse every ${(4.2-.3*l).toFixed(1)}s. Enemies it hits move at half speed.`:`An ice pulse every ${(4.2-.3*l).toFixed(1)}s freezes enemy ships around you for ${(CRY.F0+CRY.F1*l).toFixed(1)}s. They thaw at half speed.`},
  prism:{name:'Prism Shard',col:'#a98cff',plv:10,d:l=>`A crystal bolt that splits into 3 shards on impact${l>=3?', and the shards split again':''}.`},
  blade:{name:'Storm Blades',col:'#5affd0',plv:12,d:l=>`${2+(l>>1)} energy blades sweep a wide circle around your ship.`},
  ion:{name:'Ion Beam',col:'#9ff3ff',plv:14,d:l=>`Twin continuous beams that lock on, burn and slow targets by 30%.`},
@@ -1157,9 +1157,9 @@ const slowE=(e,v,t)=>{if(e.type==='boss')v*=.4;if(!(e.slT>0)||v>=e.slw)e.slw=v;e
 // Stun: the target stops moving, shooting and ramming for t seconds. Bosses, Arena pilots and siege clones shrug it off; dreadnoughts and elites
 // recover in half the time; nothing is stunned again within 3 seconds of the last stun.
 const stunE=(e,t)=>{if(e.type==='boss'||e.type==='pilot'||e.type==='clone'||e.stI>G.t)return false;e.stn=e.type==='tank'||e.elite?t*.5:t;e.stI=G.t+3;return true};
-// Cryo Pulse (2.19.0). RK: how many times the old radius the pulse reaches; it damages only inside the old radius and freezes everything it reaches. F0, F1: seconds frozen at level 0 and for each level (1.2s to 2.0s).
+// Cryo Pulse (2.19.0, resized in 2.19.1). RK: how many times the old radius the pulse reaches: 1.5, about five carrier lengths across at level 1 (5 in 2.19.0 lit the whole screen). F0, F1: seconds frozen at level 0 and for each level (1.2s to 2.0s).
 // GAP: seconds after a thaw before the same ship can be frozen or stunned again. The Arena keeps the old pulse: old size, slow only.
-const CRY={RK:5,F0:1,F1:.2,GAP:2.5};
+const CRY={RK:1.5,F0:1,F1:.2,GAP:2.5};
 // Freeze: a frozen ship cannot move, shoot or ram, stops spinning and wears an ice shell. It follows the stun rules above (bosses, Arena pilots
 // and siege clones are never frozen; dreadnoughts and elites thaw in half the time), and nothing freezes again until GAP seconds after it thaws.
 const freezeE=(e,t)=>{if(!stunE(e,t))return false;e.frz=e.stn;e.stI=G.t+e.stn+CRY.GAP;e.frT=Math.max(e.frT||0,e.stn+.3);return true};
@@ -1309,7 +1309,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.19.0';
+const LF_BUILD='2.19.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2316,7 +2316,7 @@ function newGame(mode,opt){
  const p={x:0,y:0,vx:0,vy:0,r:sh.r,ang:-Math.PI/2,bank:0,maxHp:st.hp,spd:st.spd,dmg:st.dmg,rate:st.rate,armor:st.armor,mag:st.mag,regen:st.regen,multi:st.multi,pierce:st.pierce,crit:st.crit,cdr:st.cdr,xpb:st.xp,crb:st.cred,bay:st.bay,fdm:sh.fdm||1,broad:sh.broad,payload:sh.payload,inv:1,fireT:0,skillT:0,surge:0,aegis:0,col:sh.col,hurtT:0,shMax:st.sh,sh:st.sh,shReg:st.shreg,shDelay:3.5,shT:9,shHit:0,leech:0,splash:st.splash,splashD:1,shNova:0};if(sh.titan){p.crb+=.2;p.titan=sh}if(sh.vn){p.vn=sh.vn;p.vnx=sh.vnx||0;p.vnc=sh.vnc||0}if(sh.frt)p.frt=sh.frt;
  p.hp=p.maxHp;
  const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?SGD(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:ex||mode==='siege'?Math.min(8,tier):Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:(m.swarm||1)*(ex||mode==='siege'?Math.min(4,1+.5*(tier-1)):1),spd:(m.spd||1)*(ex?TSPD(tier):mode==='siege'?SGS(tier):1+.015*(tier-1)),mix:m.mix};
- G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?80:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(tier<=1&&md===0&&G.tutS==null){G.dm.dmg*=.8;if(G.bossHp)G.bossHp*=.8}if(G.tutS!=null){G.dm.hp*=.6;G.dm.dmg*=.5;G.bossHp=(G.bossHp||1)*.6}lastHitBy=null;if(mode==='arena')arenaSetup();if(mode==='breach'){G.br={ph:'waves',wave:0,gap:0,next:1,waveT:0,last:0,dmg:0,tT:BR.TT,hp0:G.dm.hp,dmg0:G.dm.dmg};G.bossT=1e9}
+ G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0)+(perkOn('spire')?1:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?80:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(tier<=1&&md===0&&G.tutS==null){G.dm.dmg*=.8;if(G.bossHp)G.bossHp*=.8}if(G.tutS!=null){G.dm.hp*=.6;G.dm.dmg*=.5;G.bossHp=(G.bossHp||1)*.6}lastHitBy=null;if(mode==='arena')arenaSetup();if(mode==='breach'){G.br={ph:'waves',wave:0,gap:0,next:1,waveT:0,last:0,dmg:0,tT:BR.TT,hp0:G.dm.hp,dmg0:G.dm.dmg};G.bossT=1e9}
  for(const k in sh.start||{})G.weap[k]=sh.start[k];
  for(let i=0;i<p.bay;i++)G.fgt.push({x:rand(-40,40),y:rand(-40,40),vx:0,vy:0,cd:rand(0,.6),t:null});coSetup();
  cam.x=0;cam.z=0;if(G.bh){p.y=700;cam.z=700}cam.h=camH(p.r);zoomUI();tip('zoom','Camera zoom','Use + and − on the right (or the mouse wheel, or pinch) to zoom out and see more of the fight.',6);drawTB();for(const k in dRows){dRows[k].remove();delete dRows[k]}$('dpsW').textContent='';$('dpsS').textContent='';applyDps();dpsUI();
@@ -2484,7 +2484,7 @@ function rollCards(){
  for(const w of sysOwned())for(const[id]of WMOD[w].m){if(G.arena&&FWG.EL.includes(id))continue;const l=G.mod[id]||0,mx=MODMAX+(G.spec===w?1:0);if(l<mx)pool.push({kind:'m',k:id,w:G.spec===w?3:2.2})}
  for(const k in G.weap)if(XM[k]&&G.weap[k]>=5&&!G.mast[k])pool.push({kind:'x',k,w:4});
  for(const k in STATS){const l=G.stat[k]||0;if(!sUnlocked(k))continue;if(l<STATS[k].max)pool.push({kind:'s',k,w:STATS[k].risky?.5:1.3})}
- const out=[],nc=perkOn('spire')?4:3;while(out.length<nc&&pool.length){let s=pool.reduce((a,b)=>a+b.w,0)*Math.random(),i=0;for(;i<pool.length-1;i++){if((s-=pool[i].w)<=0)break}out.push(pool.splice(i,1)[0])}
+ const out=[],nc=3;while(out.length<nc&&pool.length){let s=pool.reduce((a,b)=>a+b.w,0)*Math.random(),i=0;for(;i<pool.length-1;i++){if((s-=pool[i].w)<=0)break}out.push(pool.splice(i,1)[0])}
  if(!G.picks&&owned<G.cap&&out.length){const i=out.findIndex(c=>c.kind==='w'&&!G.weap[c.k]&&!WEAP[c.k].def);if(i>0)out.unshift(out.splice(i,1)[0]);else if(i<0){const nw=Object.keys(WEAP).filter(k=>!G.weap[k]&&wu.has(k)&&!WEAP[k].def);if(nw.length){out.pop();out.unshift({kind:'w',k:nw[Math.floor(Math.random()*nw.length)]})}}}
  if(G.mode==='idle'&&G.prio&&G.prio.length&&owned<G.cap&&out.length){const want=G.prio.find(k=>WEAP[k]&&!G.weap[k]&&wu.has(k)&&(!WEAP[k].def||(guns>=1&&dfN<defCap())));if(want&&!out.some(c=>c.kind==='w'&&c.k===want)){out.pop();out.unshift({kind:'w',k:want})}}
  if(!out.length)out.push({kind:'heal'});return out}
@@ -3133,7 +3133,7 @@ const W_BASE=['missile','arc','orbs'];
 const W_UNLOCK={verge:'comet',ember:'turret',glass:'cluster',rift:'mortar',static:'siphon',crimson:'ring'};
 // ship-system cards: core ones always; each Stronghold clear adds one
 const S_LOCKED={verge:'split',ember:'core',glass:'crit',rift:'demo',static:'leech',crimson:'feedback',spire:'glass'};
-const PERK={spire:{n:'Tactical uplink',d:'4 upgrade cards to choose from every level',ic:'chev'},core:{n:'Extra hardpoint',d:'+1 weapon slot on every ship',ic:'gear'}};
+const PERK={spire:{n:'Tactical uplink',d:'+1 upgrade reroll every run',ic:'chev'},core:{n:'Extra hardpoint',d:'+1 weapon slot on every ship',ic:'gear'}};
 const ROSTER=[['drone','Drones'],['spitter','Spitters'],['lancer','Lancers'],['brute','Brutes']];
 const campOf=id=>(S.camp&&S.camp[id])||0;
 const TG={hp:1.55,dmg:1.25,rw:1.5};
@@ -4792,9 +4792,9 @@ function weapons2(dt){
   if(q.arm<=0)for(const e of G.en){if(!e.dead&&(e.x-q.x)**2+(e.y-q.y)**2<(e.r+26)**2){q.boom=1;break}}
   if(q.boom||q.life<=0){q.dead=1;SRC='mines';pex(q.x,q.y,q.rad,q.dmg,'#ff3dac',.5)}}
   G.mines=G.mines.filter(q=>!q.dead)}
- if(L.cryo){T.cr=(T.cr||0)-dt;if(T.cr<=0){T.cr=(4.2-.3*L.cryo)*(1-.2*m('crCd'));const ice=!G.arena,Rc=(160+16*L.cryo+p.r)*(1+.25*m('crR'))*p.splash,R=Rc*(ice?CRY.RK:1),dm=6*lv(L.cryo)*p.dmg*sm('cryo'),fz=CRY.F0+CRY.F1*L.cryo;
-  for(const e of G.en){if(e.dead)continue;const d2=(e.x-p.x)**2+(e.y-p.y)**2;if(d2<(R+e.r)**2){if(d2<(Rc+e.r)**2){SRC='cryo';hitE(e,dm*(X.cryo&&e.slT>0?2:1),true)}if(!e.dead){slowE(e,X.cryo?.7:.5,2.5+.3*L.cryo);if(ice)freezeE(e,fz)}}}
-  ringFx(p.x,p.y,R,C('#bfe9ff',2.2),ice?.75:.5,5);if(ice)ringFx(p.x,p.y,Rc,C('#eaf8ff',1.6),.4,4);burst(p.x,p.y,'#bfe9ff',ice?40:16,Math.min(R,ice?900:R)*1.5,80,8);ripple(p.x,p.y,ice?1.2:.8);sfx('zap')}}
+ if(L.cryo){T.cr=(T.cr||0)-dt;if(T.cr<=0){T.cr=(4.2-.3*L.cryo)*(1-.2*m('crCd'));const ice=!G.arena,R=(160+16*L.cryo+p.r)*(1+.25*m('crR'))*p.splash*(ice?CRY.RK:1),dm=6*lv(L.cryo)*p.dmg*sm('cryo'),fz=CRY.F0+CRY.F1*L.cryo;
+  for(const e of G.en){if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){SRC='cryo';hitE(e,dm*(X.cryo&&e.slT>0?2:1),true);if(!e.dead){slowE(e,X.cryo?.7:.5,2.5+.3*L.cryo);if(ice)freezeE(e,fz)}}}
+  ringFx(p.x,p.y,R,C('#bfe9ff',2.2),.5,5);burst(p.x,p.y,'#bfe9ff',16,R*1.5,80,8);ripple(p.x,p.y,.8);sfx('zap')}}
  if(L.prism){T.pr=(T.pr||0)-dt*rate;if(T.pr<=0){const t=nearest(p.x,p.y,720);if(t){T.pr=1.7;const a=Math.atan2(t.y-p.y,t.x-p.x);
   G.pb.push({x:p.x,y:p.y,vx:Math.cos(a)*900,vy:Math.sin(a)*900,life:.9,dmg:34*lv(L.prism)*p.dmg*sm('prism'),pierce:0,hit:new Set(),c:C('#a98cff',2.8),w:3.4,s:1.4,src:'prism',sp:1+(L.prism>=3?1:0)+m('prS')+sx('prism'),spN:3+m('prN'),spK:.6*(1+.25*m('prD')),bud:{n:prismBud(m('prN'),m('prS'),sx('prism'))},home:X.prism?1:0});sfx('shot')}else T.pr=.2}}
  if(L.blade){G.blA-=dt*2.1*(1+.2*m('blS'));const n=2+(L.blade>>1)+m('blN')+(X.blade?2:0)+sx('blade'),base=(150+p.r)*(1+.2*m('blS')),dm=7*lv(L.blade)*p.dmg*(1+.3*m('blD'))*sm('blade');
@@ -4821,10 +4821,10 @@ function weapons2(dt){
   G.vtx=G.vtx.filter(v=>!v.dead)}
 }
 // fighters fetch loot: parts first, then XP and repair crystals near the ship
-// Fighter wing (rebalanced in 2.19.0: 60 a shot and a reach of 1,900 / 5,600 made carriers out-fight the dreadnoughts above them). D: damage a shot (AD: in the Arena). SEEK: how far from itself a fighter looks for a target. LEASH: how far from the ship a hunter's target may be.
+// Fighter wing (rebalanced in 2.19.0: 60 a shot and a reach of 1,900 / 5,600 made carriers out-fight the dreadnoughts above them; 2.19.1: guns reach 760, 60% less than the 1,900 of 2.18.0). D: damage a shot (AD: in the Arena). SEEK: how far from itself a fighter looks for a target. LEASH: how far from the ship a hunter's target may be.
 // ESC: the same limit for escorts. One fighter in three is an escort, so the ship always keeps part of its wing in sight; the rest hunt across the sector.
 // FIRE: how far a fighter shoots. ORB: how far out it circles its target. EL: the elemental round cards. SLOW/BURN/STUN: what one rank of each gives.
-const FWG={D:25,AD:6,SEEK:2800,LEASH:3600,FIRE:1400,ORB:520,EL:['fCr','fIg','fSh'],SLOW:.15,BURN:.3,STUN:.07,NO:()=>0};
+const FWG={D:25,AD:6,SEEK:2800,LEASH:3600,FIRE:760,ORB:520,EL:['fCr','fIg','fSh'],SLOW:.15,BURN:.3,STUN:.07,NO:()=>0};
 // Arena matches keep the numbers from before 2.17.1 for the fighter wing, Sentry Drop and Napalm Trail, so they stay even: arK(k) is k in the Arena, 1 anywhere else.
 const arK=k=>G&&G.arena?k:1;
 // A part lying anywhere inside the leash gets one fighter to tow it home, even mid-fight (busy). Crystals are fetched only by idle fighters, near the ship.
@@ -5386,7 +5386,7 @@ const WROW={
  flak:(l,m,p,s)=>[['Pellet damage',8*WLV(l)*p.dmg*s.sm],['Pellets',6+2*l+3*m('fkN')+2*s.sx],['Range',380*(1+.25*m('fkR'))],['Reload',1.25/p.rate,'s']],
  needle:(l,m,p,s)=>[['Damage',7*WLV(l)*p.dmg*s.sm],['Needles',5+l+2*m('ndN')+2*s.sx],['Bleed damage',2*WLV(l)*p.dmg*(1+.4*m('ndB'))],['Reload',1.5/p.rate,'s']],
  mines:(l,m,p,s)=>[['Damage',26*WLV(l)*p.dmg*(1+.3*m('mnD'))*s.sm],['Armed at once',4+l+2*m('mnN')+2*s.sx],['Blast radius',(80+8*l)*(1+.15*m('mnD'))*p.splash],['Lays every',1.6*(1-.2*m('mnCd'))/p.rate,'s']],
- cryo:(l,m,p,s)=>{const a=G&&G.arena;const rc=(160+16*l+p.r)*(1+.25*m('crR'))*p.splash;return[['Damage',6*WLV(l)*p.dmg*s.sm],...(a?[['Radius',rc]]:[['Damage radius',rc],['Freeze radius',rc*CRY.RK],['Freeze lasts',CRY.F0+CRY.F1*l,'s']]),['Slow lasts',2.5+.3*l,'s'],['Every',(4.2-.3*l)*(1-.2*m('crCd')),'s']]},
+ cryo:(l,m,p,s)=>{const a=G&&G.arena;return[['Damage',6*WLV(l)*p.dmg*s.sm],['Radius',(160+16*l+p.r)*(1+.25*m('crR'))*p.splash*(a?1:CRY.RK)],...(a?[]:[['Freeze lasts',CRY.F0+CRY.F1*l,'s']]),['Slow lasts',2.5+.3*l,'s'],['Every',(4.2-.3*l)*(1-.2*m('crCd')),'s']]},
  prism:(l,m,p,s)=>[['Damage',34*WLV(l)*p.dmg*s.sm],['Splits',1+(l>=3?1:0)+m('prS')+s.sx],['Shards per split',3+m('prN')],['Max shards',prismBud(m('prN'),m('prS'),s.sx)],['Shard damage',34*WLV(l)*p.dmg*s.sm*.6*(1+.25*m('prD'))],['Reload',1.7/p.rate,'s']],
  blade:(l,m,p,s)=>[['Damage',7*WLV(l)*p.dmg*(1+.3*m('blD'))*s.sm],['Blades',2+(l>>1)+m('blN')+(G.mast.blade?2:0)+s.sx],['Sweep radius',(150+p.r)*(1+.2*m('blS'))]],
  ion:(l,m,p,s)=>[['Damage per second',42*WLV(l)*p.dmg*(1+.3*m('ioD'))*s.sm],['Beams',2+m('ioN')+s.sx],['Range',480*(1+.2*m('ioR'))]],

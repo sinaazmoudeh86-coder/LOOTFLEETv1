@@ -18,6 +18,10 @@ on:
         description: macOS runner image (macos-15, macos-15-intel, macos-26)
         default: 'macos-15'
         required: false
+      upload:
+        description: Upload the build to App Store Connect (false = build check only)
+        default: 'true'
+        required: false
 jobs:
   build:
     runs-on: ${{ inputs.runner || 'macos-15' }}  # bigger runner pool than macos-26 (which kept getting cancelled for capacity); still ships Xcode 26
@@ -86,6 +90,7 @@ jobs:
             -exportOptionsPlist ../../ios-build/ExportOptions.plist -exportPath $RUNNER_TEMP/export | tail -n 40
           ls -la $RUNNER_TEMP/export
       - name: Upload to App Store Connect
+        if: inputs.upload != 'false'
         env:
           APP_PW: ${{ secrets.APPLE_APP_PASSWORD }}
         run: |

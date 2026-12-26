@@ -62,6 +62,17 @@ The Black Market is open: three venom warships with drone wings of 5, 10 and 20.
 • Clearer flight screen and level-up cards on phones
 • Fairer galaxy sieges on citadel systems
 
+## Category and tags (set 2026-12-26)
+- Category: Action (was Adventure)
+- Tags: Shoot 'em up, Roguelike, Action role-playing, Idle role-playing, Arcade (none were set before)
+
+## Promotional content: update card for 2.0.6 (draft, not submitted)
+Play Console > Promotional content. Event type: Major update, New content. All 177 countries, Dec 30, 2026 to Jan 27, 2027 (the 28-day maximum), shown from 3 days before.
+The event's Review step asks the same "AI asset declaration" as the store listing; it waits for Sina's answer.
+- Tagline (59/80): New content: three venom warships and ten defensive systems
+- Description (477/500): The Black Market opens in the Fleet tab with three new ships: Nightshade, Hemlock and the Titan-class Basilisk. Each poisons what it hits and carries a wing of 5, 10 or 20 venom drones. The ships are optional one-time in-app purchases. Free for every pilot: ten defensive systems now appear in your upgrade cards, from Repair Bots to the Phoenix Protocol, and Cryo Pulse freezes enemy ships solid. Update to version 2.0.6, start a run, and pick the new systems as you level up.
+- Primary image (1920 x 1080, no text): promo/update-2.0.6-black-market-1920x1080.jpg, a real in-game capture of the Basilisk with the flight controls hidden
+
 ## Graphics
 - Phone screenshots (1242 x 2208, 9:16): 01-fight.jpg to 08-basilisk.jpg in this folder, in that order
 - 7-inch and 10-inch tablet screenshots (1620 x 2880, 9:16): tablet/01-fight.jpg to tablet/08-basilisk.jpg, same order (tablet captures of the same eight scenes)

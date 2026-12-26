@@ -1309,7 +1309,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.19.3';
+const LF_BUILD='2.19.4';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2693,7 +2693,18 @@ const BG={t:0,id:0};
 function bgStep(){if(!document.hidden||!G||G.mode==='idle'){return}const now=performance.now(),el=Math.min(4,(now-BG.t)/1000);BG.t=now;let n=Math.ceil(el/.033);const dt=el/Math.max(1,n);
  try{for(let i=0;i<n&&G&&G.state==='play';i++)update(G.mode!=='arena'&&S.ovd&&proOn()?dt*PX.speed:dt)}catch(e){console.error(e);errRep(e&&e.message,'background',0,0,e&&e.stack)}}
 document.addEventListener('visibilitychange',()=>{clearInterval(BG.id);if(document.hidden){BG.t=performance.now();BG.id=setInterval(bgStep,250)}else{bgStep();lastT=performance.now()}});
-function toHangar(){cloneGone();try{coTag(null)}catch(_){}setTimeout(()=>{try{lossShow()}catch(_){}},1200);$('trLog').classList.add('hide');$('idleH').classList.add('hide');$('idleR').classList.add('hide');if(G&&G.idle&&G.state!=='over'){try{const I=G.idle;idlePay();if(I.tot.cr||I.tot.xp)setTimeout(()=>toastMenu(`Idle earnings: +${num(I.tot.cr)} credits, +${num(I.tot.xp)} XP${I.tot.np?`, ${I.tot.np} part${I.tot.np>1?'s':''}`:''}`),400)}catch(_){}}idleWake(false);arenaTeardown();G=null;bossG.visible=false;aegM.visible=false;wellG.visible=false;coachScope(0);show('menu');if(!needPick())nagCheck();{const sm=S.sel.map;if(MAPS[sm]&&conquered(sm,1)&&tierP()===1){const n=campNext();if(n){S.sel.map=n.mi;S.sel.sec=n.sec}}}if(needPick())setTimeout(showPick,350);else if(S.st.runs<=2)setTimeout(hintroStart,500)}
+// ---- store rating sheet (phone apps only) ----
+// Back in the hangar after a win, the app may show the store's own rating sheet. Never in a pilot's first flights, never over
+// another pop-up, at most once every 60 days and four times in all. The stores add limits of their own and decide whether the
+// sheet really appears, so nothing here assumes it was seen. The website has no such sheet: without the plugin this does nothing.
+const RATE={RUNS:8,WINS:2,GAP:60*864e5,MAX:4,WAIT:2600,TRY:4,STEP:2000};
+const ratePlug=()=>{const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.InAppReview;return NATIVE&&P&&typeof P.requestReview==='function'?P:null};
+function rateDue(now){const r=S.rate||{};return!!ratePlug()&&(S.st.runs|0)>=RATE.RUNS&&(S.st.bosses|0)>=RATE.WINS&&(r.n|0)<RATE.MAX&&now-(+r.t||0)>=RATE.GAP}
+function rateAsk(left){if(!rateDue(Date.now()))return false;if(overlayOpen()){if(left>0)setTimeout(()=>{try{rateAsk(left-1)}catch(_){}},RATE.STEP);return false}
+ S.rate={t:Date.now(),n:((S.rate&&S.rate.n)|0)+1};save();
+ try{const p=ratePlug().requestReview();p&&p.catch&&p.catch(()=>{})}catch(_){}return true}
+function rateArm(){const won=!!(lastRun&&lastRun.win);lastRun=null;if(won&&rateDue(Date.now()))setTimeout(()=>{try{rateAsk(RATE.TRY)}catch(_){}},RATE.WAIT)}
+function toHangar(){cloneGone();try{coTag(null)}catch(_){}setTimeout(()=>{try{lossShow()}catch(_){}},1200);$('trLog').classList.add('hide');$('idleH').classList.add('hide');$('idleR').classList.add('hide');if(G&&G.idle&&G.state!=='over'){try{const I=G.idle;idlePay();if(I.tot.cr||I.tot.xp)setTimeout(()=>toastMenu(`Idle earnings: +${num(I.tot.cr)} credits, +${num(I.tot.xp)} XP${I.tot.np?`, ${I.tot.np} part${I.tot.np>1?'s':''}`:''}`),400)}catch(_){}}idleWake(false);arenaTeardown();G=null;bossG.visible=false;aegM.visible=false;wellG.visible=false;coachScope(0);show('menu');rateArm();if(!needPick())nagCheck();{const sm=S.sel.map;if(MAPS[sm]&&conquered(sm,1)&&tierP()===1){const n=campNext();if(n){S.sel.map=n.mi;S.sel.sec=n.sec}}}if(needPick())setTimeout(showPick,350);else if(S.st.runs<=2)setTimeout(hintroStart,500)}
 
 /* ===================== GALAXY: territory war ===================== */
 const GX={AI_RAIDS:false,R:12,PR:8,SHIELD_H:6,RETRY_M:10,LOCK_H:24,CAP_H:12,SIM_MIN:4,RAID_MIN:15,HS:40,PCOL:'#ff2e63'};

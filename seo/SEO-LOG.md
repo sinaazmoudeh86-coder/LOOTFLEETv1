@@ -10,6 +10,25 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
   internal links via the "More ways to play" nav and the site-wide footer.
 - Not targeting "unblocked" wording: we do not encourage getting around school/work filters.
 
+## AI search checklist (added 2026-12-25, from Sina's 10-card AEO guide)
+Run these as part of the daily routine; the Monday run does the weekly ones.
+- Crawler access: robots.txt names OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot and friends with
+  `Allow: /` (built by site_build.py). Firewall: Vercel's Bot Protection / "AI bots" managed rule must stay OFF
+  (check Vercel > Firewall when a run has Chrome). Test: a fetch of /robots.txt and a landing page must return 200.
+- Raw HTML: every indexable page must carry its main text in the HTML the server sends. All marketing pages are
+  static. /game is a JS app, so build_game.py injects a <noscript> description + VideoGame JSON-LD.
+- Answer first: the first sentence of a page names the game and answers the page's question; facts go in tables
+  (homepage "At a glance").
+- Schema: WebSite, Organization (logo, sameAs Facebook + itch.io), VideoGame, FAQPage, BreadcrumbList, Article.
+  Only mark up what is visible.
+- Questions: seo/QUESTIONS.md is the player-question sheet. Weekly (Mondays): check citations, log them there,
+  and give each "missing" question a page if the game honestly fits it.
+- Off-site mentions (biggest gap): portals and lists that AI answers cite. itch.io is live; CrazyGames
+  submissions reopen Jan 10. Earn listings honestly; no paid or planted mentions.
+- Tracking: GA4 > Traffic acquisition, "AI Assistant" channel (needs Chrome). Bing Webmaster Tools (AI Performance
+  report) needs Sina to add the site once (sign-in). IndexNow: .github/workflows/indexnow.yml pings changed sitemap
+  URLs after each deploy; key file /864c3f99146c10af0e1f86b24f60bd3d.txt.
+
 ## Keyword map
 | Page | Primary keyword | Secondary |
 |---|---|---|
@@ -167,3 +186,14 @@ Owner: Claude (lead SEO, daily routine). Newest entries at the bottom.
 - Next: GSC/GA4 pull + sitemap resubmit (needs a run with Chrome: turn on "Require this computer" for this task);
   candidate cluster "auto shooter game" (SERP is game pages; the game's weapons fire on their own) if it isn't
   cannibalised by /bullet-heaven-games; fb-card fallback images are full-size (needed for 9:16 cover crop at 2x).
+
+## 2026-12-25 — AI search (AEO) pass (Sina shared a 10-card guide)
+- Checked: robots.txt allowed every bot already; an AI fetcher got 200 on /robots.txt and /spaceship-upgrade-game
+  (no firewall challenge). Marketing pages are static HTML. /game had no readable text without JavaScript.
+- Shipped: robots.txt names the AI search, assistant and training crawlers explicitly (all allowed). /game gets a
+  <noscript> description and VideoGame JSON-LD via build_game.py (no LF_BUILD bump: nothing changes for players).
+  Homepage lead now starts "Loot Fleet is a free neon 3D space shooter..." and a new "At a glance" facts table sits
+  above the FAQ. Organization sameAs adds lootfleet.itch.io. IndexNow key file + GitHub workflow.
+  seo/QUESTIONS.md player-question sheet; AI search checklist added to the strategy section above.
+- Not possible from the cloud run: GA4 AI Assistant channel, Vercel firewall setting, Bing Webmaster Tools,
+  asking ChatGPT/Perplexity directly. Listed in the checklist for a run with Chrome.

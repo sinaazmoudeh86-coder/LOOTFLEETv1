@@ -1309,7 +1309,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.19.5';
+const LF_BUILD='2.19.6';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2708,9 +2708,9 @@ function bgStep(){if(!document.hidden||!G||G.mode==='idle'){return}const now=per
 document.addEventListener('visibilitychange',()=>{clearInterval(BG.id);if(document.hidden){BG.t=performance.now();BG.id=setInterval(bgStep,250)}else{bgStep();lastT=performance.now()}});
 // ---- store rating sheet (phone apps only) ----
 // Back in the hangar after a win, the app may show the store's own rating sheet. Never in a pilot's first flights, never over
-// another pop-up, at most once every 60 days and four times in all. The stores add limits of their own and decide whether the
+// another pop-up, at most once every 30 days and four times in all. The stores add limits of their own and decide whether the
 // sheet really appears, so nothing here assumes it was seen. The website has no such sheet: without the plugin this does nothing.
-const RATE={RUNS:8,WINS:2,GAP:60*864e5,MAX:4,WAIT:2600,TRY:4,STEP:2000};
+const RATE={RUNS:4,WINS:1,GAP:30*864e5,MAX:4,WAIT:2600,TRY:4,STEP:2000};
 const ratePlug=()=>{const C=window.Capacitor,P=C&&C.Plugins&&C.Plugins.InAppReview;return NATIVE&&P&&typeof P.requestReview==='function'?P:null};
 function rateDue(now){const r=S.rate||{};return!!ratePlug()&&(S.st.runs|0)>=RATE.RUNS&&(S.st.bosses|0)>=RATE.WINS&&(r.n|0)<RATE.MAX&&now-(+r.t||0)>=RATE.GAP}
 function rateAsk(left){if(!rateDue(Date.now()))return false;if(overlayOpen()){if(left>0)setTimeout(()=>{try{rateAsk(left-1)}catch(_){}},RATE.STEP);return false}

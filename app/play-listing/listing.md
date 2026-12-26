@@ -1,46 +1,63 @@
-# Loot Fleet 2.0 · Google Play listing (publish together with the 2.0 build)
+# Loot Fleet · Google Play listing (app 2.0.6, game 2.19.0)
 
-## Short description (79/80)
-Free 3D space shooter: blast swarms, grab loot, upgrade ships, rule the galaxy.
+Applied in Play Console on 2026-12-25. Source of truth for the text is this file; the graphics are in this folder.
 
-## Full description (1544/4000)
-Loot Fleet is a free 3D space shooter you can pick up in seconds. Fly a starfighter into hostile sectors, blast through swarms of enemies, grab loot from every wreck and build a fleet that keeps getting stronger.
+## App name (29/30)
+Loot Fleet: Space Shooter RPG
 
-FIGHT
-• Fast arcade combat with 21 ships and a growing arsenal of weapons
-• Pick an upgrade card every level, so every run plays differently
-• Bosses, elite waves and an 18-world campaign that ends at the black hole
+## Short description (77/80)
+Roguelike space shooter: auto-fire, level up mid-fight, loot gear, idle farm.
 
-LOOT AND UPGRADE
-• 10 loot tiers, from scrap to legendary gear
-• Equip your best parts in one tap, salvage the rest for credits
-• Upgrade hull, weapons and fire rate, unlock bigger ships and rank up your pilot
+## Full description (2822/4000)
+You steer. Your guns do the rest.
 
-CONQUER THE GALAXY
-• Claim star systems that pay credits every hour, even while you're away
-• Defend your territory and take on other pilots in the Arena
-• Daily orders, weekly operations, supply drops and a 7-day starter path
+Loot Fleet is a fast 3D space shooter with roguelike runs: fly into a hostile sector, weave through hundreds of enemy ships while your weapons fire on their own, and pick a new upgrade every time you level up. Five minutes later you are a screen-filling storm of lasers, missiles and fighter drones. Then the boss arrives.
 
-PLAY YOUR WAY
-• Start right away as a guest, no account needed
-• Sign in with Google, Apple or email to keep your progress in the cloud and pick it up on iPhone or on the web at lootfleet.com
+Every wreck drops loot. Take it home, bolt it on, and launch again in a stronger ship.
 
-LOOT FLEET PRO (OPTIONAL)
-Pro is an optional monthly subscription: 2× pilot XP, 1.5× credits, +50% loot drops, 1.5× battle speed, a bigger galaxy empire with 24h offline income, an extra upgrade reroll every run and 2× daily supply. Pro never changes ship stats, so Arena fights stay fair. Billed through Google Play; cancel any time in Google Play → Payments & subscriptions.
+ONE-THUMB COMBAT
+• Drag to fly, the ship fires by itself: easy to pick up on a phone, hard to put down
+• 19 weapons and 10 defensive systems to combine, from the Ion Beam and Napalm Trail to Repair Bots and the Phoenix Protocol
+• Pick 1 of 3 upgrade cards every level, so no two runs build the same way
+• Elites, dreadnoughts and a boss at the end of every sector
+
+A FLEET THAT GROWS
+• 27 ships across 12 classes, from interceptors and battleships to carriers with drone wings and Titans
+• From pilot level 50 a copilot flies your second ship beside you in every mode
+• 10 tiers of loot, from Common to Cosmic, with one-tap auto-equip
+• Upgrade every ship, and train weapon specialists in the Pilot Academy
+
+A GALAXY TO TAKE
+• An 18-world campaign that ends at The Singularity
+• One shared map of 468 star systems. Claim them and they pay credits every hour, even while you are away
+• Defend them from other pilots, or go and take theirs
+• Arena: a four-minute free-for-all with five pilots in one sector
+• Titan Breach: one run a day against a Titan, with a leaderboard for the top pilots
+
+PLAY HOW YOU LIKE
+• Idle Endless: your ship flies itself, follows the build order you set and farms credits until you collect
+• Daily, weekly and monthly missions, a daily supply beacon, 8-week Tour of Duty seasons and a 7-day Starter Path
+• Fleet chat with every pilot in the game
+• Start as a guest in seconds. Make a free account to keep your progress in the cloud and continue on your other devices and on the web at lootfleet.com
+
+FREE TO PLAY
+Loot Fleet is free to play and has no ads.
+• Loot Fleet Pro is an optional monthly subscription: 2x pilot XP, 1.5x credits, +50% part drops, 1.5x battle speed, Auto battle, a second training bay, 10 more galaxy systems with 24-hour offline income, an extra upgrade reroll every run, double daily supply, the Admiralty season track and access to Titan-class ships. Pro never changes ship stats, so Arena fights stay fair.
+• The Black Market sells three special ships as one-time purchases: Nightshade, Hemlock and the Titan-class Basilisk. Each one fights on par with the ships you can earn in its class.
+Purchases are billed through Google Play. Cancel Pro any time in Google Play, under Payments and subscriptions.
 
 Privacy Policy: https://lootfleet.com/privacy
 Terms of Use: https://lootfleet.com/terms
+Support: support@lootfleet.com
 
-## Release notes (402/500)
-Loot Fleet 2.0 is a complete rebuild.
-• All-new 3D space combat with 21 ships and new weapons
-• An 18-world campaign that ends at the black hole
-• Galaxy conquest, offline income and the Arena
-• 10 loot tiers and one-tap Equip best
-• Cloud saves with Google, Apple or email sign-in
-• Delete your account any time from Pilot → Account
-2.0 is a new game, so everyone starts with a fresh save.
+## Release notes (344/500)
+The Black Market is open: three venom warships with drone wings of 5, 10 and 20.
+• Ten defensive systems join the upgrade cards
+• Fighter wings fight from range and take cryo, incendiary and shock rounds
+• Auto battle follows the build order you set
+• Clearer flight screen and level-up cards on phones
+• Fairer galaxy sieges on citadel systems
 
 ## Graphics
-- feature-graphic.png (1024x500)
-- Phone screenshots 1080x2160: 1-combat, 2-campaign, 3-hangar, 4-galaxy
+- Phone screenshots (1242 x 2484): 01-fight.jpg to 08-basilisk.jpg in this folder, in that order
+- Feature graphic (1024 x 500): feature-graphic.png

@@ -834,7 +834,7 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
 #ovX div{padding:8px 12px;border-radius:10px;background:var(--pn);border:1px solid var(--rc,var(--ln));color:var(--rc,var(--ink));font-weight:600;font-size:15px}
 </style>
 <div id="lvl" class="ov modal hide"><h2>Level up</h2><p id="lvlH" class="mut" style="margin:-8px 0 0"></p><div id="cards"></div><div id="lvlTB" class="tb2"></div><div class="mb"><button id="rrB">Reroll</button></div></div>
-<div id="pause" class="ov modal hide"><h2 id="pzH">Paused</h2><p class="mut arnote">Arena matches never pause. Your ship keeps flying while this menu is open.</p><div id="build" class="mb" style="max-width:640px"></div><div class="mb pzG"><button id="resB" class="pri">Resume</button><button id="camB" class="opt"></button><button id="dpsB2" class="opt"></button><button id="muteB2" class="opt"></button><button id="ovdB" class="opt"></button><button id="autoB2" class="opt"></button><button id="quitB" class="dng">Abandon run</button></div></div>
+<div id="pause" class="ov modal hide"><h2 id="pzH">Paused</h2><p class="mut arnote">Arena matches never pause. Your ship keeps flying while this menu is open.</p><div id="build" class="mb" style="max-width:640px"></div><div class="mb pzG"><button id="resB" class="pri">Resume</button><button id="camB" class="opt"></button><button id="dpsB2" class="opt"></button><button id="muteB2" class="opt"></button><button id="ovdB" class="opt"></button><button id="autoB2" class="opt"></button><button id="prioB" class="opt"></button><button id="quitB" class="dng">Abandon run</button></div></div>
 <div id="rev" class="ov modal hide" role="dialog" aria-modal="true" aria-labelledby="revH"><div class="rvc"><h2 id="revH">Second chance</h2><p>Revive with half hull and full shields, right where you fell.</p><p id="revN" class="mut" style="margin-top:-8px;font-size:13px"></p><div class="rvb"><i id="revB"></i></div><div class="mb"><button id="revY" class="pri" style="color:#04121a;background:#7dff6a;border-color:#7dff6a">Revive</button><button id="revX">End run</button></div></div></div>
 <div id="idleS" class="hide" role="dialog" aria-modal="true" aria-label="Idle endless"></div><div id="coS" class="hide" role="dialog" aria-modal="true" aria-label="Choose your copilot"></div><div id="idleR" class="hide" role="status"><small>SHIP DOWN</small><b>Respawning in <span id="idleRt">1s</span></b></div>
 <div id="pickS" class="hide" role="dialog" aria-modal="true" aria-label="Choose your first ship"></div>
@@ -1118,7 +1118,7 @@ const WEAP={
  flak:{name:'Flak Burst',col:'#ffc46b',plv:4,d:l=>`A close-range blast of ${6+2*l} pellets. Shreds anything that gets near.`},
  needle:{name:'Needle Swarm',col:'#c6ff3d',plv:5,d:l=>`${5+l} homing needles that make enemies bleed for 3s.`},
  mines:{name:'Plasma Mines',col:'#ff3dac',plv:6,d:l=>`Drops mines behind you. Up to ${4+l} armed at once; they blow when enemies touch them.`},
- cryo:{name:'Cryo Pulse',col:'#bfe9ff',plv:8,d:l=>`A freezing pulse every ${(4.2-.3*l).toFixed(1)}s. Enemies it hits move at half speed.`},
+ cryo:{name:'Cryo Pulse',col:'#bfe9ff',plv:8,d:l=>G&&G.arena?`A freezing pulse every ${(4.2-.3*l).toFixed(1)}s. Enemies it hits move at half speed.`:`A wide ice pulse every ${(4.2-.3*l).toFixed(1)}s. It freezes enemy ships for ${(CRY.F0+CRY.F1*l).toFixed(1)}s and hurts the ones near you.`},
  prism:{name:'Prism Shard',col:'#a98cff',plv:10,d:l=>`A crystal bolt that splits into 3 shards on impact${l>=3?', and the shards split again':''}.`},
  blade:{name:'Storm Blades',col:'#5affd0',plv:12,d:l=>`${2+(l>>1)} energy blades sweep a wide circle around your ship.`},
  ion:{name:'Ion Beam',col:'#9ff3ff',plv:14,d:l=>`Twin continuous beams that lock on, burn and slow targets by 30%.`},
@@ -1167,13 +1167,19 @@ Object.assign(WEAP,{
  phoenix:{name:'Phoenix Protocol',col:'#ff9438',def:1,plv:30,d:l=>`A hit that would destroy you triggers a rebirth: ${dfP(DF.phxHp(l))}% hull, full shields and a firestorm. Recharges in ${DF.phxCd(l)}s.`}});
 // weapon mastery: one card per weapon, offered once it reaches level 5
 const XM={rail:['Overcharge','Slugs detonate on every enemy they pass through.'],flak:["Dragon's breath",'Pellets set enemies on fire for 2 seconds.'],needle:['Hemorrhage','Bleeding enemies burst into 3 needles when they die.'],
- mines:['Seeker mines','Armed mines drift toward nearby enemies.'],cryo:['Absolute zero','Pulses slow by 70% and deal double damage to slowed enemies.'],prism:['Refraction','Shards bend toward targets.'],
+ mines:['Seeker mines','Armed mines drift toward nearby enemies.'],cryo:['Absolute zero','Pulses slow by 70% and deal double damage to frozen or slowed enemies.'],prism:['Refraction','Shards bend toward targets.'],
  blade:['Whirlwind','+2 blades, and the blades sweep from close range out to the far ring.'],ion:['Overload','The beam ramps to +150% damage while it stays on one target.'],
  napalm:['Firestorm','Enemies standing in fire take +25% damage from every weapon.'],vortex:['Twin singularity','Every cast opens two vortices.']};
 const slowE=(e,v,t)=>{if(e.type==='boss')v*=.4;if(!(e.slT>0)||v>=e.slw)e.slw=v;e.slT=Math.max(e.slT||0,t)};
 // Stun: the target stops moving, shooting and ramming for t seconds. Bosses, Arena pilots and siege clones shrug it off; dreadnoughts and elites
 // recover in half the time; nothing is stunned again within 3 seconds of the last stun.
 const stunE=(e,t)=>{if(e.type==='boss'||e.type==='pilot'||e.type==='clone'||e.stI>G.t)return false;e.stn=e.type==='tank'||e.elite?t*.5:t;e.stI=G.t+3;return true};
+// Cryo Pulse (2.19.0). RK: how many times the old radius the pulse reaches; it damages only inside the old radius and freezes everything it reaches. F0, F1: seconds frozen at level 0 and for each level (1.2s to 2.0s).
+// GAP: seconds after a thaw before the same ship can be frozen or stunned again. The Arena keeps the old pulse: old size, slow only.
+const CRY={RK:5,F0:1,F1:.2,GAP:2.5};
+// Freeze: a frozen ship cannot move, shoot or ram, stops spinning and wears an ice shell. It follows the stun rules above (bosses, Arena pilots
+// and siege clones are never frozen; dreadnoughts and elites thaw in half the time), and nothing freezes again until GAP seconds after it thaws.
+const freezeE=(e,t)=>{if(!stunE(e,t))return false;e.frz=e.stn;e.stI=G.t+e.stn+CRY.GAP;e.frT=Math.max(e.frT||0,e.stn+.3);return true};
 const STATS={
  power:{name:'Overclock',ic:'dmg',d:'+15% all damage.',max:8,f:p=>p.dmg*=1.15},
  rate:{name:'Cyclic rate',ic:'rate',d:'+14% fire rate for every weapon.',max:8,f:p=>p.rate*=1.14},
@@ -1224,15 +1230,23 @@ const DEF={cr:0,lvl:1,xp:0,fv:2,ship:'razor',view:'razor',fleet:{razor:{up:{}}},
 /* ===== BLACK MARKET: ownership, saves and checkout (2.18.0) =====
    Who owns what is decided by the server (table bm_own_v2, written only after a verified payment). The save carries a copy of that list
    (bmo) so the hangar is right before the server has answered and when it cannot be reached; the server's list replaces it as soon as it
-   arrives, and a guest never owns one. Older builds of the game read the same save (the phone apps keep theirs until the next app update),
+   arrives, and a guest on the website never owns one. In the phone apps a ship bought through the App Store or Google Play also counts on
+   that device (BM.dev), signed in or not; the server ties it to the pilot account at the next sign-in. Older builds of the game read the same save (the phone apps keep theirs until the next app update),
    so a stored save never names a Black Market ship where an older build would look: the hulls and their upgrades are stored under bmf, the
    seats they sit in under bms, and bmIn puts both back after a load. */
-const BM={own:new Set(),ok:0,busy:null,pend:null,ret:null,want:null};
+const BM={own:new Set(),ok:0,busy:null,pend:null,ret:null,want:null,srv:null,raw:[],dev:[],devOk:0,oth:new Set(),othU:null,px:{},store:0,stT:0};
 const isBM=k=>!!(k&&SHIPS[k]&&SHIPS[k].bm);
-// sold on the website. The phone apps get their own store purchases in a later app update; portal builds sell nothing.
-const bmShop=()=>!NATIVE&&!PORTAL&&cloudReady();
+// sold on the website (Stripe) and, once the App Store or Google Play offers the ships to this device (BM.store), in the phone apps.
+// Portal builds sell nothing.
+const bmShop=()=>NATIVE?!!BM.store:!PORTAL&&cloudReady();
+// store product ids: com.lootfleet.bm_<ship> on the App Store, bm_<ship> on Google Play
+const bmPid=k=>(ANDROID?'bm_':'com.lootfleet.bm_')+k;
+const bmSku=id=>{const m=/(?:^|\.)bm_([a-z]+)$/.exec(String(id||''));return m&&isBM(m[1])?m[1]:null};
+// the ships on sale here: all three on the website, the ones the store offers (or the pilot owns) in an app
+const bmList=()=>NATIVE?BMK.filter(k=>k in BM.px||S.fleet[k]):BMK;
+const bmPrice=k=>(NATIVE&&BM.px[k])||'$'+SHIPS[k].bm.usd;
 // checkout is switched on from the site config (bmOpen in config.live.js). While it is off the page is a shop window: ships, prices, no sale.
-const bmOpen=()=>!!(window.LOOTFLEET&&window.LOOTFLEET.bmOpen);
+const bmOpen=()=>NATIVE?!!BM.store:!!(window.LOOTFLEET&&window.LOOTFLEET.bmOpen);
 // the ship to fall back to when a Black Market ship cannot be named: the one flown before it, else the highest hull on the ladder
 function bmFb(s){const p=s.bmp;if(p&&SHIPS[p]&&!SHIPS[p].bm&&!SHIPS[p].titan&&s.fleet[p])return p;let b='razor';for(const k of SHIPK)if(s.fleet[k])b=k;return b}
 function bmIn(s){const own=(Array.isArray(s.bmo)?s.bmo:[]).filter(isBM);if(!s.bmf||typeof s.bmf!=='object'||Array.isArray(s.bmf))s.bmf={};
@@ -1246,9 +1260,14 @@ function bmWire(s){const sb=isBM(s.ship),vb=isBM(s.view),cb=isBM(s.copilot);let 
  const o=Object.assign({},s),f={};for(const k in s.fleet)if(!isBM(k))f[k]=s.fleet[k];o.fleet=f;delete o.bms;
  if(sb||vb||cb){const fb=bmFb(s),b=o.bms={fb};if(sb){b.ship=s.ship;o.ship=fb}if(vb){b.view=s.view;o.view=o.ship}if(cb){b.copilot=s.copilot;o.copilot=null}}
  return o}
+// device purchases (phone apps): BM.raw is what the store account on this device has bought, BM.oth the ones the server says belong to
+// another pilot than the one signed in now, BM.dev what is left. Until the store has answered (BM.devOk) the save's own copy stands in,
+// so a ship bought as a guest is not taken off the deck for a moment at every launch, and still flies with no connection.
+function bmDevSet(){const u=AUTH.uid||null;if(BM.othU!==u){BM.othU=u;BM.oth=new Set()}BM.dev=!NATIVE?[]:BM.devOk?BM.raw.filter(k=>!BM.oth.has(k)):(Array.isArray(S.bmo)?S.bmo:[]).filter(isBM)}
+function bmDev(ids,quiet){BM.raw=[...new Set((ids||[]).map(bmSku).filter(Boolean))];BM.devOk=1;return bmApply(BM.srv||S.bmo||[],quiet)}
 // the server's list of owned ships arrives: add what is new (upgrades come back from bmf), take away what is no longer owned
-function bmApply(list,quiet){const own=[...new Set(list||[])].filter(isBM),add=own.filter(k=>!S.fleet[k]),gone=BMK.filter(k=>S.fleet[k]&&!own.includes(k));BM.own=new Set(own);BM.ok=1;
- if(G&&gone.length){BM.pend=own;return[]} // a hull is never pulled out from under a flight: the list is applied back in the hangar
+function bmApply(list,quiet){BM.srv=[...new Set(list||[])].filter(isBM);bmDevSet();const own=[...new Set([...BM.srv,...BM.dev])],add=own.filter(k=>!S.fleet[k]),gone=BMK.filter(k=>S.fleet[k]&&!own.includes(k));BM.own=new Set(own);BM.ok=1;
+ if(G&&gone.length){BM.pend=BM.srv;return[]} // a hull is never pulled out from under a flight: the list is applied back in the hangar
  if(!add.length&&!gone.length){S.bmo=own;return add}
  if(!S.bmf)S.bmf={};for(const k of own){if(!S.bmf[k])S.bmf[k]={up:{}};S.fleet[k]=S.bmf[k]}
  for(const k of gone){delete S.fleet[k];if(S.ship===k)S.ship=bmFb(S);if(S.copilot===k)S.copilot=null}
@@ -1259,13 +1278,32 @@ async function bmCall(body){const c=PRO.cfg(),{data}=await AUTH.client.auth.getS
  const r=await fetch(c.supabaseUrl+'/functions/v1/bm-shop-v2',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok,apikey:c.supabaseAnonKey},body:JSON.stringify(body)}),j=await r.json().catch(()=>({}));
  if(!r.ok)throw new Error(j.error||'The Black Market is closed for a moment. Nothing was charged. Try again in a minute.');return j}
 // Buy: the server makes a Stripe Checkout page for this pilot and this ship, and the browser goes there. Nothing is charged here.
-async function bmBuy(k){if(BM.busy||!isBM(k)||S.fleet[k]||!bmShop())return;if(!bmOpen()){toastMenu('The Black Market opens shortly. Checkout is being connected.');return}if(!AUTH.uid){BM.want=k;openSignup('bm');return}
+async function bmBuy(k){if(BM.busy||!isBM(k)||S.fleet[k]||!bmShop())return;if(NATIVE)return bmBuyIap(k);if(!bmOpen()){toastMenu('The Black Market opens shortly. Checkout is being connected.');return}if(!AUTH.uid){BM.want=k;openSignup('bm');return}
  BM.busy=k;renderMenu();try{track('bm_checkout',{ship:k,value:SHIPS[k].bm.usd,currency:'USD'})}catch(_){}
  try{save();clearTimeout(AUTH.pushT);try{await pushSave()}catch(_){}const j=await bmCall({buy:k});
   if(j.own){bmApply(j.own);if(S.fleet[k]){bmWelcome(k);return}}
   if(!j.url||!/^https:\/\/checkout\.stripe\.com\//.test(j.url))throw new Error('No checkout page came back. Nothing was charged.');location.href=j.url}
  catch(e){toastMenu(String(e&&e.message||e).slice(0,160))}finally{BM.busy=null;if(!G)renderMenu()}}
-async function bmRestore(){if(BM.busy||!AUTH.uid)return;BM.busy='restore';renderMenu();try{const j=await bmCall({restore:true}),add=bmApply(j.own||[])||[];toastMenu(add.length?'Restored: '+add.map(k=>SHIPS[k].name).join(', ')+'.':(j.own||[]).length?'Your Black Market ships are all here.':'No Black Market purchase is on this account.')}
+// In the apps the store sells the ship: the purchase sheet is the App Store's or Google Play's, the ship unlocks on this device as soon
+// as the store confirms it, and the server ties it to the pilot account (now if signed in, else at the next sign-in).
+async function bmBuyIap(k){const st=iapStore();if(!st)return;BM.busy=k;renderMenu();try{track('bm_checkout',{ship:k,value:SHIPS[k].bm.usd,currency:'USD'})}catch(_){}
+ try{const r=await st.purchase({id:bmPid(k),type:'inapp',account:AUTH.uid||''});
+  if(r.status==='success'){if(!BM.devOk){BM.devOk=1;BM.raw=(Array.isArray(S.bmo)?S.bmo:[]).filter(isBM)}BM.raw=[...new Set([...BM.raw,k])];bmApply(BM.srv||S.bmo||[],1);await iapSync(r.tokens||[r.jws]);
+   if(S.fleet[k])bmWelcome(k);else toastMenu('That purchase is linked to another pilot account. Sign in to that account to fly '+SHIPS[k].name+'.')}
+  else if(r.status==='owned'){await iapRefresh(true);toastMenu(S.fleet[k]?SHIPS[k].name+' is already yours. It is in your fleet.':'This store account bought '+SHIPS[k].name+' for another pilot account.')}
+  else if(r.status==='pending')toastMenu('The purchase is waiting for approval. '+SHIPS[k].name+' arrives once it goes through.')}
+ catch(e){toastMenu(ANDROID?'The Google Play purchase did not go through. Nothing was charged.':'The App Store purchase did not go through. Nothing was charged.')}
+ finally{BM.busy=null;if(!G)renderMenu()}}
+async function bmRestoreIap(){const st=iapStore();if(!st||BM.busy)return;BM.busy='restore';renderMenu();const had=BMK.filter(k=>S.fleet[k]);
+ try{await iapApply(await st.restore(),true);if(AUTH.uid)await bmFetch();const add=BMK.filter(k=>S.fleet[k]&&!had.includes(k));
+  toastMenu(add.length?'Restored: '+add.map(k=>SHIPS[k].name).join(', ')+'.':BMK.some(k=>S.fleet[k])?'Your Black Market ships are all here.':ANDROID?'No Black Market purchase was found on this Google Play account.':'No Black Market purchase was found for this Apple ID.')}
+ catch(e){toastMenu(ANDROID?'Could not reach Google Play. Try again in a moment.':'Could not reach the App Store. Try again in a moment.')}
+ finally{BM.busy=null;if(!G)renderMenu()}}
+// ask the store for the ships (name and local price). The Market page opens in the app once at least one is on offer.
+async function bmStore(){const st=iapStore();if(!st||BM.store||(BM.stT&&Date.now()-BM.stT<6e4))return;BM.stT=Date.now();let n=0;
+ for(const k of BMK){try{const p=await st.product({id:bmPid(k),type:'inapp'});if(p&&p.id){BM.px[k]=p.price||'';n++}}catch(e){}}
+ if(n){BM.store=1;if(!G)renderMenu()}}
+async function bmRestore(){if(NATIVE)return bmRestoreIap();if(BM.busy||!AUTH.uid)return;BM.busy='restore';renderMenu();try{const j=await bmCall({restore:true}),add=bmApply(j.own||[])||[];toastMenu(add.length?'Restored: '+add.map(k=>SHIPS[k].name).join(', ')+'.':(j.own||[]).length?'Your Black Market ships are all here.':'No Black Market purchase is on this account.')}
  catch(e){toastMenu(String(e&&e.message||e).slice(0,160))}finally{BM.busy=null;if(!G)renderMenu()}}
 // back from checkout (?bm=ok&sid=...): ask the server to confirm the payment, then hand the ship over
 (()=>{try{const q=new URLSearchParams(location.search),b=q.get('bm');if(b!=='ok'&&b!=='cancel')return;const sid=q.get('sid')||'';BM.ret=b==='cancel'?{cancel:1}:{sid:/^cs_(live|test)_[A-Za-z0-9]{8,250}$/.test(sid)?sid:null};
@@ -1281,14 +1319,14 @@ async function bmReturn(){const r=BM.ret;if(!r)return;BM.ret=null;
 function bmWelcome(k){const s=SHIPS[k];let b=$('bmM');if(!b){b=document.createElement('div');b.id='bmM';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-label','Black Market purchase');document.body.appendChild(b);
   b.addEventListener('click',e=>{const f=e.target.closest('[data-bmfly]'),x=e.target.closest('[data-bmx]');if(!f&&!x&&e.target!==b)return;b.classList.add('hide');b.innerHTML='';
    if(f&&!G){const nk=f.dataset.bmfly;if(S.fleet[nk]){if(coKey()===nk)S.copilot=null;if(!isBM(S.ship)&&!SHIPS[S.ship].titan)S.bmp=S.ship;S.ship=nk;S.view=nk;S.tab='fleet';FLV.seg='own';FLV.for=nk;save();sfx('buy')}}if(!G)renderMenu()})}
- b.innerHTML=`<div class="bmWl" style="--goo:${BMGOO}"><i class="bmGoo" aria-hidden="true"></i><span class="bmLv">${s.bm.lv}</span><h2>${s.name}</h2><p class="bmWs">is yours</p><canvas class="thumb hq" data-k="${k}" width="480" height="300" aria-hidden="true"></canvas><p>It is in your fleet on every device you sign in on. Upgrade it under My ships like any other hull.</p><div class="bmWb"><button class="bmBuy" data-bmfly="${k}">Fly it now</button><button class="btn" data-bmx>Later</button></div></div>`;
+ b.innerHTML=`<div class="bmWl" style="--goo:${BMGOO}"><i class="bmGoo" aria-hidden="true"></i><span class="bmLv">${s.bm.lv}</span><h2>${s.name}</h2><p class="bmWs">is yours</p><canvas class="thumb hq" data-k="${k}" width="480" height="300" aria-hidden="true"></canvas><p>${NATIVE&&!AUTH.uid?'It is in your fleet on this device. Make a free pilot account and it follows you to your other devices and the website.':'It is in your fleet on every device you sign in on.'} Upgrade it under My ships like any other hull.</p><div class="bmWb"><button class="bmBuy" data-bmfly="${k}">Fly it now</button><button class="btn" data-bmx>Later</button></div></div>`;
  b.classList.remove('hide');try{sfx('level')}catch(_){}try{track('bm_purchase',{ship:k,value:s.bm.usd,currency:'USD'})}catch(_){}}
 function normalize(r){let s;if(!r||typeof r!=='object')r={};{const fv=r.fv||(r.ship?1:2);s=Object.assign(JSON.parse(JSON.stringify(DEF)),r);if(fv<2||!SHIPS[s.ship]){migrateFleet(s);s.fv=2}s.st=Object.assign({},DEF.st,r.st);if(!['load','fleet','map','pilot','mis','gal','arena'].includes(s.tab)||(NOARENA&&s.tab==='arena'))s.tab='map';if(!s.ar)s.ar={m:0,w:0,top:0,k:0,rt:1000,best:0};if(!s.tips)s.tips={};if(!s.camp){s.camp={};for(const id in (s.maps||{}))if(s.maps[id]&&s.maps[id].best)s.camp[id]=3}if(s.sel&&s.sel.sec==null)s.sel.sec=0;if(!s.ctMax)s.ctMax=1;if(!s.ctSel)s.ctSel=1;if(!s.campT)s.campT={};bmIn(s)}return s}
 function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if(r)return normalize(r);const s=normalize(null);if(k===GUEST_KEY){const o=JSON.parse(localStorage.getItem('photonSwarm')||'null');if(o&&o.shards)s.cr=o.shards*5}return s}catch(e){return normalize(null)}}
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.18.0';
+const LF_BUILD='2.19.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2251,12 +2289,17 @@ let padPrev={};
 function autoOn(){return!!(G&&S.autoF&&proOn()&&!G.idle&&!G.arena&&G.tutS==null)}
 function inputVec(){const v=inputVecRaw();if(G&&G.state==='play'&&(G.idle||autoOn())){const now=performance.now(),o=G.idle||G;if(Math.hypot(v.x,v.y)>.15)o.man=now;if(now-(o.man||0)>2500)return idleSteer()}return v}
 function autoTick(){const p=G.p;if(p.skillT>0)return;let n=0;for(const e of G.en)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<260*260)n++;const b=G.boss&&!G.boss.dead&&(G.boss.x-p.x)**2+(G.boss.y-p.y)**2<420*420;if(n>=7||b)useSkill()}
-function autoSet(on){if(on&&!proOn()){showPro('auto');return}S.autoF=on?1:0;save();autoUI();toast(on?'Auto battle on · your ship flies and upgrades itself. Steer any time to take over.':'Auto battle off','#3df0ff');track('auto_battle',{on:on?1:0})}
-function autoUI(){const b=$('autoB'),b2=$('autoB2'),ok=!!(G&&!G.idle&&!G.arena&&G.tutS==null),on=ok&&!!S.autoF&&proOn();if(b){b.classList.toggle('hide',!ok);b.classList.toggle('on',on);b.classList.toggle('lk',!proOn());b.setAttribute('aria-pressed',on?'true':'false')}if(b2){b2.classList.toggle('hide',!ok);b2.innerHTML=proOn()?'<small>Auto battle</small><b>'+(on?'On':'Off')+'</b>':'<small>Auto battle</small><b>'+I('lock')+'<em class="proTag">PRO</em></b>';b2.classList.toggle('lk',!proOn());b2.classList.toggle('on',on)}ovdUI()}
+function autoSet(on){if(on&&!proOn()){showPro('auto');return}S.autoF=on?1:0;save();autoUI();toast(on?'Auto battle on · '+(autoPr().length?'building '+autoPr().slice(0,3).map(idleNm).join(', ')+' first':'your ship flies and upgrades itself')+'. Steer any time to take over.':'Auto battle off','#3df0ff');track('auto_battle',{on:on?1:0})}
+function autoUI(){const b=$('autoB'),b2=$('autoB2'),ok=!!(G&&!G.idle&&!G.arena&&G.tutS==null),on=ok&&!!S.autoF&&proOn();if(b){b.classList.toggle('hide',!ok);b.classList.toggle('on',on);b.classList.toggle('lk',!proOn());b.setAttribute('aria-pressed',on?'true':'false')}if(b2){b2.classList.toggle('hide',!ok);b2.innerHTML=proOn()?'<small>Auto battle</small><b>'+(on?'On':'Off')+'</b>':'<small>Auto battle</small><b>'+I('lock')+'<em class="proTag">PRO</em></b>';b2.classList.toggle('lk',!proOn());b2.classList.toggle('on',on)}{const pb=$('prioB');if(pb){const n=ok?autoPr().length:0;pb.classList.toggle('hide',!ok);pb.innerHTML='<small>Build order</small><b>'+(n?n+' ranked':'Not set')+'</b>';pb.classList.toggle('on',!!n)}}ovdUI()}
 function ovdUI(){const ok=!!(G&&G.mode!=='arena'&&G.mode!=='idle'&&G.tutS==null),on=ok&&!!S.ovd&&proOn(),h=$('ovdHB'),p=$('ovdB');if(h){h.classList.toggle('hide',!ok);h.classList.toggle('on',on);h.classList.toggle('lk',!proOn());h.setAttribute('aria-pressed',on?'true':'false')}if(p){p.classList.toggle('hide',!ok);p.innerHTML=proOn()?'<small>Fast forward 1.5×</small><b>'+(on?'On':'Off')+'</b>':'<small>Fast forward 1.5×</small><b>'+I('lock')+'<em class="proTag">PRO</em></b>';p.classList.toggle('lk',!proOn());p.classList.toggle('on',on)}}
 function ovdSet(){if(!proOn()){showPro('ovd');return}S.ovd=S.ovd?0:1;save();ovdUI();drawBuild();toast(S.ovd?'Fast forward on · 1.5× battle speed':'Fast forward off','#ffc94a')}
 $('autoB').addEventListener('pointerdown',e=>e.stopPropagation());$('autoB').addEventListener('click',e=>{e.stopPropagation();autoSet(!(S.autoF&&proOn()))});
 $('autoB2').addEventListener('click',()=>autoSet(!(S.autoF&&proOn())));
+// the build order Auto follows in this run (the active ship's saved order), and the sheet that edits it
+const autoPr=()=>G&&G.prio?G.prio:idlePrio();
+let IWC='idle';
+function autoPrioOpen(){IWC='auto';showIdleW();$('idleS').scrollTop=0;try{track('auto_prio_open',{inrun:G?1:0})}catch(_){}}
+$('prioB').addEventListener('click',()=>autoPrioOpen());
 function inputVecRaw(){
  let x=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),y=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
  if(joy.on){const dx=joy.x-joy.ox,dy=joy.y-joy.oy,d=Math.hypot(dx,dy);if(d>6){const m=Math.min(1,d/60);x=dx/d*m;y=dy/d*m}}
@@ -2424,7 +2467,7 @@ const WMOD={
  flak:{n:'Flak Burst',ic:'flak',col:'#ffc46b',m:[['fkN','Dense shot','+3 pellets per blast.'],['fkR','Long barrel','+25% flak range.'],['fkP','Flechettes','Pellets pierce 1 more enemy.']]},
  needle:{n:'Needle Swarm',ic:'needle',col:'#c6ff3d',m:[['ndN','Extra quills','+2 needles per volley.'],['ndB','Toxin','+40% bleed damage.'],['ndP','Barbed tips','Needles pierce 1 more enemy.']]},
  mines:{n:'Plasma Mines',ic:'mines',col:'#ff3dac',m:[['mnN','Bigger bay','+2 mines armed at once.'],['mnD','Shaped charge','+30% mine damage, +15% radius.'],['mnCd','Fast layer','Lays mines 20% faster.']]},
- cryo:{n:'Cryo Pulse',ic:'cryo',col:'#bfe9ff',m:[['crR','Wide pulse','+25% pulse radius.'],['crS','Shatter','Slowed enemies take +12% damage from everything.'],['crCd','Cold cycle','Pulses 20% faster.']]},
+ cryo:{n:'Cryo Pulse',ic:'cryo',col:'#bfe9ff',m:[['crR','Wide pulse','+25% pulse radius.'],['crS','Shatter','Frozen or slowed enemies take +12% damage from everything.'],['crCd','Cold cycle','Pulses 20% faster.']]},
  prism:{n:'Prism Shard',ic:'prism',col:'#a98cff',m:[['prN','Wider spread','+1 shard per split.'],['prD','Focused light','Shards keep 25% more damage.'],['prS','Second refraction','Shards split one more time.']]},
  blade:{n:'Storm Blades',ic:'blade',col:'#5affd0',m:[['blN','Extra blade','+1 blade.'],['blD','Monofilament','+30% blade damage.'],['blS','Wide sweep','+20% sweep radius and spin speed.']]},
  ion:{n:'Ion Beam',ic:'ion',col:'#9ff3ff',m:[['ioN','Split beam','+1 beam.'],['ioD','High voltage','+30% beam damage.'],['ioR','Long emitter','+20% beam range.']]},
@@ -3400,14 +3443,16 @@ function proWelcome(){clearInterval(PRO.polling);PRO.polling=null;hidePro();toas
 function proRedraw(){const b=$('proM');if(b&&!b.classList.contains('hide'))b.innerHTML=proSheet()}
 async function iapSync(items){if(!AUTH.cloud||!AUTH.uid||!items||!items.length)return;try{const{data}=await AUTH.client.auth.getSession();const tok=data&&data.session&&data.session.access_token;if(!tok)return;const c=PRO.cfg();
  const r=await fetch(c.supabaseUrl+'/functions/v1/'+(ANDROID?'iap-google-v2':'iap-apple-v2'),{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tok,apikey:c.supabaseAnonKey},body:JSON.stringify(ANDROID?{tokens:items}:{jws:items})});const j=await r.json().catch(()=>({}));
- if(r.status===409&&j.error)toastMenu(j.error);await fetchPro()}catch(e){}}
-async function iapApply(r,quiet){const was=proOn();let m=0;((r&&r.active)||[]).forEach(a=>{if(+a.expires>m)m=+a.expires});PRO.local=m;await iapSync(r&&(r.jws||r.tokens));if(!was&&proOn()&&!quiet)proWelcome();else{proRedraw();if(!G)renderMenu()}}
+ if(r.status===409&&j.error)toastMenu(j.error);
+ if(Array.isArray(j.bm)){bmDevSet();const o=(j.bm_other||[]).filter(isBM);if(o.length){o.forEach(k=>BM.oth.add(k));if(!BM.othN){BM.othN=1;toastMenu('A Black Market ship bought on this device is linked to another pilot account.')}}bmApply(j.bm)}
+ await fetchPro()}catch(e){}}
+async function iapApply(r,quiet){const was=proOn();let m=0;((r&&r.active)||[]).forEach(a=>{if(+a.expires>m)m=+a.expires});PRO.local=m;bmDev(((r&&r.active)||[]).map(a=>a.id),quiet);await iapSync(r&&(r.jws||r.tokens));if(!was&&proOn()&&!quiet)proWelcome();else{proRedraw();if(!G)renderMenu()}}
 async function iapRefresh(quiet){const st=iapStore();if(!st)return;try{await iapApply(await st.entitlements(),quiet)}catch(e){}}
 let iapReady=false;
 async function iapInit(){const st=iapStore();if(!st||iapReady)return;iapReady=true;
  try{st.addListener('transaction',()=>iapRefresh(false))}catch(e){}
  try{const p=await st.product({id:IAP_ID});if(p&&p.price){PRO.iapPrice=p.price;proRedraw()}}catch(e){}
- iapRefresh(true)}
+ bmStore();iapRefresh(true)}
 async function iapBuy(){const st=iapStore();if(!st||PRO.busy)return;PRO.busy=true;proRedraw();track('pro_checkout');const was=proOn();
  try{const r=await st.purchase({id:IAP_ID,account:AUTH.uid||''});
   if(r.status==='success'){PRO.local=Math.max(PRO.local,+r.expires||0);PRO.busy=false;await iapSync(r.tokens||[r.jws]);if(!was&&proOn())proWelcome();else proRedraw()}
@@ -3417,7 +3462,7 @@ async function iapBuy(){const st=iapStore();if(!st||PRO.busy)return;PRO.busy=tru
  PRO.busy=false;proRedraw()}
 async function iapRestore(){const st=iapStore();if(!st)return;const was=proOn();try{await iapApply(await st.restore(),true);toastMenu(proOn()?(was?'Your subscription is active.':'Purchase restored. Loot Fleet Pro is active.'):ANDROID?'No active Google Play subscription found on this account.':'No active App Store subscription found for this Apple ID.')}catch(e){toastMenu(ANDROID?'Could not reach Google Play. Try again in a moment.':'Could not reach the App Store. Try again in a moment.')}}
 async function iapManage(){const st=iapStore();if(st){try{await st.manage({id:IAP_ID})}catch(e){}}iapRefresh(true)}
-if(NATIVE){setTimeout(iapInit,800);document.addEventListener('click',e=>{const a=e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();try{window.Capacitor.Plugins.Browser.open({url:a.href})}catch(_){location.href=a.href}},true)}
+if(NATIVE){setTimeout(iapInit,800);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iapReady)bmStore()});document.addEventListener('click',e=>{const a=e.target.closest('a[target="_blank"]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();try{window.Capacitor.Plugins.Browser.open({url:a.href})}catch(_){location.href=a.href}},true)}
 function proBuy(){const c=PRO.cfg();if(!c.proLink||!AUTH.uid)return;track('pro_checkout');const u=new URL(c.proLink);u.searchParams.set('client_reference_id',AUTH.uid);if(AUTH.email)u.searchParams.set('prefilled_email',AUTH.email);window.open(u.toString(),'_blank','noopener');
  clearInterval(PRO.polling);let n=0;PRO.polling=setInterval(()=>{if(++n>30){clearInterval(PRO.polling);PRO.polling=null;return}fetchPro()},10000);
  $('proM').querySelector('.proF').innerHTML=`<button class="btn" data-pro="close">Close</button><button class="big pri" data-pro="check">Checking for your subscription…</button>`}
@@ -3801,17 +3846,18 @@ function idlePrio(){const fam=idleFam(),free=idleFree(fam),dc=idleDefCap();let n
 const idleNm=k=>WEAP[k]?WEAP[k].name:WMOD[k].n;
 function showIdleW(full){const fam=idleFam(),pr=idlePrio(),sh=SHIPS[S.ship]||{},cap=sh.slots||3,fit=fam.filter(x=>x.t==='fit').length,free=idleFree(fam),used=pr.filter(k=>fam.find(x=>x.k===k).t==='new').length,tag={in:'Built in',fit:'Fitted',new:''};
  const el=$('idleS'),g0=el.querySelector('.iwg'),sc=[el.scrollTop,g0?g0.scrollTop:0];
- el.innerHTML=`<div class="pkc idc"><small>IDLE ENDLESS · WEAPON PRIORITY</small><h2>What should it build first?</h2><p class="mut">Tap weapons in the order you want. Your ship fits them as slots open and spends its upgrades on them first.</p>
+ el.innerHTML=`<div class="pkc idc"><small>${IWC==='auto'?'AUTO BATTLE · BUILD ORDER':'IDLE ENDLESS · WEAPON PRIORITY'}</small><h2>What should it build first?</h2><p class="mut">Tap weapons in the order you want. Your ship fits them as slots open and spends its upgrades on them first.${IWC==='auto'?` Auto battle and Idle Endless both follow this order when you fly the ${sh.name||'ship'}. In a battle the cards are dealt as usual, so Auto takes a ranked weapon when it comes up.`:' Auto battle follows the same order.'}</p>
  <div class="iwg" role="group" aria-label="Weapon priority">${fam.map(x=>{const i=pr.indexOf(x.k),isD=WEAP[x.k]&&WEAP[x.k].def,lock=i<0&&x.t==='new'&&(used>=free||(isD&&pr.filter(q=>WEAP[q]&&WEAP[q].def).length>=idleDefCap()));return`<button class="iwc${i>=0?' on':''}${lock?' lk':''}" data-iw="${x.k}" aria-pressed="${i>=0}" style="--c:${WMOD[x.k].col}"><span class="iwn">${i>=0?i+1:'+'}</span><span class="iwi">${I(WMOD[x.k].ic)}</span><span class="iwt"><b>${idleNm(x.k)}</b>${tag[x.t]||isD?`<small>${tag[x.t]||'Defense'}</small>`:''}</span></button>`}).join('')}</div>
  <p class="iwh${full?' warn':''}">${full===2?`${sh.name||'This ship'} can carry ${idleDefCap()} defensive system${idleDefCap()>1?'s':''}. Tap a numbered one to take it out first.`:full?'Every free slot is planned. Tap a numbered weapon to take it out first.':(pr.length?`Order: ${pr.map(idleNm).join(' › ')}.`:'No order yet: the ship picks for itself.')+` ${sh.name||'This ship'}: ${cap} weapon slot${cap>1?'s':''}, ${fit} fitted, ${free-used} free to plan.`}</p>
- <div class="mb"><button class="pri" data-idle="go">${I('clock')}Start idling</button>${pr.length?'<button data-idle="clr">Clear order</button>':''}<button data-idle="back">Back</button></div></div>`;
+ <div class="mb">${IWC==='auto'?'<button class="pri" data-idle="done">Done</button>':`<button class="pri" data-idle="go">${I('clock')}Start idling</button>`}${pr.length?'<button data-idle="clr">Clear order</button>':''}${IWC==='auto'?'':'<button data-idle="back">Back</button>'}</div></div>`;
  el.classList.remove('hide');el.scrollTop=sc[0];const g1=el.querySelector('.iwg');if(g1)g1.scrollTop=sc[1]}
 function idleTap(k){const fam=idleFam(),f=fam.find(x=>x.k===k);if(!f)return;const pr=idlePrio(),i=pr.indexOf(k);
  if(i>=0)pr.splice(i,1);else{if(f.t==='new'&&pr.filter(q=>fam.find(x=>x.k===q).t==='new').length>=idleFree(fam)){showIdleW(1);return}if(WEAP[k]&&WEAP[k].def&&pr.filter(q=>WEAP[q]&&WEAP[q].def).length>=idleDefCap()){showIdleW(2);return}pr.push(k)}
  (S.idleW=S.idleW||{})[S.ship]=pr;save();sfx('pick');showIdleW()}
 $('idleS').addEventListener('click',e=>{const t=e.target.closest('[data-it]');if(t){S.idleK=+t.dataset.it;showIdle();return}const w=e.target.closest('[data-iw]');if(w){idleTap(w.dataset.iw);return}const b=e.target.closest('[data-idle]');if(!b)return;
  const wk=$('idleWake');if(wk)S.idleWake=wk.checked?1:0;
- if(b.dataset.idle==='next'){save();showIdleW();$('idleS').scrollTop=0;return}if(b.dataset.idle==='back'){showIdle();return}if(b.dataset.idle==='clr'){if(S.idleW)delete S.idleW[S.ship];save();showIdleW();return}
+ if(b.dataset.idle==='done'){IWC='idle';save();$('idleS').classList.add('hide');try{track('auto_prio',{n:idlePrio().length})}catch(_){}if(G){G.prio=idlePrio();G.prW=0;if(!$('pause').classList.contains('hide'))drawBuild()}else renderMenu();return}
+ if(b.dataset.idle==='next'){IWC='idle';save();showIdleW();$('idleS').scrollTop=0;return}if(b.dataset.idle==='back'){showIdle();return}if(b.dataset.idle==='clr'){if(S.idleW)delete S.idleW[S.ship];save();showIdleW();return}
  $('idleS').classList.add('hide');if(b.dataset.idle!=='go'){renderMenu();return}if(b.dataset.idle==='go'){const tt=idleTiers().find(x=>x.k===S.idleK)||idleTiers()[0];save();newGame('idle',{mi:tt.mi,tier:tt.ct,idle:tt.k})}});
 let wakeL=null;async function idleWake(on){try{if(on&&S.idleWake!==0&&navigator.wakeLock&&!wakeL){wakeL=await navigator.wakeLock.request('screen');wakeL.addEventListener('release',()=>{wakeL=null})}else if(!on&&wakeL){await wakeL.release();wakeL=null}}catch(_){wakeL=null}}
 function idleStart(){G.prio=idlePrio();track('idle_start',{prio:G.prio.length});if(!S.idleUsed){S.idleUsed=1;save()}const t=idleTiers().find(x=>x.k===(G.opt&&G.opt.idle))||{k:1,mult:1};G.idle={k:t.k,mult:t.mult,cr:0,xp:0,lastK:0,acc:0,save:0,deaths:0,resp:0,alive:0,wave:1,man:0,parts:0,paid:{cr:0,xp:0,np:0,t:0},tot:{cr:0,xp:0,np:0,lv:0}};
@@ -3849,14 +3895,20 @@ function idleSteer(){const now=performance.now();if(now-IDLEP.at<180)return IDLE
 // Idle build order. In turn: repairs and armour when the hull is low (as always), the next wanted weapon, then upgrades
 // for ranked weapons in rank order, then everything else as the ship would score it by itself.
 const PRIO_ADD=[2.2,1.5,1,.6];
-function prioWhy(c){const y=cardWhy(c),P=G.mode==='idle'&&G.prio;if(!P||!P.length)return y;const f=c.kind==='w'||c.kind==='x'?c.k:c.kind==='m'?MODOF[c.k].w:null;
+function prioWhy(c){const y=cardWhy(c),P=G.mode==='idle'?G.prio:autoOn()?(G.prio||(G.prio=idlePrio())):null;if(!P||!P.length)return y;const f=c.kind==='w'||c.kind==='x'?c.k:c.kind==='m'?MODOF[c.k].w:null;
  if(!f){const p=G.p;return p.hp<p.maxHp*.45&&(c.kind==='heal'||(c.kind==='s'&&['hull','shield','regen','shreg','siphon'].includes(STATS[c.k].ic)))?{sc:20,why:y.why}:y}
  const r=P.indexOf(f);
- if(c.kind==='w'&&!G.weap[c.k]){if(r>=0)return{sc:12-r*.1,why:y.why};const left=P.filter(k=>WEAP[k]&&!G.weap[k]).length;return{sc:left&&left>=G.cap-Object.keys(G.weap).length?0:y.sc*.6,why:y.why}}
+ if(c.kind==='w'&&!G.weap[c.k]){if(r>=0)return{sc:12-r*.1,why:y.why};const left=P.filter(k=>WEAP[k]&&!G.weap[k]).length,hold=left&&left>=G.cap-Object.keys(G.weap).length&&(G.mode==='idle'||(G.prW||0)<PRIO_WAIT);return{sc:hold?0:y.sc*.6,why:y.why}}
  if(r<0)return{sc:Math.min(2,y.sc*.6),why:y.why};
  return{sc:(c.kind==='x'?3.4:c.kind==='w'?1.3:1.1)+PRIO_ADD[Math.min(r,3)]+Math.min(.15,y.sc*.03),why:y.why}}
-function idlePick(){G.state='level';let g=0,names=[];while(G.state==='level'&&g++<20){G.cards=rollCards();let w=G.cards.map(prioWhy),bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i});
-  if(w[bi].sc<1.4&&G.rerolls>0&&!G.idle){G.rerolls--;G.cards=rollCards();w=G.cards.map(cardWhy);bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i})}const c=G.cards[bi];
+// Auto battle outside Idle: cards are dealt as for any pilot, so a ranked weapon may not be on offer. G.prW counts the level-ups in a
+// row where a free slot was waiting for a ranked weapon that did not come up; after PRIO_WAIT of them the ship may fit the best weapon
+// on offer instead, so a slot does not sit empty for long.
+const PRIO_WAIT=4;
+function prWait(){if(G.idle||!autoOn())return;if(!G.prio)G.prio=idlePrio();if(!G.prio.length)return;const miss=G.prio.some(k=>WEAP[k]&&!G.weap[k])&&Object.keys(G.weap).length<G.cap;
+ G.prW=miss&&!G.cards.some(c=>c.kind==='w'&&!G.weap[c.k]&&G.prio.includes(c.k))?(G.prW||0)+1:0}
+function idlePick(){G.state='level';let g=0,names=[];while(G.state==='level'&&g++<20){G.cards=rollCards();prWait();let w=G.cards.map(prioWhy),bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i});
+  if(w[bi].sc<1.4&&G.rerolls>0&&!G.idle){G.rerolls--;G.cards=rollCards();w=G.cards.map(prioWhy);bi=0;w.forEach((x,i)=>{if(x.sc>w[bi].sc)bi=i})}const c=G.cards[bi];
   names.push(c.kind==='w'?WEAP[c.k].name:c.kind==='x'?XM[c.k][0]:c.kind==='m'?MODOF[c.k].n:c.kind==='s'?STATS[c.k].name:'Field repair');pickCard(bi)}
  show('hud');if(G.idle)$('idleH').classList.remove('hide');const T=G.idle||G;if(names.length){const now=performance.now();T.pk=(T.pk||[]).concat(names);if(!T.pt||now-T.pt>6000){T.pt=now;toast('Auto-upgrade: '+T.pk.slice(-3).join(', '),'#7dff6a');T.pk=[]}}}
 document.addEventListener('visibilitychange',()=>{if(!G||G.mode!=='idle'||!G.idle)return;const I=G.idle;
@@ -4250,9 +4302,9 @@ function flBM(){const signed=!!(AUTH.cloud&&AUTH.uid),open=bmOpen();
  const card=k=>{const s=SHIPS[k],b=s.bm,own=!!S.fleet[k],act=S.ship===k,on=S.view===k&&FLV.yx,busy=BM.busy===k;let btn;
   if(act)btn=`<span class="bmOwn">${I('check')}Flying</span>`;
   else if(own)btn=`<button class="btn p" data-fly="${k}">${coKey()===k?'Fly it yourself':'Fly this'}</button>`;
-  else btn=`<button class="bmBuy${open?'':' soon'}" data-bmbuy="${k}" ${BM.busy?'disabled':''} aria-label="${open?'Buy '+s.name+' for '+b.usd+' US dollars':s.name+', '+b.usd+' US dollars. On sale shortly'}">${busy?'<i class="bmSp" aria-hidden="true"></i>':'$'+b.usd+(open?'':'<small>SOON</small>')}</button>`;
+  else btn=`<button class="bmBuy${open?'':' soon'}${bmPrice(k).length>6?' lp':''}" data-bmbuy="${k}" ${BM.busy?'disabled':''} aria-label="${open?'Buy '+s.name+' for '+(NATIVE?esc(bmPrice(k)):b.usd+' US dollars'):s.name+', '+b.usd+' US dollars. On sale shortly'}">${busy?'<i class="bmSp" aria-hidden="true"></i>':esc(bmPrice(k))+(open?'':'<small>SOON</small>')}</button>`;
   return`<div class="bmC${on?' on':''}${S.view===k?' sel':''}${own?' own':''}" data-view="${k}" role="button" tabindex="0" aria-expanded="${on}"><div class="bmR"><canvas class="thumb hq" data-k="${k}" width="480" height="300" aria-hidden="true"></canvas><div class="bmN"><span class="bmLv">${b.lv}</span><b>${s.name}</b><span class="bmSig">${own?I('check')+'In your fleet':s.sig}</span></div>${btn}</div>${on?`<div class="flx"><p class="mut">${s.desc}</p><ul class="bmF">${s.feats.map(f=>`<li>${f}</li>`).join('')}</ul>${statBars(k)}${own?`<p class="mut bmUp">Upgrade it under My ships, like any other hull.</p>`:''}</div>`:''}</div>`};
- return`<div class="bmW"><div class="bmHd"><i class="bmGoo" aria-hidden="true"></i>${[[9,0],[27,1.3],[48,.5],[69,2.1],[88,.9]].map(([x,d])=>`<i class="bmDr" style="left:${x}%;animation-delay:-${d}s" aria-hidden="true"></i>`).join('')}<h3>BLACK MARKET</h3><p>Three ships no shipyard will sell you. Black plate, live venom, and a fighter wing to match. Paid for once, yours on every device.</p>${open?'':'<p class="bmSoon">Opening shortly. Look around: tap a ship to see it in the hangar.</p>'}</div>${BMK.map(card).join('')}<p class="bmFoot">One-time purchase per ship, charged in US dollars through Stripe's secure checkout. No subscription. A ship is tied to your pilot account. <a href="${esc(PRO.cfg().terms||'/terms.html')}" target="_blank" rel="noopener">Terms</a>${signed?` · <button data-bmrestore ${BM.busy?'disabled':''}>Restore purchases</button>`:''}</p></div>`}
+ return`<div class="bmW"><div class="bmHd"><i class="bmGoo" aria-hidden="true"></i>${[[9,0],[27,1.3],[48,.5],[69,2.1],[88,.9]].map(([x,d])=>`<i class="bmDr" style="left:${x}%;animation-delay:-${d}s" aria-hidden="true"></i>`).join('')}<h3>BLACK MARKET</h3><p>Three ships no shipyard will sell you. Black plate, live venom, and a fighter wing to match. Paid for once, yours on every device.</p>${open?'':'<p class="bmSoon">Opening shortly. Look around: tap a ship to see it in the hangar.</p>'}</div>${bmList().map(card).join('')}<p class="bmFoot">${NATIVE?`One-time purchase per ship through your ${ANDROID?'Google Play':'App Store'} account. No subscription. ${signed?'A ship is tied to your pilot account.':'Sign in to a pilot account and your ships follow you to your other devices.'}`:`One-time purchase per ship, charged in US dollars through Stripe's secure checkout. No subscription. A ship is tied to your pilot account.`} <a href="${esc(PRO.cfg().terms||'/terms.html')}" target="_blank" rel="noopener">Terms</a>${signed||NATIVE?` · <button data-bmrestore ${BM.busy?'disabled':''}>Restore purchases</button>`:''}</p></div>`}
 function flYard(){const rest=SHIPK.filter(k=>!S.fleet[k]),open=rest.filter(k=>!flLock(k)),lk=rest.filter(flLock),nOwn=SHIPK.filter(k=>S.fleet[k]).length;
  const row=k=>{const s=SHIPS[k],sp=SPEC[s.spec],on=S.view===k&&FLV.yx,lock=flLock(k);
   const btn=lock?`<span class="flLk">${I('lock')}<span>${flLockWhy(k)}</span></span>`:s.hero?`<button class="btn g" data-buy="${k}">Claim free</button>`:`<button class="btn ${S.cr>=s.cost?'g':''}" data-buy="${k}" ${S.cr<s.cost?'disabled':''} aria-label="Buy ${s.name} for ${num(s.cost)} credits">${I('cred')}${num(s.cost)}</button>`;
@@ -4500,7 +4552,8 @@ function tabSettings(){const ps=pushState();
  <h3 class="sh">GAME</h3><div class="card2">
  <div class="setRow"><div><b>Sound</b><span class="mut">Effects and music</span></div><button class="btn ${S.mute?'':'g'}" data-sset="mute">${S.mute?'Off':'On'}</button></div>
  <div class="setRow" style="margin-top:10px"><div><b>Camera</b><span class="mut">How close the camera follows your ship</span></div>${['close','normal','wide'].map(c=>`<button class="btn ${S.cam===c?'g':''}" data-sset="cam:${c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join('')}</div>
- <div class="setRow" style="margin-top:10px"><div><b>Auto battle</b><span class="mut">${proOn()?'Your ship flies and picks upgrades for your build':'Pro feature: your ship fights and upgrades itself'}</span></div><button class="btn ${S.autoF&&proOn()?'g':''}" data-sset="auto">${proOn()?(S.autoF?'On':'Off'):'★ Pro'}</button></div></div>
+ <div class="setRow" style="margin-top:10px"><div><b>Auto battle</b><span class="mut">${proOn()?'Your ship flies and picks upgrades for your build':'Pro feature: your ship fights and upgrades itself'}</span></div><button class="btn ${S.autoF&&proOn()?'g':''}" data-sset="auto">${proOn()?(S.autoF?'On':'Off'):'★ Pro'}</button></div>
+ <div class="setRow" style="margin-top:10px"><div><b>Build order</b><span class="mut">${(p=>p.length?`Auto battle and Idle Endless build ${p.slice(0,3).map(idleNm).join(', ')}${p.length>3?' and '+(p.length-3)+' more':''} first on your ${SHIPS[S.ship].name}`:`Rank the weapons and systems Auto battle and Idle Endless build first on your ${SHIPS[S.ship].name}`)(idlePrio())}</span></div><button class="btn ${idlePrio().length?'g':''}" data-sset="prio">${idlePrio().length?'Edit':'Set'}</button></div></div>
  ${AUTH.uid?`<h3 class="sh">EMAIL</h3><div class="card2 setRow"><div><b>Daily space report</b><span class="mut">Rankings, what happened in the galaxy and new updates, once a day</span></div><button class="btn ${S.mailOff?'':'g'}" data-sset="mail">${S.mailOff?'Off':'On'}</button></div>`:''}
  <h3 class="sh">ATTACK ALERTS</h3><div class="card2 setRow"><div><b>Notifications</b><span class="mut">${ps==='na'?(AUTH.uid?'Not supported on this browser':'Sign in to get alerts when a pilot attacks your systems'):ps==='blocked'?'Blocked: allow notifications for lootfleet.com in your browser settings':'Tells you when a pilot takes one of your systems'}</span></div>${ps==='na'||ps==='blocked'?'':`<button class="btn ${ps==='on'?'g':''}" data-sset="push">${ps==='on'?'On':'Off'}</button>`}</div>
  <h3 class="sh">COACHING</h3><div class="card2 coachSet"><div><b>Coaching tips</b><span class="mut">One-time tips in battle and in the hangar</span></div><button class="btn ${coachOn()?'g':''}" data-coachset="tog">${coachOn()?'On':'Off'}</button><button class="btn" data-coachset="reset">Replay tips</button><button class="btn" data-coachset="train">Training flight</button></div><h3 class="sh">GRAPHICS</h3><div class="card2 coachSet"><div><b>Quality</b><span class="mut">${(S.gfx||'auto')==='auto'?`Auto adjusts on slower devices${GFX.lvl<2?' · currently reduced':''}`:S.gfx==='low'?'Lower resolution, fewer enemies on screen':'Full resolution'}</span></div>${['auto','high','low'].map(m=>`<button class="btn ${(S.gfx||'auto')===m?'g':''}" data-gfx="${m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div><p class="mut setFt" style="font-size:12px;margin-top:14px">Loot Fleet ${LF_BUILD} · <a href="/support" target="_blank" rel="noopener">Support</a> · <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>`}
@@ -4569,7 +4622,7 @@ $('panel').addEventListener('click',e=>{
  if(el=q('[data-rkby]')){RK.by=el.dataset.rkby;RK.rows=null;renderMenu();return}
  if(el=q('[data-rkp]')){const v=el.dataset.rkp;rkProfile(v==='me'?rkMe():RK.rows[+v]);return}
  if(q('[data-setback]')){S.tab=S.setFrom||'pilot';save();renderMenu();$('panel').scrollTop=0;return}
- if(el=q('[data-sset]')){const a=el.dataset.sset;if(a==='mute'){S.mute=S.mute?0:1;initAudio()}else if(a.startsWith('cam:'))S.cam=a.slice(4);else if(a==='auto'){if(!proOn()){showPro('auto');return}S.autoF=S.autoF?0:1;toastMenu(S.autoF?'Auto battle on':'Auto battle off')}else if(a==='mail'){S.mailOff=S.mailOff?0:1;save();renderMenu();(async()=>{try{await AUTH.client.from('email_prefs_v2').upsert({user_id:AUTH.uid,unsub:!!S.mailOff,updated_at:new Date().toISOString()},{onConflict:'user_id'});toastMenu(S.mailOff?'Daily report emails off':'Daily report emails on')}catch(e){toastMenu('Could not save that. Try again.')}})();return}else if(a==='push'){(async()=>{if(pushState()==='on'){await pushDisable();toastMenu('Attack alerts off on this device')}else{const ok=await pushEnable();toastMenu(ok?'Attack alerts on':'Notifications are blocked. Allow them for lootfleet.com in your settings.')}renderMenu()})();return}save();renderMenu();return}
+ if(el=q('[data-sset]')){const a=el.dataset.sset;if(a==='prio'){autoPrioOpen();return}if(a==='mute'){S.mute=S.mute?0:1;initAudio()}else if(a.startsWith('cam:'))S.cam=a.slice(4);else if(a==='auto'){if(!proOn()){showPro('auto');return}S.autoF=S.autoF?0:1;toastMenu(S.autoF?'Auto battle on':'Auto battle off')}else if(a==='mail'){S.mailOff=S.mailOff?0:1;save();renderMenu();(async()=>{try{await AUTH.client.from('email_prefs_v2').upsert({user_id:AUTH.uid,unsub:!!S.mailOff,updated_at:new Date().toISOString()},{onConflict:'user_id'});toastMenu(S.mailOff?'Daily report emails off':'Daily report emails on')}catch(e){toastMenu('Could not save that. Try again.')}})();return}else if(a==='push'){(async()=>{if(pushState()==='on'){await pushDisable();toastMenu('Attack alerts off on this device')}else{const ok=await pushEnable();toastMenu(ok?'Attack alerts on':'Notifications are blocked. Allow them for lootfleet.com in your settings.')}renderMenu()})();return}save();renderMenu();return}
  if(el=q('[data-go]')){goOrder(el.dataset.go)}
  else if(el=q('[data-msv]')){S.msv=el.dataset.msv}else if(el=q('[data-tdc]')){const[l,k]=el.dataset.tdc.split(':');tdClaim(+l,k);sfx('loot')}else if(q('[data-tdall]')){tdClaimAll();sfx('level');ripple(0,0,1.5)}else if(q('[data-tdbuy]')){const t=tdState();if(S.cr>=TD_COST&&!t.own.co){S.cr-=TD_COST;t.own.co=1;sfx('buy');toastMenu('Commissioned track unlocked for this season')}}else if(el=q('[data-amap]')){S.amap=+el.dataset.amap}else if(q('[data-afind]')){arenaLaunch();return}else
  if(el=q('[data-map]')){const i=+el.dataset.map;if(!planetOpen(i))return;selectPlanet(i)}
@@ -4756,9 +4809,9 @@ function weapons2(dt){
   if(q.arm<=0)for(const e of G.en){if(!e.dead&&(e.x-q.x)**2+(e.y-q.y)**2<(e.r+26)**2){q.boom=1;break}}
   if(q.boom||q.life<=0){q.dead=1;SRC='mines';pex(q.x,q.y,q.rad,q.dmg,'#ff3dac',.5)}}
   G.mines=G.mines.filter(q=>!q.dead)}
- if(L.cryo){T.cr=(T.cr||0)-dt;if(T.cr<=0){T.cr=(4.2-.3*L.cryo)*(1-.2*m('crCd'));const R=(160+16*L.cryo+p.r)*(1+.25*m('crR'))*p.splash,dm=6*lv(L.cryo)*p.dmg*sm('cryo');
-  for(const e of G.en){if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){SRC='cryo';hitE(e,dm*(X.cryo&&e.slT>0?2:1),true);if(!e.dead)slowE(e,X.cryo?.7:.5,2.5+.3*L.cryo)}}
-  ringFx(p.x,p.y,R,C('#bfe9ff',2.2),.5,5);burst(p.x,p.y,'#bfe9ff',16,R*1.5,80,8);ripple(p.x,p.y,.8);sfx('zap')}}
+ if(L.cryo){T.cr=(T.cr||0)-dt;if(T.cr<=0){T.cr=(4.2-.3*L.cryo)*(1-.2*m('crCd'));const ice=!G.arena,Rc=(160+16*L.cryo+p.r)*(1+.25*m('crR'))*p.splash,R=Rc*(ice?CRY.RK:1),dm=6*lv(L.cryo)*p.dmg*sm('cryo'),fz=CRY.F0+CRY.F1*L.cryo;
+  for(const e of G.en){if(e.dead)continue;const d2=(e.x-p.x)**2+(e.y-p.y)**2;if(d2<(R+e.r)**2){if(d2<(Rc+e.r)**2){SRC='cryo';hitE(e,dm*(X.cryo&&e.slT>0?2:1),true)}if(!e.dead){slowE(e,X.cryo?.7:.5,2.5+.3*L.cryo);if(ice)freezeE(e,fz)}}}
+  ringFx(p.x,p.y,R,C('#bfe9ff',2.2),ice?.75:.5,5);if(ice)ringFx(p.x,p.y,Rc,C('#eaf8ff',1.6),.4,4);burst(p.x,p.y,'#bfe9ff',ice?40:16,Math.min(R,ice?900:R)*1.5,80,8);ripple(p.x,p.y,ice?1.2:.8);sfx('zap')}}
  if(L.prism){T.pr=(T.pr||0)-dt*rate;if(T.pr<=0){const t=nearest(p.x,p.y,720);if(t){T.pr=1.7;const a=Math.atan2(t.y-p.y,t.x-p.x);
   G.pb.push({x:p.x,y:p.y,vx:Math.cos(a)*900,vy:Math.sin(a)*900,life:.9,dmg:34*lv(L.prism)*p.dmg*sm('prism'),pierce:0,hit:new Set(),c:C('#a98cff',2.8),w:3.4,s:1.4,src:'prism',sp:1+(L.prism>=3?1:0)+m('prS')+sx('prism'),spN:3+m('prN'),spK:.6*(1+.25*m('prD')),bud:{n:prismBud(m('prN'),m('prS'),sx('prism'))},home:X.prism?1:0});sfx('shot')}else T.pr=.2}}
  if(L.blade){G.blA-=dt*2.1*(1+.2*m('blS'));const n=2+(L.blade>>1)+m('blN')+(X.blade?2:0)+sx('blade'),base=(150+p.r)*(1+.2*m('blS')),dm=7*lv(L.blade)*p.dmg*(1+.3*m('blD'))*sm('blade');
@@ -4785,10 +4838,10 @@ function weapons2(dt){
   G.vtx=G.vtx.filter(v=>!v.dead)}
 }
 // fighters fetch loot: parts first, then XP and repair crystals near the ship
-// Fighter wing. D: damage a shot. SEEK: how far from itself a fighter looks for a target. LEASH: how far from the ship a hunter's target may be.
+// Fighter wing (rebalanced in 2.19.0: 60 a shot and a reach of 1,900 / 5,600 made carriers out-fight the dreadnoughts above them). D: damage a shot (AD: in the Arena). SEEK: how far from itself a fighter looks for a target. LEASH: how far from the ship a hunter's target may be.
 // ESC: the same limit for escorts. One fighter in three is an escort, so the ship always keeps part of its wing in sight; the rest hunt across the sector.
 // FIRE: how far a fighter shoots. ORB: how far out it circles its target. EL: the elemental round cards. SLOW/BURN/STUN: what one rank of each gives.
-const FWG={D:60,SEEK:4400,LEASH:5600,FIRE:1900,ORB:520,EL:['fCr','fIg','fSh'],SLOW:.15,BURN:.3,STUN:.07,NO:()=>0};
+const FWG={D:25,AD:6,SEEK:2800,LEASH:3600,FIRE:1400,ORB:520,EL:['fCr','fIg','fSh'],SLOW:.15,BURN:.3,STUN:.07,NO:()=>0};
 // Arena matches keep the numbers from before 2.17.1 for the fighter wing, Sentry Drop and Napalm Trail, so they stay even: arK(k) is k in the Arena, 1 anywhere else.
 const arK=k=>G&&G.arena?k:1;
 // A part lying anywhere inside the leash gets one fighter to tow it home, even mid-fight (busy). Crystals are fetched only by idle fighters, near the ship.
@@ -4823,7 +4876,7 @@ function fighters(dt){
   const o=f.co&&G.co; // a copilot's fighter: its own rate, damage share and colours
   f.cd-=dt*(o?o.rate*(o.frt||1):rate*(p.frt||1));if(tg&&f.cd<=0&&(tg.x-f.x)**2+(tg.y-f.y)**2<(G.arena?380:FWG.FIRE)**2){f.cd=.55;const a=Math.atan2(tg.y-f.y,tg.x-f.x),far=!G.arena,v=far?1500:820,M=far?(o?o.m:mo):FWG.NO,cr=M('fCr'),ig=M('fIg'),sh=M('fSh'),ec=[];
    if(cr)ec.push('#8fe6ff');if(ig)ec.push('#ff8a3d');if(sh)ec.push('#fff08c'); // a wing with several kinds of rounds alternates their colours
-   G.pb.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:far?FWG.FIRE/v+.3:.5,dmg:(o?o.fd:FWG.D*p.dmg*p.fdm*(1+.25*mo('fD'))*specMul('fighters'))*arK(.1),pierce:0,hit:new Set(),c:ec.length?C(ec[(f.sn=(f.sn||0)+1)%ec.length],2.3):C(o?o.col:p.col,2),w:ec.length?2.4:2,s:.6,src:o?'co':'fighters',
+   G.pb.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:far?FWG.FIRE/v+.3:.5,dmg:(o?o.fd:FWG.D*p.dmg*p.fdm*(1+.25*mo('fD'))*specMul('fighters'))*arK(FWG.AD/FWG.D),pierce:0,hit:new Set(),c:ec.length?C(ec[(f.sn=(f.sn||0)+1)%ec.length],2.3):C(o?o.col:p.col,2),w:ec.length?2.4:2,s:.6,src:o?'co':'fighters',
     home:far?1:0,tg:far?tg:null,fst:far?3:0,slw:FWG.SLOW*cr,ign:ig?1:0,ig:FWG.BURN*ig,stn:FWG.STUN*sh,vn:(o||p).vn,vnx:(o||p).vnx});if(!o)sfx('fgt')}
   if(Math.random()<.35)G.fx.push({k:'p',x:f.x,y:f.y,h:22,vx:0,vy:0,vh:0,g:0,life:.2,max:.2,c:C(o?o.col:p.col,1)})})}
 function skillsTick(dt){
@@ -4855,13 +4908,13 @@ function enemies(dt0){
   for(let ix=-1;ix<=1;ix++)for(let iy=-1;iy<=1;iy++){const c=grid.get((gx+ix)*2000+gy+iy);if(!c)continue;
    for(const o of c){if(o===e)continue;const dx=e.x-o.x,dy=e.y-o.y,d2=dx*dx+dy*dy,m=e.r+o.r;if(d2<m*m&&d2>.01){const d=Math.sqrt(d2),push=(m-d)*.5;e.x+=dx/d*push;e.y+=dy/d*push}}}}
  for(const e of G.en){
-  if(e.dead)continue;e.hit-=dt0;e.oh-=dt0;if(e.bh>0)e.bh-=dt0;if(e.slT>0)e.slT-=dt0;if(e.frT>0)e.frT-=dt0;
+  if(e.dead)continue;e.hit-=dt0;e.oh-=dt0;if(e.bh>0)e.bh-=dt0;if(e.slT>0)e.slT-=dt0;if(e.frT>0)e.frT-=dt0;if(e.frz>0)e.frz-=dt0;
    if(e.blT>0){e.blT-=dt0;SRC='needle';hitE(e,e.blD*dt0,false);if(e.blT<=0)e.blD=0;if(e.dead)continue}
    if(e.bnT>0){e.bnT-=dt0;if(e.bnD>0){SRC=e.bnS||'flak';hitE(e,e.bnD*dt0,false);if(e.bnT<=0)e.bnD=0;if(e.dead)continue}}
    if(e.vnP>0){venomTick(e,dt0);if(e.dead)continue}
   if(e.type==='pilot'){botAI(e,dt);e.x=clamp(e.x,-ARENA,ARENA);e.y=clamp(e.y,-ARENA,ARENA);continue}
   if(e.type==='clone'){cloneAI(e,dt);continue}
-  e.rot+=dt*(e.type==='boss'?.5:1.6*e.sp);
+  if(!(e.frz>0))e.rot+=dt*(e.type==='boss'?.5:1.6*e.sp);
   if(G.arena&&e.type!=='boss'){e.tgT=(e.tgT||0)-dt;if(e.tgT<=0||!e.tg||e.tg.dead){e.tgT=rand(.8,1.4);let b=p,bd=(p.x-e.x)**2+(p.y-e.y)**2;for(const o of G.arena.bots){if(o.dead)continue;const d2=(o.x-e.x)**2+(o.y-e.y)**2;if(d2<bd){bd=d2;b=o}}e.tg=b}}else e.tg=p;
   const tg=e.tg||p,dx=tg.x-e.x,dy=tg.y-e.y,d=Math.hypot(dx,dy)||1;
   if(e.kb>0){e.kb-=dt0;e.x+=e.kbx*dt0;e.y+=e.kby*dt0}
@@ -5024,10 +5077,11 @@ const c={drone:0,spitter:0,brute:0,lancer:0,tank:0,gunship:0};let hc=0,ac=0,b=nu
   setI(M.body,i,e.x,y,e.y,roll,-e.ya,0,s,s,s,C(ec,(e.hit>0?.96:e.elite?.5:.36)*EBK));
   setI(M.glow,i,e.x,y,e.y,e.type==='tank'?0:roll,-e.ya,0,s,s,s,e.hit>0?HITG:e.elite?GOLD:(e.type==='tank'||e.type==='gunship')&&!slowC?hueGlow(e):e.vnP>0&&!slowC?C(VN.C,1.8):C(ec,2.5));
   if(e.elite)fx2Elite(e,y);else if(e.type==='brute'||e.type==='tank'||e.type==='gunship'){const k=(.36+.06*Math.sin(clock*3+e.rot))*VZ(.4);fxA(e.x,1.6,e.y,0,e.r*3.2,e.r*3.2,FXF.RING,1,1*k,.16*k,.34*k,1,0)}
-  // status at a glance: stars circle a stunned ship, flames ride a burning one, a frost shell marks one chilled by fighter fire
-  if(e.stn>0)for(let j=0;j<3;j++){const a=clock*7+j*2.094,q=13*VZ(.3);fxA(e.x+Math.cos(a)*(e.r*1.1+4),y+e.r*1.1,e.y+Math.sin(a)*(e.r*.6+3),clock*5+j,q,q,FXF.STAR,0,1.7,1.5,.55,1,.8)}
+  // status at a glance: stars circle a stunned ship, flames ride a burning one, a frost shell marks one chilled by fighter fire,
+  // and a bright ice shell (no stars) one frozen by a Cryo Pulse
+  if(e.stn>0&&!(e.frz>0))for(let j=0;j<3;j++){const a=clock*7+j*2.094,q=13*VZ(.3);fxA(e.x+Math.cos(a)*(e.r*1.1+4),y+e.r*1.1,e.y+Math.sin(a)*(e.r*.6+3),clock*5+j,q,q,FXF.STAR,0,1.7,1.5,.55,1,.8)}
   if(e.bnT>0&&e.bnD>0){const q=e.r*1.8+8;fxA(e.x,y+e.r*.55,e.y,Math.sin(clock*9+e.rot)*.25,q,q,FXF.FIRE,0,.7,.3,.05,.9,.14)}
-  if(e.frT>0){const q=e.r*2.7,k=Math.min(1,e.frT*2)*.55;fxA(e.x,y+e.r*.2,e.y,e.rot*.2,q,q,FXF.HEX,0,.3*k,.75*k,.95*k,1,.1)}
+  if(e.frT>0){const fz=e.frz>0,q=e.r*(fz?3.2:2.7),k=fz?1.25:Math.min(1,e.frT*2)*.55;fxA(e.x,y+e.r*.2,e.y,e.rot*.2,q,q,FXF.HEX,0,.3*k,.75*k,.95*k,1,.1);if(fz)fxA(e.x,y+e.r*.25,e.y,0,q*.8,q*.8,FXF.GLOW,0,.1,.3,.42,1,0)}
   if(e.vnP>0){const q=e.r*2.6+10,bs=(4.5+e.r*.2)*VZ(.3);fxA(e.x,y+e.r*.3,e.y,0,q,q,FXF.GLOW,0,.03,.34,.03,1,0);for(let j=0;j<2;j++){const up=(clock*.8+j*.5+e.rot*.07)%1,a=e.rot*.3+j*3.1;fxA(e.x+Math.cos(a)*e.r*.6,y+e.r*.5+up*(e.r*1.3+10),e.y+Math.sin(a)*e.r*.4,0,bs*(1-up*.4),bs*(1-up*.4),FXF.BUB,0,.2,1.1*(1-up),.1,1,.15)}}}
  for(const k2 in EM){fin(EM[k2].body,c[k2]);fin(EM[k2].glow,c[k2])}fin(halo,hc);fin(aimM,ac);
  bossG.visible=!!b;if(!b&&G.wreck)fx2Wreck();
@@ -5349,18 +5403,18 @@ const WROW={
  flak:(l,m,p,s)=>[['Pellet damage',8*WLV(l)*p.dmg*s.sm],['Pellets',6+2*l+3*m('fkN')+2*s.sx],['Range',380*(1+.25*m('fkR'))],['Reload',1.25/p.rate,'s']],
  needle:(l,m,p,s)=>[['Damage',7*WLV(l)*p.dmg*s.sm],['Needles',5+l+2*m('ndN')+2*s.sx],['Bleed damage',2*WLV(l)*p.dmg*(1+.4*m('ndB'))],['Reload',1.5/p.rate,'s']],
  mines:(l,m,p,s)=>[['Damage',26*WLV(l)*p.dmg*(1+.3*m('mnD'))*s.sm],['Armed at once',4+l+2*m('mnN')+2*s.sx],['Blast radius',(80+8*l)*(1+.15*m('mnD'))*p.splash],['Lays every',1.6*(1-.2*m('mnCd'))/p.rate,'s']],
- cryo:(l,m,p,s)=>[['Damage',6*WLV(l)*p.dmg*s.sm],['Radius',(160+16*l+p.r)*(1+.25*m('crR'))*p.splash],['Slow lasts',2.5+.3*l,'s'],['Every',(4.2-.3*l)*(1-.2*m('crCd')),'s']],
+ cryo:(l,m,p,s)=>{const a=G&&G.arena;const rc=(160+16*l+p.r)*(1+.25*m('crR'))*p.splash;return[['Damage',6*WLV(l)*p.dmg*s.sm],...(a?[['Radius',rc]]:[['Damage radius',rc],['Freeze radius',rc*CRY.RK],['Freeze lasts',CRY.F0+CRY.F1*l,'s']]),['Slow lasts',2.5+.3*l,'s'],['Every',(4.2-.3*l)*(1-.2*m('crCd')),'s']]},
  prism:(l,m,p,s)=>[['Damage',34*WLV(l)*p.dmg*s.sm],['Splits',1+(l>=3?1:0)+m('prS')+s.sx],['Shards per split',3+m('prN')],['Max shards',prismBud(m('prN'),m('prS'),s.sx)],['Shard damage',34*WLV(l)*p.dmg*s.sm*.6*(1+.25*m('prD'))],['Reload',1.7/p.rate,'s']],
  blade:(l,m,p,s)=>[['Damage',7*WLV(l)*p.dmg*(1+.3*m('blD'))*s.sm],['Blades',2+(l>>1)+m('blN')+(G.mast.blade?2:0)+s.sx],['Sweep radius',(150+p.r)*(1+.2*m('blS'))]],
  ion:(l,m,p,s)=>[['Damage per second',42*WLV(l)*p.dmg*(1+.3*m('ioD'))*s.sm],['Beams',2+m('ioN')+s.sx],['Range',480*(1+.2*m('ioR'))]],
  napalm:(l,m,p,s)=>[['Burn per second',9.6*WLV(l)*p.dmg*(1+.3*m('naD'))*s.sm],['Patch radius',(34+3*l)*(1+.25*m('naR'))*p.splash],['Burns for',13*arK(.2)*(1+.4*m('naL')),'s']],
  vortex:(l,m,p,s)=>[['Implosion damage',36*WLV(l)*p.dmg*(1+.4*m('vxD'))*s.sm],['Pull radius',(200+12*l)*(1+.25*m('vxR'))],['Every',4.6*(1-.15*m('vxCd'))/p.rate,'s']],
  cannon:(l,m,p,s)=>[['Damage',11*p.dmg*(1+.25*m('cDmg'))*s.sm],['Shots per second',p.rate*(1+.2*m('cRate'))*(G.spec==='cannon'?1+.06*G.specL:1)/.3*p.multi],['Range',(600+p.r*3)*(1+.15*m('cVel'))]],
- fighters:(l,m,p,s)=>{const d=FWG.D*arK(.1)*p.dmg*p.fdm*(1+.25*m('fD'))*s.sm;return[['Shot damage',d],['Fighters',G.fgt.filter(f=>!f.co).length+2*(m('fN')-mo('fN'))],['Slow on hit',Math.round(100*FWG.SLOW*m('fCr')),'%'],['Burn per second',d*FWG.BURN*m('fIg')],['Stun chance',Math.round(100*FWG.STUN*m('fSh')),'%']]},
+ fighters:(l,m,p,s)=>{const d=FWG.D*arK(FWG.AD/FWG.D)*p.dmg*p.fdm*(1+.25*m('fD'))*s.sm;return[['Shot damage',d],['Fighters',G.fgt.filter(f=>!f.co).length+2*(m('fN')-mo('fN'))],['Slow on hit',Math.round(100*FWG.SLOW*m('fCr')),'%'],['Burn per second',d*FWG.BURN*m('fIg')],['Stun chance',Math.round(100*FWG.STUN*m('fSh')),'%']]},
  payload:(l,m,p,s)=>[['Damage',110*p.dmg*s.sm],['Blast radius',190*(1+.25*m('pAoe'))*p.splash],['Reload',4.5*(1-p.cdr*.5)*(1-.2*m('pCd'))*(1-.12*s.sx),'s']],
  broad:(l,m,p,s)=>[['Damage',16*p.dmg*(1+.25*m('bD'))*s.sm],['Targets',4+2*m('bN')+2*s.sx],['Reload',1.15/p.rate,'s']]
 };
-const WTAG={missile:['Homing','Area'],cluster:['Area'],mortar:['Area','Finds packs'],arc:['Chain','Instant'],siphon:['Aura','Feeds shields'],orbs:['Orbit','Knockback'],turret:['Deployable'],comet:['Bounces'],ring:['Area','Knockback'],rail:['Pierces all'],flak:['Close range'],needle:['Homing','Bleed'],mines:['Trap','Area'],cryo:['Area','Slow'],prism:['Splits'],blade:['Orbit'],ion:['Beam','Slow'],napalm:['Trail','Burn'],vortex:['Pull','Area']};
+const WTAG={missile:['Homing','Area'],cluster:['Area'],mortar:['Area','Finds packs'],arc:['Chain','Instant'],siphon:['Aura','Feeds shields'],orbs:['Orbit','Knockback'],turret:['Deployable'],comet:['Bounces'],ring:['Area','Knockback'],rail:['Pierces all'],flak:['Close range'],needle:['Homing','Bleed'],mines:['Trap','Area'],cryo:['Area','Freeze'],prism:['Splits'],blade:['Orbit'],ion:['Beam','Slow'],napalm:['Trail','Burn'],vortex:['Pull','Area']};
 // ---- defensive systems: damage sources, card rows, behaviour and effects ----
 Object.assign(SRCM,{barrier:['Hardlight Barrier','barrier','#ffd84a'],thorns:['Thorn Mantle','thorns','#ff7445'],mirror:['Mirror Veil','mirror','#c8f4ff'],guard:['Bulwark Plates','guard','#ffb84a'],phase:['Flicker echo','phase','#c9a6ff'],phoenix:['Phoenix Protocol','phoenix','#ff9438']});
 const dfSk=(l,m)=>Math.min(.85,1-DF.stB(l)+.08*m('dsS')),dfSr=(l,m)=>DF.stR(l)*(1+.2*m('dsR')),dfBots=(l,m)=>Math.min(4,1+m('drN')+(l>=3?1:0));
@@ -6087,6 +6141,7 @@ body.bossOn:has(#obj.boss) #boss{top:50px}
 .bmWl canvas{width:100%;max-width:340px;height:auto;aspect-ratio:1.6;display:block;margin:6px auto 0}
 .bmWl p{margin:8px 0 0;font-size:14px;line-height:1.5;color:#b9d9b0}
 .bmWb{display:flex;gap:10px;justify-content:center;margin-top:16px}.bmWb .bmBuy{font-size:17px;padding:8px 20px}
+.bmBuy.lp{font-size:15px;padding:8px 9px;white-space:nowrap}@media(max-width:400px){.bmBuy.lp{font-size:13.5px;padding:8px 7px}}
 @media(prefers-reduced-motion:reduce){.bmDr{animation:none;opacity:0}.bmSp{animation-duration:2s}}
 
 .flRail{position:relative;display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#3a3166 transparent;overscroll-behavior-x:contain}

@@ -77,3 +77,24 @@ The Black Market is open: three venom warships with drone wings of 5, 10 and 20.
 - iPhone 6.9" screenshots (1320 x 2868): iphone-6.9/01-fight.jpg to 08-basilisk.jpg, in that order
 - iPad 13" screenshots (2064 x 2752): ipad-13/01-fight.jpg to 08-basilisk.jpg, in that order
 - In-app purchase review screenshots (the Market page in the app with App Store prices): iap-review-market.jpg (Nightshade, Hemlock), iap-review-market-foot.jpg (Basilisk, Restore purchases)
+
+## Extras prepared on 2026-12-26 (not in App Store Connect yet: Sina has to sign in again)
+
+### Promoted in-app purchases
+One 1024 x 1024 promotional image per ship, no text: iap-promo/bm-nightshade-1024.jpg, iap-promo/bm-hemlock-1024.jpg, iap-promo/bm-basilisk-1024.jpg (the product pictures used on the website, resized). Add each on the purchase's page under "App Store Promotion", then submit with the next version.
+
+### In-app event (needs app 2.0.7, which opens the link below)
+- Reference name: Black Market opens (Dec 2026)
+- Badge: Major Update
+- Event name (22/30): The Black Market Opens
+- Short description (36/50): Three venom warships join the fleet.
+- Long description (118/120): Nightshade, Hemlock and the Titan-class Basilisk are here. Each poisons what it hits and leads a wing of venom drones.
+- Event card media (16:9): event/black-market-card-1920x1080.jpg
+- Event details page media (9:16): event/black-market-details-1080x1920.jpg
+- Event deep link: com.lootfleet.game://open?tab=market (handled from game 2.19.5; the first app build with it is 2.0.7)
+- Requires an in-app purchase: yes
+
+### Still to do there
+- App Privacy label: today it says "Data Not Collected". The proposed answers are with Sina for approval (a declaration in his name).
+- The live page lists four Loot Coins products (25000, 50000, 75,000, 100,000) that the current game does not sell. Remove from sale once Sina confirms.
+- App previews (video): 886 x 1920 for iPhone, 15 to 30 seconds, real app footage.

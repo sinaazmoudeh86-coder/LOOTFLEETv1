@@ -28,6 +28,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="com.lootfleet.game" android:host="auth" />
+                <data android:scheme="com.lootfleet.game" android:host="open" />
             </intent-filter>
 
         </activity>

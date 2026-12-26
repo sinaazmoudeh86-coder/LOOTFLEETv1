@@ -1309,7 +1309,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.19.4';
+const LF_BUILD='2.19.5';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1436,6 +1436,19 @@ function friendly(e){const s=String((e&&e.message)||e||'');
 async function oauth(provider){if(!AUTH.cloud)return;msg('Opening '+(provider==='google'?'Google':'Apple')+'…',1);
  if(NATIVE){const{data,error}=await AUTH.client.auth.signInWithOAuth({provider,options:{redirectTo:NATIVE_CB,skipBrowserRedirect:true}});if(error)return msg(friendly(error));try{await window.Capacitor.Plugins.Browser.open({url:data.url,presentationStyle:'popover'})}catch(e){msg('Could not open the sign-in window.')}return}
  const{error}=await AUTH.client.auth.signInWithOAuth({provider,options:{redirectTo:location.origin+location.pathname}});if(error)msg(friendly(error))}
+// ---- links into the game ----
+// lootfleet.com/game?tab=market on the web, com.lootfleet.game://open?tab=market in the phone apps. 'market' is the Black Market
+// page of the Fleet tab; the other names are the menu tabs. A link never interrupts a flight or the sign-in screen.
+const LINK_TABS=['gal','arena','rank','map','fleet','load','event','mis'];
+function linkGo(q){try{const tg=q&&q.get('tab');if(!tg||G||!$('login').classList.contains('hide')||$('menu').classList.contains('hide'))return false;
+  if(tg==='market'){S.tab='fleet';FLV.seg='bm';if(!isBM(S.view))S.view=BMK.find(k=>!S.fleet[k])||BMK[0];FLV.for=S.view;FLV.yx=false;save();renderMenu();$('panel').scrollTop=0;return true}
+  if(LINK_TABS.includes(tg)){S.tab=tg;save();renderMenu();return true}}catch(_){}return false}
+// the game may still be starting or showing the sign-in screen when a link arrives, so try for a few seconds, then let it go
+function linkTry(q,wait){const tg=q&&q.get('tab');if(tg!=='market'&&!LINK_TABS.includes(tg))return;let n=0;const go=()=>{if(linkGo(q)||++n>=12)return;setTimeout(go,1000)};setTimeout(go,wait||0)}
+// a link opened by the phone: sign-in returns go to nativeAuthReturn as before, 'open' links to the page they name (the app may
+// still be starting, so try for a few seconds)
+function appLink(url){if(url&&url.indexOf('com.lootfleet.game://open')===0){let q;try{q=new URL(url.replace('com.lootfleet.game://','https://cb.local/')).searchParams}catch(_){return}
+  if(q.get('tab'))linkTry(q,0);return}return nativeAuthReturn(url)}
 async function nativeAuthReturn(url){if(!url||url.indexOf('com.lootfleet.game://')!==0)return;try{window.Capacitor.Plugins.Browser.close()}catch(_){}
  try{const u=new URL(url.replace('com.lootfleet.game://','https://cb.local/')),h=new URLSearchParams(u.hash.slice(1)),code=u.searchParams.get('code');
   if(code){const{error}=await AUTH.client.auth.exchangeCodeForSession(code);if(error)throw error}else if(h.get('access_token')){const{error}=await AUTH.client.auth.setSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')});if(error)throw error}else if(h.get('error_description')||u.searchParams.get('error_description'))throw new Error(h.get('error_description')||u.searchParams.get('error_description'));
@@ -1486,7 +1499,7 @@ async function authStart(){sesInit();
  $('rsF').addEventListener('submit',async ev=>{ev.preventDefault();const pw=$('rsP').value;if(pw.length<6){$('rsM').textContent='At least 6 characters.';return}const{error}=await AUTH.client.auth.updateUser({password:pw});$('rsM').textContent=error?friendly(error):'Password saved.';if(!error)setTimeout(()=>$('resetM').classList.add('hide'),900)});
  const DL=(location.hash||'').toLowerCase(),wantAuth=DL==='#signup'||DL==='#login';if(wantAuth){AUTH.mode=DL==='#signup'?'create':'login';try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}}
  if(cloudReady()){try{AUTH.cloud=true;AUTH.client=window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-   AUTH.client.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')$('resetM').classList.remove('hide')});if(NATIVE){try{window.Capacitor.Plugins.App.addListener('appUrlOpen',e=>nativeAuthReturn(e&&e.url))}catch(_){}}
+   AUTH.client.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')$('resetM').classList.remove('hide')});if(NATIVE){try{window.Capacitor.Plugins.App.addListener('appUrlOpen',e=>appLink(e&&e.url))}catch(_){}}
    const{data}=await AUTH.client.auth.getSession();if(data&&data.session){await enterUser(data.session.user);return}}catch(e){AUTH.cloud=false}}
  if(AUTH.cloud&&wantAuth){showLogin();setMode(AUTH.mode);return}
  if(wantAuth&&!SANDBOX){showLogin();setMode(AUTH.mode);return}
@@ -3785,7 +3798,7 @@ function lockHTML(id){const L=LOCKS[id],[a,b]=L.prog();
 
 // ---- 10. Bring a friend ----
 const SITE_URL=(window.LOOTFLEET&&window.LOOTFLEET.siteUrl)||'https://lootfleet.com';
-(()=>{try{const q=new URLSearchParams(location.search),tg=q.get('tab');if(q.get('mail')==='1')setTimeout(()=>{try{if(AUTH.uid)mailShow()}catch(_){}},3200);if(q.get('pro')==='1')setTimeout(()=>{try{if(!G&&!proOn())showPro()}catch(_){}},2800);if(q.get('px')==='1')setTimeout(()=>{try{if(!G&&$('login').classList.contains('hide')){pxOpen();$('dayM').classList.remove('hide')}}catch(_){}},3200);if(tg&&['gal','arena','rank','map','fleet','load','event','mis'].includes(tg))setTimeout(()=>{try{if(!G){S.tab=tg;save();renderMenu()}}catch(_){}},2500)}catch(_){}})();
+(()=>{try{const q=new URLSearchParams(location.search),tg=q.get('tab');if(q.get('mail')==='1')setTimeout(()=>{try{if(AUTH.uid)mailShow()}catch(_){}},3200);if(q.get('pro')==='1')setTimeout(()=>{try{if(!G&&!proOn())showPro()}catch(_){}},2800);if(q.get('px')==='1')setTimeout(()=>{try{if(!G&&$('login').classList.contains('hide')){pxOpen();$('dayM').classList.remove('hide')}}catch(_){}},3200);if(tg)linkTry(q,2500)}catch(_){}})();
 (()=>{try{const sy=new URLSearchParams(location.search).get('sys');if(sy&&/^-?\d{1,2},-?\d{1,2}$/.test(sy))setTimeout(()=>{try{if(!G&&TBY[sy])goSystem(sy)}catch(_){}},2500)}catch(_){}})();
 (()=>{try{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[0-9a-f-]{36}$/i.test(r))localStorage.setItem('lfRef',r)}catch(_){}})();
 const boostOn=()=>(S.boost||0)>Date.now();

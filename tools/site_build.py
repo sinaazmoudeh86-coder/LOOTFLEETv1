@@ -81,7 +81,7 @@ def nav(active):
 
 FOOT = f'''<footer><div class="wrap">
  <div><a class="logo" href="index.html"><img src="logo.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
- <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="mobile-space-shooter.html">Mobile space shooter</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}Play free</a></div>
@@ -370,7 +370,7 @@ INDEX = f'''
  <div class="tblw" style="max-width:820px;margin:22px auto 0"><table class="tbl"><tbody>
   <tr><th scope="row">What it is</th><td>A free 3D space shooter in the survivors-like (bullet heaven) style, with a campaign, loot and a shared galaxy map</td></tr>
   <tr><th scope="row">Price</th><td>Free to play. Loot Fleet Pro is an optional $19.99/month subscription that speeds up progress; it never changes ship stats</td></tr>
-  <tr><th scope="row">Where to play</th><td>Any modern browser on PC, Mac, Chromebook, iPhone, iPad and Android, with no download; also an iPhone and iPad app</td></tr>
+  <tr><th scope="row">Where to play</th><td>Any modern browser on PC, Mac, <a href="chromebook-games.html">Chromebook</a>, iPhone, iPad and Android, with no download (see <a href="mobile-space-shooter.html">playing on a phone</a>); also an iPhone and iPad app</td></tr>
   <tr><th scope="row">Account</th><td>Not needed to start. A free account (Google, Apple or email) saves your fleet to the cloud</td></tr>
   <tr><th scope="row">How it plays</th><td>You steer and dodge; your weapons aim and fire on their own. Each level you pick 1 of 3 upgrade cards</td></tr>
   <tr><th scope="row">Content</th><td>18 campaign worlds, 21 hangar ships, 19 weapons, 10 defensive systems, loot in 10 tiers, Campaign Tiers with no cap</td></tr>
@@ -410,7 +410,7 @@ page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Downl
 # ------------------------------------------------------------------ guide
 ship_rows = ''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td class="m">{cl}</td><td class="m">{r}</td><td class="m">{credits(cost)}</td><td class="m">{sig}</td></tr>' for k,n,cl,r,cost,c,sig in SHIPS)
 GUIDE = f'''<div class="wrap doc">
-<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Command and Tour</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#builds">Build ideas</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Command and Tour</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
 <article class="prose">
 {crumbs("Player guide")}<span class="kick">Player guide</span>
 <h1>How to play Loot Fleet</h1>
@@ -450,6 +450,15 @@ GUIDE = f'''<div class="wrap doc">
 <li><b>Mods:</b> weapon-specific upgrades, such as more missiles per volley or more laser jumps.</li>
 <li><b>Ship systems:</b> fire rate, shields, crits, speed and more.</li></ul>
 <p>Each ship has a <b>specialty weapon</b> (marked with a star) that gains extra power from its Fleet upgrades. Once your slots are full, new weapons stop appearing and you'll see mods for the weapons you own instead.</p>
+
+<h2 id="builds">Build ideas</h2>
+<p>There is no single best build: the cards are random, and your ship's specialty weapon (the star) gains extra power from its Fleet upgrades, so start with that and build around it. These combinations work because of how the weapons behave. Unlock levels are pilot levels.</p>
+<ul><li><b>Gather and blast.</b> Void Vortex (18) drags enemies together for 2 seconds, then implodes. Mortar Battery lobs shells into the thickest packs, and Cluster Rack and Seeker Pods hit with splash damage, so a pulled-in clump takes all of it. Its mastery, Twin singularity, opens two vortices every cast.</li>
+<li><b>Freeze and shatter.</b> Cryo Pulse (8) freezes ships around you. Its Shatter mod makes frozen or slowed enemies take 12% more damage from everything per rank, and its mastery, Absolute zero, doubles the pulse's damage to them. Add Rail Lance (3), whose slugs pierce every enemy in a line, to hit frozen ships that cannot dodge.</li>
+<li><b>Close-quarters brawler.</b> Storm Blades (12), Flak Burst (4), Halo Orbs and Siphon Field all hit what is near you, and the Siphon feeds your shields as it drains. Flak's mastery, Dragon's breath, sets enemies on fire.</li>
+<li><b>Kite and burn.</b> Napalm Trail (16) leaves burning fuel that chasing enemies fly through, and Plasma Mines (6) drop behind you. Keep moving in wide loops and let the swarm follow. Napalm's mastery, Firestorm, makes enemies in the fire take 25% more damage from every weapon; Shock Ring shoves back anything that catches up.</li>
+<li><b>Carrier wing.</b> On a carrier (Hive, Slipstream, Sovereign or Leviathan), the fighter wing hunts ahead of the ship by itself. Spend your cards on weapons and let the fighters do the chasing while you fly defensively.</li></ul>
+<p>Rerolls help you steer toward the cards you want.</p>
 
 <h2 id="sectors">Campaign: planets and sectors</h2>
 <p>The Campaign tab is a 3D galaxy of 18 worlds in four regions: the Outer Rim, the Mid Expanse, the Inner Reach and, at the centre, the Singularity, a black hole. You start on Neon Verge at the rim. Hyperlanes join neighbouring worlds, and conquering a world opens every lane out of it, so you can push in any direction. Worlds get harder the closer they are to the centre; each one shows its threat level from 1 to 9.</p>
@@ -517,8 +526,8 @@ GUIDE = f'''<div class="wrap doc">
 </tbody></table></div>
 <div class="final" style="margin-top:46px;padding:40px 22px"><h2 style="margin-top:0">Ready to fly?</h2><div class="acts" style="margin-top:16px"><a class="btn pri lg" href="game.html">{I('play')}Play free</a></div></div>
 </article></div>'''
-_GUIDE_TITLE='How to Play Loot Fleet: Ships, Weapons and Arena Guide'
-_GUIDE_DESC='How to play Loot Fleet: combat, weapons and level-up cards, all 21 ships, loot tiers, the galaxy territory war, the Arena, Tour of Duty seasons and Pro.'
+_GUIDE_TITLE='How to Play Loot Fleet: Builds, Ships, Weapons and Arena Guide'
+_GUIDE_DESC='How to play Loot Fleet: combat, weapons, build ideas, all 21 ships, loot tiers, the galaxy territory war, the Arena, Tour of Duty seasons and Pro.'
 _GUIDE_LD={'@context':'https://schema.org','@graph':[
  {'@type':'Article','headline':'How to play Loot Fleet','description':_GUIDE_DESC,'url':SITE+'/guides','mainEntityOfPage':SITE+'/guides','inLanguage':'en','author':{'@type':'Organization','name':'Loot Fleet','url':SITE+'/'},'publisher':{'@type':'Organization','name':'Loot Fleet','url':SITE+'/','logo':{'@type':'ImageObject','url':SITE+'/icon-512.png'}},'about':{'@type':'VideoGame','name':'Loot Fleet','url':SITE+'/'}},
  {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Player guide','item':SITE+'/guides'}]}]}
@@ -715,7 +724,7 @@ LANDS = [
    ('Built for short sessions','A run takes a few minutes, it saves when you leave, and it works with a mouse, a trackpad or a touchscreen. No download, no install and no account needed to start.')],
   [('Is Loot Fleet a Vampire Survivors clone?','No. It shares the survivors-like loop of auto-firing weapons and level-up cards, but it is its own game: a 3D space shooter with ships, loot tiers, a campaign and a shared galaxy map. It is not affiliated with Vampire Survivors or its developer.'),
    ('Is it free?','Yes. Every world, every mode and all 21 hangar ships are free. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.'),
-   ('Can I play it on a phone?','Yes. Drag anywhere to steer. It also works on iPhone, Android, Chromebook, Mac and PC browsers.')]),
+   ('Can I play it on a phone?','Yes. Drag anywhere to steer. It also works on iPhone, Android, Chromebook, Mac and PC browsers. More on the <a href="mobile-space-shooter.html">mobile space shooter</a> page.')]),
  ('bullet-heaven-games','Bullet heaven game','Bullet Heaven Game Online: Free 3D Space Shooter · Loot Fleet',
   'Play a free bullet heaven game online. In Loot Fleet you fill the screen with fire: auto-aiming weapons, stacking upgrades and boss fights in 3D space.',
   'A free <em>bullet heaven</em> game where the screen is yours',
@@ -825,6 +834,20 @@ LANDS = [
   [('What is an auto shooter game?','An auto shooter is an action game where your weapons aim and fire automatically. You control movement and choose upgrades, so the skill is in positioning and building a strong loadout. Many bullet heaven and survivors-like games work this way.'),
    ('Is Loot Fleet an auto shooter?','Yes. All 19 weapons fire on their own at the nearest enemies. You steer, dodge, collect XP and pick one of three upgrade cards at each level. The only button is your ship\'s skill.'),
    ('Is it free, and do I need to download it?','It is free and runs in any modern browser on PC, Mac, Chromebook, iPhone and Android, with an iPhone app too. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.')]),
+ ('mobile-space-shooter','Mobile space shooter','Mobile Space Shooter: Play Free on Your Phone · Loot Fleet',
+  'A free mobile space shooter that runs in your phone browser: drag to steer, your guns fire on their own. No download, or get the iPhone app.',
+  'A <em>mobile space shooter</em> built for one thumb',
+  'Loot Fleet is a free 3D space shooter you can play on your phone. Open lootfleet.com in Safari or Chrome, tap Play and drag anywhere to steer: your weapons aim and fire by themselves, so one thumb is enough.',
+  'shot-levelup.webp','Loot Fleet level-up cards on a phone-sized screen, offering a new weapon, a mod and a ship system',
+  [('Controls made for a touchscreen','There is no virtual joystick to find and no fire button. Drag anywhere on the screen and your ship follows your thumb. Every weapon locks on to the nearest enemy and shoots as soon as it is ready. Your ship\'s skill sits on the round button at the bottom right; tap it when it has recharged. Pinch to zoom out and see more of the fight. The game lays itself out for portrait or landscape, so hold the phone however you like.'),
+   ('Runs short enough for a bus ride','Each Campaign world has three sectors. The first lasts a minute and a half before its boss, the second two and a half, the planet core three and a half. A run ends with loot, credits and pilot XP that stay with you, so a few minutes on the phone still moves your fleet forward. Level-up cards pause the fight while you choose, so you never pick in a hurry.'),
+   ('A real 3D game in the browser','Loot Fleet renders on WebGL in the mobile browser: neon grids, swarms of enemy ships, boss dreadnoughts with telegraphed beams and a damage meter that shows which weapon carried the run. There are 19 weapons, ten loot tiers and a hangar of 21 ships to fly. See <a href="space-shooter-game.html">how the space shooter plays</a>.'),
+   ('Browser or app, one fleet','You can play without installing anything, or get <a href="https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473" rel="noopener">Loot Fleet on the App Store</a> for iPhone and iPad. Sign in with a free account and your ships, loot and galaxy systems follow you between the phone, the app and a desktop browser. Guests can play straight away; the account only adds cloud saves and the live galaxy.'),
+   ('Progress while the phone is in your pocket','Systems you hold on the galaxy map earn credits every hour, for up to 12 hours while you are away. Idle Endless flies your ship on autopilot and banks credits and loot until you call it back. Both are optional extras on top of a game you play by hand. More on the <a href="idle-space-game.html">idle side of Loot Fleet</a>.')],
+  [('Can I play Loot Fleet on my phone without downloading it?','Yes. Open lootfleet.com in Safari, Chrome or another modern mobile browser and tap Play. Nothing is installed, and you can start as a guest without an account.'),
+   ('How do the touch controls work?','Drag anywhere to steer. Your weapons aim and fire on their own. Tap the round button at the bottom right to use your ship\'s skill, and pinch to zoom out.'),
+   ('Is there an iPhone app?','Yes. Loot Fleet is on the App Store for iPhone and iPad, and Android phones play it in the browser. A free account carries your progress between the app and the browser.'),
+   ('Is the mobile game free?','Yes. Every sector, all 21 hangar ships, the galaxy and the Arena are free. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even.')]),
 ]
 LAND_LINKS = [(k,n) for k,n,*_ in LANDS]
 # hangar roster (names, classes and blurbs copied from SDEF(...) in src/game.src.html; keep in sync)

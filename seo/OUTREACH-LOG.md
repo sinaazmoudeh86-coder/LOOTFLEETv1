@@ -33,6 +33,10 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | AddictingGames (Game Submissions ticket) | READY TO POST; assets built (2026-12-26) | - |
 | Indie Game Reviewer (contact form) | READY TO SEND (2026-12-26) | - |
 | GAMES.GG free listing | READY TO POST; free tier only, decline the $199 fast-track (2026-12-26) | - |
+| DEV Community (#showdev #gamedev write-up) | READY TO POST (2026-12-27) | - |
+| GameDev.net "Your Announcements" forum | READY TO POST (2026-12-27) | - |
+| "HTML5 Indie Games" submission form (Google Form) | READY TO POST; operator not named on the form (2026-12-27) | - |
+| Indie Hackers (Show IH / Product Launches) | READY TO POST; comment in a few threads first (2026-12-27) | - |
 
 ---
 
@@ -457,6 +461,97 @@ New assets this run (committed): `portal-kit/ag-thumb-720x468.jpg` (crop of the 
 
 ### Reddit drafts for Sina
 - No new Reddit draft this run. Waiting: r/WebGames (item 9) and r/iosgaming (item 19; Saturdays only, today 2026-12-26 is a Saturday if the self-promo pin is up). Add the Google Play link to both.
+
+### Blocked on CAPTCHA/password
+- None hit (no browser). Still open: itch.io login for the Devlogs topic needs Sina's GitHub password (from 2026-12-24).
+
+---
+
+## 2026-12-27 (scheduled run, 13:44 UTC)
+
+No browser or Gmail tools in this cloud run (not linked to Sina's computer), the fifth run in a row. No accounts were made, nothing was posted, Gmail was not touched. Everything below is READY TO POST. GA4 referrers (property 571157020): not checked; no GA4 access in this session.
+
+Still pending from earlier runs (all need a browser or Gmail): Game Jolt account + page, IndieDB account + profile, Newgrounds upload, AlternativeTo, Y8 terms check, Product Hunt account, Alpha Beta Gamer contact, TIGSource post, Pocket Gamer email, TouchArcade thread, Bluesky account, Kongregate form, AddictingGames ticket, Indie Game Reviewer form, GAMES.GG listing, itch.io Devlogs topic (blocked on itch login). Armor Games: emailed 2026-12-24; do not email again. CrazyGames: submit on or after 2027-01-10.
+
+Technical facts checked in the repo for the write-ups: Three.js with UnrealBloomPass for the neon glow, InstancedMesh for swarms, one source HTML file (src/game.src.html, ~960 KB), iOS and Android apps wrapped with Capacitor, current game version 2.19.6.
+
+### 25. DEV Community (dev.to), #showdev: READY TO POST
+- How: sign up at dev.to with GitHub (sinaazmoudeh86-coder) or rafeekiwins@gmail.com, then write a post. #showdev is "for showing off projects and launching products"; keep it "community-driven and not overly corporate or salesy" (tag moderator guidance, https://dev.to/cicirello/about-the-showdev-tag-from-one-of-the-showdev-moderators-3beh). One post only. Cover image: portal-kit/cg-cover-1920x1080.jpg; add one screenshot from portal-kit/shot-*.png.
+- Tags (max 4): showdev, gamedev, threejs, javascript
+- Title: `I built a neon 3D survivors-like in one HTML file with Three.js`
+- Body:
+
+> I'm Sina, and I make Loot Fleet, a free 3D space shooter in the survivors-like style: you only steer, your weapons aim and fire on their own, and every level-up is a pick between upgrade cards. A run is about two minutes and ends with a sector boss. It runs in the browser at https://lootfleet.com, and the same code ships to iPhone and Android.
+>
+> A few things that went into it:
+>
+> **One file.** The whole game is a single HTML source file (about 960 KB) with Three.js vendored next to it. No bundler. A small Python script builds the portal zips for itch.io and others, stripping out accounts and analytics for those builds.
+>
+> **Hundreds of enemies on a phone.** Swarms use `InstancedMesh`, so a wave of the same enemy type is one draw call. That was the single biggest win for frame rate on mid-range phones.
+>
+> **The neon look.** It's `UnrealBloomPass` from the Three.js examples, run at a low internal resolution. Bloom at full resolution was the most expensive pass on mobile; dropping its buffer size kept the glow and gave back most of the frame time.
+>
+> **Same code in the stores.** The iOS and Android apps wrap the web build with Capacitor, so a fix lands everywhere from one codebase.
+>
+> What's in the game now: 21 ships with their own skills, 19 weapons, 10 loot tiers, an 18-world campaign, a galaxy map to take from AI factions and an idle auto-farm.
+>
+> - Play in the browser: https://lootfleet.com
+> - itch.io: https://lootfleet.itch.io/loot-fleet
+> - iPhone: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+> - Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
+>
+> Happy to answer questions about the instancing or the bloom setup, and I'd like to hear how the first two minutes feel.
+
+- Before posting, check the bloom claim: the code calls `UnrealBloomPass(new THREE.Vector2(256,256), ...)`, so "low internal resolution" holds; drop the "gave back most of the frame time" clause if Sina can't confirm it.
+
+### 26. GameDev.net "Your Announcements" forum: READY TO POST
+- How: register at gamedev.net (rafeekiwins@gmail.com), post one topic in https://gamedev.net/forums/forum/28-your-announcements/ . The forum is for making "a web site or game project known"; current posts use a "[Web]" / "[Free]" title prefix. Read the pinned "Does my [your] post belong here?" thread and the Community Guidelines (gamedev.net/guidelines/) before posting. Optional follow-up the forum itself recommends: a GameDev.net Projects page with the same copy. Attach portal-kit/shot-*.png (2 images).
+- Title: `[Web][iOS][Android][Free] Loot Fleet – neon 3D survivors-like space shooter (Three.js)`
+- Body:
+
+> Hi all, I'm the solo developer of Loot Fleet, a free 3D space shooter in the survivors-like (bullet heaven) style. You only steer; your weapons aim and fire on their own while swarms close in. Each level-up is a choice between upgrade cards, a run lasts about two minutes and ends with a sector boss.
+>
+> Built with Three.js (instanced meshes for the swarms, a low-res bloom pass for the neon), one HTML source file, and wrapped with Capacitor for the iOS and Android apps.
+>
+> Content so far: 21 ships with their own skills, 19 weapons, 10 loot tiers, an 18-world campaign, a galaxy map to conquer from AI factions, daily missions and an idle auto-farm.
+>
+> Play: https://lootfleet.com (also https://lootfleet.itch.io/loot-fleet)
+> iPhone: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+> Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
+>
+> Feedback on difficulty in the first few levels and on mobile performance is very welcome.
+
+### 27. "HTML5 Indie Games – Submit your game" (Google Form): READY TO POST
+- How: https://docs.google.com/forms/d/1yKST5vQ7sHph6cCMcNw4P313lxQdr46-dQBohpyldYc/viewform . The form doesn't name its operator, and states no exclusivity, fees, revenue share or licence. If anyone replies with terms, stop and ask Sina. No date on the form; if it says it no longer accepts responses, mark SKIPPED.
+- Exact answers:
+  - What is your awesome game?: `Loot Fleet`
+  - What is your publisher name?: `Loot Fleet (Sina, solo developer)`
+  - Describe your game!: `A free neon 3D space shooter in the survivors-like style. You only steer; your weapons aim and fire on their own while swarms close in. Each level-up is a pick between upgrade cards, a run lasts about two minutes and ends with a sector boss. 21 ships with their own skills, 19 weapons, 10 loot tiers, an 18-world campaign, a galaxy map and an idle auto-farm. Plays with keyboard or touch.`
+  - Category: `Shooter`
+  - Indie, startup or company?: `Indie`
+  - How can players contact you?: `rafeekiwins@gmail.com or https://lootfleet.com/support.html`
+  - Where is your game hosted?: `https://lootfleet.com`
+  - Other platforms: `https://lootfleet.itch.io/loot-fleet , https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473 , https://play.google.com/store/apps/details?id=com.lootfleet.app`
+  - Open-source?: `No`
+
+### 28. Indie Hackers: READY TO POST (comment first, then one post)
+- How: sign up at indiehackers.com (Google, rafeekiwins@gmail.com). Community norm: don't make the launch post your first activity, don't post in several groups, don't ask for upvotes (per a third-party guide, https://startupdirectorysubmit.pages.dev/guides/indie-hackers-launch, and an IH member post from 2026-06-07). So: leave 2-3 useful comments on other game/indie threads over a few days, then post once, in "Show IH" (or "Product Launches"). Not a group with any fee or terms.
+- Title: `I'm a solo dev shipping one web game to the browser, iOS and Android – here's what's working`
+- Body:
+
+> I'm Sina, and I build Loot Fleet, a free neon 3D space shooter (survivors-like: you steer, the guns fire themselves, every level-up is an upgrade pick). It's one web codebase: it plays at https://lootfleet.com and is wrapped with Capacitor for the App Store and Google Play.
+>
+> Things I've learned so far as a one-person team:
+> - The browser version is the best "demo": no install, and a link works anywhere. Portal sites (itch.io so far) send players who would never open an app store.
+> - Shipping the same build to three places means one bug fix lands everywhere, but store review adds days, so web gets fixes first.
+> - Portal builds have no accounts or analytics, which keeps them simple and fits portal rules, at the cost of knowing less about those players.
+>
+> Links: https://lootfleet.com · https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473 · https://play.google.com/store/apps/details?id=com.lootfleet.app
+>
+> I'd like to hear from other solo devs: where did your first few thousand players come from?
+
+### Reddit drafts for Sina
+- No new Reddit draft this run. Still waiting for Sina: r/WebGames (item 9) and r/iosgaming (item 19; Saturdays only, [Dev] tag). Add the Google Play link to both.
 
 ### Blocked on CAPTCHA/password
 - None hit (no browser). Still open: itch.io login for the Devlogs topic needs Sina's GitHub password (from 2026-12-24).

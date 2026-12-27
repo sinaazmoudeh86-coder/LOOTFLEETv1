@@ -36,8 +36,18 @@ async function pageToken(): Promise<{ id: string; token: string }> {
   const long = await call("oauth/access_token", { grant_type: "fb_exchange_token", client_id: APP_ID, client_secret: secret, fb_exchange_token: user });
   secrets.push(long.access_token);
   const acc = await call("me/accounts", { fields: "id,name,username,access_token,tasks", limit: "100", access_token: long.access_token });
-  const page = (acc.data || []).find((p: any) => (p.username || "").toLowerCase() === PAGE_USERNAME);
-  if (!page) throw new Error("the lootfleet Page was not included when access was granted");
+  const list = acc.data || [];
+  const ours = (p: any) => (p?.username || "").toLowerCase() === PAGE_USERNAME || /^lootfleet(\.com)?$/i.test((p?.name || "").trim());
+  let page = list.find(ours), direct = "";
+  if (!page) {
+    // a Page held by a business portfolio can be missing from me/accounts
+    try { const p = await call(PAGE_USERNAME, { fields: "id,name,username,access_token", access_token: long.access_token }); if (ours(p) && p.access_token) page = p; else direct = "found but no token"; }
+    catch (e) { direct = clean(e); }
+  }
+  if (!page) {
+    const dbg = await call("debug_token", { input_token: long.access_token, access_token: `${APP_ID}|${secret}` }).catch(() => ({}));
+    throw new Error(`the lootfleet Page is not in this token. Pages listed: ${list.length}. Permissions: ${(dbg?.data?.scopes || []).join(",") || "none"}. Direct lookup: ${direct}`);
+  }
   secrets.push(page.access_token);
   const { error: e2 } = await db.from("fb_token_v2").insert({ id: 1, page_id: page.id, page_name: page.name, token: page.access_token });
   if (e2) throw e2;

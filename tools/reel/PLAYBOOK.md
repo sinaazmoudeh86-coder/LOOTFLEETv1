@@ -97,3 +97,9 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - 2026-12-25 17:06 CST run: still no browser tools in the cloud session; no reels posted, no Facebook/GA4 stats. Supabase: 0 new accounts in last 24h (159 total). Not re-notified (last notice 16:06; next due 22:06 CST if still blocked). No new game version since 2.17.2.
 - 2026-12-25 18:06 CST run: still no browser tools in the cloud session; no reels posted, no Facebook/GA4 stats. Supabase: 0 new accounts in last 24h (159 total). Not re-notified (last notice 16:06; next due 22:06 CST if still blocked). Game 2.18.0 landed (Black Market: Nightshade/Hemlock/Basilisk paid venom ships, web only): paid ships are not a good 'free game' reel subject; the venom-drone green haze could support a later ships reel, but copilot wingman + defensive systems stay top what's-new reels once posting works.
 - 2026-12-25 20:06 CST run: still no browser tools in the cloud session; no reels posted, no Facebook/GA4 stats. Supabase: 0 new accounts in last 24h (159 total). Not re-notified (last notice 16:06; next due 22:06 CST if still blocked). No new game version since 2.18.0.
+
+## Posting by API (2026-12-27)
+- Reels go out through the `fb-post` edge function: no Chrome, no PC, no 3.8 MB limit. Render with `--hq`.
+- Steps: push the mp4 to the `reel-media` branch (overwritten each time, no deployments), insert a row into `fb_reels_v2` (video_url = raw.githubusercontent.com/sinaazmoudeh86-coder/LOOTFLEETv1/reel-media/<file>, caption, due_at), then POST {} to the function. Read the row back for status, video_id and error. A failed row is never retried by itself: look at the Page first.
+- Waiting for FB_APP_SECRET and FB_USER_TOKEN in Supabase. POST {"check":true} says whether it is connected.
+- reel_5 posted by hand 2026-12-27 17:25 CST. The composer showed "0 links left" for the Page, so captions there should say "Search Loot Fleet" instead of a web address.

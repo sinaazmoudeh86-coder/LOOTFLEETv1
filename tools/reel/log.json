@@ -61,6 +61,25 @@
    "posted_by": "interactive session (Windows Chrome)",
    "at": "2026-12-27T17:25-06:00",
    "url": "https://www.facebook.com/reel/1935028987664644/"
+  },
+  {
+   "at": "2026-12-27T17:41-06:00",
+   "date": "2026-12-27",
+   "reel": "reel_6",
+   "scene": "horde",
+   "ship": "razor",
+   "tier": 3,
+   "feature": "satisfying chain lightning",
+   "hook": "Wait for the chain lightning…",
+   "hook_style": "curiosity",
+   "kicker": "Arc lightning jumps from ship to ship",
+   "caption_angle": "feature shown",
+   "tags": "#lootfleet #survivorslike #bullethell #roguelite #webgame #freegames #indiedev",
+   "experiment": "first API post, 8 Mbps file",
+   "thumb": "img/fb/reel_6.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/30519214621013527/"
   }
  ]
 }

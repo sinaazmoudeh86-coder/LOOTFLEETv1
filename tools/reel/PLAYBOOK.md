@@ -101,5 +101,7 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 ## Posting by API (2026-12-27)
 - Reels go out through the `fb-post` edge function: no Chrome, no PC, no 3.8 MB limit. Render with `--hq`.
 - Steps: push the mp4 to the `reel-media` branch (overwritten each time, no deployments), insert a row into `fb_reels_v2` (video_url = raw.githubusercontent.com/sinaazmoudeh86-coder/LOOTFLEETv1/reel-media/<file>, caption, due_at), then POST {} to the function. Read the row back for status, video_id and error. A failed row is never retried by itself: look at the Page first.
-- Waiting for FB_APP_SECRET and FB_USER_TOKEN in Supabase. POST {"check":true} says whether it is connected.
+- Connected since 2026-12-27 and the Meta app is published (unpublished apps post reels only Sina can see). POST {"check":true} says whether it is still connected. If not, Sina has to renew FB_USER_TOKEN.
+- Stats without Chrome: call the `fb-stats` function (views, likes, comments of the latest 40 reels).
+- First API reel: reel_6, 13 MB at 8 Mbps, posted in under a minute. A 12 s capture took about 5 minutes.
 - reel_5 posted by hand 2026-12-27 17:25 CST. The composer showed "0 links left" for the Page, so captions there should say "Search Loot Fleet" instead of a web address.

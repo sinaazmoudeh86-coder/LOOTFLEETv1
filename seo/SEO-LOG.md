@@ -222,3 +222,28 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 - Watch: /auto-shooter-game indexing and "auto shooter" queries; whether the trimmed snippets lift CTR once GSC has data.
 - Next: GSC/GA4 pull + sitemap resubmit (needs a run with Chrome: turn on "Require this computer" for this task);
   then pick work by impressions/CTR. Monday 12-28 run owes the weekly AEO checks and a 7-day trend.
+
+## 2026-12-27 (daily routine run, 13:10)
+- Data: NOT AVAILABLE. No Chrome in this cloud run (no browser tools), so no Search Console or GA4 pull. Sitemap
+  resubmit is owed for /space-battle-game, /spaceship-upgrade-game, /auto-shooter-game and now /mobile-space-shooter.
+  Latest real data is still the 2026-12-21 baseline (GA4 28d: 18 sessions, 100% Direct, 0 Organic).
+- Shipped (commit c5d2ad4 on main, Vercel: success; v2-launch eaa5999, adapted):
+  - New landing page /mobile-space-shooter, title "Mobile Space Shooter: Play Free on Your Phone · Loot Fleet".
+    "free space shooter iphone android" SERPs are all App Store listings (a web page can't win those), but "mobile
+    space shooter ... browser phone" is playable-game pages (itch.io, FRVR), so the page targets the play-in-your-
+    phone-browser angle and links both app stores. Facts checked in src/game.src.html: drag anywhere to steer,
+    auto-firing weapons, skill on the round button bottom right, pinch to zoom, portrait and landscape layouts,
+    sector lengths 1:30/2:30/3:30, galaxy income up to 12 h offline (GX.CAP_H). No "add to home screen" claim
+    (no iOS web-app meta). Footer, More-ways chips, sitemap 21 → 22 URLs; linked from the homepage "Where to play"
+    row (which now also links /chromebook-games) and the Vampire Survivors phone FAQ. Closes QUESTIONS.md #15.
+  - /guides "Build ideas" section (#builds, in the TOC): five synergies built only from in-game descriptions —
+    Void Vortex + Mortar/Cluster/Seeker splash; Cryo Pulse + Shatter mod (+12% per rank, applies to cryo-frozen/
+    slowed only, so Ion Beam is NOT paired) + Absolute zero + Rail Lance; close-range Blades/Flak/Orbs/Siphon +
+    Reactive Armor/Thorn Mantle; Napalm Trail (Firestorm) + Plasma Mines + Shock Ring; carrier fighter-wing mods.
+    Guide title now "How to Play Loot Fleet: Builds, Ships, Weapons and Arena Guide". Targets "loot fleet best
+    build" (QUESTIONS.md #13). On v2-launch the defensive-system, fighter-mod and build-order lines are dropped.
+  - QUESTIONS.md: #13, #15, #16 now have pages.
+- Watch: /mobile-space-shooter indexing and "mobile space shooter"/"space shooter on phone" queries; brand "build"
+  queries hitting /guides#builds.
+- Next: GSC/GA4 pull + sitemap resubmit (needs a run with Chrome: turn on "Require this computer" for this task).
+  Monday 12-28 run owes the weekly AEO citation checks and a 7-day trend.

@@ -48,6 +48,7 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 | /chromebook-games | chromebook games | runs in Chrome |
 | /spaceship-upgrade-game | spaceship upgrade game | ship upgrades, loot |
 | /auto-shooter-game | auto shooter game | auto-firing weapons |
+| /mobile-space-shooter | mobile space shooter | play on phone, touch controls |
 
 ## Baseline (2026-12-21)
 - GA4 (property 571157020), last 28 days: 18 sessions, 100% Direct, 0 Organic.

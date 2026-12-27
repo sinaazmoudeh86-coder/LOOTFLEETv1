@@ -1,90 +1,94 @@
 {
  "/": {
-  "date": "2026-12-26",
-  "sha": "8b2db58639fb7f00f1884074f39ea6531f7e2921c94d71dd7ffe53f559710e2f"
+  "date": "2026-12-27",
+  "sha": "152f12505a54d4a9a3a27b00ea2651c20b07f11abfeb20cb09a984868cbf7c3f"
  },
  "auto-shooter-game": {
-  "date": "2026-12-26",
-  "sha": "8f566d7cfd27672bfe7f2506f6b110c1e9d4a3da31c4488b8402898a8dbe5780"
+  "date": "2026-12-27",
+  "sha": "1629c590a73f4af1b6d0eb38d235bf108653d2277717d4e4edfd23046f5eccdd"
  },
  "browser-games-no-download": {
-  "date": "2026-12-26",
-  "sha": "aa63c522399f9408695290811004d120e94a92345da224bc4daf081752000018"
+  "date": "2026-12-27",
+  "sha": "fbc9c7557c5e08c19bc6556d19184809840953bb9b27991520e0f22a27af3813"
  },
  "bullet-heaven-games": {
-  "date": "2026-12-26",
-  "sha": "3e8e52a705fd7ff8aba934b39b8add865e1d37c3cf12deaa68550bbeb75f547a"
+  "date": "2026-12-27",
+  "sha": "690f9426214b7dc5923fd640f84f259f24a9cde38abd469a04d83ef86a6aab49"
  },
  "chromebook-games": {
-  "date": "2026-12-26",
-  "sha": "ae466311a2bd88b9da0954430f5f0c7ce77b822d5af44466251344055a2d45f9"
+  "date": "2026-12-27",
+  "sha": "4154ecb5255d27cffdb120ba4f9b37fd2c81fd89d27458eba80bf371f3ee1659"
  },
  "delete-account": {
-  "date": "2026-12-26",
-  "sha": "9308cfc6e010dc490659cb172887cfb39704a33ff50513cfd2c130c134cda865"
+  "date": "2026-12-27",
+  "sha": "6a0c08f2251395ec0d90a932be5fff228236d9f5fbb13738418d0375446e4c75"
  },
  "free-space-games": {
-  "date": "2026-12-26",
-  "sha": "6ecba5238ec26a29a3a1069339c24d1508fba4d01025028f2e0b066d9aa78448"
+  "date": "2026-12-27",
+  "sha": "73f7e077e4b5b5c49d3cc1f16e67c40a1e6d826ae8e3e44deaa78c1cd0fcc7e6"
  },
  "galaxy-conquest-game": {
-  "date": "2026-12-26",
-  "sha": "ac17a922ff0a596d9112215157eda67b163236711684c0ef3a68c5f4ecafdc05"
+  "date": "2026-12-27",
+  "sha": "6907519e9972706c06834434734951cba50033bd7efc77cfd71dd98e36df8e9f"
  },
  "game": {
   "date": "2026-12-26",
   "sha": "45d322496adaaf497ed3388ad8efc76c4acd93ed41b0d014f1eb6e8495f8531a"
  },
  "games-like-vampire-survivors": {
-  "date": "2026-12-26",
-  "sha": "9e5213fca7ac7d5272ee38a901c27fd746b7b05e7392602e6d472d48ffca3670"
+  "date": "2026-12-27",
+  "sha": "d70a727e08751f3524f73a48320bb93016a67423a3359666a795e601e22aeca4"
  },
  "guides": {
-  "date": "2026-12-26",
-  "sha": "45f8b6f003cc651f086c30c4484ad2d6fed061a6e19a5e55db003affb9f04422"
+  "date": "2026-12-27",
+  "sha": "81c61b741142a7d0b82aa12e0af7e9c5e66b297320db152c03f6d7e72eccadf4"
  },
  "idle-space-game": {
-  "date": "2026-12-26",
-  "sha": "81409001e1477e8a9aecc82d0403d4c8a9116a930dedee17b9c455f538ff5d79"
+  "date": "2026-12-27",
+  "sha": "ce98859f82183793cc801d39004feaa98954cc03522e1c7edb8b3105379a7fb8"
+ },
+ "mobile-space-shooter": {
+  "date": "2026-12-27",
+  "sha": "2920c7a956bc2ca994ac252561a98e0c9e4715e5c3b2d1709358bfc3f471bb63"
  },
  "privacy": {
-  "date": "2026-12-26",
-  "sha": "bded6a1a63fa3fdb08b812abf07eb82cd6ad1e044f14c3651c68208494d1c1c2"
+  "date": "2026-12-27",
+  "sha": "4a0158d34bbc4a796e23b6d166feccf3cfb2f42d4510f42019aa275300602c68"
  },
  "roguelite-games": {
-  "date": "2026-12-26",
-  "sha": "322a91d9538041b2194982aaa605047bf4a2911567d457d43bbc13012065531f"
+  "date": "2026-12-27",
+  "sha": "d703ba4de0b4cde1944accdee6fe7e530e54bebc3655e312088fb7a3de161526"
  },
  "shoot-em-up-games": {
-  "date": "2026-12-26",
-  "sha": "539735c1752804194229a0f1b9b43b8aeab6aaca5ba5ffc8146c29b340c8e9d4"
+  "date": "2026-12-27",
+  "sha": "440b871bb911ed89ab12ddf36385936709af93e2368d60bd8241e021346cd9cc"
  },
  "space-battle-game": {
-  "date": "2026-12-26",
-  "sha": "b1d6d6f015dfa842eb39d641bc61833d22608dd89657e83fbb26f195c5874772"
+  "date": "2026-12-27",
+  "sha": "a8fe5cd998335e47458b0d3837c95a10f1b4a74ec2a82a8ee687ed62b7cb0b81"
  },
  "space-shooter-game": {
-  "date": "2026-12-26",
-  "sha": "844bdcba79f9e60a7d122859a04819e961667bd33345cf3195beeed9396c7835"
+  "date": "2026-12-27",
+  "sha": "778d92d8088d54eed7b363906af4278f809604348c2bd21ff2fcb4d5072843a4"
  },
  "space-survivors": {
-  "date": "2026-12-26",
-  "sha": "a7048a9a5e275c17ad65e3dcb1bbda14b21ae7d9d5bc05501bfe4245248b107a"
+  "date": "2026-12-27",
+  "sha": "22b74cee8a91e849de905955e980ef65e80a4c0e74e0f333796ad508d0087d4a"
  },
  "spaceship-games": {
-  "date": "2026-12-26",
-  "sha": "4765ae3e6ff459bf0e999bd359faacd6dc7bf566ac7f0eed17a84f83db3e23b4"
+  "date": "2026-12-27",
+  "sha": "94d19c07173a1dc9c7991a989d0f487825d84c16e22004f094b685dfa4a8d359"
  },
  "spaceship-upgrade-game": {
-  "date": "2026-12-26",
-  "sha": "d991a008269489a13a6086961b6481638be259bd94806f71a546f134350abd19"
+  "date": "2026-12-27",
+  "sha": "2cc231e9e5a47355aa7ec408c52d2960eb8f53792fb1a894492560ebd1c44c22"
  },
  "support": {
-  "date": "2026-12-26",
-  "sha": "857bf59cb7c43b792686457cccb49d20f27253eca984244c630c9359f8c2a6a0"
+  "date": "2026-12-27",
+  "sha": "7f8a8e71606fa48d7accb3decfe63e295eac36b2d5f7a88fc80f5b5256a39a83"
  },
  "terms": {
-  "date": "2026-12-26",
-  "sha": "a39998069f2bca50a578104557c5b6a3c42dede8b66a556bc64a8ec534e8e72e"
+  "date": "2026-12-27",
+  "sha": "0339fe9918e816aa765a3eda7df743c08f1c0a03fb8e4e0678189b69ad4ae46d"
  }
 }

@@ -6,6 +6,7 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Track / status | Notes |
 |---|---|---|---|---|
+| 2026-12-27 | 2.0.8 (code 2015) | 2.19.6 | internal, draft | Run 52128457810. Production promotion pending: no Chrome in this run. 2.0.7 is live, so nothing is in review: in Play Console, promote library bundle 2015 to production (full rollout, release notes in app/play-listing/whatsnew/whatsnew-en-US) and send for review. |
 | 2026-12-26 | 2.0.7 (code 2014) | 2.19.5 | production, LIVE: approved and released by Google by 12:03 CT (sent for review 11:50 CT) | Run 51966564551. Adds the store rating sheet and links into the app. Promoted by hand in Play Console: new production release from library bundle 2014, two-line release notes (app/play-listing/whatsnew/whatsnew-en-US), full rollout. Sent in one submission with the new Data safety form; Play was still running its quick checks when it was sent. One warning, as on every build: no deobfuscation file. |
 | 2026-12-25 (evening) | 2.0.6 (code 2011) | 2.19.3 | production, LIVE: released by Google on Dec 25 at 23:48 CT (sent for review 23:41 CT) | Built on Sina's "Launch everything" order. The workflow's production upload was refused again ("The caller does not have permission"), so the bundle went to the internal track as a draft and was promoted by hand in Play Console: new production release from the library bundle, release name "2011 (2.0.6)", full rollout, release notes as in app/play-listing/whatsnew/whatsnew-en-US. Google's quick checks passed, the review took a few minutes, and with managed publishing off the release went out by itself: Play Console shows "Available on Google Play", 178 countries. One warning on the release, the usual one: no deobfuscation file. Code 2010 (game 2.19.1) was an earlier build the same evening and was not used. |
 | 2026-12-25 | 2.0.5 (code 2007) | 2.15.0 | production, sent for Google review (10:28 CT) | 2.0.3 was live, so 2.0.5 was promoted by hand in Play Console: new production release from the library bundle 2007, release notes from What's New below, full rollout, sent for review. Managed publishing is off, so it goes live when Google approves it. Supersedes 2.0.4 (never promoted). The internal track still shows 2.0.5 as a paused draft; that does not matter. |
@@ -18,6 +19,7 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Status | Notes |
 |---|---|---|---|---|
+| 2026-12-27 | 2.0.8 (build 2024) | 2.19.6 | uploaded, not submitted | Run 52128460126 on macos-15-intel, upload succeeded with 1 warning. Supersedes 2.0.7 (build 2023, never submitted). Submission pending: no browser in this run, and 2.0.6 (build 2021) was last seen Waiting for Review. Once 2.0.6 is through review, create version 2.0.8 (or rename a 2.0.7 draft), attach build 2024, What's New below, release automatically. |
 | 2026-12-26 | 2.0.7 (build 2023) | 2.19.5 | uploaded, not submitted | Run 51966566657 on macos-15-intel, upload succeeded. One Apple notice (90725): from April 2027 uploads need the iOS 27 SDK (Xcode 27). Submission pending: no browser in this run, and 2.0.6 (build 2021) was last seen Waiting for Review. Once 2.0.6 is through review, create version 2.0.7 in App Store Connect, attach build 2023, What's New below, release automatically. |
 | 2026-12-25 (evening) | 2.0.6 (build 2021) | 2.19.3 | submitted to App Review (23:46 CT) | Built on macos-15-intel. Build 2021 attached to version 2.0.6 and submitted in one submission with the three Black Market in-app purchases (bm_nightshade, bm_hemlock, bm_basilisk): "4 Items Submitted". The submission carries the new name "Loot Fleet: Space Shooter RPG", the subtitle, the categories (Action, Role Playing), the 13+ age rating and both new screenshot sets. Release is automatic after approval. Build 2020 (game 2.19.1) was an earlier upload the same evening and was not used. |
 | 2026-12-25 | 2.0.5 (build 2018) | 2.15.0 | uploaded, not submitted | Built on macos-15-intel. Supersedes 2.0.4 (build 2017, never submitted). Submission pending: no browser in this run. In App Store Connect, create version 2.0.5 (or rename the 2.0.4 draft if one exists), attach build 2018, What's New below, release automatically. |
@@ -48,6 +50,12 @@ Waiting on Sina:
 - Trailers: both files were delivered to Sina; the YouTube upload (needed for the Play listing video) and the App Store preview upload are his, because the files are larger than the 3.8 MB the browser tool can upload.
 - App Store Connect shows two notices for China mainland distribution, both due by Jan 31, 2027: a security assessment and an AI-generated content (AIGC) services declaration.
 - Play target audience (18 and over only today, set Jun 30), the trader status declaration (due Feb 2027) and the Korea rating number in App Store Connect.
+
+## What's New (2026-12-27, app 2.0.8 / game 2.19.6)
+
+- The rating prompt now appears a little sooner, only back in the hangar after a win, and at most once a month
+- Clearer steps for deleting your account
+- Small fixes and polish
 
 ## What's New (2026-12-26, app 2.0.7 / game 2.19.5)
 

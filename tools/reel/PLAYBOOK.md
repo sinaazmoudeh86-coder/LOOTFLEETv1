@@ -105,3 +105,4 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - Stats without Chrome: call the `fb-stats` function (views, likes, comments of the latest 40 reels).
 - First API reel: reel_6, 13 MB at 8 Mbps, posted in under a minute. A 12 s capture took about 5 minutes.
 - reel_5 posted by hand 2026-12-27 17:25 CST. The composer showed "0 links left" for the Page, so captions there should say "Search Loot Fleet" instead of a web address.
+- Cadence since 2026-12-27 (Sina: "3 a day"): one reel per run at about 12:06, 17:06 and 20:06 Central. This replaces the older hourly and 2-per-run notes above.

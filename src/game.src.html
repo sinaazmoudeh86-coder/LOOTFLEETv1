@@ -1354,13 +1354,13 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.20.3';
+const LF_BUILD='2.20.4';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
 /* Portal builds (e.g. CrazyGames): local saves only, no accounts, no Pro, no outside links. */
 const PORTAL=(window.LOOTFLEET&&window.LOOTFLEET.portal)||'';if(PORTAL)document.documentElement.classList.add('portal');
-const AUTH={cloud:false,client:null,uid:null,email:'',provider:'',guest:false,rev:-1,pushT:null,pushing:false,dirty:false,status:'local',last:0,mode:'create'};
+const AUTH={cloud:false,client:null,uid:null,ready:false,email:'',provider:'',guest:false,rev:-1,pushT:null,pushing:false,dirty:false,status:'local',last:0,mode:'create'};
 const cfg=window.LOOTFLEET||{};
 const cloudReady=()=>!SANDBOX&&!!(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase&&window.supabase.createClient);
 const weight=s=>s?((s.lvl||1)*1e6+(s.xp||0)+((s.st&&s.st.runs)||0)*50+(s.cr||0)*.01):0;
@@ -1406,11 +1406,12 @@ document.addEventListener('click',e=>{if(!e.target.closest('#sesGo'))return;try{
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sesPing()});addEventListener('focus',()=>sesPing());
 // persistent save: local first, then debounced cloud push
 function persist(){if(SES.lost)return; // a paused copy writes nothing: the active copy owns the save
+ if(AUTH.uid&&!AUTH.ready)return; // signed in, but this pilot's save is not loaded yet: S is still the blank starter save, and must never land in the pilot's slot
  try{localStorage.setItem(storeKey(),JSON.stringify(bmWire(S)))}catch(e){}if(AUTH.uid){AUTH.dirty=true;clearTimeout(AUTH.pushT);AUTH.pushT=setTimeout(pushSave,2500)}}
 async function tSync(force){if(!AUTH.client||!AUTH.uid||TS.busy||!force&&performance.now()-TS.at<6e5)return TS.ok;TS.busy=1;
  try{const a=performance.now(),{data,error}=await AUTH.client.rpc('srv_now_v2'),b=performance.now(),t=Date.parse(data);if(error||!t)throw error||0;if(b-a<8000){TS.b=t+(b-a)/2;TS.p=b;TS.at=b;TS.ok=true;const g=S&&S.gx;if(g&&g.last>Date.now()+3e5)g.last=Date.now();if(g&&g.capL>Date.now()+3e5)g.capL=Date.now()}}catch(_){}finally{TS.busy=0}return TS.ok}
 setInterval(()=>{if(AUTH.uid&&!document.hidden)tSync(!TS.ok)},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AUTH.uid)tSync(true)});
-async function pushSave(){if(!AUTH.uid||AUTH.pushing||SES.lost)return;AUTH.pushing=true;AUTH.dirty=false;setStatus('saving');
+async function pushSave(){if(!AUTH.uid||!AUTH.ready||AUTH.pushing||SES.lost)return;AUTH.pushing=true;AUTH.dirty=false;setStatus('saving');
  try{const{data,error}=await AUTH.client.rpc('save2_push',{p_rev:AUTH.rev,p_data:bmWire(S),p_sid:SES.id});if(error)throw error;
   if(data&&data.ok){AUTH.rev=data.rev;AUTH.last=Date.now();setStatus('saved');syncMark()}
   else if(data&&data.session){sesLost(data.dev||'another device');return}
@@ -1515,18 +1516,18 @@ function enterGuest(){try{if(!sessionStorage.getItem('lf2-ga-g')){sessionStorage
 function suSrc(nw,pv){try{const[w,t]=(localStorage.getItem('lf2-su-src')||'').split('|');localStorage.removeItem('lf2-su-src');if(nw&&/^[a-z0-9-]{1,40}$/.test(w||'')&&Date.now()-(+t||0)<18e5)track('signup_from_site',{where:w,method:pv})}catch(_){}}
 async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){sessionStorage.setItem('lf2-ga-auth','1');const pv=(user.app_metadata||{}).provider||'email',nw=Date.now()-new Date(user.created_at).getTime()<300000;track(nw?'sign_up':'login',{method:pv});suSrc(nw,pv)}}catch(_){}
  if(AUTH.savePrompt){track('signup_from_prompt',{stage:AUTH.savePrompt});AUTH.savePrompt=0;$('lgGu').textContent='Continue as guest →'}if(G){G.state='over';G=null;show('menu')}$('trLog').classList.add('hide');AUTH.pz=0;
- AUTH.uid=user.id;AUTH.email=user.email||'';AUTH.provider=(user.app_metadata&&user.app_metadata.provider)||'email';AUTH.guest=false;try{localStorage.removeItem('lf2-guest')}catch(_){}
+ AUTH.ready=false;clearTimeout(AUTH.pushT);AUTH.uid=user.id;AUTH.email=user.email||'';AUTH.provider=(user.app_metadata&&user.app_metadata.provider)||'email';AUTH.guest=false;try{localStorage.removeItem('lf2-guest')}catch(_){}
  sesHello();await sesClaim(); // take the session before reading the save, so a copy still open elsewhere cannot write after this
  const meta=user.user_metadata||{};let local=null,cloud=null,note='';
  try{const r=localStorage.getItem(storeKey());local=r?JSON.parse(r):null}catch(_){}
  try{const{data,error}=await AUTH.client.rpc('save2_pull');if(error)throw error;if(data&&data.data&&Object.keys(data.data).length){cloud=data.data;AUTH.rev=data.rev}else AUTH.rev=-1}catch(e){AUTH.rev=-1;setStatus('error')}
  // Which copy is the truth? If the cloud still holds exactly what this device pushed last, the local copy can only be the
  // same or ahead (a tail that was never sent). If the cloud has moved on, the pilot played somewhere else since, so the
- // cloud wins, as it does for a copy that was paused. A device with no sync mark yet (older builds) uses the heavier save.
+ // cloud wins, as it does for a copy that was paused. Levels never go down, so a local copy below the cloud's level is damaged: cloud. A device with no sync mark yet (older builds) uses the heavier save.
  let sync=null,stale=false;try{sync=JSON.parse(localStorage.getItem('lf2-sync::'+AUTH.uid)||'null');stale=localStorage.getItem('lf2-stale::'+AUTH.uid)==='1'}catch(_){}
- let pick=cloud&&local?(stale?cloud:sync&&sync.rev!=null?(sync.rev===AUTH.rev?local:cloud):(weight(local)>weight(cloud)?local:cloud)):(cloud||local);
+ let pick=cloud&&local?(stale?cloud:sync&&sync.rev!=null?(sync.rev===AUTH.rev&&(local.lvl||1)>=(cloud.lvl||1)?local:cloud):(weight(local)>weight(cloud)?local:cloud)):(cloud||local);
  if(!pick){const g=loadLocal(GUEST_KEY);if(weight(g)>weight(normalize(null))+1){pick=g;note='Fleet saved. It now follows your account to any device.'}}
- S=normalize(pick);if(!S.callsign)S.callsign=cleanName(meta.full_name||meta.name||(AUTH.email.split('@')[0]))||'Pilot';ensureStarter();
+ S=normalize(pick);AUTH.ready=true;if(!S.callsign)S.callsign=cleanName(meta.full_name||meta.name||(AUTH.email.split('@')[0]))||'Pilot';ensureStarter();
  persist();clearTimeout(AUTH.pushT);await pushSave();await Promise.race([tSync(true),new Promise(r=>setTimeout(r,3500))]);hideLogin();galInit();galWelcome();enterGame();if(note)toastMenu(note);if(SES.note){const n=SES.note;SES.note='';setTimeout(()=>toastMenu(n),1500)}pushLB();fetchPro();refSync();bmFetch().then(()=>{bmReturn();bmWant()});if(NATIVE)iapRefresh(true)}
 function toastMenu(t){let box=$('mts');if(!box){box=document.createElement('div');box.id='mts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
  for(const c of box.children)if(c.textContent===t)return;while(box.children.length>=3)box.firstChild.remove();const d=document.createElement('div');d.className='mtoast';d.textContent=t;box.appendChild(d);setTimeout(()=>d.remove(),4200)}
@@ -2610,7 +2611,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyT'&&G){const m=S.dps||'open';dpsM
 (()=>{const sd=$('side');if(!sd)return;const g=document.createElement('button');g.id='grab';g.setAttribute('aria-label','Resize menu');sd.prepend(g);
  const L=['min','mid','max'],ph=()=>matchMedia('(max-width:640px) and (orientation:portrait)').matches;
  const vars=()=>requestAnimationFrame(()=>{document.documentElement.style.setProperty('--shPx',ph()?sd.offsetHeight+'px':'')});
- const set=m=>{document.body.classList.toggle('shMin',m==='min');document.body.classList.toggle('shMax',m==='max');try{S.sheet=m;save()}catch(_){}setTimeout(vars,240);vars()};
+ const set=(m,boot)=>{document.body.classList.toggle('shMin',m==='min');document.body.classList.toggle('shMax',m==='max');if(!boot)try{S.sheet=m;save()}catch(_){}setTimeout(vars,240);vars()};
  window.__shV=vars;
  const cur=()=>document.body.classList.contains('shMin')?'min':document.body.classList.contains('shMax')?'max':'mid';
  // live drag: the sheet follows the finger from the handle or the tab bar, then snaps (velocity-aware)
@@ -2631,7 +2632,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyT'&&G){const m=S.dps||'open';dpsM
  for(const el of [g,tabs])if(el){el.addEventListener('pointermove',move,{passive:false});el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
  window.addEventListener('pointermove',move,{passive:false});window.addEventListener('pointerup',end);
  document.addEventListener('click',e=>{if(e.target.closest('.tabs button')&&cur()==='min')set('mid')},true);
- addEventListener('resize',vars);sd.addEventListener('transitionend',e=>{if(e.target===sd&&e.propertyName==='height')vars()});setTimeout(()=>{try{set(S.sheet==='max'?'mid':S.sheet||'mid')}catch(_){set('mid')}},0)})();
+ addEventListener('resize',vars);sd.addEventListener('transitionend',e=>{if(e.target===sd&&e.propertyName==='height')vars()});setTimeout(()=>{try{set(S.sheet==='max'?'mid':S.sheet||'mid',1)}catch(_){set('mid',1)}},0)})();
 $('dpsShow').innerHTML=I('power')+'DPS';$('dpsT').querySelector('.dl').innerHTML=I('power');$('dpsT').querySelector('.chev').innerHTML=I('chev');
 function dpsUI(){if(!G)return;const all=dpsAll(),tot=Object.values(G.dt).reduce((a,b)=>a+b,0);
  $('dpsN').textContent=fmtK(all);$('dpsP').textContent=fmtK(G.peak);$('dpsA').textContent=fmtK(tot);
@@ -3925,7 +3926,7 @@ function pubProfile(){const f=S.fleet[S.ship]||{up:{}},st=S.st||{},pt=(S.pt&&S.p
   st:{runs:st.runs|0,kills:st.kills|0,bosses:st.bosses|0,parts:st.parts|0,time:Math.round(st.time||0),best:Math.round(st.best||0)},
   ar:S.ar?{rt:S.ar.rt,m:S.ar.m|0,w:S.ar.w|0,top:S.ar.top|0,peak:S.ar.peak||S.ar.rt}:null,gx:S.gx&&S.gx.own?S.gx.own.length:0,co:coKey(),v:1}}
 function lbData(){const hi=(S.ctMax-1)*8+MAPS.filter((m,i)=>conquered(i,S.ctMax)).length;return{power:power(S.ship),lvl:S.lvl,ship:S.ship,hi,endless:Math.round(S.st.best),at:Date.now()}}
-async function pushLB(){if(S.dev)return;if(AUTH.cloud){if(!AUTH.uid)return;const d=lbData(),nm=cleanName(S.callsign)||'Pilot',sig=[d.power,d.lvl,d.ship,d.hi,d.endless,nm,S.ar&&S.ar.rt].join('|');if(S.lb===sig)return;
+async function pushLB(){if(S.dev)return;if(AUTH.cloud){if(!AUTH.uid||!AUTH.ready)return;const d=lbData(),nm=cleanName(S.callsign)||'Pilot',sig=[d.power,d.lvl,d.ship,d.hi,d.endless,nm,S.ar&&S.ar.rt].join('|');if(S.lb===sig)return;
   try{const{error}=await AUTH.client.from('lb_v2').upsert({user_id:AUTH.uid,name:nm,power:d.power,lvl:d.lvl,ship:d.ship,hi:d.hi,endless:d.endless,arena:S.ar&&S.ar.m?S.ar.rt:null,profile:pubProfile(),updated_at:new Date().toISOString()});if(!error){S.lb=sig;save();cloudLB()}}catch(e){}return}
  if(!DB||!myId)return;const d=lbData();const sig=[d.power,d.lvl,d.ship,d.hi,d.endless].join('|');if(S.lb===sig)return;try{await DB.doc('leaderboard/'+myId).set(d);S.lb=sig;save()}catch(e){}}
 (async()=>{try{if(!window.claude||!window.claude.use)return;DB=await window.claude.use('db');USER=await window.claude.use('user');if(USER)myId=await USER.id();
@@ -4526,7 +4527,7 @@ const PATCH={id:'2.20',ver:'2.20',date:'December 27, 2026',go:['gal','Open the G
  {k:'Imperion',ic:'star',img:'img/cap/n-ship.webp',h:'Imperion, the first super titan',p:'Twice the size of a Basilisk. Earned, never sold, and no Pro needed. Once launched she is yours, even if your city falls.',
   g:()=>`<div class="pnY"><small>POWER BEFORE UPGRADES</small>${pnBar('Basilisk',3370,6700,'3,370','#39ff14')}${pnBar('Omnarch',5475,6700,'5,475','#9ff3ff')}${pnBar('Imperion',6650,6700,'6,650','#8fb0ff')}</div><div class="pnW"><span><b>Judgment</b>one lance across the sector</span><span><b>Crown of Six</b>six orbiting guns</span><span><b>Sovereign Seal</b>slows and weakens enemies</span><span><b>Second Dawn</b>back from death, once a run</span></div>`},
  {k:'Changes',ic:'missions',h:'Also in this update',p:'',
-  g:()=>`<div class="pnL"><h4>Pro Titans cost far less</h4>${[['Aurelion','1B','100M'],['Nyxara','3B','175M'],['Omnarch','10B','275M']].map(([n,a,b])=>`<div class="pr"><span>${n}</span><s>${a}</s>${I('chev')}<b>${b}</b></div>`).join('')}<h4>Galaxy</h4><p>${I('check')}Citadels have a new look you can see through the glow. Count the lit rings to read a citadel's rank.</p><p>${I('check')}Your citadel ranks now show on every pilot's map and count in your defense.</p><p>${I('check')}City news goes out in fleet chat, Fleet Mail and Discord as it happens.</p><h4>Fair play</h4><p>${I('shield')}Timers and income now follow the server clock, and shields can't be traded between friends.</p><h4>Later</h4><p>${I('cog')}Read this again any time from Settings, or tap the version number.</p></div>`}]};
+  g:()=>`<div class="pnL"><h4>Pro Titans cost far less</h4>${[['Aurelion','1B','100M'],['Nyxara','3B','175M'],['Omnarch','10B','275M']].map(([n,a,b])=>`<div class="pr"><span>${n}</span><s>${a}</s>${I('chev')}<b>${b}</b></div>`).join('')}<h4>Galaxy</h4><p>${I('check')}Citadels have a new look you can see through the glow. Count the lit rings to read a citadel's rank.</p><p>${I('check')}Your citadel ranks now show on every pilot's map and count in your defense.</p><p>${I('check')}City news goes out in fleet chat, Fleet Mail and Discord as it happens.</p><h4>Fair play</h4><p>${I('shield')}Timers and income now follow the server clock, and shields can't be traded between friends.</p><h4>Safer saves</h4><p>${I('shield')}Fixed a rare bug where refreshing the page could reset a pilot to level 1. Your fleet now always loads fully before anything is saved.</p><h4>Later</h4><p>${I('cog')}Read this again any time from Settings, or tap the version number.</p></div>`}]};
 const PN={i:0,on:0,x:null};
 function patchOpen(i){if(!PATCH||G)return;PN.on=1;PN.i=i||0;S.patch=PATCH.id;save();$('patchM').innerHTML=`<div class="pnC0"><div class="pnTop"><div><small>WHAT'S NEW · ${PATCH.date.toUpperCase()}</small><b>Update ${PATCH.ver}</b></div><button class="dayX" data-pn="x" aria-label="Close">✕</button></div><div class="pnTabs" role="tablist">${PATCH.slides.map((s,j)=>`<button role="tab" data-pn="${j}">${I(s.ic)}<span>${s.k}</span></button>`).join('')}</div><div class="pnS" id="pnS"></div><div class="pnNav"><button class="btn" data-pn="prev">Back</button><span id="pnN"></span><button class="big pri" data-pn="next" id="pnGo"></button></div></div>`;
  $('patchM').classList.remove('hide');pnGo(PN.i);track('patch_open',{v:PATCH.id})}

@@ -1104,6 +1104,8 @@ const CO={LV:50,DMG:.2,B0:.1,B1:.01,SC:.8,PACE:2,TEASE:25,KIT:['arc','missile','
 function coOpen(){return S.lvl>=CO.LV}
 const titanOK=k=>!SHIPS[k].titan||!!SHIPS[k].bm||!!SHIPS[k].cap||proOn(); // Pro Titans need Pro; the Black Market Titan is bought and needs nothing
 function coOK(k){return!!(k&&k!==S.ship&&S.fleet[k]&&SHIPS[k]&&titanOK(k))}
+// a ship can't be its own copilot: when a pilot moves into the copilot's ship, the ship they left takes the seat (or the best one that can)
+function coFix(prev){if(!S.copilot||S.copilot!==S.ship)return false;S.copilot=coOK(prev)?prev:(coOpen()&&coList()[0])||null;return true}
 function coKey(){return coOpen()&&coOK(S.copilot)?S.copilot:null}
 function coBonus(k){return CO.B0+CO.B1*Math.min(10,((S.fleet[k]||{}).up||{}).spec||0)}
 function coKit(k){const sh=SHIPS[k],w={};for(const x in sh.start||{})if(CO.KIT.includes(x))w[x]=1;if(CO.KIT.includes(sh.spec))w[sh.spec]=1;return w}
@@ -1363,7 +1365,7 @@ async function bmReturn(){const r=BM.ret;if(!r)return;BM.ret=null;
  if(sku)bmWelcome(sku);else toastMenu('The purchase is not confirmed yet. If you paid, the ship arrives within a minute, or tap Restore purchases in the Black Market.')}
 function bmWelcome(k){const s=SHIPS[k];let b=$('bmM');if(!b){b=document.createElement('div');b.id='bmM';b.setAttribute('role','dialog');b.setAttribute('aria-modal','true');b.setAttribute('aria-label','Black Market purchase');document.body.appendChild(b);
   b.addEventListener('click',e=>{const f=e.target.closest('[data-bmfly]'),x=e.target.closest('[data-bmx]');if(!f&&!x&&e.target!==b)return;b.classList.add('hide');b.innerHTML='';
-   if(f&&!G){const nk=f.dataset.bmfly;if(S.fleet[nk]){if(coKey()===nk)S.copilot=null;if(!isBM(S.ship)&&!SHIPS[S.ship].titan)S.bmp=S.ship;S.ship=nk;S.view=nk;S.tab='fleet';FLV.seg='own';FLV.for=nk;save();sfx('buy')}}if(!G)renderMenu()})}
+   if(f&&!G){const nk=f.dataset.bmfly;if(S.fleet[nk]){const was=S.ship;if(!isBM(S.ship)&&!SHIPS[S.ship].titan)S.bmp=S.ship;S.ship=nk;coFix(was);S.view=nk;S.tab='fleet';FLV.seg='own';FLV.for=nk;save();sfx('buy')}}if(!G)renderMenu()})}
  b.innerHTML=`<div class="bmWl" style="--goo:${BMGOO}"><i class="bmGoo" aria-hidden="true"></i><span class="bmLv">${s.bm.lv}</span><h2>${s.name}</h2><p class="bmWs">is yours</p><canvas class="thumb hq" data-k="${k}" width="480" height="300" aria-hidden="true"></canvas><p>${NATIVE&&!AUTH.uid?'It is in your fleet on this device. Make a free pilot account and it follows you to your other devices and the website.':'It is in your fleet on every device you sign in on.'} Upgrade it under My ships like any other hull.</p><div class="bmWb"><button class="bmBuy" data-bmfly="${k}">Fly it now</button><button class="btn" data-bmx>Later</button></div></div>`;
  b.classList.remove('hide');try{sfx('level')}catch(_){}try{track('bm_purchase',{ship:k,value:s.bm.usd,currency:'USD'})}catch(_){}}
 function normalize(r){let s;if(!r||typeof r!=='object')r={};{const fv=r.fv||(r.ship?1:2);s=Object.assign(JSON.parse(JSON.stringify(DEF)),r);if(fv<2||!SHIPS[s.ship]){migrateFleet(s);s.fv=2}s.st=Object.assign({},DEF.st,r.st);if(!['load','fleet','map','pilot','mis','gal','arena'].includes(s.tab)||(NOARENA&&s.tab==='arena'))s.tab='map';if(!s.ar)s.ar={m:0,w:0,top:0,k:0,rt:1000,best:0};if(!s.tips)s.tips={};if(!s.camp){s.camp={};for(const id in (s.maps||{}))if(s.maps[id]&&s.maps[id].best)s.camp[id]=3}if(s.sel&&s.sel.sec==null)s.sel.sec=0;if(!s.ctMax)s.ctMax=1;if(!s.ctSel)s.ctSel=1;if(!s.campT)s.campT={};bmIn(s)}return s}
@@ -1371,7 +1373,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.20.5';
+const LF_BUILD='2.20.6';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2391,7 +2393,7 @@ const HPE=mi=>mi<5?[.58,.68,.76,.82,.9][mi]:1,FXE=()=>G&&(G.mode==='run'||G.mode
 function newGame(mode,opt){
  initAudio();if(AC&&AC.state==='suspended')AC.resume();
  if(!S.fleet[S.ship]){S.ship=bmFb(S);S.view=S.ship}
- if(SHIPS[S.ship]&&!titanOK(S.ship)){const alt=Object.keys(S.fleet).filter(k=>SHIPS[k]&&!SHIPS[k].titan).sort((x,y)=>power(y)-power(x))[0]||'razor';S.ship=alt;S.view=alt;save();setTimeout(()=>toast('Titans need an active Pro subscription. Flying your '+SHIPS[alt].name+'.','#ffd36a'),600)}
+ if(SHIPS[S.ship]&&!titanOK(S.ship)){const alt=Object.keys(S.fleet).filter(k=>SHIPS[k]&&!SHIPS[k].titan).sort((x,y)=>power(y)-power(x))[0]||'razor';const was=S.ship;S.ship=alt;S.view=alt;coFix(was);save();setTimeout(()=>toast('Titans need an active Pro subscription. Flying your '+SHIPS[alt].name+'.','#ffd36a'),600)}
  arenaTeardown();const sh=SHIPS[S.ship],st=shipStats(S.ship),mi=opt?opt.mi:S.sel.map,tier=opt?opt.tier:mode==='endless'?1:mode==='run'?tierP():S.sel.tier,m=MAPS[mi];
  applyMap(mi);useShip(S.ship);camera.clearViewOffset();
  const p={x:0,y:0,vx:0,vy:0,r:sh.r,ang:-Math.PI/2,bank:0,maxHp:st.hp,spd:st.spd,dmg:st.dmg,rate:st.rate,armor:st.armor,mag:st.mag,regen:st.regen,multi:st.multi,pierce:st.pierce,crit:st.crit,cdr:st.cdr,xpb:st.xp,crb:st.cred,bay:st.bay,fdm:sh.fdm||1,broad:sh.broad,payload:sh.payload,inv:1,fireT:0,skillT:0,surge:0,aegis:0,col:sh.col,hurtT:0,shMax:st.sh,sh:st.sh,shReg:st.shreg,shDelay:3.5,shT:9,shHit:0,leech:0,splash:st.splash,splashD:1,shNova:0};if(sh.titan){p.crb+=.2;p.titan=sh}if(sh.vn){p.vn=sh.vn;p.vnx=sh.vnx||0;p.vnc=sh.vnc||0}if(sh.frt)p.frt=sh.frt;
@@ -3456,7 +3458,7 @@ function capArm(k){if(CAP.arm===k){CAP.arm=null;return true}CAP.arm=k;setTimeout
 document.addEventListener('click',e=>{const t=e.target;if(t.id==='capM'){capClose();return}const q=t.closest('[data-gsel2]');if(q){capClose();goSystem(q.dataset.gsel2);return}
  const b=t.closest('[data-cap]');if(!b||b.disabled||t.closest('[data-fly]'))return;const a=b.dataset.cap;e.preventDefault();
  if(a==='open')capOpen();else if(a==='close')capClose();
- else if(a==='fly'){if(S.fleet.imperion&&S.ship!=='imperion'){if(coKey()==='imperion')S.copilot=null;S.ship=S.view='imperion';save();sfx('buy');capRender();renderMenu()}}
+ else if(a==='fly'){if(S.fleet.imperion&&S.ship!=='imperion'){const was=S.ship;S.ship=S.view='imperion';coFix(was);save();sfx('buy');capRender();renderMenu()}}
  else if(a==='found'){const id=galSel;if(!capArm('found:'+id))return;(async()=>{if(LIVE.rows[id]&&(LIVE.rows[id].citadel_lv||0)<5)await liveClaim(id,undefined,true);if(await capPay('cap_found_v2',{p_tile:id,p_name:S.callsign||'Pilot',p_sys:TBY[id].name},CAPC.COST)){sfx('level');toastMenu('Ground broken. Your Capitol City stands in 24 hours.');feed(`You founded a Capitol City on ${TBY[id].name}.`,'#ffb35c');track('capitol_found',{ring:TBY[id].n});renderMenu()}})()}
  else if(a==='siege')capSiege(galSel);
  else if(a==='launch'){if(!capArm('launch'))return;(async()=>{if(await capPay('cap_launch_v2',{p_name:S.callsign||'Pilot'},CAPC.LAUNCH)){S.ship=S.view='imperion';save();sfx('big');track('imperion_launch',{});capClose();S.tab='fleet';renderMenu();toastMenu('The Imperion is yours. The whole server just heard about it.')}})()}
@@ -3799,7 +3801,7 @@ function tabArena(){const a=S.ar,open=MAPS.map((m,i)=>i).filter(mapOpen);const m
  <button class="big pri" data-afind style="width:100%;margin-top:12px">${I('arena')} Queue for Arena · ${SHIPS[S.ship].name}</button>
  <h3 class="sh">ARENA RECORD</h3><div class="kv"><div><b>${a.m}</b><span>Matches</span></div><div><b>${a.w}</b><span>Wins</span></div><div><b>${a.top}</b><span>Top 3</span></div><div><b>${a.k}</b><span>Pilots downed</span></div><div><b>${a.m?Math.round(a.w/a.m*100)+'%':'—'}</b><span>Win rate</span></div><div><b>${a.best||'—'}</b><span>Best match level</span></div></div>`}
 let mmT=null;
-function arenaLaunch(){if(SHIPS[S.ship]&&SHIPS[S.ship].titan){const alt=Object.keys(S.fleet).filter(k=>SHIPS[k]&&!SHIPS[k].titan).sort((x,y)=>power(y)-power(x))[0]||'razor';toastMenu(`Titans are too powerful for the arena. Flying your ${SHIPS[alt].name} instead.`);S.ship=alt;S.view=alt;save()}const open=MAPS.map((m,i)=>i).filter(mapOpen),mi=open.length?open[Math.floor(Math.random()*open.length)]:0;S.amap=mi;const t=arenaTier(mi),box=$('mm');if(G){arenaTeardown();G=null;for(const id of['hud','over','pause','lvl'])$(id).classList.add('hide')}
+function arenaLaunch(){if(SHIPS[S.ship]&&SHIPS[S.ship].titan){const alt=Object.keys(S.fleet).filter(k=>SHIPS[k]&&!SHIPS[k].titan).sort((x,y)=>power(y)-power(x))[0]||'razor';toastMenu(`Titans are too powerful for the arena. Flying your ${SHIPS[alt].name} instead.`);const was=S.ship;S.ship=alt;S.view=alt;coFix(was);save()}const open=MAPS.map((m,i)=>i).filter(mapOpen),mi=open.length?open[Math.floor(Math.random()*open.length)]:0;S.amap=mi;const t=arenaTier(mi),box=$('mm');if(G){arenaTeardown();G=null;for(const id of['hud','over','pause','lvl'])$(id).classList.add('hide')}
  box.classList.remove('hide');const seats=[esc(S.callsign||'You'),'','','',''];let n=0;
  const draw=(msg)=>{box.innerHTML=`<div class="mmB"><small>RANKED ARENA · ${rtName(S.ar.rt)[1].toUpperCase()} ${S.ar.rt}</small><b>${msg}</b><div class="mmS">${seats.map((s,i)=>`<div class="${s?'on':''}"><i>${i===0?I('pilot'):s?I('fleet'):''}</i><span>${s||'Searching…'}</span></div>`).join('')}</div><button class="btn" id="mmX">Cancel</button></div>`;$('mmX').onclick=()=>{clearInterval(mmT);box.classList.add('hide');show('menu')}};
  draw('Looking for pilots');clearInterval(mmT);const bn=BOTN.slice().sort(()=>Math.random()-.5);
@@ -4520,7 +4522,7 @@ function dayPop(force){try{if(!force&&(S.dayPop===today()||G||needsTraining()||(
   <button class="btn" data-day="x" style="justify-content:center">${pro?'Back to the hangar':'Maybe later'}</button></div></div>`;
  $('dayM').classList.remove('hide');track('day_pop',{pro:pro?1:0})}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const a=b.dataset.day;if(a==='dc'){S.dcClick=(S.dcClick||0)+1;save();track('discord_click',{src:'day_pop'})}if(a==='pro'){try{if(PXV.on)track('px_cta',{slide:PXS[PXV.i].k})}catch(_){}$('dayM').classList.add('hide');showPro();return}if(a==='x'||a==='dc')$('dayM').classList.add('hide')});
-function enterGame(){setTimeout(idleRecover,900);setTimeout(()=>dayPop(),2200);setTimeout(patchPop,3400);if(needsTraining()){$('menu').classList.add('hide');setTimeout(startTraining,250)}else show('menu')}
+function enterGame(){try{if(coFix())save()}catch(_){}setTimeout(idleRecover,900);setTimeout(()=>dayPop(),2200);setTimeout(patchPop,3400);if(needsTraining()){$('menu').classList.add('hide');setTimeout(startTraining,250)}else show('menu')}
 /* ===================== PATCH NOTES POP-UP =====================
    Shows once per pilot for each PATCH.id, right after the daily (Pro) pop-up has been closed. For the next patch: change id, ver, date and
    slides. A slide is {k: tab name, ic: icon, img?: picture, h: headline, p: one or two sentences, g?: () => infographic HTML}.

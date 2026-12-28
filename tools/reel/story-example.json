@@ -1,0 +1,6 @@
+{"accent":"#3df0ff","end":"lootfleet.com",
+ "beats":[
+ {"secs":3.6,"head":["YOU STEER.","THE *GUNS* DO THE REST"],"sub":"No aiming. No fire button. Just survive."},
+ {"secs":2.6,"screen":"cards","head":["LEVEL UP. PICK","AN *UPGRADE*"],"sub":"19 weapons and 10 defenses to combine","accent":"#ffc94a","call":"Pick one","cally":0.36},
+ {"secs":4.6,"head":["THEN THE *BOSS*","SHOWS UP"],"sub":"Every sector ends with one","accent":"#ff4d6d"},
+ {"secs":2.6,"screen":"fleet","head":["SPEND THE LOOT ON","A BIGGER *FLEET*"],"sub":"21 ships to earn, up to supercarriers","accent":"#7dff6a"}]}

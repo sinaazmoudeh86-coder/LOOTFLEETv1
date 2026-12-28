@@ -1,0 +1,10 @@
+-- 2.20.3 hardening (applied as migration exploit_hardening_2_20_3; the live function bodies are the source of truth)
+-- mail_welcome_v2     one welcome mail per pilot, ever (deleting it used to bring a new one)
+-- srv_now_v2()        server clock; the game runs signed-in pilots on it, so a moved device clock pays nothing
+-- econ_day_v2, econ_flag_v2, trigger econ_watch on saves_v2: a jump over 10M in one save, or over 35M in a day (mail rewards and time allowed for),
+--                     raises a flag. An open flag blocks Capitol, Forge, launch and Pro Titan purchases. Clear it: update econ_flag_v2 set cleared_at=now() where id=...
+-- cap_forge_v2.spent  every Capitol purchase; the game takes the difference to save.capSp from the wallet, so a price cannot be dodged
+-- cap_assault_end_v2  shield after winning a city back: 24 h, then 6 h within a week, 1 h if the same pilot had taken it before
+-- titan_order_v2      checks the price; breach_submit_v2: no score under 130 s, ceiling power x 8000
+-- claim_tile_v2       shield at most 6 h, rank must be in the save, 35 s between two takings from pilots, a system you released is closed to you for 24 h (gx_release_v2)
+-- lb_clamp_v2         leaderboard rows stay inside possible values

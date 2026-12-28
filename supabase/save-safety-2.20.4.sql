@@ -1,4 +1,4 @@
--- 2.20.4 save safety. NOT APPLIED YET: waiting for Sina's go-ahead (migration name save_safety_2_20_4)
+-- 2.20.4 save safety. Applied Dec 28, 2026 (migration save_safety_2_20_4)
 -- saves_hist_v2: earlier copies of every pilot's save, so a bad save can always be undone.
 --   A copy is kept at most every 30 minutes, and always when a save would lower the pilot's level.
 --   Kept: everything for 3 days, then one a day for 30 days. Deleting an account removes its copies.

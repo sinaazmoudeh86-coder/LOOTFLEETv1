@@ -285,7 +285,8 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   Queries: "cosmic online game i can choose my own loot drops" (94 impressions, a novel title: ignore, it drags the homepage CTR down);
   "shoot em up online" 9 at 13.6; "free space games" 2; "free space shooter games" 2.
 - Indexing: 13 indexed, 6 discovered but not indexed (/game, /guides, /space-battle-game, /space-survivors, /spaceship-games, /support).
-  Sitemap resubmitted (read today, 23 pages). Indexing requested for /spaceship-games.
+  Sitemap resubmitted (read today, 23 pages). Indexing requested for /spaceship-games, /space-survivors and /space-battle-game.
 - GA4 Dec 21-27: 259 sessions (was 18 in the 28 days before Dec 21). Direct 198, Email 23, Organic Search 19, Organic Shopping 13, Social 2, AI Assistant 1.
   Organic Search is the best traffic we have: 89% engaged, 27 min average, 26% key-event rate (Direct 12%).
-- Next, in order: expand /chromebook-games (it already wins clicks), then /free-space-games and /shoot-em-up-games (page 2, close to page 1).
+- Shipped: /chromebook-games expanded to 5 sections + 5 FAQs (title kept: it already wins clicks).
+- Next, in order: /free-space-games and /shoot-em-up-games (page 2, close to page 1).

@@ -37,6 +37,13 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | GameDev.net "Your Announcements" forum | READY TO POST (2026-12-27) | - |
 | "HTML5 Indie Games" submission form (Google Form) | READY TO POST; operator not named on the form (2026-12-27) | - |
 | Indie Hackers (Show IH / Product Launches) | READY TO POST; comment in a few threads first (2026-12-27) | - |
+| ZazGames (email + submit form) | READY TO SEND (2026-12-28) | - |
+| Indie Games Plus (editors email) | READY TO SEND (2026-12-28) | - |
+| Rokaplay (pitch form) | READY TO POST; publisher, check form terms first (2026-12-28) | - |
+| Reddit r/BulletHeaven | DRAFT for Sina; rules not verified (2026-12-28) | - |
+| JayIsGames | SKIPPED: domain now shows casino spam pages (2026-12-28) | - |
+| Warp Door | SKIPPED: only 2014 pages found, looks dormant (2026-12-28) | - |
+| Indiecator | SKIPPED: PC-only coverage (2026-12-28) | - |
 
 ---
 
@@ -552,6 +559,84 @@ Technical facts checked in the repo for the write-ups: Three.js with UnrealBloom
 
 ### Reddit drafts for Sina
 - No new Reddit draft this run. Still waiting for Sina: r/WebGames (item 9) and r/iosgaming (item 19; Saturdays only, [Dev] tag). Add the Google Play link to both.
+
+### Blocked on CAPTCHA/password
+- None hit (no browser). Still open: itch.io login for the Devlogs topic needs Sina's GitHub password (from 2026-12-24).
+
+---
+
+## 2026-12-28 (scheduled run, 13:44 UTC)
+
+No browser or Gmail tools in this cloud run (not linked to Sina's computer), the sixth run in a row. No accounts were made, nothing was posted, Gmail was not touched. Everything below is READY TO POST / READY TO SEND. GA4 referrers (property 571157020): not checked; no GA4 access in this session. Game facts rechecked against portal-kit/LISTING.md (game now at 2.21.2).
+
+Still pending from earlier runs (all need a browser or Gmail): Game Jolt account + page, IndieDB account + profile, Newgrounds upload, AlternativeTo, Y8 terms check, Product Hunt account, Alpha Beta Gamer contact, TIGSource post, Pocket Gamer email, TouchArcade thread, Bluesky account, Kongregate form, AddictingGames ticket, Indie Game Reviewer form, GAMES.GG listing, DEV Community post, GameDev.net topic, HTML5 Indie Games form, Indie Hackers, itch.io Devlogs topic (blocked on itch login). Armor Games: emailed 2026-12-24; do not email again. CrazyGames: submit on or after 2027-01-10.
+
+Checked and skipped this run: JayIsGames (search results for jayisgames.com now show "casino sites not on gamstop" pages, so the domain looks taken over; don't pitch it), Warp Door (only its 2014 launch post came up, https://warpdoor.com/2014/04/17/what-is-this; no current submission address), Indiecator (https://indiecator.org/review-policy: "I only cover PC games", no mobile), PC Gamer Indie GIF Showcase (article from 2017, no sign it still runs).
+
+### 29. ZazGames: READY TO SEND (one email + their form)
+- How (form "Upload Your Content to ZazGames", https://docs.google.com/forms/d/e/1FAIpQLSfcHOaCbSTIJyf774UjtRYdSKczNjV8KJxy5R6Muy6u6ZCFwQ/viewform): "Please send your game or a link to support@zazgames.com". Criteria: "It should be an HTML5 or WebGL game", good quality, "not contain any misleading links and excessive advertising". No exclusivity, revenue share or fee stated. If they reply with a contract or ad-revenue terms, stop and ask Sina.
+- Form answers: Game Technology `HTML5`; URL `https://lootfleet.itch.io/loot-fleet`; Game title `Loot Fleet`; Description: the "Full description" from portal-kit/LISTING.md; Controls `WASD or arrow keys to move (drag on touch). Weapons fire automatically. Space = ship skill. Esc/P = pause. Pick an upgrade card at each level-up.`; Width `1280`; Height `720`.
+- Exact email (send once, from rafeekiwins@gmail.com; attach dist/lootfleet-itch.zip if Gmail allows, else the link is enough):
+
+> **To:** support@zazgames.com
+> **Subject:** Game submission: Loot Fleet (HTML5, neon 3D survivors-like)
+>
+> Hi ZazGames team,
+>
+> I'm Sina, the solo developer of Loot Fleet, a free 3D space shooter in the survivors-like style. You only steer; your weapons aim and fire on their own, each level-up is a pick between upgrade cards, and a run lasts about two minutes and ends with a sector boss.
+>
+> - Playable HTML5 build: https://lootfleet.itch.io/loot-fleet
+> - The build is a zip with index.html at the root (about 1.7 MB), designed at 1280×720, works with keyboard or touch, and has no ads, external links or tracking
+> - 21 ships with their own skills, 19 weapons, 10 loot tiers and an 18-world campaign
+>
+> I've also filled in your submission form. Happy to send the zip, screenshots or a short clip.
+>
+> Thanks,
+> Sina
+
+### 30. Indie Games Plus: READY TO SEND (one email)
+- How (https://indiegamesplus.com/welcome-to-indiegamesplus/; site active, 2026 posts): "Please contact us at editors@indiegamesplus.com with your work, no matter when it was released!" They like games "few are talking about". Patreon-funded; no fees or paid coverage mentioned.
+- Attach portal-kit/shot-combat.png and portal-kit/shot-boss.png.
+- Exact email:
+
+> **To:** editors@indiegamesplus.com
+> **Subject:** Loot Fleet: a free neon 3D survivors-like you can play in the browser
+>
+> Hi Indie Games Plus editors,
+>
+> I'm Sina, and I make Loot Fleet on my own. It's a 3D space shooter in the survivors-like style with a neon look: you only steer, your weapons aim and fire on their own, and every level-up is a choice between upgrade cards. A run is about two minutes and ends with a sector boss, and there's a longer campaign and a galaxy map to take from AI factions if you want to stay.
+>
+> - Browser, free, no signup: https://lootfleet.com (also https://lootfleet.itch.io/loot-fleet)
+> - iPhone: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+> - Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
+> - Gameplay clip: https://lootfleet.com/media/gameplay.mp4
+>
+> It's built with Three.js in a single HTML file and wrapped for the phone stores, so it's one codebase on every platform. Two screenshots are attached. I'm glad to answer questions or send anything else.
+>
+> Thanks for reading,
+> Sina
+
+### 31. Rokaplay (family-friendly game distribution): READY TO POST, terms not checked
+- How (https://rokaplay.helpscoutdocs.com/article/23-you-want-to-pitch-your-game): fill in "our submit form" (Asana form linked from that page). They want a "family-friendly game"; Loot Fleet has no gore or chat, so it fits. The page states no terms. Rokaplay is a publisher/distributor, so before submitting, read the Asana form: if it asks to accept a licence, revenue share or exclusivity, stop and mark NEEDS SINA DECISION.
+- Pitch text for the form's description field:
+
+> Loot Fleet is a free, family-friendly neon 3D space shooter in the survivors-like style. You only steer; your weapons aim and fire on their own, and every level-up is a choice between upgrade cards. Runs last about two minutes and end with a boss. No gore, no chat. 21 ships, 19 weapons, an 18-world campaign. HTML5 build (1280×720, keyboard and touch): https://lootfleet.itch.io/loot-fleet . Also on iPhone and Android. Solo developer: Sina, rafeekiwins@gmail.com.
+
+### 32. Reddit r/BulletHeaven: DRAFT for Sina to post himself (browser can't reach Reddit)
+- Why: a subreddit for survivors-like / bullet-heaven games, the exact genre. Its rules could not be read this run (mirror fetch failed), so Sina should read the sidebar first and only post if developer posts are allowed (use any [Dev] tag or flair they ask for). One post only; stay to answer comments.
+- Exact title: `[Dev] Loot Fleet – free 3D neon bullet heaven with 2-minute runs and a boss at the end (browser, iOS, Android)`
+- Exact body:
+
+> I'm the solo dev. Loot Fleet is a survivors-like set in space: you steer, your weapons fire on their own, and every level-up is a choice between upgrade cards. Runs are short (about two minutes, then a sector boss), and there's an 18-world campaign, 21 ships with their own skills and 19 weapons to build around.
+>
+> Play free in the browser, no signup: https://lootfleet.com
+> iOS: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+> Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
+>
+> I'd really like this sub's take on the build variety: is there a weapon or upgrade that feels like an obvious must-pick, and does the difficulty ramp feel right for the genre?
+
+### Reddit drafts for Sina
+- New: r/BulletHeaven (item 32). Still waiting: r/WebGames (item 9) and r/iosgaming (item 19; Saturdays only, next 2027-01-02). Add the Google Play link to both.
 
 ### Blocked on CAPTCHA/password
 - None hit (no browser). Still open: itch.io login for the Devlogs topic needs Sina's GitHub password (from 2026-12-24).

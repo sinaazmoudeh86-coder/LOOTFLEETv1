@@ -277,3 +277,15 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   (/free-space-games, /chromebook-games, /browser-games-no-download, /idle-space-game).
 - Watch: "space roguelite" and "shoot em up game online" impressions once GSC data exists; brand query "loot fleet"
   indexing in Bing/Google.
+
+## 2026-12-28 (afternoon, first real Search Console + GA4 pull)
+- Search Console (property https://lootfleet.com/, sinaazmoudeh86@gmail.com), Dec 20-26: 7 clicks, 231 impressions, CTR 3%, position 9.1.
+  Pages: /chromebook-games 4 clicks / 18 impressions / pos 9.6 (22% CTR, our best page); / 3 / 131 / 7.4; /shoot-em-up-games 0 / 27 / 12.8;
+  /free-space-games 0 / 22 / 12.8; /bullet-heaven-games 0 / 15 / 7.4; /space-shooter-game 0 / 10 / 15.2; /games-like-vampire-survivors 0 / 8 / 5.2.
+  Queries: "cosmic online game i can choose my own loot drops" (94 impressions, a novel title: ignore, it drags the homepage CTR down);
+  "shoot em up online" 9 at 13.6; "free space games" 2; "free space shooter games" 2.
+- Indexing: 13 indexed, 6 discovered but not indexed (/game, /guides, /space-battle-game, /space-survivors, /spaceship-games, /support).
+  Sitemap resubmitted (read today, 23 pages). Indexing requested for /spaceship-games.
+- GA4 Dec 21-27: 259 sessions (was 18 in the 28 days before Dec 21). Direct 198, Email 23, Organic Search 19, Organic Shopping 13, Social 2, AI Assistant 1.
+  Organic Search is the best traffic we have: 89% engaged, 27 min average, 26% key-event rate (Direct 12%).
+- Next, in order: expand /chromebook-games (it already wins clicks), then /free-space-games and /shoot-em-up-games (page 2, close to page 1).

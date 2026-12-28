@@ -28,20 +28,20 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | GameDistribution | NEEDS SINA DECISION (revenue-share licence) (2026-12-24) | - |
 | Alpha Beta Gamer (site/YouTube pitch) | READY TO SEND; contact address not found yet (2026-12-24) | - |
 | TIGSource forum (Playtesting board) | READY TO POST; rules not verified (2026-12-24) | - |
-| Pocket Gamer (reviews email) | READY TO SEND (2026-12-25) | - |
+| Pocket Gamer (reviews email) | SENT 2026-12-28 | - |
 | TouchArcade forums (iPhone/iPad Games) | READY TO POST (2026-12-25) | - |
 | Reddit r/iosgaming | DRAFT for Sina; Saturday only, [Dev] tag (2026-12-25) | - |
 | Bluesky (#gamedev #indiedev) | READY TO POST; signup may have a CAPTCHA (2026-12-25) | - |
-| Kongregate (submission form) | READY TO POST (2026-12-26) | - |
-| AddictingGames (Game Submissions ticket) | READY TO POST; assets built (2026-12-26) | - |
-| Indie Game Reviewer (contact form) | READY TO SEND (2026-12-26) | - |
-| GAMES.GG free listing | READY TO POST; free tier only, decline the $199 fast-track (2026-12-26) | - |
+| Kongregate (submission form) | SUBMITTED 2026-12-28 | - |
+| AddictingGames (Game Submissions ticket) | NEEDS SINA (submission agreement) | - |
+| Indie Game Reviewer (contact form) | FORM ERROR 2026-12-28, retry once | - |
+| GAMES.GG free listing | SUBMITTED 2026-12-28 | - |
 | DEV Community (#showdev #gamedev write-up) | READY TO POST (2026-12-27) | - |
 | GameDev.net "Your Announcements" forum | READY TO POST (2026-12-27) | - |
-| "HTML5 Indie Games" submission form (Google Form) | READY TO POST; operator not named on the form (2026-12-27) | - |
+| "HTML5 Indie Games" submission form (Google Form) | SUBMITTED 2026-12-28 | - |
 | Indie Hackers (Show IH / Product Launches) | READY TO POST; comment in a few threads first (2026-12-27) | - |
-| ZazGames (email + submit form) | READY TO SEND (2026-12-28) | - |
-| Indie Games Plus (editors email) | READY TO SEND (2026-12-28) | - |
+| ZazGames (email) | SENT 2026-12-28 | - |
+| Indie Games Plus (editors email) | SENT 2026-12-28 | - |
 | Rokaplay (pitch form) | READY TO POST; publisher, check form terms first (2026-12-28) | - |
 | Reddit r/BulletHeaven | DRAFT for Sina; rules not verified (2026-12-28) | - |
 | JayIsGames | SKIPPED: domain now shows casino spam pages (2026-12-28) | - |
@@ -328,7 +328,7 @@ No browser or Gmail tools in this cloud run (not linked to Sina's computer) for 
 
 Still pending from earlier runs (all need a browser): Game Jolt account + page, IndieDB account + profile, Newgrounds upload, AlternativeTo submission, Y8 terms check, Product Hunt account, Alpha Beta Gamer contact, TIGSource post, itch.io Devlogs topic (blocked on itch login). Armor Games: emailed 2026-12-24; do not email again.
 
-### 17. Pocket Gamer: READY TO SEND (one email, from rafeekiwins@gmail.com)
+### 17. Pocket Gamer: READY TO SEND (one email, from rafeekiwins@gmail.com) — **SENT 2026-12-28 from rafeekiwins@gmail.com**
 - How (https://pocketgamer.com/pages/contact-us/): reviews go to reviews@pocketgamer.co.uk with "info on the game, a promo code (or APK file), and some assets"; news tips to news@pocketgamer.co.uk. "We can't review every game we're sent." "Don't ask whether we want one - just send it." Their 2015 guide (https://www.pocketgamer.com/features/developers-how-to-tell-pocket-gamer-and-appspy-about-your-game) says keep it concise and front-load the good stuff. The game is free, so no promo code is needed.
 - Send to reviews@pocketgamer.co.uk only (not both addresses). Attach `portal-kit/shot-combat.png`, `shot-boss.png`, `shot-galaxy-map.png`.
 - Exact email:
@@ -343,7 +343,7 @@ Still pending from earlier runs (all need a browser): Game Jolt account + page, 
 > - App Store (free, no code needed): https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
 > - Also playable in the browser: https://lootfleet.com
 > - 21 ships with their own skills, 19 weapons, 10 loot tiers, an 18-world campaign, a galaxy map to take from AI factions, daily missions and an idle auto-farm
-> - Android version is in the works
+> - Also on Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
 >
 > Three screenshots are attached. I'm happy to send more assets, a short clip, or answer questions about how it was made.
 >
@@ -414,7 +414,7 @@ Still pending from earlier runs (all need a browser): Game Jolt account + page, 
 
 New assets this run (committed): `portal-kit/ag-thumb-720x468.jpg` (crop of the 16:9 cover) and `portal-kit/ag-preview-275x157.mp4` (8 s, 125 KB, cut from `media/gameplay-720.mp4`), sized for AddictingGames.
 
-### 21. Kongregate: READY TO POST (Google Form)
+### 21. Kongregate: READY TO POST (Google Form) — **SUBMITTED 2026-12-28**
 - How: Kongregate's "Kongregate Game Submissions" Google Form (https://docs.google.com/forms/d/e/1FAIpQLScJjPuHzV-B2GDetqFR_r4F7Nlc29TZ8RFcAUb9JUG0oIxkJg/viewform, "created inside of Kongregate.com"). No exclusivity, revenue-share or fee terms on the form. If they reply with a publishing offer or contract, stop and ask Sina.
 - Exact answers:
   - Contact email: rafeekiwins@gmail.com
@@ -426,7 +426,7 @@ New assets this run (committed): `portal-kit/ag-thumb-720x468.jpg` (crop of the 
   - Store links: https://lootfleet.itch.io/loot-fleet , https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473 , https://play.google.com/store/apps/details?id=com.lootfleet.app
   - Video: https://lootfleet.com/media/gameplay.mp4
 
-### 22. AddictingGames: READY TO POST (Game Submissions ticket)
+### 22. AddictingGames: READY TO POST (Game Submissions ticket) — **NEEDS SINA: AddictingGames asks for a User Submissions Agreement**
 - How (https://new.addictinggames.com/about/upload): zip the HTML5 files and open a "Game Submissions ticket" with 10 items. Rules: responsive to resizing, mobile controls, "remove all 3rd party tracking", no links to other sites unless declared (ads count), say if the game is available elsewhere. They mention "Developer Sponsorship"; no terms stated. If they offer sponsorship, exclusivity or a contract, stop and ask Sina. Page date not visible: check the ticket link still works.
 - Build: `python3 tools/build_portal.py itch` → `dist/lootfleet-itch.zip` (portal builds have no analytics, so the tracking rule is met).
 - Ticket fields:
@@ -442,7 +442,7 @@ New assets this run (committed): `portal-kit/ag-thumb-720x468.jpg` (crop of the 
   10. Social: https://lootfleet.com
   - Also available elsewhere: `Yes: lootfleet.com, itch.io, the App Store and Google Play. The build contains no external links or ads.`
 
-### 23. Indie Game Reviewer: READY TO SEND (contact form, one message)
+### 23. Indie Game Reviewer: READY TO SEND (contact form, one message) — **TRIED 2026-12-28: their form answered "error trying to send". Retry on a later run, once**
 - How (https://indiegamereviewer.com/contact-indie-game-reviewer/, site updated 2026-12-01): contact form (name, email, subject, message). They want a full game, a download link or two codes, a trailer link and a short description. "IGR never charges for reviews." Real IGR staff write only from @indiegamereviewer.com addresses; ignore anyone else asking for money.
 - Exact message:
 
@@ -464,7 +464,7 @@ New assets this run (committed): `portal-kit/ag-thumb-720x468.jpg` (crop of the 
 > Thanks for considering it,
 > Sina
 
-### 24. GAMES.GG free listing: READY TO POST
+### 24. GAMES.GG free listing: READY TO POST — **SUBMITTED 2026-12-28 (free tier; wait up to 6 weeks)**
 - How: free directory listing at partners.games.gg/free-listing, described as "no commitment or exclusivity", standard review about 3 weeks (per https://games.gg/news/indie-game-free-listing-platforms/, written by GAMES.GG itself). Use the FREE tier only: do not pick the $199 fast-track or the paid Indie Growth Program. Read the form's terms before submitting; stop and ask Sina if there's any licence, exclusivity or payment.
 - Fields: Name `Sina`; Email `rafeekiwins@gmail.com`; Studio `Loot Fleet (solo developer)`; Genre `Action / Shooter (survivors-like)`; Store link `https://lootfleet.com` (add App Store and Google Play if there are extra fields).
 - One-sentence description: `A free neon 3D survivors-like space shooter: you steer, your guns fire on their own, and every level-up is a pick between upgrade cards, in the browser, on iPhone and on Android.`
@@ -531,7 +531,7 @@ Technical facts checked in the repo for the write-ups: Three.js with UnrealBloom
 >
 > Feedback on difficulty in the first few levels and on mobile performance is very welcome.
 
-### 27. "HTML5 Indie Games – Submit your game" (Google Form): READY TO POST
+### 27. "HTML5 Indie Games – Submit your game" (Google Form): READY TO POST — **SUBMITTED 2026-12-28**
 - How: https://docs.google.com/forms/d/1yKST5vQ7sHph6cCMcNw4P313lxQdr46-dQBohpyldYc/viewform . The form doesn't name its operator, and states no exclusivity, fees, revenue share or licence. If anyone replies with terms, stop and ask Sina. No date on the form; if it says it no longer accepts responses, mark SKIPPED.
 - Exact answers:
   - What is your awesome game?: `Loot Fleet`
@@ -576,7 +576,7 @@ Still pending from earlier runs (all need a browser or Gmail): Game Jolt account
 
 Checked and skipped this run: JayIsGames (search results for jayisgames.com now show "casino sites not on gamstop" pages, so the domain looks taken over; don't pitch it), Warp Door (only its 2014 launch post came up, https://warpdoor.com/2014/04/17/what-is-this; no current submission address), Indiecator (https://indiecator.org/review-policy: "I only cover PC games", no mobile), PC Gamer Indie GIF Showcase (article from 2017, no sign it still runs).
 
-### 29. ZazGames: READY TO SEND (one email + their form)
+### 29. ZazGames: READY TO SEND (one email + their form) — **SENT 2026-12-28; their Google Form has been deleted**
 - How (form "Upload Your Content to ZazGames", https://docs.google.com/forms/d/e/1FAIpQLSfcHOaCbSTIJyf774UjtRYdSKczNjV8KJxy5R6Muy6u6ZCFwQ/viewform): "Please send your game or a link to support@zazgames.com". Criteria: "It should be an HTML5 or WebGL game", good quality, "not contain any misleading links and excessive advertising". No exclusivity, revenue share or fee stated. If they reply with a contract or ad-revenue terms, stop and ask Sina.
 - Form answers: Game Technology `HTML5`; URL `https://lootfleet.itch.io/loot-fleet`; Game title `Loot Fleet`; Description: the "Full description" from portal-kit/LISTING.md; Controls `WASD or arrow keys to move (drag on touch). Weapons fire automatically. Space = ship skill. Esc/P = pause. Pick an upgrade card at each level-up.`; Width `1280`; Height `720`.
 - Exact email (send once, from rafeekiwins@gmail.com; attach dist/lootfleet-itch.zip if Gmail allows, else the link is enough):
@@ -597,7 +597,7 @@ Checked and skipped this run: JayIsGames (search results for jayisgames.com now 
 > Thanks,
 > Sina
 
-### 30. Indie Games Plus: READY TO SEND (one email)
+### 30. Indie Games Plus: READY TO SEND (one email) — **SENT 2026-12-28 from rafeekiwins@gmail.com**
 - How (https://indiegamesplus.com/welcome-to-indiegamesplus/; site active, 2026 posts): "Please contact us at editors@indiegamesplus.com with your work, no matter when it was released!" They like games "few are talking about". Patreon-funded; no fees or paid coverage mentioned.
 - Attach portal-kit/shot-combat.png and portal-kit/shot-boss.png.
 - Exact email:

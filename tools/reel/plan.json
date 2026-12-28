@@ -123,9 +123,9 @@
    "tier": 4,
    "scene": "boss",
    "weap": "needle:5,siphon:5,ring:4,comet:4",
-   "feature": "sustain build: siphon heals",
-   "hook": "This build heals by killing",
-   "kicker": "Siphon + needle sustain build vs boss"
+   "feature": "sustain build: siphon field + needle bleed",
+   "hook": "It feeds on the swarm.",
+   "kicker": "Siphon Field drains, Needle Swarm bleeds, vs boss"
   }
  ]
 }

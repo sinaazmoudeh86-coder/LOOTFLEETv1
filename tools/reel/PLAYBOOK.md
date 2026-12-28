@@ -123,3 +123,11 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - Tile vs full-screen: reel_8 (cryo + prism + blades build) is the first tile reel on Facebook. Compare it against reel_6 at the same age next run.
 - Accounts: 0 new in the last 24 h (160 total).
 - Changing: keep tile format; ~70% of the next reels lean on effect-heavy builds (arc chain, splash, freeze) and build-crafting hooks; ~30% experiments (bosses mid-clip, galaxy map menu beats).
+
+## Daily read 2026-12-28 (12:06 CST run)
+- Facebook views (fb-stats, 12:10 CST): boss reel_5 93 (best of the new reels, still climbing), arc lightning (Dec 23) 125, splash "Oops" 76, low orbit 76, chain lightning reel_6 59, tile reel_8 57, you-only-steer 48, browser/free 47. Likes 0-2, comments 0.
+- Tile vs full-screen: reel_8 (tile, 16 h) 57 vs reel_6 (full-screen, 18.5 h) 59: a tie so far. Keep tile (Sina's call) and judge again after 3 more tile reels.
+- Winning: the boss story (reel_5) and effect-heavy builds. Plain claims ("free", "you only steer") trail.
+- YouTube: yt_views still empty, no cross-platform read.
+- Accounts: 1 new in the last 24 h (161 total).
+- Changing: every tile reel that fits gets a boss beat near the end (--scene boss --bossat ~9); reel_9 tests that with the siphon + needle build. Plan entry corrected: Siphon Field feeds shields, it does not heal the hull, and in captures the HUD can read "Shields down", so show the drain, not the shield refill.

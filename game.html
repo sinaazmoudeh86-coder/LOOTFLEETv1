@@ -1366,7 +1366,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.20.1';
+const LF_BUILD='2.20.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3033,10 +3033,16 @@ const rimM=gInst(new THREE.RingGeometry(GX.HS*.875,GX.HS*.905,6,1,Math.PI/2).rot
 const fillM=gInst(new THREE.RingGeometry(GX.HS*.2,GX.HS*.875,6,1,Math.PI/2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial(ADD),TILES.length);
 const dotM=gInst(new THREE.RingGeometry(GX.HS*.13,GX.HS*.18,6,1,Math.PI/2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial(ADD),TILES.length);
 // citadels: black pylons with neon bands and a light column
-const towM=gInst(new THREE.CylinderGeometry(.5,1,1,6).translate(0,.5,0),new THREE.MeshStandardMaterial({color:0x05060c,metalness:.95,roughness:.2,flatShading:true}),60);
-const bandM=gInst(new THREE.TorusGeometry(1,.06,4,6).rotateX(Math.PI/2),new THREE.MeshBasicMaterial(),240);
-const colM2=gInst(new THREE.CylinderGeometry(1,1,1,6,1,true).translate(0,.5,0),beamMat,60);
-const tipM=gInst(new THREE.OctahedronGeometry(1),new THREE.MeshBasicMaterial(),80);
+// (2.20.2) pale stone in steps with six fins, so the shape reads against the glow of the tile. The lit rings count its rank.
+const citGeo=(()=>{const P=[],add=(g,m)=>{g=g.toNonIndexed();if(m)g.applyMatrix4(m);P.push(g.attributes.position.array)},cy=(a,b,y0,y1)=>add(new THREE.CylinderGeometry(a,b,y1-y0,6).translate(0,(y0+y1)/2,0));
+ cy(.96,1,0,.09);cy(.56,.68,.09,.42);cy(.62,.62,.42,.455);cy(.38,.47,.455,.68);cy(.43,.43,.68,.71);cy(.2,.27,.71,.87);cy(.02,.16,.87,1);
+ for(let i=0;i<6;i++){const a=i*Math.PI/3,m=new THREE.Matrix4().makeRotationY(-a);add(new THREE.CylinderGeometry(.045,.12,.44,4).translate(.8,.27,0),m);add(new THREE.BoxGeometry(.3,.05,.07).translate(.68,.3,0),m)}
+ let n=0;for(const a of P)n+=a.length;const A=new Float32Array(n);n=0;for(const a of P){A.set(a,n);n+=a.length}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(A,3));g.computeVertexNormals();return g})();
+const towM=gInst(citGeo,new THREE.MeshStandardMaterial({color:0xffffff,metalness:.25,roughness:.55,envMapIntensity:.55,flatShading:true}),300);
+const bandM=gInst(new THREE.TorusGeometry(1,.075,4,6).rotateX(Math.PI/2).rotateY(Math.PI/6),new THREE.MeshBasicMaterial(),1500);
+const colM2=gInst(new THREE.CylinderGeometry(1,1,1,6,1,true).translate(0,.5,0),beamMat,300);
+const tipM=gInst(new THREE.OctahedronGeometry(1),new THREE.MeshBasicMaterial(),300);
+const CITB=[[.1,1.02],[.44,.68],[.695,.49],[.575,.47],[.25,.68]]; // where the rank rings sit: height and radius on a citadel one unit tall and wide
 const bossMk=gInst(new THREE.OctahedronGeometry(1,0),new THREE.MeshBasicMaterial({wireframe:true}),80);
 const bossRg=gInst(new THREE.RingGeometry(.86,1,6,1,Math.PI/2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial(ADD),80);
 const ownBm=gInst(new THREE.CylinderGeometry(1,1,1,6,1,true).translate(0,.5,0),beamMat,120),pilMk=gInst(new THREE.ConeGeometry(1,1.6,4).rotateX(Math.PI),new THREE.MeshBasicMaterial(),160),pilRg=gInst(new THREE.RingGeometry(.9,1,6,1,Math.PI/2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial(ADD),160);
@@ -3079,10 +3085,11 @@ function galRebuild(){const g=S.gx;galV=g.v;let tc=0,tp=0,bc=0,fc=0;
   setI(dotM,i,x,h+.3,z,0,0,0,1,1,1,o==='me'?C('#ffffff',1.6):pl?C('#ff9db4',1.4):o!=null?C(oc,.45):open?C(RMP(t.n).hi,t.type==='field'?.0:.35):C('#000',0));
   if(o!=null){setI(fillM,fc++,x,h+.25,z,0,0,0,1,1,1,C(oc,o==='me'?.11:pl?.1:.05))}else if(open){setI(fillM,fc++,x,h+.25,z,0,0,0,1,1,1,C(RMP(t.n).hi,.022))}
   const cr=o==='me'?citRank(t.id):pl?((pRow(t.id)||{}).citadel_lv||0):o!=null?(g.rcit[t.id]||0):0;
-  if(!capAt(t.id)&&(t.type==='cit'||cr)){const nat=t.type==='cit',hh=nat?64:20+cr*9,w=nat?13:7+cr,cc=nat?'#ffb02e':oc;
-   setI(towM,tc,x,h,z,0,0,0,w,hh,w,null);setI(colM2,tc,x,h,z,0,0,0,w*1.3,hh*1.7,w*1.3,C(cc,.22));tc++;
-   const nb=nat?4:1+cr;for(let k=0;k<nb&&bc<240;k++){const y=h+hh*(.18+k*(.7/nb)),rr=w*(1-(.18+k*(.7/nb))*.5)+1.5;setI(bandM,bc++,x,y,z,0,0,0,rr,rr,rr,C(cc,1.6))}
-   setI(tipM,tp++,x,h+hh+8,z,0,0,0,4,8,4,C(cc,2.6))}});
+  if(!capAt(t.id)&&(t.type==='cit'||cr)){const nat=t.type==='cit',hh=nat?82:30+cr*9,w=nat?27:16+cr*1.9,cc=nat?'#ffb02e':oc;
+   tileM.setColorAt(i,C('#04050c',1));setI(dotM,i,x,h+.3,z,0,0,0,.001,1,.001,null);
+   setI(towM,tc,x,h,z,0,Math.PI/6,0,w,hh,w,C(nat?'#e6cfa0':'#c3cbe6',.95));setI(colM2,tc,x,h+hh+9,z,0,0,0,nat?1.6:1.1,nat?90:46,nat?1.6:1.1,C(cc,.5));tc++;
+   const nb=nat?5:cr;for(let k=0;k<nb;k++){const[u,rr]=CITB[k];setI(bandM,bc++,x,h+hh*u,z,0,0,0,w*rr,w*.8,w*rr,C(cc,1.05))}
+   setI(tipM,tp++,x,h+hh+5,z,0,0,0,nat?4:3,nat?8:6,nat?4:3,C(cc,1.7))}});
  fin(tileM,TILES.length);fin(rimM,TILES.length);fin(dotM,TILES.length);fin(fillM,fc);fin(towM,tc);fin(colM2,tc);fin(bandM,bc);fin(tipM,tp);
  // walls + top lines
  const wp=[],wy=[],wc=[],lp=[],lc=[],WH=11;
@@ -3103,10 +3110,10 @@ function renderGalaxy(dt){if(!S.gx)return;if(galV!==S.gx.v)galRebuild();capMap()
  galCam.aspect=W/H;galCam.updateProjectionMatrix();viewOff(galCam);
  gFloorMat.uniforms.uT.value=clock;wallMat.uniforms.uT.value=clock;
  let bm=0,sh=0,ob=0,pm=0;for(const t of TILES){const[x,z]=hxy(t),h=tileH(t),o=ownerOf(t.id);
-  if(capAt(t.id)){}else if(o==='me'&&ob<120){setI(ownBm,ob++,x,h,z,0,0,0,GX.HS*.42,34+Math.sin(clock*2.2+t.q*1.3+t.r)*6,GX.HS*.42,C('#3df0ff',.22))}
-  else if(isP(o)&&pm<160){const f=(clock*.7+(t.q*7+t.r*3)*.13)%1;setI(pilMk,pm,x,h+26+Math.sin(clock*3+t.q)*3,z,0,clock*1.6,0,6,7,6,C(GX.PCOL,2.4));setI(pilRg,pm++,x,h+.7,z,0,0,0,GX.HS*(.5+f*.5),1,GX.HS*(.5+f*.5),C(GX.PCOL,1.6*(1-f)))}
+  const ct=t.type==='cit'||(o==='me'?citRank(t.id):isP(o)?(pRow(t.id)||{}).citadel_lv:0);if(capAt(t.id)||o==='me'&&ct){}else if(o==='me'&&ob<120){setI(ownBm,ob++,x,h,z,0,0,0,GX.HS*.42,34+Math.sin(clock*2.2+t.q*1.3+t.r)*6,GX.HS*.42,C('#3df0ff',.22))}
+  else if(isP(o)&&pm<160){const f=(clock*.7+(t.q*7+t.r*3)*.13)%1;setI(pilMk,pm,x,h+(ct?t.type==='cit'?112:62+ct*9:26)+Math.sin(clock*3+t.q)*3,z,0,clock*1.6,0,6,7,6,C(GX.PCOL,2.4));setI(pilRg,pm++,x,h+.7,z,0,0,0,GX.HS*(.5+f*.5),1,GX.HS*(.5+f*.5),C(GX.PCOL,1.6*(1-f)))}
   if(t.type==='boss'&&bm<80){const c=C('#e8ff5a',1.8);setI(bossMk,bm,x,h+14+Math.sin(clock*2+t.q)*3,z,0,clock*1.2+t.r,0,6,9,6,c);setI(bossRg,bm,x,h+.6,z,0,-clock*.8,0,GX.HS*.5,1,GX.HS*.5,C('#e8ff5a',.7));bm++}
-  if(o!=null&&shieldLeft(t.id)){setI(shM2,sh++,x,h,z,0,clock*.25,0,GX.HS*.8,GX.HS*.45,GX.HS*.8,C(ownerCol(o),o==='me'?.7:.55))}}
+  if(o!=null&&shieldLeft(t.id)){setI(shM2,sh++,x,h,z,0,clock*.25,0,GX.HS*.8,GX.HS*.45,GX.HS*.8,C(ownerCol(o),ct?.2:o==='me'?.7:.55))}}
  fin(bossMk,bm);fin(bossRg,bm);fin(shM2,sh);fin(ownBm,ob);fin(pilMk,pm);fin(pilRg,pm);
  // packets: 2 per owned system, faster when it earns more
  let pc=0;for(const p of galPk){const d=Math.hypot(p.x,p.z)||1,sp=(90+Math.min(220,p.v))/d,ang=Math.atan2(p.x,p.z);for(let k=0;k<2&&pc<200;k++){const f=((clock*sp+k*.5+(p.x*.013))%1);setI(pktM,pc++,p.x*(1-f),3,p.z*(1-f),0,ang,0,1.8,1.8,10,C('#7ff8ff',1.8))}}
@@ -3114,7 +3121,7 @@ function renderGalaxy(dt){if(!S.gx)return;if(galV!==S.gx.v)galRebuild();capMap()
  const s=galSel&&TBY[galSel];selM.visible=!!s;selCol.visible=!!s&&!capAt(s.id);if(s){const[x,z]=hxy(s),h=tileH(s);selM.position.set(x,h+.8,z);selM.scale.setScalar(1+Math.sin(clock*5)*.03);selCol.setMatrixAt(0,new THREE.Matrix4().compose(new THREE.Vector3(x,h,z),new THREE.Quaternion(),new THREE.Vector3(1,70+Math.sin(clock*3)*6,1)));selCol.instanceMatrix.needsUpdate=true}
  const rd=S.gx.raid&&TBY[S.gx.raid.id];raidM.visible=!!rd;if(rd){const[x,z]=hxy(rd),f=(clock*1.5)%1;raidM.position.set(x,tileH(rd)+1,z);raidM.scale.setScalar(1+f*.6);raidM.material.color.setRGB(3,.3,.5).multiplyScalar(1-f)}
  const hu=homeG.userData;hu.rings.forEach((r,i)=>r.rotation.z=clock*(i%2?-.6:.4)*(1+i*.3));hu.orb.rotation.y=clock*1.5;hu.orb.scale.setScalar(1+Math.sin(clock*3)*.12);
- galBgMat.uniforms.uT.value=clock;rpass.scene=galScene;rpass.camera=galCam;bloom.strength=.62;bloom.threshold=.32;bloom.radius=.35;composer.render();rpass.scene=scene;rpass.camera=camera}
+ galBgMat.uniforms.uT.value=clock;rpass.scene=galScene;rpass.camera=galCam;bloom.strength=.4;bloom.threshold=.5;bloom.radius=.3;composer.render();rpass.scene=scene;rpass.camera=camera}
 // pointer controls
 const gp={ptrs:new Map(),moved:0,pd:0};
 const galActive=()=>!G&&S.tab==='gal'&&$('login').classList.contains('hide');
@@ -3491,8 +3498,8 @@ const capBar=()=>{if(!G||!G.sg||!G.sg.cap||G.sg.cap.stage>2)return null;const p=
 /* ---- cities on the galaxy map ---- */
 const CMAP={g:{},T:{}};
 function capMap(){const seen={};for(const id in CAP.by){const c=CAP.by[id],t=TBY[id];if(!t)continue;const st=capSt(c);seen[id]=1;let m=CMAP.g[id];
-  if(!m||m.st!==st){if(m)galScene.remove(m.g);const A=CAPART();let T=CMAP.T[st];if(!T){T=CMAP.T[st]=A.buildCity(st==='build'?{frac:.42,dome:'#ffb35c',domeO:.22,star:0,beam:0,acc:'#ff9a2a',win:0}:st==='siege'?{dome:'#ff3a4a',domeO:.26,crack:1,acc:'#ff2a3a',beam:.3}:st==='held'?{dome:0,acc:'#ff1f3a',win:9,beam:.9}:{domeO:.24,beam:.8});T.traverse(o=>{const M=o.material;if(!M)return;if(M.isMeshStandardMaterial){M.envMapIntensity=.5;M.color.multiplyScalar(.42)}else if(M.isMeshBasicMaterial)o.material=new THREE.MeshBasicMaterial({color:M.color.clone().multiplyScalar(.4)});else if(M.isSpriteMaterial)M.color.multiplyScalar(.3)})}
-   m=CMAP.g[id]={st,g:T.clone()};m.g.scale.setScalar(6.9);galScene.add(m.g)}
+  if(!m||m.st!==st){if(m)galScene.remove(m.g);const A=CAPART();let T=CMAP.T[st];if(!T){T=CMAP.T[st]=A.buildCity(st==='build'?{frac:.42,dome:'#ffb35c',domeO:.42,star:0,beam:0,acc:'#ff9a2a',win:0}:st==='siege'?{dome:'#ff3a4a',domeO:.4,crack:1,acc:'#ff2a3a',beam:.3}:st==='held'?{dome:0,acc:'#ff1f3a',win:9,beam:1.8}:{domeO:.5,win:9,beam:1.6});T.traverse(o=>{const M=o.material;if(!M)return;if(M.isMeshStandardMaterial){M.envMapIntensity=.8;M.color.multiplyScalar(1.15);M.metalness=Math.min(M.metalness,.3)}else if(M.isMeshBasicMaterial)o.material=new THREE.MeshBasicMaterial({color:M.color.clone().multiplyScalar(.75)});else if(M.isSpriteMaterial)M.color.multiplyScalar(.45)})}
+   m=CMAP.g[id]={st,g:T.clone()};m.g.scale.set(7.2,12.5,7.2);galScene.add(m.g)}
   const[x,z]=hxy(t);m.g.position.set(x,tileH(t)+4+Math.sin(clock*.8+t.q)*1.2,z);m.g.rotation.y=clock*.03;m.g.visible=true}
  for(const id in CMAP.g)if(!seen[id]){galScene.remove(CMAP.g[id].g);delete CMAP.g[id]}}
 
@@ -4525,7 +4532,7 @@ const PATCH={id:'2.20',ver:'2.20',date:'December 27, 2026',go:['gal','Open the G
  {k:'Imperion',ic:'star',img:'img/cap/n-ship.webp',h:'Imperion, the first super titan',p:'Twice the size of a Basilisk. Earned, never sold, and no Pro needed. Once launched she is yours, even if your city falls.',
   g:()=>`<div class="pnY"><small>POWER BEFORE UPGRADES</small>${pnBar('Basilisk',3370,6700,'3,370','#39ff14')}${pnBar('Omnarch',5475,6700,'5,475','#9ff3ff')}${pnBar('Imperion',6650,6700,'6,650','#8fb0ff')}</div><div class="pnW"><span><b>Judgment</b>one lance across the sector</span><span><b>Crown of Six</b>six orbiting guns</span><span><b>Sovereign Seal</b>slows and weakens enemies</span><span><b>Second Dawn</b>back from death, once a run</span></div>`},
  {k:'Changes',ic:'missions',h:'Also in this update',p:'',
-  g:()=>`<div class="pnL"><h4>Pro Titans cost far less</h4>${[['Aurelion','1B','100M'],['Nyxara','3B','175M'],['Omnarch','10B','275M']].map(([n,a,b])=>`<div class="pr"><span>${n}</span><s>${a}</s>${I('chev')}<b>${b}</b></div>`).join('')}<h4>Galaxy</h4><p>${I('check')}Your citadel ranks now show on every pilot's map and count in your defense.</p><p>${I('check')}City news goes out in fleet chat, Fleet Mail and Discord as it happens.</p><h4>Later</h4><p>${I('cog')}Read this again any time from Settings, or tap the version number.</p></div>`}]};
+  g:()=>`<div class="pnL"><h4>Pro Titans cost far less</h4>${[['Aurelion','1B','100M'],['Nyxara','3B','175M'],['Omnarch','10B','275M']].map(([n,a,b])=>`<div class="pr"><span>${n}</span><s>${a}</s>${I('chev')}<b>${b}</b></div>`).join('')}<h4>Galaxy</h4><p>${I('check')}Citadels have a new look you can see through the glow. Count the lit rings to read a citadel's rank.</p><p>${I('check')}Your citadel ranks now show on every pilot's map and count in your defense.</p><p>${I('check')}City news goes out in fleet chat, Fleet Mail and Discord as it happens.</p><h4>Later</h4><p>${I('cog')}Read this again any time from Settings, or tap the version number.</p></div>`}]};
 const PN={i:0,on:0,x:null};
 function patchOpen(i){if(!PATCH||G)return;PN.on=1;PN.i=i||0;S.patch=PATCH.id;save();$('patchM').innerHTML=`<div class="pnC0"><div class="pnTop"><div><small>WHAT'S NEW · ${PATCH.date.toUpperCase()}</small><b>Update ${PATCH.ver}</b></div><button class="dayX" data-pn="x" aria-label="Close">✕</button></div><div class="pnTabs" role="tablist">${PATCH.slides.map((s,j)=>`<button role="tab" data-pn="${j}">${I(s.ic)}<span>${s.k}</span></button>`).join('')}</div><div class="pnS" id="pnS"></div><div class="pnNav"><button class="btn" data-pn="prev">Back</button><span id="pnN"></span><button class="big pri" data-pn="next" id="pnGo"></button></div></div>`;
  $('patchM').classList.remove('hide');pnGo(PN.i);track('patch_open',{v:PATCH.id})}

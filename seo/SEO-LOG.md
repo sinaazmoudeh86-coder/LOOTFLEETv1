@@ -290,3 +290,15 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   Organic Search is the best traffic we have: 89% engaged, 27 min average, 26% key-event rate (Direct 12%).
 - Shipped: /chromebook-games expanded to 5 sections + 5 FAQs (title kept: it already wins clicks).
 - Next, in order: /free-space-games and /shoot-em-up-games (page 2, close to page 1).
+
+## 2026-12-28 (hourly run, 17:40 CST)
+- Data: no Chrome in this cloud run; reused today's afternoon GSC/GA4 pull above (GSC updates daily). No sitemap resubmit (no new URLs).
+- Shipped (main 2fedf18, Vercel: success; v2-launch 05112dc, adapted: iPhone app only, no fleet chat):
+  /free-space-games expanded from 4 one-line sections + 3 FAQs to 5 sections + 5 FAQs (~900 words): auto-firing shooter,
+  21-ship hangar + Vesper hero ship, 10 loot tiers (Common to Cosmic), 468-system galaxy war (6-hour capture shield, hourly
+  income), modes by session length (sector, campaign, Endless, Titan Breach, Arena, Idle Endless). Contextual links to
+  /space-shooter-game, /spaceship-games, /roguelite-games, /galaxy-conquest-game, /idle-space-game, /browser-games-no-download,
+  /mobile-space-shooter. Title/meta kept (page is at pos 12.8 with 22 impressions: a ranking problem, not CTR).
+  Homepage reel cards rebuilt (reel 10).
+- Watch: /free-space-games position (12.8 baseline, Dec 20-26) and "free space games"/"free space shooter games" impressions.
+- Next: /browser-games-no-download (still thin, and mentions defensive systems only on main), /idle-space-game, then /space-shooter-game (pos 15.2).

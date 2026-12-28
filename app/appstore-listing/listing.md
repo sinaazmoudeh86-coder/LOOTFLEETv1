@@ -83,7 +83,7 @@ The Black Market is open: three venom warships with drone wings of 5, 10 and 20.
 ### Promoted in-app purchases
 One 1024 x 1024 promotional image per ship, no text: iap-promo/bm-nightshade-1024.jpg, iap-promo/bm-hemlock-1024.jpg, iap-promo/bm-basilisk-1024.jpg (the product pictures used on the website, resized). Add each on the purchase's page under "App Store Promotion", then submit with the next version.
 
-### In-app event (needs app 2.0.7, which opens the link below)
+### In-app event (submitted for App Review 2026-12-28: shows from Dec 31, runs Jan 4 to Jan 31, 2027)
 - Reference name: Black Market opens (Dec 2026)
 - Badge: Major Update
 - Event name (22/30): The Black Market Opens

@@ -117,3 +117,6 @@ Play Console > App content > Content ratings. Contact email as on the June certi
 - Phone screenshots (1242 x 2208, 9:16): 01-fight.jpg to 08-basilisk.jpg in this folder, in that order
 - 7-inch and 10-inch tablet screenshots (1620 x 2880, 9:16): tablet/01-fight.jpg to tablet/08-basilisk.jpg, same order (tablet captures of the same eight scenes)
 - Feature graphic (1024 x 500): feature-graphic.png
+
+## Preview video
+https://www.youtube.com/watch?v=edzBhrerQZY (unlisted, 16 s of gameplay from media/gameplay.mp4), sent for Google review 2026-12-28.

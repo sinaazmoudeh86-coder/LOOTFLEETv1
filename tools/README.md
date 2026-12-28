@@ -15,3 +15,9 @@ The repo root is the deployed site (Vercel project `lootflee-tv1`, pushes to `ma
 Always build, check the output, then commit both the source and the generated files.
 ## Theme hooks
 The engine reads optional `window.LF_THEME` hooks (data, sect, buildShip, enemies, bosses, scene, noArena, tracerLen/tracerW, enemyBright) so a themed sibling game can reuse it. With no theme loaded, Loot Fleet runs unchanged. Theme packs are kept outside this public repo.
+
+## Patch pop-up (standing request from Sina, 2026-12-27)
+Every game update that players can notice ships with a "What's new" pop-up. It opens once per pilot, right after the daily (Pro) pop-up is closed.
+Edit `const PATCH` in `src/game.src.html`: new `id`, `ver`, `date`, the button in `go`, and the `slides`. Explain each new feature in one slide with a
+picture or an infographic (reuse `pnStep`, `pnBar`, `.pnF`, `.pnSt`, `.pnT`, `.pnO`, `.pnL`), show the pilot's own progress where it helps, and end with a
+"Changes" slide for prices, balance and fixes. Small fixes on the same day: keep the id and add them to that slide. Test: `t_patch.py`.

@@ -1,0 +1,4 @@
+-- Promo codes (migration promo_codes_v2, Dec 28, 2026). Codes are stored as sha256 hashes only: never put a code itself in this public repo.
+-- promo_code_v2(hash,label,cr,only_user,repeat,max_uses,uses,active,expires_at), promo_use_v2 (log), redeem_code_v2(p_code): 8 wrong tries an hour per pilot.
+-- New code: insert into promo_code_v2(hash,label,cr,max_uses,expires_at) values(encode(extensions.digest('CODE-IN-CAPITALS','sha256'),'hex'),'Label',5000,500,now()+interval '30 days');
+-- Switch one off: update promo_code_v2 set active=false where label='...';

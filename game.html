@@ -1375,7 +1375,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.21.1';
+const LF_BUILD='2.21.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1581,7 +1581,7 @@ function accountCard(){
  if(AUTH.uid){const prov={google:'Google',apple:'Apple',email:'Email'}[AUTH.provider]||AUTH.provider;
   return`<div class="card2 acct"><div class="av">${esc((S.callsign||'P')[0].toUpperCase())}</div><div><b>${esc(S.callsign||'Pilot')}</b><div class="mut" style="font-size:13px">${esc(AUTH.email)} · ${esc(prov)}</div><div id="syncD" style="font-size:12.5px;font-weight:600"></div></div><button class="btn" data-signout>Sign out</button><button class="btn" data-delacct style="color:#ff6b8a">Delete account</button><div class="proAc">${proOn()?`<b style="color:#ffc94a">★ Pro active</b> until ${new Date(proEnd()).toLocaleDateString()}`:'<b>Loot Fleet Pro</b> · 2× XP, 1.5× credits, bigger empire'}<button class="btn" data-pro="open">${proOn()?'Details':'See Pro'}</button></div>
   <form class="nm" data-rename><label class="mut" for="csIn" style="font-size:12px">Callsign on the leaderboard</label><div style="display:flex;gap:6px"><input id="csIn" maxlength="24" value="${esc(S.callsign||'')}" autocomplete="nickname"><button class="btn p" type="submit">Save</button></div></form></div>`}
- return`<div class="card2 acct"><div class="av">G</div><div><b>Guest pilot</b><div class="mut" style="font-size:13px">Progress is saved on this device only.</div><div id="syncD" style="font-size:12.5px;font-weight:600"></div></div><button class="btn g" data-account>${AUTH.cloud?'Create account':'Sign in'}</button><form class="nm" data-redeem><label class="mut" for="rdIn" style="font-size:12px">Redeem code (guest saves only)</label><div style="display:flex;gap:6px"><input id="rdIn" maxlength="32" autocomplete="off" spellcheck="false"><button class="btn p" type="submit">Redeem</button></div></form></div>`}
+ return`<div class="card2 acct"><div class="av">G</div><div><b>Guest pilot</b><div class="mut" style="font-size:13px">Progress is saved on this device only.</div><div id="syncD" style="font-size:12.5px;font-weight:600"></div></div><button class="btn g" data-account>${AUTH.cloud?'Create account':'Sign in'}</button>${SANDBOX||/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'<form class="nm" data-redeem><label class="mut" for="rdIn" style="font-size:12px">Test code</label><div style="display:flex;gap:6px"><input id="rdIn" maxlength="32" autocomplete="off" spellcheck="false"><button class="btn p" type="submit">Redeem</button></div></form>':''}</div>`}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lbPro=new Set();async function cloudLB(){if(!AUTH.cloud)return;try{const{data,error}=await AUTH.client.from('lb_v2').select('user_id,name,power,lvl,ship,arena').order('power',{ascending:false}).limit(25);if(error)throw error;try{const pr=await AUTH.client.rpc('lb_pro_v2',{ids:data.map(r=>r.user_id)});lbPro=new Set((pr.data||[]).map(x=>typeof x==='string'?x:x.lb_pro_v2))}catch(e){};lbRows=data.map(r=>({id:r.user_id,name:r.name,arena:r.arena,power:r.power,lvl:r.lvl,ship:SHIPS[r.ship]?r.ship:SHIP_MIG[r.ship]}));if(S.tab==='pilot'&&!G)renderLB()}catch(e){}}
 
@@ -4379,6 +4379,13 @@ function mailMark(ids){ids=ids.filter(Boolean);if(!ids.length||!AUTH.client)retu
 const MK={reward:['#ffc94a','trophy'],war:['#ff6a8a','hex'],titan:['#ffd36a','star'],system:['#3df0ff','mail']};
 async function mailFetch(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.rpc('mail_list_v2');if(error)throw error;const before=mailUnread();MAIL.list=(data||[]).map(m=>(!m.read_at&&MAIL.rd.has(m.id)?{...m,read_at:new Date().toISOString()}:m));MAIL.t=Date.now();const n=mailUnread();if(n>before&&MAIL.t&&before>=0&&MAIL.seen)toastMenu(`${n-before} new Fleet Mail`);MAIL.seen=1;renderTop();if(!$('mailM').classList.contains('hide'))mailRender()}catch(e){}}
 setInterval(()=>{if(AUTH&&AUTH.uid&&!G&&!document.hidden)mailFetch()},120000);
+// codes are checked on the server (redeem_code_v2); nothing about them is in this file
+async function redeemCode(c,form){if(!c||redeemCode.busy||G)return;redeemCode.busy=1;const b=form.querySelector('button');if(b)b.disabled=true;
+ try{const{data,error}=await AUTH.client.rpc('redeem_code_v2',{p_code:c});if(error)throw error;
+  if(data&&data.ok){const got=mailApply({cr:+data.cr||0});save();try{pushSave()}catch(_){}sfx('level');ripple(0,0,1.5);renderMenu();toastMenu(`Code redeemed: ${got||data.label}`)}
+  else toastMenu({used:'You have already used that code.',wait:'Too many tries. Wait an hour and try again.',signin:'Log in to redeem a code.'}[data&&data.error]||'That code is not valid.')}
+ catch(_){toastMenu('Could not reach the server. Try again in a moment.')}
+ redeemCode.busy=0;if(b)b.disabled=false}
 function mailApply(rw){if(!rw)return'';const out=[];if(rw.cr){S.cr+=rw.cr;out.push(num(rw.cr)+' credits')}if(NANO&&rw.ing){nanoS();S.ing+=rw.ing;out.push('◭ '+rw.ing)}if(rw.xp){addXP(rw.xp);out.push(num(rw.xp)+' XP')}
  if(rw.part!=null){const it=genPart(null,rw.part,8+S.lvl*2);it.nw=1;S.inv.push(it);out.push(RAR[rw.part]+' part')}return out.join(', ')}
 async function mailClaim(ids){if(MAIL.busy||!ids.length)return;MAIL.busy=1;try{const{data,error}=await AUTH.client.rpc('mail_claim_v2',{p_ids:ids});if(error)throw error;const got=[];for(const r of data||[]){got.push(mailApply(r.reward));const m=MAIL.list.find(x=>x.id===r.id);if(m){m.claimed_at=new Date().toISOString();m.read_at=m.read_at||m.claimed_at}}
@@ -4710,7 +4717,7 @@ function renderMenu(){try{opensCheck()}catch(_){}if(BM.pend&&!G){const l=BM.pend
  jmpBar(P);
  applyMap(S.sel.map)}
 // ---- long tabs: a sticky row of section chips. Tap one to jump there; the chip of the section in view is lit. ----
-const JMPN={'SHIP SYSTEMS':'Systems','LOOT TIERS':'Loot tiers','INVENTORY':'Inventory','ACTIVE SKILL':'Skill','SUPPLY BEACON':'Beacon','PILOT ACADEMY':'Academy','BRING A FRIEND':'Invite','PILOT RECORD':'Record','RANK LADDER':'Rank ladder','LEADERBOARD':'Leaderboard','ACCOUNT':'Account','COMMUNITY':'Discord','GAME':'Game','EMAIL':'Email','ATTACK ALERTS':'Alerts','COACHING':'Tips','GRAPHICS':'Graphics'};
+const JMPN={'SHIP SYSTEMS':'Systems','LOOT TIERS':'Loot tiers','INVENTORY':'Inventory','ACTIVE SKILL':'Skill','SUPPLY BEACON':'Beacon','PILOT ACADEMY':'Academy','BRING A FRIEND':'Invite','PILOT RECORD':'Record','RANK LADDER':'Rank ladder','LEADERBOARD':'Leaderboard','ACCOUNT':'Account','COMMUNITY':'Discord','REDEEM CODE':'Codes','GAME':'Game','EMAIL':'Email','ATTACK ALERTS':'Alerts','COACHING':'Tips','GRAPHICS':'Graphics'};
 const jmpTop=(P,el)=>el.getBoundingClientRect().top-P.getBoundingClientRect().top+P.scrollTop;
 function jmpBar(P){P.__jmp=null;if(!['load','mis','pilot','set'].includes(S.tab)||locked(S.tab))return;
  const secs=[];for(const el of P.querySelectorAll('h3.sh,.spath,.season,.mtabs')){let n;
@@ -5050,6 +5057,7 @@ function tabSettings(){const ps=pushState();
  <div class="setRow" style="margin-top:10px"><div><b>Camera</b><span class="mut">How close the camera follows your ship</span></div>${['close','normal','wide'].map(c=>`<button class="btn ${S.cam===c?'g':''}" data-sset="cam:${c}">${c[0].toUpperCase()+c.slice(1)}</button>`).join('')}</div>
  <div class="setRow" style="margin-top:10px"><div><b>Auto battle</b><span class="mut">${proOn()?'Your ship flies and picks upgrades for your build':'Pro feature: your ship fights and upgrades itself'}</span></div><button class="btn ${S.autoF&&proOn()?'g':''}" data-sset="auto">${proOn()?(S.autoF?'On':'Off'):'★ Pro'}</button></div>
  <div class="setRow" style="margin-top:10px"><div><b>Build order</b><span class="mut">${(p=>p.length?`Auto battle and Idle Endless build ${p.slice(0,3).map(idleNm).join(', ')}${p.length>3?' and '+(p.length-3)+' more':''} first on your ${SHIPS[S.ship].name}`:`Rank the weapons and systems Auto battle and Idle Endless build first on your ${SHIPS[S.ship].name}`)(idlePrio())}</span></div><button class="btn ${idlePrio().length?'g':''}" data-sset="prio">${idlePrio().length?'Edit':'Set'}</button></div></div>
+ ${AUTH.uid&&AUTH.cloud&&!NATIVE?`<h3 class="sh">REDEEM CODE</h3><div class="card2"><form class="nm" data-redeem style="margin:0"><label class="mut" for="rdIn" style="font-size:12.5px">Have a code? Rewards land in your fleet right away.</label><div style="display:flex;gap:6px"><input id="rdIn" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Enter code"><button class="btn p" type="submit">Redeem</button></div></form></div>`:''}
  ${AUTH.uid?`<h3 class="sh">EMAIL</h3><div class="card2 setRow"><div><b>Daily space report</b><span class="mut">Rankings, what happened in the galaxy and new updates, once a day</span></div><button class="btn ${S.mailOff?'':'g'}" data-sset="mail">${S.mailOff?'Off':'On'}</button></div>`:''}
  <h3 class="sh">ATTACK ALERTS</h3><div class="card2 setRow"><div><b>Notifications</b><span class="mut">${ps==='na'?(AUTH.uid?'Not supported on this browser':'Sign in to get alerts when a pilot attacks your systems'):ps==='blocked'?'Blocked: allow notifications for lootfleet.com in your browser settings':'Tells you when a pilot takes one of your systems'}</span></div>${ps==='na'||ps==='blocked'?'':`<button class="btn ${ps==='on'?'g':''}" data-sset="push">${ps==='on'?'On':'Off'}</button>`}</div>
  ${PATCH?`<h3 class="sh">WHAT'S NEW</h3><div class="card2 coachSet"><div><b>Update ${PATCH.ver}</b><span class="mut">${PATCH.slides[0].h}. The full tour of this update</span></div><button class="btn" data-patch>Read</button></div>`:''}
@@ -5173,7 +5181,7 @@ $('panel').addEventListener('click',e=>{
  if(S.tab==='fleet'&&FLV.seg==='bm'){const P=$('panel'),c=P.querySelector('.bmC.sel');if(c){const pr=P.getBoundingClientRect(),r=c.getBoundingClientRect();if(r.top<pr.top+56||r.top>pr.bottom-130)P.scrollTop+=r.top-pr.top-62}}
  pushLB()});
 $('panel').addEventListener('submit',e=>{const rf=e.target.closest('[data-redeem]');if(rf){e.preventDefault();const c=($('rdIn').value||'').trim().toUpperCase().replace(/\s+/g,'');
- if(AUTH.uid){toastMenu('Codes only work on guest saves');return}
+ if(AUTH.uid){redeemCode(c,rf);return}
  if(c==='LF-ALLSHIPS'&&(SANDBOX||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))){for(const k of SHIPK)if(!S.fleet[k])S.fleet[k]={up:{}};S.dev=1;save();renderMenu();toastMenu(`All ${SHIPK.length} ships unlocked. This save is now off the leaderboard.`);sfx('level')}
  else toastMenu('That code is not valid');return}const f=e.target.closest('[data-rename]');if(!f)return;e.preventDefault();const n=cleanName($('csIn').value);if(!n)return;S.callsign=n;save();renderMenu();pushLB();toastMenu('Callsign saved')});
 $('panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.view)e.target.click()});

@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-27",
-  "sha": "6a1b57999b6ad2abf95c3b0d02f67588531551ab76795679e3e48c0b4feb0d1e"
+  "date": "2026-12-28",
+  "sha": "d9e3510c1111bfb881aceac3ed29ea619bffc8ba9d6711115e386f3fa0e14be2"
  },
  "auto-shooter-game": {
   "date": "2026-12-27",
@@ -12,8 +12,8 @@
   "sha": "fbc9c7557c5e08c19bc6556d19184809840953bb9b27991520e0f22a27af3813"
  },
  "bullet-heaven-games": {
-  "date": "2026-12-27",
-  "sha": "690f9426214b7dc5923fd640f84f259f24a9cde38abd469a04d83ef86a6aab49"
+  "date": "2026-12-28",
+  "sha": "3a475402fc3ed7044412e4787e5a2b20f53855e384a3beaf3f94509b351a10b2"
  },
  "chromebook-games": {
   "date": "2026-12-27",
@@ -28,28 +28,28 @@
   "sha": "73f7e077e4b5b5c49d3cc1f16e67c40a1e6d826ae8e3e44deaa78c1cd0fcc7e6"
  },
  "galaxy-conquest-game": {
-  "date": "2026-12-27",
-  "sha": "6907519e9972706c06834434734951cba50033bd7efc77cfd71dd98e36df8e9f"
+  "date": "2026-12-28",
+  "sha": "e77a21632beccefc05a7758d559916554e0388ead62155f077b997552ee502a0"
  },
  "game": {
-  "date": "2026-12-27",
-  "sha": "00da9efd0d79538f852179c8fbe4fc3954aba171354e0d113fe521a5b32e5160"
+  "date": "2026-12-28",
+  "sha": "a3628486832bd12b80ba6b58f412f2f77888cbd8e0a67bd868fbfb3f0c343d9a"
  },
  "games-like-vampire-survivors": {
   "date": "2026-12-27",
   "sha": "d70a727e08751f3524f73a48320bb93016a67423a3359666a795e601e22aeca4"
  },
  "guides": {
-  "date": "2026-12-27",
-  "sha": "7b7339772bbee0e841736058a902a6f55360ee39baafba51da764f4aed0b4d9e"
+  "date": "2026-12-28",
+  "sha": "8bf026e4863f598d51f565503b18a3e4bef3997b58c813ef63a1de019b9ed9ed"
  },
  "idle-space-game": {
-  "date": "2026-12-27",
-  "sha": "ce98859f82183793cc801d39004feaa98954cc03522e1c7edb8b3105379a7fb8"
+  "date": "2026-12-28",
+  "sha": "0769a30b165dc42eba68a3b4901763e8c65d3cf28d0d5364461bb23caaf31a03"
  },
  "mobile-space-shooter": {
-  "date": "2026-12-27",
-  "sha": "2920c7a956bc2ca994ac252561a98e0c9e4715e5c3b2d1709358bfc3f471bb63"
+  "date": "2026-12-28",
+  "sha": "4730920424388a2f93249439e32d33dd2ea7f0ea7331c0740f49aad5623d657c"
  },
  "privacy": {
   "date": "2026-12-27",
@@ -84,8 +84,8 @@
   "sha": "2cc231e9e5a47355aa7ec408c52d2960eb8f53792fb1a894492560ebd1c44c22"
  },
  "support": {
-  "date": "2026-12-27",
-  "sha": "7f8a8e71606fa48d7accb3decfe63e295eac36b2d5f7a88fc80f5b5256a39a83"
+  "date": "2026-12-28",
+  "sha": "6047f981b834e0a010455cf8da71e51e6ac04d18d94ba9135666a5bfc0833276"
  },
  "terms": {
   "date": "2026-12-27",

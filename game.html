@@ -122,6 +122,7 @@ body.tour #nextS{visibility:visible!important}
 .lben{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px;margin:0 0 12px;font-size:12.5px;color:#b9c3e6}
 .lben span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.lben .ic{width:14px;height:14px;color:#7dff6a}
 #login.sv .lsub{margin-bottom:8px}
+.lsoc:has(#lgG.hide) #lgA{grid-column:1/-1;flex:1}.ltos{margin:8px 0 0;font-size:12px;line-height:1.4;text-align:center;color:#8f9abf}.ltos a{color:#b9c3e6}#login.lgin .ltos{display:none}
 @media (max-height:700px){#lgFleet{padding:5px 10px 5px 4px}#lgFleet canvas{width:88px;height:55px}#lgFleet b{font-size:16px}#lgFleet .lfS{margin-top:3px;font-size:12px}#lgFleet .lfW{margin-top:3px;font-size:11px}#login .lben{display:none}#login.sv .lgc h2{margin-top:8px}}
 @media (max-height:700px){#login .lgc img{width:76px;height:76px}#login .lgc h2{font-size:19px;margin-top:10px}}
 @media (min-height:860px) and (min-width:700px){#login .lgc img{width:150px;height:150px}#login .lfoot{display:block;margin-top:12px}}
@@ -157,6 +158,7 @@ body.tour #nextS{visibility:visible!important}
    <button class="lbtn p" id="lgS" type="submit">Create Account</button>
   </form>
   <div class="lmsg" id="lgM" role="status" aria-live="polite"></div>
+  <p class="ltos">By creating an account you agree to the <a href="https://lootfleet.com/terms" target="_blank" rel="noopener">Terms</a> and <a href="https://lootfleet.com/privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
   <div class="lor lor2">OR</div>
   <button class="lbtn o" id="lgGu">Continue as guest →</button>
   <p class="lfoot" id="lgFoot">Real accounts: your fleet syncs across every device you sign in on.</p>
@@ -1373,7 +1375,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.20.6';
+const LF_BUILD='2.21.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1483,7 +1485,8 @@ async function verReload(){clearInterval(VUP.t);try{sessionStorage.setItem('lf_v
  const u=new URL(location.href);u.searchParams.set('v',VUP.v);location.replace(u.toString())}
 if(!NATIVE){setTimeout(verCheck,8000);setInterval(verCheck,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&AUTH.uid&&AUTH.dirty)pushSave()});
-function showLogin(){$('login').classList.remove('hide');$('menu').classList.add('hide');{const gu=$('lgGu'),hasGuest=(()=>{try{return weight(loadLocal(GUEST_KEY))>weight(normalize(null))+1}catch(_){return false}})();gu.classList.remove('hide');gu.textContent=AUTH.savePrompt?'Not now, keep playing →':AUTH.guest?'Back to my game →':'Play now, sign up later →';document.querySelectorAll('#login .lor2').forEach(x=>x.classList.remove('hide'));$('lgCarry').classList.toggle('hide',!(AUTH.cloud&&hasGuest))}$('lgBuild').textContent='BUILD '+LF_BUILD;
+function showLogin(){$('login').classList.remove('hide');$('menu').classList.add('hide');{const gu=$('lgGu'),hasGuest=(()=>{try{return weight(loadLocal(GUEST_KEY))>weight(normalize(null))+1}catch(_){return false}})();gu.classList.remove('hide');gu.textContent=AUTH.savePrompt?'Not now, keep playing →':AUTH.guest?'Back to my game →':'Play now, no account yet →';document.querySelectorAll('#login .lor2').forEach(x=>x.classList.remove('hide'));$('lgCarry').classList.toggle('hide',!(AUTH.cloud&&hasGuest));let gt=false;try{gt=gateOn()&&!G&&!AUTH.pz}catch(_){}if(gt){gu.classList.add('hide');document.querySelectorAll('#login .lor2').forEach(x=>x.classList.add('hide'))}
+  try{$('lgG').classList.toggle('hide',INAPP)}catch(_){}}$('lgBuild').textContent='BUILD '+LF_BUILD;
  const off=!AUTH.cloud;$('lgSand').classList.toggle('hide',!off);for(const id of['lgG','lgA','lgS'])$(id).disabled=off;$('lgE').disabled=off;$('lgP').disabled=off;saveCard(!!AUTH.savePrompt);setMode(AUTH.mode)}
 function hideLogin(){$('login').classList.add('hide')}
 // the guest's own fleet on the save sheet: ship, level, credits, parts
@@ -1497,7 +1500,7 @@ function setMode(m){AUTH.mode=m;const c=m==='create';$('lgTabC').classList.toggl
  $('lgP').autocomplete=c?'new-password':'current-password';$('lgFg').classList.toggle('hide',c);$('login').classList.toggle('lgin',!c);if(c&&AUTH.savePrompt&&AUTH.spCopy){$('lgH').textContent=AUTH.spCopy[0];$('lgSub').textContent=AUTH.spCopy[1]}msg('')}
 function msg(t,ok){const m=$('lgM');m.textContent=t;m.classList.toggle('ok',!!ok)}
 function friendly(e){const s=String((e&&e.message)||e||'');
- if(/provider is not enabled|Unsupported provider/i.test(s))return'That sign-in option isn’t switched on yet. Use email or play as a guest.';
+ if(/provider is not enabled|Unsupported provider/i.test(s))return'That sign-in option isn’t switched on yet. Use email instead.';
  if(/Invalid login credentials/i.test(s))return'Email or password is wrong.';if(/Email not confirmed/i.test(s))return'Confirm your email first. Check your inbox for the link.';
  if(/already registered|already been registered/i.test(s))return'That email already has an account. Switch to Log in.';if(/rate limit/i.test(s))return'Too many tries. Wait a minute and try again.';
  if(/redirect/i.test(s))return'The sign-in service rejected the return address. Add this site to Supabase redirect URLs.';return s||'Something went wrong. Try again.'}
@@ -1547,7 +1550,7 @@ async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){se
  let pick=cloud&&local?(stale?cloud:sync&&sync.rev!=null?(sync.rev===AUTH.rev&&(local.lvl||1)>=(cloud.lvl||1)?local:cloud):(weight(local)>weight(cloud)?local:cloud)):(cloud||local);
  if(!pick){const g=loadLocal(GUEST_KEY);if(weight(g)>weight(normalize(null))+1){pick=g;note='Fleet saved. It now follows your account to any device.'}}
  S=normalize(pick);AUTH.ready=true;if(!S.callsign)S.callsign=cleanName(meta.full_name||meta.name||(AUTH.email.split('@')[0]))||'Pilot';ensureStarter();
- persist();clearTimeout(AUTH.pushT);await pushSave();await Promise.race([tSync(true),new Promise(r=>setTimeout(r,3500))]);hideLogin();galInit();galWelcome();enterGame();if(note)toastMenu(note);if(SES.note){const n=SES.note;SES.note='';setTimeout(()=>toastMenu(n),1500)}pushLB();fetchPro();refSync();bmFetch().then(()=>{bmReturn();bmWant()});if(NATIVE)iapRefresh(true)}
+ persist();clearTimeout(AUTH.pushT);await pushSave();await Promise.race([tSync(true),new Promise(r=>setTimeout(r,3500))]);hideLogin();galInit();galWelcome();enterGame();if(note)toastMenu(note);try{const gt=+localStorage.getItem('lf2-gate')||0;localStorage.removeItem('lf2-gate');if(gt&&Date.now()-gt<18e5)track('gate_passed',{runs:S.st.runs})}catch(_){}if(S.tutDone&&S.st.runs<=2&&!S.hintro&&!needPick())setTimeout(hintroStart,1500);if(SES.note){const n=SES.note;SES.note='';setTimeout(()=>toastMenu(n),1500)}pushLB();fetchPro();refSync();bmFetch().then(()=>{bmReturn();bmWant()});if(NATIVE)iapRefresh(true)}
 function toastMenu(t){let box=$('mts');if(!box){box=document.createElement('div');box.id='mts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
  for(const c of box.children)if(c.textContent===t)return;while(box.children.length>=3)box.firstChild.remove();const d=document.createElement('div');d.className='mtoast';d.textContent=t;box.appendChild(d);setTimeout(()=>d.remove(),4200)}
 // one overlay at a time: anything that would pop up waits while another sheet, modal or tour is open
@@ -2682,7 +2685,7 @@ function drawBuild(peek){const p=G.p;$('pause').classList.toggle('peek',peek===t
  autoUI();$('camB').innerHTML='<small>Camera</small><b>'+S.cam[0].toUpperCase()+S.cam.slice(1)+'</b>';$('muteB2').innerHTML='<small>Sound</small><b>'+(S.mute?'Off':'On')+'</b>'}
 let lastRun=null;
 function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.cur&&(COACH.cur.step||TUT.includes(COACH.cur))){COACH.cur=null;COACH.hid=0;coachDraw(null)}
- if(G.state==='over')return;G.state='over';
+ if(G.state==='over')return;G.state='over';if(gateWeb()&&!G.idle)S.gate=2;
  const m=MAPS[G.mi],mult=(G.mode==='run'?tierMul(G.tier,'rw'):1+.5*(G.tier-1))*(1+.25*G.d)*(G.sec!=null?SECT[G.sec].mult:1),p=G.p,notes=[];
  const end=G.mode!=='run',AR=G.arena,place=AR?arenaRows().findIndex(r=>r.me)+1:0;if(AR&&G.arena.t>0)win=false;
  const plc=AR?(G.arena.t>0?5:place):0;if(AR)win=plc===1;
@@ -2730,7 +2733,7 @@ function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.
  const ox=$('ovX');ox.textContent='';for(const[n,c]of notes){const d=document.createElement('div');d.textContent=n;d.style.setProperty('--rc',c);if(n.startsWith('Submitting to the server'))d.className='brRes';ox.appendChild(d)}
  {const os=$('ovSave'),gst=AUTH.cloud&&!AUTH.uid&&G.tutS==null&&(credits>0||pxp>0);os.classList.toggle('hide',!gst);if(gst)os.innerHTML=`<div><b>Not saved</b><span>+${num(credits)} credits and +${num(pxp)} XP are only on this device.</span></div><button class="big pri" data-save="results">Save my fleet · free</button>`}
  const cnx=G.mode==='run'&&G.sec===2?campNext(G.tier):null,canNext=!end&&win&&G.mode==='run'&&(G.sec<2||!!cnx||S.ctMax>G.tier);$('nextB').textContent=G.mode!=='run'?'':G.sec<2?`Next: ${SECT[G.sec+1].n}`:cnx?`Fly to ${MAPS[cnx.mi].name}`:`Start Tier ${G.tier+1}`;$('nextB').classList.toggle('hide',!canNext);$('nextB').classList.toggle('pri',canNext);$('againB').classList.toggle('pri',!canNext);$('againB').classList.toggle('hide',!!G.br);$('againB').style.color='';
- {const op=$('ovP');if(G.mode==='run'&&G.sec!=null&&G.tutS==null){const pr=progOf(m.id,G.tier);op.innerHTML=`<span class="opn" style="--pc:${m.hi}">${m.name}${G.tier>1?' · Tier '+G.tier:''}</span><div class="ops">${SECT.map((x,i)=>`<span class="${i<pr?'ok':''} ${i===G.sec?'cur':''}">${i<pr?I('check'):i+1}<b>${x.n}</b></span>`).join('<i></i>')}</div>`;op.classList.remove('hide')}else op.classList.add('hide')}$('againB').classList.toggle('hide',!!G.sg||!!G.br);$('againB').textContent=AR?'New match':'Fly again';$('hangB').textContent=G.sg?'Back to galaxy':G.br?'Back to Command':'Hangar';if(G.sg)S.tab='gal';if(G.br)S.tab='event';
+ {const op=$('ovP');if(G.mode==='run'&&G.sec!=null&&G.tutS==null){const pr=progOf(m.id,G.tier);op.innerHTML=`<span class="opn" style="--pc:${m.hi}">${m.name}${G.tier>1?' · Tier '+G.tier:''}</span><div class="ops">${SECT.map((x,i)=>`<span class="${i<pr?'ok':''} ${i===G.sec?'cur':''}">${i<pr?I('check'):i+1}<b>${x.n}</b></span>`).join('<i></i>')}</div>`;op.classList.remove('hide')}else op.classList.add('hide')}$('againB').classList.toggle('hide',!!G.sg||!!G.br);$('againB').textContent=AR?'New match':'Fly again';$('hangB').textContent=G.sg?'Back to galaxy':G.br?'Back to Command':'Hangar';{const gt=gateOn();$('hangB').classList.toggle('pri',gt);if(gt){$('againB').classList.add('hide');$('nextB').classList.add('hide');$('hangB').textContent='Continue'}}if(G.sg)S.tab='gal';if(G.br)S.tab='event';
  setTimeout(()=>{if(G&&G.state==='over')show('over')},win?0:1100);
 }
 // player locator: a soft ground ring + heading chevron so your ship is easy to find in big fights
@@ -2762,6 +2765,8 @@ cv.addEventListener('wheel',e=>{if(!G||G.state==='over')return;e.preventDefault(
 addEventListener('keydown',e=>{if(!G)return;if(e.key==='='||e.key==='+'||e.code==='NumpadAdd')setZoom(zoomV()/ZSTEP);else if(e.key==='-'||e.code==='NumpadSubtract')setZoom(zoomV()*ZSTEP);else if(e.key==='0')setZoom(1)});
 {let pd=0;const T=new Map();cv.addEventListener('pointerdown',e=>{if(G&&e.pointerType==='touch')T.set(e.pointerId,[e.clientX,e.clientY])});cv.addEventListener('pointermove',e=>{if(!G||!T.has(e.pointerId))return;T.set(e.pointerId,[e.clientX,e.clientY]);if(T.size===2){const[a,b]=[...T.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pd)setZoom(zoomV()*pd/d,true);pd=d}});const te=e=>{T.delete(e.pointerId);if(T.size<2)pd=0};cv.addEventListener('pointerup',te);cv.addEventListener('pointercancel',te)}$('resB').addEventListener('click',togglePause);
 $('quitB').addEventListener('click',()=>{if(G&&G.mode==='idle'){$('pause').classList.add('hide');G.state='play';idleCollect();return}G.state='play';if(G.arena)G.arena.t=1;$('pause').classList.add('hide');endRun(false)});
+// a guest who needs an account goes on through the hangar, whatever button ends the results screen
+$('over').addEventListener('click',e=>{if(!gateOn()||!e.target.closest('#againB,#nextB,[data-rfix]'))return;e.stopImmediatePropagation();e.preventDefault();toHangar()},true);
 $('againB').addEventListener('click',()=>{if(G&&G.br){toHangar();return}if(G&&G.mode==='arena'){arenaLaunch();return}if(G&&G.mode==='run'){newGame('run',{mi:G.mi,tier:G.tier,sec:G.sec});return}newGame(G?G.mode:'run',G&&G.mode!=='siege'?G.opt:null)});
 $('nextB').addEventListener('click',()=>{const g=G;if(!g)return;if(g.sec<2){newGame('run',{mi:g.mi,tier:g.tier,sec:g.sec+1});return}{const nx=campNext(g.tier);if(nx){newGame('run',{mi:nx.mi,tier:g.tier,sec:Math.min(nx.sec,2)});return}}S.ctSel=g.tier+1;save();newGame('run',{mi:0,tier:g.tier+1,sec:0})});
 $('hangB').addEventListener('click',toHangar);
@@ -2787,7 +2792,7 @@ function rateAsk(left){if(!rateDue(Date.now()))return false;if(overlayOpen()){if
  S.rate={t:Date.now(),n:((S.rate&&S.rate.n)|0)+1};save();
  try{const p=ratePlug().requestReview();p&&p.catch&&p.catch(()=>{})}catch(_){}return true}
 function rateArm(){const won=!!(lastRun&&lastRun.win);lastRun=null;if(won&&rateDue(Date.now()))setTimeout(()=>{try{rateAsk(RATE.TRY)}catch(_){}},RATE.WAIT)}
-function toHangar(){cloneGone();try{coTag(null)}catch(_){}setTimeout(()=>{try{lossShow()}catch(_){}},1200);$('trLog').classList.add('hide');$('idleH').classList.add('hide');$('idleR').classList.add('hide');if(G&&G.idle&&G.state!=='over'){try{const I=G.idle;idlePay();if(I.tot.cr||I.tot.xp)setTimeout(()=>toastMenu(`Idle earnings: +${num(I.tot.cr)} credits, +${num(I.tot.xp)} XP${I.tot.np?`, ${I.tot.np} part${I.tot.np>1?'s':''}`:''}`),400)}catch(_){}}idleWake(false);arenaTeardown();G=null;bossG.visible=false;aegM.visible=false;wellG.visible=false;coachScope(0);show('menu');rateArm();if(!needPick())nagCheck();{const sm=S.sel.map;if(MAPS[sm]&&conquered(sm,1)&&tierP()===1){const n=campNext();if(n){S.sel.map=n.mi;S.sel.sec=n.sec}}}if(needPick())setTimeout(showPick,350);else if(S.st.runs<=2)setTimeout(hintroStart,500)}
+function toHangar(){cloneGone();try{coTag(null)}catch(_){}setTimeout(()=>{try{lossShow()}catch(_){}},1200);$('trLog').classList.add('hide');$('idleH').classList.add('hide');$('idleR').classList.add('hide');if(G&&G.idle&&G.state!=='over'){try{const I=G.idle;idlePay();if(I.tot.cr||I.tot.xp)setTimeout(()=>toastMenu(`Idle earnings: +${num(I.tot.cr)} credits, +${num(I.tot.xp)} XP${I.tot.np?`, ${I.tot.np} part${I.tot.np>1?'s':''}`:''}`),400)}catch(_){}}idleWake(false);arenaTeardown();G=null;bossG.visible=false;aegM.visible=false;wellG.visible=false;coachScope(0);show('menu');rateArm();if(!needPick()&&!gateShow())nagCheck();{const sm=S.sel.map;if(MAPS[sm]&&conquered(sm,1)&&tierP()===1){const n=campNext();if(n){S.sel.map=n.mi;S.sel.sec=n.sec}}}if(needPick())setTimeout(showPick,350);else if(S.st.runs<=2)setTimeout(hintroStart,500)}
 
 /* ===================== GALAXY: territory war ===================== */
 const GX={AI_RAIDS:false,R:12,PR:8,SHIELD_H:6,RETRY_M:10,LOCK_H:24,CAP_H:12,SIM_MIN:4,RAID_MIN:15,HS:40,PCOL:'#ff2e63'};
@@ -4111,6 +4116,18 @@ function showPick(){if(!needPick())return;const el=$('pickS');
   return`<button class="pk" data-pick="${k}" style="--sc:${s.col}"><span class="pkt">${tag}</span><canvas class="thumb" data-k="${k}" width="240" height="150" aria-hidden="true"></canvas><b>${s.name}</b><span class="pkd">${d}</span><span class="pks">${I('hull')}${st.hp}${I('shield')}${st.sh}${I('speed')}${Math.round(st.spd)}</span></button>`}).join('')}</div></div>`;
  el.classList.remove('hide')}
 function savePromptOK(){return!!(AUTH.cloud&&!AUTH.uid)}
+// ---- the account step (web) ----
+// The first flight is open to everyone. When it ends, a guest picks a first ship and then needs a free account to fly on; the
+// guest's progress moves into it. Guests from before this rule get the same step after their next flight. The phone apps ask
+// after every flight but can always be told "not now". Never shown without the account server: portal builds, previews, offline.
+const gateWeb=()=>savePromptOK()&&!NATIVE&&!PORTAL&&navigator.onLine!==false;
+const gateOn=()=>gateWeb()&&!!S&&!!S.tutDone&&(S.gate||0)>=2;
+function gateShow(){if(G||!S||!S.tutDone||!savePromptOK())return false;
+ if(NATIVE){if(!(S.st.runs>0)||S.gateR===S.st.runs)return false;S.gateR=S.st.runs;S.nagT=Date.now();save();openSignup('gate');return true}
+ if(!gateOn())return false;if(needPick()){setTimeout(showPick,350);return true}
+ try{localStorage.setItem('lf2-gate',String(Date.now()))}catch(_){}openSignup('gate');return true}
+// Google refuses to sign anyone in inside the browsers built into these apps, so there the button would be a dead end
+const INAPP=!NATIVE&&/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok|Snapchat|Pinterest|\bLine\//i.test(navigator.userAgent||'');
 function askSave(stage){if(!savePromptOK())return false;S.saveAsk=S.saveAsk||0;if(S.saveAsk>=stage)return false;S.saveAsk=stage;S.nagT=Date.now();save();openSignup(stage);return true}
 // one sheet for every "save your progress" moment; the copy depends on why it opened
 function openSignup(why){if(!AUTH.cloud){AUTH.mode='login';showLogin();return}AUTH.savePrompt=why||'menu';AUTH.mode='create';showLogin();setMode('create');track('save_prompt',{stage:why});const sh=Object.keys(S.fleet).length;
@@ -4119,6 +4136,7 @@ function openSignup(why){if(!AUTH.cloud){AUTH.mode='login';showLogin();return}AU
   3:["Don't lose your fleet",'It lives only in this browser, and clearing browser data wipes it. A free account keeps it safe.'],
   4:['Join the live turf war','A free account puts your systems on the shared galaxy map, saves your fleet in the cloud and puts you on the leaderboard.'],
   galaxy:['Join the live turf war','Real pilots fight over the shared galaxy. Create a free account to claim systems they can see, and take theirs.'],
+  gate:S.st.runs<=1?[`Claim your ${SHIPS[S.ship].name}`,'Create your free account to keep flying. It takes a few seconds, and everything you just earned comes with you.']:['Keep your fleet flying',NATIVE?'A free account keeps everything you have earned safe, on every device.':'Create your free account to fly on. Everything you have earned on this device comes with you.'],
   pro:['Create an account to go Pro','Pro is tied to your account so it works on every device.'],
   chat:['Join the fleet chat','Create a free account to talk with the pilots you fight. It also keeps your fleet safe on every device.'],
   bm:['Create an account to buy','A Black Market ship is tied to your pilot account, so it flies on every device you sign in on. The account is free.'],
@@ -4127,7 +4145,7 @@ function openSignup(why){if(!AUTH.cloud){AUTH.mode='login';showLogin();return}AU
   results:['Save this run',`This run's credits and XP are only on this device. A free account keeps them safe.`]};
  const c=C[why]||(typeof why==='number'&&why>4?C[3+(why%2)]:['Save your progress','Your fleet is only on this device. A free account keeps it safe and syncs it everywhere.']);
  AUTH.spCopy=c;$('lgH').textContent=c[0];$('lgSub').textContent=c[1];
- $('lgGu').textContent='Not now, keep playing →';$('lgFoot').textContent='Not now keeps your progress on this device. You can create an account any time from the Pilot tab.';return true}
+ $('lgGu').textContent='Not now, keep playing →';$('lgFoot').textContent='Not now keeps your progress on this device. You can create an account any time from the Pilot tab.';if(gateOn()&&!G)$('lgFoot').textContent='Free, no card needed. Already have a pilot? Choose Log in.';return true}
 function saveLater(){AUTH.savePrompt=0;S.nagT=Date.now();save();hideLogin();$('lgGu').textContent='Continue as guest →';show('menu');renderMenu();if(S.st.runs<=2&&!S.hintro)setTimeout(hintroStart,400)}
 // nag ladder: first ship → first world conquered → 5 runs → pilot level 6, then every 6 runs; at most once per 15 minutes
 // once per session, a returning guest sees the save sheet shortly after reaching the hangar
@@ -4137,7 +4155,7 @@ function nagCheck(){if(!savePromptOK()||!S.tutDone||!$('login').classList.contai
 // where new pilots leave the training flight: once per flight, when the page is hidden before the flight is over
 document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&G&&G.tutS!=null&&G.state!=='over'&&!S.tutDone&&!G.tutLv){G.tutLv=1;track('training_left',{step:G.tutS,sec:Math.round(G.t),lvl:G.lvl})}}catch(_){}});
 function pickShip(k){if(!STARTERS.some(x=>x[0]===k))return;track('first_ship',{ship:k});S.fleet[k]=S.fleet[k]||{up:{}};S.ship=k;S.view=k;S.fs=k;useShip(k);sfx('buy');save();$('pickS').classList.add('hide');renderMenu();
- toastMenu(`${SHIPS[k].name} added to your fleet`);S.saveAsk=Math.max(S.saveAsk||0,1);save();if(S.st.runs<=2)setTimeout(hintroStart,500)}
+ toastMenu(`${SHIPS[k].name} added to your fleet`);S.saveAsk=Math.max(S.saveAsk||0,1);save();if(gateShow())return;if(S.st.runs<=2)setTimeout(hintroStart,500)}
 
 // ---- 7. Run recap ----
 function recap(){const bossAlive=G.boss&&!G.boss.dead,bt=G.bossT||BOSS_T,early=G.t<bt*.5,rp=Math.round(recPow(G.d,G.tier)*(.75+.125*(G.sec||0))*RPE(G.d)),pw=power(S.ship);
@@ -4522,7 +4540,7 @@ function dayPop(force){try{if(!force&&(S.dayPop===today()||G||needsTraining()||(
   <button class="btn" data-day="x" style="justify-content:center">${pro?'Back to the hangar':'Maybe later'}</button></div></div>`;
  $('dayM').classList.remove('hide');track('day_pop',{pro:pro?1:0})}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const a=b.dataset.day;if(a==='dc'){S.dcClick=(S.dcClick||0)+1;save();track('discord_click',{src:'day_pop'})}if(a==='pro'){try{if(PXV.on)track('px_cta',{slide:PXS[PXV.i].k})}catch(_){}$('dayM').classList.add('hide');showPro();return}if(a==='x'||a==='dc')$('dayM').classList.add('hide')});
-function enterGame(){try{if(coFix())save()}catch(_){}setTimeout(idleRecover,900);setTimeout(()=>dayPop(),2200);setTimeout(patchPop,3400);if(needsTraining()){$('menu').classList.add('hide');setTimeout(startTraining,250)}else show('menu')}
+function enterGame(){try{if(coFix())save()}catch(_){}if(!AUTH.uid&&gateOn()){show('menu');gateShow();return}setTimeout(idleRecover,900);setTimeout(()=>dayPop(),2200);setTimeout(patchPop,3400);if(needsTraining()){$('menu').classList.add('hide');setTimeout(startTraining,250)}else show('menu')}
 /* ===================== PATCH NOTES POP-UP =====================
    Shows once per pilot for each PATCH.id, right after the daily (Pro) pop-up has been closed. For the next patch: change id, ver, date and
    slides. A slide is {k: tab name, ic: icon, img?: picture, h: headline, p: one or two sentences, g?: () => infographic HTML}.

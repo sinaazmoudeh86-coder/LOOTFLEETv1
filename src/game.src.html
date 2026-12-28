@@ -1354,7 +1354,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.20.4';
+const LF_BUILD='2.20.5';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3998,7 +3998,7 @@ function coachTick(dt){
  {const tu=!!(G&&G.tutS!=null&&G.tutS<TUT.length&&G.state!=='over');if(coachTick.tu!==tu){coachTick.tu=tu;document.body.classList.toggle('tut',tu)}if(tu&&G.t>12&&!G.tlH){G.tlH=1;$('trLog').classList.add('hide')}}
  {const sh=!!(G&&G.tutS===0&&G.state==='play'&&G.tutD<420);if(coachTick.sh!==sh){coachTick.sh=sh;document.body.classList.toggle('steer',sh);if(sh)$('steerH').lastChild.textContent=('ontouchstart' in window)?'Drag anywhere to steer':'Move with WASD or the arrow keys'}}
  if(G&&G.tutS!=null&&G.tutS<TUT.length&&G.state==='play'&&G.tutS<TUT.length){const s=TUT[G.tutS];if(COACH.cur!==s){COACH.cur=s;COACH.t=0;COACH.hid=0;coachDraw({step:`${G.tutS+1}/${TUT.length}`,title:s.t,text:typeof s.x==='function'?s.x():s.x})}COACH.t+=dt;if(!COACH.hid&&COACH.t>TUT_SHOW[G.tutS]){COACH.hid=1;coachDraw(null)}
-  if(s.done(dt)||(COACH.t>TUT_MAX[G.tutS]&&!(G.tutS===2&&G.pend>0))){G.tutS++;sfx('pick');if(G.tutS>=TUT.length){S.tutDone=1;save();COACH.cur=null;coachDraw(null)}}return}
+  if(s.done(dt)||(COACH.t>TUT_MAX[G.tutS]&&!(G.tutS===2&&G.pend>0))){G.tutS++;track('training_step',{step:G.tutS,of:TUT.length,sec:Math.round(G.t)});sfx('pick');if(G.tutS>=TUT.length){S.tutDone=1;save();COACH.cur=null;coachDraw(null)}}return}
  if(COACH.cur&&TUT.includes(COACH.cur)&&!(G&&G.tutS!=null&&G.tutS<TUT.length)){COACH.cur=null;COACH.hid=0;coachDraw(null)}   // a training step never outlives its flight
  if(HINTRO.on){return}
  if(COACH.cur&&!COACH.cur.step){COACH.t+=dt;if(COACH.t>COACH.cur.dur){COACH.cur=null;coachDraw(null)}return}
@@ -4115,6 +4115,8 @@ function saveLater(){AUTH.savePrompt=0;S.nagT=Date.now();save();hideLogin();$('l
 let nagSess=0;setInterval(()=>{try{if(nagSess||G||!savePromptOK()||!S.tutDone||(S.st&&S.st.runs||0)<2)return;if(!S.nagT){S.nagT=Date.now();save();return}if(overlayOpen()||$('menu').classList.contains('hide'))return;if(Date.now()-(S.nagT||0)<12*60000)return;nagSess=1;S.nagT=Date.now();save();openSignup('back')}catch(_){}},20000);
 function nagCheck(){if(!savePromptOK()||!S.tutDone||!$('login').classList.contains('hide'))return false;if(Date.now()-(S.nagT||0)<12*60000)return false;const r=S.st.runs,a=S.saveAsk||0;
  const stage=a<2&&conqCount()>=1?2:a<3&&r>=3?3:a<4&&S.lvl>=4?4:a>=4&&r>=6+(a-3)*3?a+1:0;return stage?askSave(stage):false}
+// where new pilots leave the training flight: once per flight, when the page is hidden before the flight is over
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden&&G&&G.tutS!=null&&G.state!=='over'&&!S.tutDone&&!G.tutLv){G.tutLv=1;track('training_left',{step:G.tutS,sec:Math.round(G.t),lvl:G.lvl})}}catch(_){}});
 function pickShip(k){if(!STARTERS.some(x=>x[0]===k))return;track('first_ship',{ship:k});S.fleet[k]=S.fleet[k]||{up:{}};S.ship=k;S.view=k;S.fs=k;useShip(k);sfx('buy');save();$('pickS').classList.add('hide');renderMenu();
  toastMenu(`${SHIPS[k].name} added to your fleet`);S.saveAsk=Math.max(S.saveAsk||0,1);save();if(S.st.runs<=2)setTimeout(hintroStart,500)}
 

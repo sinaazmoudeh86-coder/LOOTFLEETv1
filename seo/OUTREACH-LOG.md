@@ -3,6 +3,9 @@
 One section per run. Status words: DONE, DRAFT, AWAITING APPROVAL, APPROVED by Sina (with exact text), BLOCKED (captcha/password), SKIPPED.
 Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina gave standing approval ("keep going forward without my approval"): runs may post, publish, submit and send outreach emails themselves. They still never accept exclusivity, contracts or payments, never type passwords or solve CAPTCHAs, and email each contact only once. Reddit is still drafted for Sina to post. Referrer checks use GA4 property 571157020 only.
 
+
+> **Facts changed on 2026-12-28 (game 2.21):** on lootfleet.com the first flight needs no account, after it a free account is required. The phone apps and the itch.io build can be played without one. lootfleet.com has a text chat for signed-in players; the apps and itch.io build do not. Don't write "no signup" about lootfleet.com without "for the first flight".
+
 ## Coverage so far
 | Place | Status | Link |
 |---|---|---|
@@ -101,7 +104,7 @@ Browser: this run had no browser tools (cloud run, not linked to Sina's computer
 > **Text:**
 > I've been building Loot Fleet, a neon 3D space shooter in the Vampire Survivors style: you only steer, your weapons aim and fire on their own, and each level-up is a choice between upgrade cards. A run is about two minutes and ends with a boss.
 >
-> It runs in the browser with no signup (guest saves stay local; an optional account adds cloud saves), and there's an iPhone build from the same codebase.
+> It runs in the browser: the first flight needs no signup, then a free account keeps your progress, and there's an iPhone build from the same codebase.
 >
 > Some things I ran into that might interest people here: keeping hundreds of enemies, bullets and bloom at a steady frame rate on phones; iOS Safari flicker and stalls that I ended up fixing by skipping MSAA and capping the render resolution on mobile; and balancing 19 weapons so no single build trivialises the campaign.
 >
@@ -183,7 +186,7 @@ No browser tools in this cloud run, so no accounts were made and Gmail was not t
 >
 > I'm Sina, the solo developer of Loot Fleet, a 3D space shooter in the survivors-like style. You only steer. Your weapons aim and fire on their own, each level-up is a pick between upgrade cards, and a run lasts about two minutes and ends with a sector boss.
 >
-> - Play it now (no signup): https://lootfleet.com
+> - Play it now (first flight needs no signup): https://lootfleet.com
 > - Portal build on itch.io: https://lootfleet.itch.io/loot-fleet
 > - HTML5 zip with index.html at the root, about 1.7 MB, runs at 1280×720 and on mobile browsers
 > - 21 ships, 19 weapons, 10 loot tiers, an 18-world campaign, a galaxy map and daily missions
@@ -280,7 +283,7 @@ Still pending from earlier runs (need a browser): Game Jolt account + page, Indi
 >
 > I'm Sina, the solo developer of Loot Fleet, a 3D space shooter in the survivors-like style. You only steer; your weapons aim and fire on their own, every level-up is a pick between upgrade cards, and a run is about two minutes plus a sector boss.
 >
-> - Play free, no signup: https://lootfleet.com
+> - Play free (no signup for the first flight): https://lootfleet.com
 > - itch.io page: https://lootfleet.itch.io/loot-fleet
 > - iPhone: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
 >
@@ -606,7 +609,7 @@ Checked and skipped this run: JayIsGames (search results for jayisgames.com now 
 >
 > I'm Sina, and I make Loot Fleet on my own. It's a 3D space shooter in the survivors-like style with a neon look: you only steer, your weapons aim and fire on their own, and every level-up is a choice between upgrade cards. A run is about two minutes and ends with a sector boss, and there's a longer campaign and a galaxy map to take from AI factions if you want to stay.
 >
-> - Browser, free, no signup: https://lootfleet.com (also https://lootfleet.itch.io/loot-fleet)
+> - Browser, free, no signup for the first flight: https://lootfleet.com (also https://lootfleet.itch.io/loot-fleet)
 > - iPhone: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
 > - Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
 > - Gameplay clip: https://lootfleet.com/media/gameplay.mp4
@@ -617,10 +620,10 @@ Checked and skipped this run: JayIsGames (search results for jayisgames.com now 
 > Sina
 
 ### 31. Rokaplay (family-friendly game distribution): READY TO POST, terms not checked
-- How (https://rokaplay.helpscoutdocs.com/article/23-you-want-to-pitch-your-game): fill in "our submit form" (Asana form linked from that page). They want a "family-friendly game"; Loot Fleet has no gore or chat, so it fits. The page states no terms. Rokaplay is a publisher/distributor, so before submitting, read the Asana form: if it asks to accept a licence, revenue share or exclusivity, stop and mark NEEDS SINA DECISION.
+- How (https://rokaplay.helpscoutdocs.com/article/23-you-want-to-pitch-your-game): fill in "our submit form" (Asana form linked from that page). They want a "family-friendly game"; Loot Fleet has no gore; the version on lootfleet.com has a text chat (portal builds and apps do not), so say so. The page states no terms. Rokaplay is a publisher/distributor, so before submitting, read the Asana form: if it asks to accept a licence, revenue share or exclusivity, stop and mark NEEDS SINA DECISION.
 - Pitch text for the form's description field:
 
-> Loot Fleet is a free, family-friendly neon 3D space shooter in the survivors-like style. You only steer; your weapons aim and fire on their own, and every level-up is a choice between upgrade cards. Runs last about two minutes and end with a boss. No gore, no chat. 21 ships, 19 weapons, an 18-world campaign. HTML5 build (1280×720, keyboard and touch): https://lootfleet.itch.io/loot-fleet . Also on iPhone and Android. Solo developer: Sina, rafeekiwins@gmail.com.
+> Loot Fleet is a free, family-friendly neon 3D space shooter in the survivors-like style. You only steer; your weapons aim and fire on their own, and every level-up is a choice between upgrade cards. Runs last about two minutes and end with a boss. No gore, and no chat in the itch.io or app versions. 21 ships, 19 weapons, an 18-world campaign. HTML5 build (1280×720, keyboard and touch): https://lootfleet.itch.io/loot-fleet . Also on iPhone and Android. Solo developer: Sina, rafeekiwins@gmail.com.
 
 ### 32. Reddit r/BulletHeaven: DRAFT for Sina to post himself (browser can't reach Reddit)
 - Why: a subreddit for survivors-like / bullet-heaven games, the exact genre. Its rules could not be read this run (mirror fetch failed), so Sina should read the sidebar first and only post if developer posts are allowed (use any [Dev] tag or flair they ask for). One post only; stay to answer comments.
@@ -629,7 +632,7 @@ Checked and skipped this run: JayIsGames (search results for jayisgames.com now 
 
 > I'm the solo dev. Loot Fleet is a survivors-like set in space: you steer, your weapons fire on their own, and every level-up is a choice between upgrade cards. Runs are short (about two minutes, then a sector boss), and there's an 18-world campaign, 21 ships with their own skills and 19 weapons to build around.
 >
-> Play free in the browser, no signup: https://lootfleet.com
+> Play free in the browser (no signup for the first flight): https://lootfleet.com
 > iOS: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
 > Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
 >

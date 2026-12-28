@@ -1375,7 +1375,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.21.2';
+const LF_BUILD='2.21.3';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1556,6 +1556,8 @@ function toastMenu(t){let box=$('mts');if(!box){box=document.createElement('div'
 // one overlay at a time: anything that would pop up waits while another sheet, modal or tour is open
 function overlayOpen(){if(G)return true;if(typeof HINTRO!=='undefined'&&HINTRO.on)return true;if(!$('login').classList.contains('hide'))return true;return!!document.querySelector('.modal:not(.hide),#pickS:not(.hide),#dayM:not(.hide),#mailM:not(.hide),#proM:not(.hide),#idleS:not(.hide),#coS:not(.hide),#mm:not(.hide),#alertM:not(.hide),#bmM:not(.hide),#capM:not(.hide),#patchM:not(.hide)')}
 async function deleteAccount(){if(!AUTH.uid||!AUTH.client)return;
+ // deleting the account does not stop a store or card subscription: say so before anything is erased
+ if(proOn()&&!confirm('You have Loot Fleet Pro.\n\nDeleting your account does NOT cancel a paid subscription. You would keep being charged. Cancel it first:\n\n• iPhone: Settings > your name > Subscriptions\n• Android: Google Play > Payments and subscriptions\n• Website: Go Pro > Manage subscription\n\nPress Cancel to go back, or OK if it is already canceled.'))return;
  if(!confirm('Delete your Loot Fleet account?\n\nThis permanently erases your cloud save, ships, galaxy systems and leaderboard entry. It cannot be undone.'))return;
  const t=prompt('Type DELETE to confirm.');if(t==null||t.trim().toUpperCase()!=='DELETE')return;
  try{const{data}=await AUTH.client.auth.getSession();const tok=data&&data.session&&data.session.access_token;const c=PRO.cfg();

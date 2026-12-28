@@ -33,7 +33,7 @@
    "platform": "facebook_reel",
    "posted_by": "evening session (Windows Chrome)",
    "stats": {
-    "read": "2026-12-28T12:10-06:00",
+    "read": "2026-12-28T17:08-06:00",
     "views": 48,
     "likes": 2,
     "comments": 0
@@ -55,8 +55,8 @@
    "at": "2026-12-24T19:16-06:00",
    "url": "https://www.facebook.com/reel/1581472520406861/",
    "stats": {
-    "read": "2026-12-28T12:10-06:00",
-    "views": 47,
+    "read": "2026-12-28T17:08-06:00",
+    "views": 49,
     "likes": 2,
     "comments": 0
    }
@@ -75,8 +75,8 @@
    "url": "https://www.facebook.com/reel/1935028987664644/",
    "youtube": "https://youtube.com/shorts/Q1dRnygJ1IY",
    "stats": {
-    "read": "2026-12-28T12:10-06:00",
-    "views": 93,
+    "read": "2026-12-28T17:08-06:00",
+    "views": 100,
     "likes": 0,
     "comments": 0
    }
@@ -101,8 +101,8 @@
    "url": "https://www.facebook.com/reel/30519214621013527/",
    "youtube": "https://youtube.com/shorts/AzM4XxpxCC8",
    "stats": {
-    "read": "2026-12-28T12:10-06:00",
-    "views": 59,
+    "read": "2026-12-28T17:08-06:00",
+    "views": 64,
     "likes": 1,
     "comments": 0
    }
@@ -151,8 +151,8 @@
    "url": "https://www.facebook.com/reel/1202933389346488/",
    "youtube": "https://youtube.com/shorts/yTZtadoW4_c",
    "stats": {
-    "read": "2026-12-28T12:10-06:00",
-    "views": 57,
+    "read": "2026-12-28T17:08-06:00",
+    "views": 60,
     "likes": 1,
     "comments": 0
    }
@@ -182,7 +182,52 @@
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/2158536381483281/",
-   "youtube": "https://youtube.com/shorts/85VTd7w2ZQ8"
+   "youtube": "https://youtube.com/shorts/85VTd7w2ZQ8",
+   "stats": {
+    "read": "2026-12-28T17:08-06:00",
+    "views": 80,
+    "likes": 1,
+    "comments": 0
+   }
+  },
+  {
+   "at": "2026-12-28T17:20-06:00",
+   "date": "2026-12-28",
+   "reel": "reel_10",
+   "format": "tile",
+   "scene": "boss (--endgame, bossat 6)",
+   "ship": "hive",
+   "tier": 3,
+   "map": 0,
+   "feature": "auto-aim: you only steer",
+   "hook": "No fire button anywhere.",
+   "hook_style": "claim/curiosity",
+   "beats": [
+    "NO FIRE BUTTON ANYWHERE (live)",
+    "THE FIGHTERS HUNT TOO (live)",
+    "YOUR ONLY JOB: PICK UPGRADES (cards)",
+    "BOSS FIGHT? STILL NO AIMING (live boss kill)",
+    "EARN YOUR WAY TO A CARRIER (fleet)"
+   ],
+   "caption_angle": "auto-aim + carrier fighter wing, boss down without aiming",
+   "tags": [
+    "#lootfleet",
+    "#survivorslike",
+    "#spaceshooter",
+    "#bullethell",
+    "#roguelite",
+    "#mobilegames",
+    "#freegames"
+   ],
+   "experiment": "first COMBAT LOOK (--endgame) reel: wave 170 / 0.9 s, rail+arc+missile+flak",
+   "oneshot": 0.997,
+   "hugging_avg": 0.0,
+   "around_avg": 124.5,
+   "fighters": 21,
+   "thumb": "img/fb/reel_10.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/1403284728425084/"
   }
  ]
 }

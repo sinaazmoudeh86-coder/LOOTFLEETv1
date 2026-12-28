@@ -131,3 +131,9 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - YouTube: yt_views still empty, no cross-platform read.
 - Accounts: 1 new in the last 24 h (161 total).
 - Changing: every tile reel that fits gets a boss beat near the end (--scene boss --bossat ~9); reel_9 tests that with the siphon + needle build. Plan entry corrected: Siphon Field feeds shields, it does not heal the hull, and in captures the HUD can read "Shields down", so show the drain, not the shield refill.
+
+## Combat look (2026-12-28, Sina: advanced ship, one-shot kills, dozens on screen)
+- capture.py now has --endgame (plus --wave, --every): hangar 10/10, best of 60 legendary parts per slot, weapon rank 5, level 38, masteries, mods, +6 fighters; waves replace the old spawns; meta.json reports oneshot, hugging_avg/max, around_avg, fighters.
+- reel_10 (17:20 CST): hive, map 0, tier 3, wave 170 every 0.9 s, rail/arc/missile/flak: oneshot 0.997, hugging 0, around 124.5, 21 fighters; boss (bossat 6) dies in about 1.5 s. 10.5 s capture took 4 min.
+- Views 17:08 CST: reel_9 (tile + boss, 5 h) 80, already ahead of reel_8 (60) and reel_6 (64) at a day old; boss reel_5 100. Tile + boss beat is the current winner.
+- Next carriers in rotation: sovereign, slipstream, leviathan.

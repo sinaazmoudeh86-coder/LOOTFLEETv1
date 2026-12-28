@@ -41,7 +41,7 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 | /galaxy-conquest-game | galaxy conquest game | territory, turf war |
 | /games-like-vampire-survivors | games like vampire survivors | survivors-like, browser |
 | /bullet-heaven-games | bullet heaven games | bullet heaven online |
-| /roguelite-games | roguelite games | browser roguelite |
+| /roguelite-games | space roguelite game (since 12-28) | roguelite games, browser roguelite |
 | /shoot-em-up-games | shoot em up games | shmup online |
 | /free-space-games | free space games | online, no download |
 | /browser-games-no-download | browser games no download | free browser game |

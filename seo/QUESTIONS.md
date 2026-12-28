@@ -19,11 +19,13 @@ Replace guesses with real Search Console queries as soon as a run has Chrome (Pe
 | 10 | What are free roguelite games in a browser? | best | /roguelite-games | yes |
 | 11 | What is Loot Fleet? | brand | / (lead + "at a glance" table) | yes |
 | 12 | Is Loot Fleet free, and what does Loot Fleet Pro cost? | brand/cost | / FAQ, /support | yes |
-| 13 | How do I play Loot Fleet / best build in Loot Fleet? | how | /guides | yes (no "best builds" section) |
+| 13 | How do I play Loot Fleet / best build in Loot Fleet? | how | /guides (#builds) | yes |
 | 14 | Is there a Loot Fleet app for iPhone or Android? | brand | / FAQ | yes |
-| 15 | What are free space shooter games for iPhone? | best | none (/space-shooter-game covers phones) | missing |
-| 16 | What are auto-shooter games where the weapons fire by themselves? | best | none (covered loosely by /bullet-heaven-games) | missing |
+| 15 | What are free space shooter games for iPhone? | best | /mobile-space-shooter (SERP is App Store listings; page targets the browser/phone angle) | yes |
+| 16 | What are auto-shooter games where the weapons fire by themselves? | best | /auto-shooter-game | yes |
+| 17 | What are free space roguelite games I can play online? | best | /roguelite-games (retargeted 12-28) | yes |
 
 ## Weekly citation log
 | Week | Questions checked | Cited (which) | Who was cited instead |
 |---|---|---|---|
+| 2026-12-28 (WebSearch only, no Chrome) | #1, #3, #10/#17, #11 ("Loot Fleet space shooter game", "lootfleet.com") | none: lootfleet.com did not appear even for its own name or domain, and neither did lootfleet.itch.io | itch.io "games-like" and tag pages (space, roguelike, survivor-like) for nearly every query; single itch.io games (Void Survivors, AstroRift, Driftward); Steam pages; CrazyGames. |

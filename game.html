@@ -514,7 +514,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 .dayHero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,#140d30)}
 .dayHero h2{position:absolute;left:20px;right:20px;bottom:12px;z-index:1;margin:0;font:800 24px/1.15 inherit;color:#fff;text-shadow:0 2px 12px #000}
 .dayHero small{display:block;font:800 11px/1 inherit;letter-spacing:3px;color:#ffc94a;margin-bottom:6px}
-.dayB{padding:16px 18px 18px;display:grid;gap:12px}
+.dayB{padding:16px 18px 18px;display:grid;gap:12px}.rwC2 .spath{margin:0}.rwC2 .dayHero h2{font-size:26px}.rwC2 .dayB{min-width:0}
 .dayX{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;cursor:pointer}
 .dayCard{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;border:1px solid var(--bc);background:linear-gradient(90deg,color-mix(in srgb,var(--bc) 18%,transparent),transparent)}
 .dayCard .dcI{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:var(--bc);color:#fff}
@@ -1375,7 +1375,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.21.0';
+const LF_BUILD='2.21.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -4030,6 +4030,25 @@ function coachTick(dt){
  if(G&&G.state!=='play')return;if(!G&&document.querySelector('.modal:not(.hide):not(#lvl):not(#over):not(#pause):not(#rev),#dayM:not(.hide),#mailM:not(.hide),#proM:not(.hide)'))return;
  const n=COACH.q.shift();if(n){COACH.cur=n;COACH.t=0;coachDraw(n)}}
 /* ===== NEW PILOT FEATURES ===== */
+// ---- a quieter hangar for new pilots ----
+// The season opens at pilot level 4, the Titan yard and the Market at level 8. Pro pilots and anyone who already owns such a ship see them
+// at once, and a link straight to a page always opens it. Until level 4 the tab bar carries one number (Missions) and the upgrade arrows.
+const newP=n=>!proOn()&&(S.lvl||1)<n;
+const seasonOn=()=>!newP(4);
+const titanTab=()=>!newP(8)||TITANS.some(k=>S.fleet[k])||!!S.fleet.imperion;
+const marketTab=()=>!newP(8)||BMK.some(k=>S.fleet[k]);
+function opensCheck(){if(G||!S.tutDone)return;const now={s:seasonOn()?1:0,h:titanTab()&&marketTab()?1:0},was=S.opn;S.opn=now;if(!was)return;
+ if(now.s&&!was.s)toastMenu('New in Missions: Tour of Duty, a season track full of rewards.');if(now.h&&!was.h)toastMenu(`New in Fleet: the Titan yard${bmShop()?' and the Market':''}.`)}
+// how many different days this pilot has played; a pilot with ten flights behind them is no newcomer
+function visitDay(){const d=today();if(S.vDay===d)return;S.vN=S.vN==null?((S.st.runs||0)>=10?3:1):S.vN+1;S.vDay=d;save()}
+// The first days: the hangar greets a new pilot with the day's Starter Path reward. The Pro offer waits until the third day.
+const rwWait=()=>!proOn()&&(S.vN||0)<3;
+function rwPop(done){const c=spS().c,i=done?c-1:c,rw=SPATH[i];if(!rw)return false;const n=campNext(),lab=rw.kind==='cr'?num(rw.n)+' credits':rw.kind==='paint'?'the Pathfinder paint':`${/^[AEIOU]/.test(RAR[rw.rar])?'an':'a'} ${RAR[rw.rar].toLowerCase()} part`;
+ const tl=c>=7?'':spHTML().replace(/<button[^]*$|<p class="mut"[^]*$/,'')+'</div>';
+ $('dayM').innerHTML=`<div class="dayC rwC2"><div class="dayHero" style="background-image:url(img/em-hero.jpg)"><button class="dayX" data-day="x" aria-label="Close">✕</button><h2><small>${done?'CLAIMED':'WELCOME BACK, PILOT'}</small>${done?`Day ${i+1} is yours`:`Day ${i+1}: ${lab}`}</h2></div><div class="dayB">${tl}
+  ${done?`<p class="mut" style="margin:0;text-align:center">${i<6?`Day ${i+2} is ready tomorrow: ${SPATH[i+1].kind==='cr'?num(SPATH[i+1].n)+' credits':SPATH[i+1].kind==='paint'?'a ship paint':RAR[SPATH[i+1].rar].toLowerCase()+' part'}.`:'That was the whole Starter Path. Missions keep paying every day.'}</p>${n?`<button class="big pri" data-day="fly">${I('chev')} Fly ${MAPS[n.mi].name}: ${SECT[n.sec].n}</button>`:''}<button class="btn" data-day="x" style="justify-content:center">Go to the hangar</button>`
+  :`<button class="big pri" data-day="spc">${I('crate')} Claim day ${i+1}</button><button class="btn" data-day="x" style="justify-content:center">Later</button>`}</div></div>`;
+ $('dayM').classList.remove('hide');return true}
 // ---- 1. Starter Path: seven daily rewards for new pilots ----
 const SPATH=[{kind:'cr',n:1000},{kind:'part',rar:2,n:1},{kind:'paint',id:'sp',n:1},{kind:'cr',n:2500},{kind:'part',rar:3,n:1},{kind:'cr',n:5000},{kind:'part',rar:4,n:1}];
 const spS=()=>S.sp||(S.sp={c:0,d:''});
@@ -4531,7 +4550,9 @@ setInterval(()=>{try{if(!CHAT_ON||!AUTH.cloud||G||document.hidden||$('menu').cla
 // ---- daily hero pop-up: first visit each day. Discord for everyone, Pro for non-Pro pilots ----
 const DISCORD_URL='https://discord.gg/jWDJxVsRrk';
 const DC_SVG='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.2A17.6 17.6 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0L8.7 4a17.4 17.4 0 0 0-4.3 1.3C1.6 9.4.9 13.4 1.3 17.3A17.6 17.6 0 0 0 6.6 20l1.1-1.8c-.6-.2-1.2-.5-1.8-.9l.4-.3a12.6 12.6 0 0 0 11.4 0l.4.3c-.6.4-1.2.7-1.8.9l1.1 1.8a17.5 17.5 0 0 0 5.3-2.7c.5-4.5-.8-8.5-3.1-12.1zM8.5 14.9c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2zm7 0c-1 0-1.9-1-1.9-2.2s.8-2.2 1.9-2.2 1.9 1 1.9 2.2-.8 2.2-1.9 2.2z"/></svg>';
-function dayPop(force){try{if(!force&&(S.dayPop===today()||G||needsTraining()||(S.st.runs||0)<2))return;const blk=overlayOpen();if(blk&&!force){setTimeout(()=>dayPop(),4000);return}
+function dayPop(force){try{if(!force&&rwWait()){if(S.dayPop===today()||G||needsTraining()||needPick()||!spReady()||(S.st.runs||0)<1||(S.vN||0)<2&&(S.st.runs||0)<2)return;
+  if(overlayOpen()){setTimeout(()=>dayPop(),4000);return}S.dayPop=today();save();if(rwPop())track('day_reward',{day:spS().c+1,act:'shown'});return}
+ if(!force&&(S.dayPop===today()||G||needsTraining()||(S.st.runs||0)<2))return;const blk=overlayOpen();if(blk&&!force){setTimeout(()=>dayPop(),4000);return}
  S.dayPop=today();save();if(!proOn()){pxOpen();save();$('dayM').classList.remove('hide');track('day_pop',{pro:0,v:2});return}const pro=proOn(),c=PRO.cfg(),price=(NATIVE&&PRO.iapPrice)||c.proPrice||'$19.99',heroes=['em-hero','em-act1','em-act2','em-act3'],h=heroes[new Date().getDate()%heroes.length];
  const greet=['New day, new loot, Commander.','The galaxy moved overnight.','Your fleet is fueled and ready.','Fresh orders just came in.'][new Date().getDay()%4];
  $('dayM').innerHTML=`<div class="dayC"><div class="dayHero" style="background-image:url(img/${h}.jpg)"><button class="dayX" data-day="x" aria-label="Close">✕</button><h2><small>TODAY IN LOOT FLEET</small>${greet}</h2></div><div class="dayB">
@@ -4539,8 +4560,8 @@ function dayPop(force){try{if(!force&&(S.dayPop===today()||G||needsTraining()||(
   ${pro?'':`<div class="dayPro"><h3>★ Loot Fleet Pro</h3><span class="mut" style="font-size:13px">Fly further every day. Pro never changes arena ship stats.</span><div class="pk"><span>2× pilot XP</span><span>${PX.cr}× credits</span><span>+${Math.round((PX.loot-1)*100)}% loot</span><span>Fast forward 1.5×</span><span>Auto battle</span><span>Titan class ships</span></div><button class="big pri" data-day="pro">★ Go Pro · ${esc(price)}/mo</button></div>`}
   <button class="btn" data-day="x" style="justify-content:center">${pro?'Back to the hangar':'Maybe later'}</button></div></div>`;
  $('dayM').classList.remove('hide');track('day_pop',{pro:pro?1:0})}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const a=b.dataset.day;if(a==='dc'){S.dcClick=(S.dcClick||0)+1;save();track('discord_click',{src:'day_pop'})}if(a==='pro'){try{if(PXV.on)track('px_cta',{slide:PXS[PXV.i].k})}catch(_){}$('dayM').classList.add('hide');showPro();return}if(a==='x'||a==='dc')$('dayM').classList.add('hide')});
-function enterGame(){try{if(coFix())save()}catch(_){}if(!AUTH.uid&&gateOn()){show('menu');gateShow();return}setTimeout(idleRecover,900);setTimeout(()=>dayPop(),2200);setTimeout(patchPop,3400);if(needsTraining()){$('menu').classList.add('hide');setTimeout(startTraining,250)}else show('menu')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const a=b.dataset.day;if(a==='dc'){S.dcClick=(S.dcClick||0)+1;save();track('discord_click',{src:'day_pop'})}if(a==='pro'){try{if(PXV.on)track('px_cta',{slide:PXS[PXV.i].k})}catch(_){}$('dayM').classList.add('hide');showPro();return}if(a==='spc'){spClaim();track('day_reward',{day:spS().c,act:'claimed'});rwPop(1);renderMenu()}if(a==='fly'){$('dayM').classList.add('hide');const n=campNext();if(n){track('day_reward',{day:spS().c,act:'fly'});S.sel.map=n.mi;S.sel.sec=n.sec;save();newGame('run',{mi:n.mi,tier:1,sec:n.sec})}}if(a==='x'||a==='dc')$('dayM').classList.add('hide')});
+function enterGame(){try{if(coFix())save();visitDay()}catch(_){}if(!AUTH.uid&&gateOn()){show('menu');gateShow();return}setTimeout(idleRecover,900);setTimeout(()=>dayPop(),2200);setTimeout(patchPop,3400);if(needsTraining()){$('menu').classList.add('hide');setTimeout(startTraining,250)}else show('menu')}
 /* ===================== PATCH NOTES POP-UP =====================
    Shows once per pilot for each PATCH.id, right after the daily (Pro) pop-up has been closed. For the next patch: change id, ver, date and
    slides. A slide is {k: tab name, ic: icon, img?: picture, h: headline, p: one or two sentences, g?: () => infographic HTML}.
@@ -4566,7 +4587,7 @@ const PATCH={id:'2.20',ver:'2.20',date:'December 27, 2026',go:['gal','Open the G
  {k:'Imperion',ic:'star',img:'img/cap/n-ship.webp',h:'Imperion, the first super titan',p:'Twice the size of a Basilisk. Earned, never sold, and no Pro needed. Once launched she is yours, even if your city falls.',
   g:()=>`<div class="pnY"><small>POWER BEFORE UPGRADES</small>${pnBar('Basilisk',3370,6700,'3,370','#39ff14')}${pnBar('Omnarch',5475,6700,'5,475','#9ff3ff')}${pnBar('Imperion',6650,6700,'6,650','#8fb0ff')}</div><div class="pnW"><span><b>Judgment</b>one lance across the sector</span><span><b>Crown of Six</b>six orbiting guns</span><span><b>Sovereign Seal</b>slows and weakens enemies</span><span><b>Second Dawn</b>back from death, once a run</span></div>`},
  {k:'Changes',ic:'missions',h:'Also in this update',p:'',
-  g:()=>`<div class="pnL"><h4>Pro Titans cost far less</h4>${[['Aurelion','1B','100M'],['Nyxara','3B','175M'],['Omnarch','10B','275M']].map(([n,a,b])=>`<div class="pr"><span>${n}</span><s>${a}</s>${I('chev')}<b>${b}</b></div>`).join('')}<h4>Galaxy</h4><p>${I('check')}Citadels have a new look you can see through the glow. Count the lit rings to read a citadel's rank.</p><p>${I('check')}Your citadel ranks now show on every pilot's map and count in your defense.</p><p>${I('check')}City news goes out in fleet chat, Fleet Mail and Discord as it happens.</p><h4>Fair play</h4><p>${I('shield')}Timers and income now follow the server clock, and shields can't be traded between friends.</p><h4>Safer saves</h4><p>${I('shield')}Fixed a rare bug where refreshing the page could reset a pilot to level 1. Your fleet now always loads fully before anything is saved.</p><h4>Later</h4><p>${I('cog')}Read this again any time from Settings, or tap the version number.</p></div>`}]};
+  g:()=>`<div class="pnL"><h4>Pro Titans cost far less</h4>${[['Aurelion','1B','100M'],['Nyxara','3B','175M'],['Omnarch','10B','275M']].map(([n,a,b])=>`<div class="pr"><span>${n}</span><s>${a}</s>${I('chev')}<b>${b}</b></div>`).join('')}<h4>Galaxy</h4><p>${I('check')}Citadels have a new look you can see through the glow. Count the lit rings to read a citadel's rank.</p><p>${I('check')}Your citadel ranks now show on every pilot's map and count in your defense.</p><p>${I('check')}City news goes out in fleet chat, Fleet Mail and Discord as it happens.</p><h4>Fair play</h4><p>${I('shield')}Timers and income now follow the server clock, and shields can't be traded between friends.</p><h4>New pilots</h4><p>${I('check')}The hangar opens up step by step: Tour of Duty at pilot level 4, the Titan yard and the Market at level 8.</p><h4>Safer saves</h4><p>${I('shield')}Fixed a rare bug where refreshing the page could reset a pilot to level 1. Your fleet now always loads fully before anything is saved.</p><h4>Later</h4><p>${I('cog')}Read this again any time from Settings, or tap the version number.</p></div>`}]};
 const PN={i:0,on:0,x:null};
 function patchOpen(i){if(!PATCH||G)return;PN.on=1;PN.i=i||0;S.patch=PATCH.id;save();$('patchM').innerHTML=`<div class="pnC0"><div class="pnTop"><div><small>WHAT'S NEW · ${PATCH.date.toUpperCase()}</small><b>Update ${PATCH.ver}</b></div><button class="dayX" data-pn="x" aria-label="Close">✕</button></div><div class="pnTabs" role="tablist">${PATCH.slides.map((s,j)=>`<button role="tab" data-pn="${j}">${I(s.ic)}<span>${s.k}</span></button>`).join('')}</div><div class="pnS" id="pnS"></div><div class="pnNav"><button class="btn" data-pn="prev">Back</button><span id="pnN"></span><button class="big pri" data-pn="next" id="pnGo"></button></div></div>`;
  $('patchM').classList.remove('hide');pnGo(PN.i);track('patch_open',{v:PATCH.id})}
@@ -4606,7 +4627,7 @@ function nextSteps(){const out=[],add=(ic,t,d,go,c)=>out.push({ic,t,d,go,c});
  if(sp)add('crate','Claim your Starter Path reward',`Day ${spS().c+1} of 7 is waiting in Missions${mr0?`, with ${mr0} more reward${mr0>1?'s':''}`:''}.`,'tab:mis','#7dff6a');
  if(g&&g.raid&&g.own[g.raid.id])add('skull',`Defend ${TBY[g.raid.id].name}`,`${FAC[g.raid.f].n} is attacking. ${dur2(g.raid.until-Date.now())} left.`,'gal:'+g.raid.id,'#ff6a8a');
  const mr=sp?0:misAll().filter(misReady).length+(supReady()?1:0);if(mr)add('missions',`Claim ${mr} reward${mr>1?'s':''}`,'Finished missions and your daily supply drop are waiting.','tab:mis','#ffe95a');
- const tr=tdReady();if(tr)add('chev',`Tour of Duty: ${tr} reward${tr>1?'s':''}`,'Your season track has rewards to claim.','tour','#ffc94a');
+ const tr=seasonOn()?tdReady():0;if(tr)add('chev',`Tour of Duty: ${tr} reward${tr>1?'s':''}`,'Your season track has rewards to claim.','tour','#ffc94a');
  const nw=S.inv.filter(i=>i.nw&&betterFor(i)).length;if(nw)add('gear',`Equip ${nw} better part${nw>1?'s':''}`,'Auto-equip puts your best parts on in one tap.','tab:load','#7dff6a');
  const k=S.ship,u=(S.fleet[k]&&S.fleet[k].up)||{},cheap=['wpn','hull','rate','shd'].map(id=>({id,c:upCost(k,u[id]||0),l:u[id]||0})).filter(x=>x.l<10).sort((a,b)=>a.c-b.c)[0];
  if(cheap&&S.cr>=cheap.c)add('fleet',`Upgrade your ${SHIPS[k].name}`,`${UPG[cheap.id]?UPG[cheap.id].n:'Upgrade'} costs ${num(cheap.c)} credits. You have ${num(S.cr)}.`,'tab:fleet','#3df0ff');
@@ -4672,11 +4693,11 @@ function renderTop(){try{chatBtn()}catch(_){}
  $('tgS').innerHTML=[['hull',st.hp],['shield',st.sh],['armor',Math.round(st.armor*100)+'%'],['speed',Math.round(st.spd)],['power',cnum(power(k))]].map(([i,v])=>`<span title="${STN[i]}">${I(i)}${v}</span>`).join('');
  const m=MAPS[S.sel.map],cq=progOf(m.id),gsec=Math.min(S.sel.sec||0,cq>=3?2:cq),gt=tierP(),rp=Math.round(recPow(S.sel.map,gt)*(.75+.125*gsec)*RPE(MD(S.sel.map))),pw=power(S.ship),cl=pw>=rp?'ok':pw>=rp*.75?'warn':'bad';
  $('goI').innerHTML=`<b>${I('map')} ${m.name} · ${SECT[gsec].n}${gt>1?' · Tier '+gt:''}</b><span class="${cl}" title="Your power vs recommended">${I('power')}${num(pw)} / ${num(rp)} ${cl==='ok'?'ready':cl==='warn'?'risky':'underpowered'}</span>`;
- $('goRun').innerHTML=`Launch<span class="gsn"> ${SHIPS[S.ship].name}</span>`;{const ge=$('goEnd');if(!ge.dataset.r){ge.dataset.r=1;ge.classList.add('idleBtn');ge.innerHTML=`<span class="ibI">${I('clock')}<i></i></span><span class="ibT"><b>Idle</b><small>Auto-farm</small></span>`}ge.classList.toggle('isNew',!S.idleUsed);if(!S.idleUsed&&S.hintro&&S.st.runs>=2&&!HINTRO.on)tip('idle','Idle Endless','Stepping away? Tap Idle next to Launch. Your ship flies itself, fights waves and banks credits until you come back.',10)}
- const dots={mis:misCount()+tdReady()+(spReady()?1:0),load:newCount(),gal:S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id]?'!':0,fleet:coOpen()&&!S.coSeen&&!coKey()&&coList().length?'!':0},ups={load:betterCount()>0,fleet:!!bestUp(S.ship)};
- dots.cmd=dots.gal||(cmdNw('gal')?1:0)+(cmdNw('arena')?1:0)+(cmdNw('event')?1:0);brPeek();const isOn=id=>id==='cmd'?CMD.includes(S.tab):S.tab===id;$('tabs').innerHTML=TABS.map(([id,ic,n])=>`<button data-tab="${id}" class="${isOn(id)?'on':''} ${locked(id)?'lk':''}" ${isOn(id)?'aria-current="page"':''}>${I(ic)}${n}${locked(id)?I('lock','lki'):dots[id]?`<span class="dot">${dots[id]}</span>`:ups[id]?`<span class="dot up" aria-label="upgrade available">▲</span>`:''}</button>`).join('');
+ $('goRun').innerHTML=`Launch<span class="gsn"> ${SHIPS[S.ship].name}</span>`;{const ge=$('goEnd');if(!ge.dataset.r){ge.dataset.r=1;ge.classList.add('idleBtn');ge.innerHTML=`<span class="ibI">${I('clock')}<i></i></span><span class="ibT"><b>Idle</b><small>Auto-farm</small></span>`}ge.classList.toggle('isNew',!S.idleUsed&&S.st.runs>=2);if(!S.idleUsed&&S.hintro&&S.st.runs>=2&&!HINTRO.on)tip('idle','Idle Endless','Stepping away? Tap Idle next to Launch. Your ship flies itself, fights waves and banks credits until you come back.',10)}
+ const nw4=newP(4),dots={mis:misCount()+(seasonOn()?tdReady():0)+(spReady()?1:0),load:nw4?0:newCount(),gal:S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id]?'!':0,fleet:coOpen()&&!S.coSeen&&!coKey()&&coList().length?'!':0},ups={load:betterCount()>0,fleet:!!bestUp(S.ship)};
+ dots.cmd=dots.gal||(nw4?0:(cmdNw('gal')?1:0)+(cmdNw('arena')?1:0)+(cmdNw('event')?1:0));brPeek();const isOn=id=>id==='cmd'?CMD.includes(S.tab):S.tab===id;$('tabs').innerHTML=TABS.map(([id,ic,n])=>`<button data-tab="${id}" class="${isOn(id)?'on':''} ${locked(id)?'lk':''}" ${isOn(id)?'aria-current="page"':''}>${I(ic)}${n}${locked(id)?I('lock','lki'):dots[id]?`<span class="dot">${dots[id]}</span>`:ups[id]?`<span class="dot up" aria-label="upgrade available">▲</span>`:''}</button>`).join('');
 }
-function renderMenu(){if(BM.pend&&!G){const l=BM.pend;BM.pend=null;bmApply(l,1)}idleResume();ensureMis();tdSweep();setTimeout(renderNext,0);if(S.tab==='fleet'&&coOpen()&&!S.coSeen){S.coSeen=1;save()}
+function renderMenu(){try{opensCheck()}catch(_){}if(BM.pend&&!G){const l=BM.pend;BM.pend=null;bmApply(l,1)}idleResume();ensureMis();tdSweep();setTimeout(renderNext,0);if(S.tab==='fleet'&&coOpen()&&!S.coSeen){S.coSeen=1;save()}
  if(!HINTRO.on&&!G&&coOpen()&&!S.coSeen&&!coKey()&&coList().length)tip('copilot','Copilot unlocked','Pilot level '+CO.LV+': one of your other ships can now fly beside you in every fight. Open Fleet and choose your copilot.',12);if((S.tab==='gal'||S.tab==='arena')&&!locked(S.tab)&&!(S.cmdSeen&&S.cmdSeen[S.tab])){S.cmdSeen=S.cmdSeen||{};S.cmdSeen[S.tab]=1;save()}
  if(!HINTRO.on&&!G&&S.st.runs>=2&&S.tab!=='gal'&&galNew())tip('gal_first','The Galaxy is open','Go to Command, then Galaxy, and claim a free star system. It pays credits every hour, even while you are offline.',10);
  if(!HINTRO.on){const TT={gal:['Galaxy','Tap a system, then warp in and win a short siege to own it. Owned systems pay credits every hour.'],arena:['Arena','Five pilots, one sector. Level up and take each other down. Highest score at 4:00 wins.'],fleet:['Fleet','Upgrades stack per ship. The fleet power number in the top bar sums them up.'],load:['Loot','Green arrows mean a part beats what you have on. Auto-equip picks your best.'],mis:['Missions','Claim missions to level the Tour of Duty track. Tap Go on any mission to jump straight to it.']};const tt=TT[S.tab];if(tt)tip('tab_'+S.tab,tt[0],tt[1])}if(!HINTRO.on&&!G&&S.tab==='fleet'&&S.st.runs>=3&&bmShop()&&bmOpen())tip('bm_open','The Black Market is open','Three venom ships that no shipyard sells. Fleet, then Black Market.',10);renderTop();
@@ -4749,7 +4770,7 @@ function tabFleet(){
  if(!FLV.seg||FLV.for!==S.view){FLV.seg=flSegOf(S.view);FLV.for=S.view;FLV.yx=true}
  const nOwn=Object.keys(S.fleet).filter(k=>SHIPS[k]).length,buy=SHIPK.some(flCanBuy);
  if(FLV.seg==='bm'&&!bmShop())FLV.seg='own';if(FLV.seg==='bm'&&!S.bmSeen){S.bmSeen=1;save()}
- const tabs=[['own','fleet','My ships',`<em>${nOwn}</em>`],['yard','cred','Shipyard',buy?'<span class="dot nw" aria-label="a ship you can buy"></span>':''],['titan','star','Titans',''],...(bmShop()?[['bm','venom','Market',S.bmSeen?'':'<span class="dot nw" aria-label="new"></span>']]:[])],seg=FLV.seg;
+ const tabs=[['own','fleet','My ships',`<em>${nOwn}</em>`],['yard','cred','Shipyard',buy?'<span class="dot nw" aria-label="a ship you can buy"></span>':''],...(titanTab()||FLV.seg==='titan'?[['titan','star','Titans','']]:[]),...(bmShop()&&(marketTab()||FLV.seg==='bm')?[['bm','venom','Market',S.bmSeen?'':'<span class="dot nw" aria-label="new"></span>']]:[])],seg=FLV.seg;
  return`<div class="cmdSub flSeg" role="tablist" aria-label="Fleet pages">${tabs.map(([id,ic,n,x])=>`<button role="tab" class="${seg===id?'on':''}" aria-selected="${seg===id}" data-fseg="${id}">${I(ic)}${n}${x}</button>`).join('')}</div>`+(seg==='yard'?flYard():seg==='titan'?`<div style="margin-top:4px">${capCard()}${titanCards()}</div>`:seg==='bm'?flBM():flMine())}
 function flMine(){const ck=coKey(),k=S.fleet[S.view]?S.view:S.ship,own=S.fleet[k],list=coOpen()?coList():[];
  const order=[S.ship,...(ck?[ck]:[]),...Object.keys(S.fleet).filter(x=>SHIPS[x]&&x!==S.ship&&x!==ck).sort((a,b)=>power(b)-power(a))];
@@ -4963,7 +4984,7 @@ function tabMis(){ensureMis();const t=tdState(),lv=tdLvl(t),into=t.xp-lv*TD.XPL,
  const nm=[10,20,25,30,40,50].find(x=>x>lv),nmr=nm?tdReward(nm,'en'):null;
  const s=S.sup,sr=supReady(),next=sr?(()=>{const y=new Date();y.setDate(y.getDate()-1);return s.day===dayKey(y)?s.streak+1:1})():s.streak,shown=Math.min(7,next);
  const all=misAll(),nr=all.filter(misReady).length;
- return spHTML()+`<div class="season" style="--sc:${pc}"><div class="sbg" aria-hidden="true"></div>
+ return spHTML()+(seasonOn()?`<div class="season" style="--sc:${pc}"><div class="sbg" aria-hidden="true"></div>
   <div class="stop"><div class="semb"><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="currentColor" stroke-width="3"/><polygon points="50,16 80,33 80,67 50,84 20,67 20,33" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/></svg><b>${sn}</b></div>
   <div class="stxt"><small>TOUR OF DUTY · SEASON ${sn}</small><h2>${tdName(sn).toUpperCase()}</h2><span>${I('clock')} ${dur(left)} left in the season</span></div>
   <div class="slv"><b>${maxed?'50+':lv}</b><span>TOUR LEVEL</span></div></div>
@@ -4973,13 +4994,13 @@ function tabMis(){ensureMis();const t=tdState(),lv=tdLvl(t),into=t.xp-lv*TD.XPL,
  </div>
  ${railHTML(t,lv)}
  ${ready?`<button class="big pri glowb" data-tdall style="width:100%;margin-top:10px">Claim ${ready} Tour reward${ready>1?'s':''}</button>`:''}
- <div class="tdT">${TRK.map(tr=>{const own=tdOwn(t,tr.k);return`<div style="--c:${tr.col}" class="${own?'own':''}"><b>${tr.n}</b><span>${own?'Active':tr.sub}</span>${own?'':tr.k==='co'?`<button class="btn ${S.cr>=TD_COST?'g':''}" data-tdbuy ${S.cr>=TD_COST?'':'disabled'}>${I('cred')}${num(TD_COST)}</button>`:`<button class="btn" data-pro="open">★ Go Pro</button>`}</div>`}).join('')}</div>
- <h3 class="sh">SUPPLY BEACON<span class="mut">+${TDX.sup} Tour XP daily</span></h3>
+ <div class="tdT">${TRK.map(tr=>{const own=tdOwn(t,tr.k);return`<div style="--c:${tr.col}" class="${own?'own':''}"><b>${tr.n}</b><span>${own?'Active':tr.sub}</span>${own?'':tr.k==='co'?`<button class="btn ${S.cr>=TD_COST?'g':''}" data-tdbuy ${S.cr>=TD_COST?'':'disabled'}>${I('cred')}${num(TD_COST)}</button>`:`<button class="btn" data-pro="open">★ Go Pro</button>`}</div>`}).join('')}</div>`:'')+`
+ <h3 class="sh">SUPPLY BEACON<span class="mut">${seasonOn()?`+${TDX.sup} Tour XP daily`:'a free drop every day'}</span></h3>
  <div class="beacon ${sr?'rdy':''}"><span class="bpulse">${I('crate')}</span><div class="bb"><b>${sr?`Day ${next} drop ready`:'Beacon recharging'}</b><small>${sr?`${num((100+50*shown)*(proOn()?PX.sup:1))} credits${next%3===0?' + rare part':''}`:`Next drop in ${dur(untilMid())}`}</small>
   <div class="bdays">${Array.from({length:7},(_,i)=>`<i class="${i<shown?'f':''} ${(i+1)%3===0?'b':''} ${sr&&i===shown-1?'now':''}"><em>${i+1}</em></i>`).join('')}</div></div>
   <button class="btn ${sr?'g':''}" data-sup ${sr?'':'disabled'}>${sr?'Collect':'Collected'}</button></div>
  ${misTabs()}
- <p class="mut" style="margin-top:12px;font-size:12.5px">Orders fill your Tour of Duty track. Progress counts at the end of each run, win or lose.</p>`}
+ <p class="mut" style="margin-top:12px;font-size:12.5px">${seasonOn()?'Orders fill your Tour of Duty track. ':'Tour of Duty, the season track, opens at pilot level 4. '}Progress counts at the end of each run, win or lose.</p>`}
 
 function misTabs(){const tb=S.misTab||'d',D=S.mis.daily,W=S.mis.weekly,M=S.mis.monthly||[],cnt=l=>l.filter(misReady).length+0;
  const tabs=[['d','Daily',cnt(D)+(bonusReady('d')?1:0),dur(untilMid())],['w','Weekly',cnt(W)+(bonusReady('w')?1:0),dur(untilWeek())],['m','Monthly',cnt(M)+(bonusReady('m')?1:0),dur(untilMonth())],['l','Lifetime',lifeN(),'never resets']];

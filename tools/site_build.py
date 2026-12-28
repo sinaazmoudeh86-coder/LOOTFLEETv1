@@ -271,8 +271,7 @@ INDEX = f'''
   <h1><span style="display:block;font-size:.34em;letter-spacing:.1em;text-transform:uppercase;color:var(--cy);margin-bottom:.45em">Free 3D space shooter game</span>Build a fleet.<br><em>Take the galaxy.</em></h1>
   <p class="lead">Loot Fleet is a free neon 3D space shooter you play right in your browser. Level up in the middle of a fight, loot rare parts, claim territory that pays you every hour, and take on four rival pilots in the Arena.</p>
   <div class="wb" id="wb"></div><div id="wbSu" hidden>{su_row('wb','Or save it in one tap')}</div>
-  <div class="hdef"><div class="acts"><a class="btn pri lg" href="game.html" data-cta="hero">{I('play')}Play free now</a></div>
-  {su_row('hero')}</div>
+  <div class="hdef"><div class="acts"><a class="btn pri lg" href="game.html" data-cta="hero">{I('play')}Play free now</a></div></div>
   <p class="micro"><span class="nv1">Your first flight needs no sign-up: tap Play and you're flying in seconds. </span><span class="nv2">Have an account already? <a href="game.html#login" data-cta="hero-login" style="color:var(--cy)">Log in</a>. </span>Also on the <a href="https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473" data-cta="appstore" rel="noopener" style="color:var(--cy)">App Store</a> and <a href="https://play.google.com/store/apps/details?id=com.lootfleet.app" data-cta="googleplay" rel="noopener" style="color:var(--cy)">Google Play</a>.</p>
   <div class="chips"><span>{I('check')}Free to play</span><span>{I('phone')}Phone, tablet or desktop</span><span>{I('check')}No sign-up to start</span><span>{I('cloud')}Free account saves your fleet</span></div>
  </div>

@@ -31,7 +31,13 @@
    "url": "https://www.facebook.com/reel/4753762324868376/",
    "thumb": "img/fb/reel_3.webp",
    "platform": "facebook_reel",
-   "posted_by": "evening session (Windows Chrome)"
+   "posted_by": "evening session (Windows Chrome)",
+   "stats": {
+    "read": "2026-12-27T20:10-06:00",
+    "views": 46,
+    "likes": 2,
+    "comments": 0
+   }
   },
   {
    "date": "2026-12-24",
@@ -47,7 +53,13 @@
    "platform": "facebook_reel",
    "posted_by": "evening session (Windows Chrome), scheduled in Facebook's planner",
    "at": "2026-12-24T19:16-06:00",
-   "url": "https://www.facebook.com/reel/1581472520406861/"
+   "url": "https://www.facebook.com/reel/1581472520406861/",
+   "stats": {
+    "read": "2026-12-27T20:10-06:00",
+    "views": 47,
+    "likes": 2,
+    "comments": 0
+   }
   },
   {
    "date": "2026-12-27",
@@ -61,7 +73,13 @@
    "posted_by": "interactive session (Windows Chrome)",
    "at": "2026-12-27T17:25-06:00",
    "url": "https://www.facebook.com/reel/1935028987664644/",
-   "youtube": "https://youtube.com/shorts/Q1dRnygJ1IY"
+   "youtube": "https://youtube.com/shorts/Q1dRnygJ1IY",
+   "stats": {
+    "read": "2026-12-27T20:10-06:00",
+    "views": 55,
+    "likes": 0,
+    "comments": 0
+   }
   },
   {
    "at": "2026-12-27T17:41-06:00",
@@ -81,7 +99,13 @@
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/30519214621013527/",
-   "youtube": "https://youtube.com/shorts/AzM4XxpxCC8"
+   "youtube": "https://youtube.com/shorts/AzM4XxpxCC8",
+   "stats": {
+    "read": "2026-12-27T20:10-06:00",
+    "views": 30,
+    "likes": 1,
+    "comments": 0
+   }
   },
   {
    "at": "2026-12-27T18:14-06:00",
@@ -99,6 +123,32 @@
    "platform": "youtube_short",
    "posted_by": "interactive session",
    "youtube": "https://youtube.com/shorts/RBPrR7kIlO8"
+  },
+  {
+   "at": "2026-12-27T20:33-06:00",
+   "date": "2026-12-27",
+   "reel": "reel_8",
+   "format": "tile",
+   "scene": "swarm",
+   "ship": "onyx",
+   "tier": 5,
+   "feature": "new build: cryo + prism + blades",
+   "hook": "Freeze them. Then shred them.",
+   "hook_style": "build showcase",
+   "beats": [
+    "FREEZE THEM. THEN SHRED THEM",
+    "CRYO PULSE",
+    "PRISM SHARDS SPLIT ON IMPACT",
+    "STORM BLADES SPIN AROUND YOU",
+    "PICK YOUR BUILD EVERY LEVEL (cards screen)"
+   ],
+   "caption_angle": "build explained card by card",
+   "tags": "#lootfleet #survivorslike #vampiresurvivorslike #spaceshooter #browsergame #html5game #indiedev",
+   "experiment": "first tile-format reel on Facebook (vs full-screen)",
+   "thumb": "img/fb/reel_8.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/1202933389346488/"
   }
  ]
 }

@@ -115,3 +115,11 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 ## YouTube (2026-12-27)
 - Channel LootFleet, @LootFleetGame, id UCIgPL813PPPPZBeBJgFLAXg. Every Facebook reel also goes up as a Short, through YouTube Studio in Sina's Chrome. API uploads are not an option: YouTube keeps videos from unaudited API projects private.
 - Links in descriptions become clickable only after a one-time channel verification (Sina).
+
+## Daily read 2026-12-27 (20:06 CST run)
+- Facebook views (fb-stats, 20:10 CST): Arc lightning autopilot (Dec 23) 124, low orbit T4 74, "I picked every splash upgrade. Oops." 73, boss reel_5 55 (3 h old), freeze/burn/stun fighters 51, browser/free 47, you-only-steer 46, chain lightning reel_6 30 (2.5 h old). Old summer posts 150-458 (months of accumulation).
+- Winning so far: satisfying combat effects (lightning, splash chaos) and self-deprecating build hooks beat plain claims ("free in browser", "you only steer"). Likes stay at 0-2 and comments at 0 everywhere: reach, not engagement, is the bottleneck.
+- No YouTube view counts in the log yet (yt_views empty), so no cross-platform comparison.
+- Tile vs full-screen: reel_8 (cryo + prism + blades build) is the first tile reel on Facebook. Compare it against reel_6 at the same age next run.
+- Accounts: 0 new in the last 24 h (160 total).
+- Changing: keep tile format; ~70% of the next reels lean on effect-heavy builds (arc chain, splash, freeze) and build-crafting hooks; ~30% experiments (bosses mid-clip, galaxy map menu beats).

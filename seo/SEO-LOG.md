@@ -248,3 +248,32 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   queries hitting /guides#builds.
 - Next: GSC/GA4 pull + sitemap resubmit (needs a run with Chrome: turn on "Require this computer" for this task).
   Monday 12-28 run owes the weekly AEO citation checks and a 7-day trend.
+
+## 2026-12-28 (daily routine run, 13:10, Monday)
+- Data: NOT AVAILABLE. No Chrome in this cloud run (no browser tools), so no Search Console or GA4 pull and no
+  sitemap resubmit (owed for /space-battle-game, /spaceship-upgrade-game, /auto-shooter-game, /mobile-space-shooter).
+  Latest real data is still the 2026-12-21 baseline (GA4 28d: 18 sessions, 100% Direct, 0 Organic).
+  7-day trend: none measurable (no GSC/GA4 access all week).
+- Weekly AEO check (WebSearch only): lootfleet.com did not show up for any player question, nor for "Loot Fleet space
+  shooter game" or "lootfleet.com" itself; lootfleet.itch.io didn't either. Results are dominated by itch.io
+  "games-like" and tag pages (space, roguelike, survivor-like) and single itch.io games. Logged in seo/QUESTIONS.md
+  (new question #17, space roguelite). IndexNow is working (latest run: HTTP 200, 8 URLs), so Bing has been told.
+- Shipped (commit d16f5da on main, Vercel: success; v2-launch cbd8ce3, adapted: no defensive systems, iPhone app only):
+  - /roguelite-games retargeted to "space roguelite game" (more winnable than the portal-owned head term "roguelite
+    games"; SERP is playable itch.io/Steam game pages, so a game page fits). Title "Space Roguelite Game: Free 3D Runs
+    in Your Browser · Loot Fleet". Expanded from 4 thin paragraphs to 5 sections + 4 FAQs (~1,100 words): rerolls
+    (1 per run, +1 with reactor level 5), world modifiers (Ember Reach spitters, Violet Rift brutes, Static Field
+    elites ×2, Singularity gravity), meta progression + Campaign Tier 2, "a lost run still pays" (credits/XP for kills
+    and time, picked-up parts kept, one revive per run), damage report with avg/peak DPS. All checked in the source.
+  - /shoot-em-up-games expanded to 5 sections + 4 FAQs (~1,200 words): per-world enemies, shielded elites from
+    threat 5, telegraphed boss beams, Endless gauntlet, Titan Breach daily event (wave 20, top 5 win a cache),
+    4-minute five-pilot Arena, ship ladder; new FAQ "Is Loot Fleet a bullet hell?" linking /bullet-heaven-games.
+    Contextual links to /auto-shooter-game and /spaceship-games.
+  - Homepage reel cards rebuilt from tools/reel/log.json (reel 9 was logged but not yet built).
+- Top 3 opportunities this week: (1) a Chrome run for the first real GSC/GA4 pull + sitemap resubmit (turn on
+  "Require this computer" for this task); (2) itch.io page tags/description (space, roguelite, survivor-like,
+  bullet heaven): itch.io tag pages own almost every SERP we target, so the itch listing is our fastest visibility
+  (needs a browser); (3) CrazyGames submission when it reopens Jan 10, plus expanding the remaining thin older pages
+  (/free-space-games, /chromebook-games, /browser-games-no-download, /idle-space-game).
+- Watch: "space roguelite" and "shoot em up game online" impressions once GSC data exists; brand query "loot fleet"
+  indexing in Bing/Google.

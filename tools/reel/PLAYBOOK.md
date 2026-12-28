@@ -106,3 +106,12 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - First API reel: reel_6, 13 MB at 8 Mbps, posted in under a minute. A 12 s capture took about 5 minutes.
 - reel_5 posted by hand 2026-12-27 17:25 CST. The composer showed "0 links left" for the Page, so captions there should say "Search Loot Fleet" instead of a web address.
 - Cadence since 2026-12-27 (Sina: "3 a day"): one reel per run at about 12:06, 17:06 and 20:06 Central. This replaces the older hourly and 2-per-run notes above.
+
+## Tile format (2026-12-27, Sina: the App Store tile designs did well, "use that logic for facebook posts")
+- Default from now on: tile.py. Gameplay in a phone frame, headline and sub line above, 4 to 6 beats that tell the story of one feature, original music, end card. Example: story-example.json, reel_7.
+- capture.py --tall gives the phone-shaped picture; --bossat 4.5 brings the boss in mid-clip.
+- publish_media.sh keeps the newest 12 files. Always publish the -small.mp4 too: the YouTube Shorts task uploads it.
+
+## YouTube (2026-12-27)
+- Channel LootFleet, @LootFleetGame, id UCIgPL813PPPPZBeBJgFLAXg. Every Facebook reel also goes up as a Short, through YouTube Studio in Sina's Chrome. API uploads are not an option: YouTube keeps videos from unaudited API projects private.
+- Links in descriptions become clickable only after a one-time channel verification (Sina).

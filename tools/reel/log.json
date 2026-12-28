@@ -60,7 +60,8 @@
    "platform": "facebook_reel",
    "posted_by": "interactive session (Windows Chrome)",
    "at": "2026-12-27T17:25-06:00",
-   "url": "https://www.facebook.com/reel/1935028987664644/"
+   "url": "https://www.facebook.com/reel/1935028987664644/",
+   "youtube": "https://youtube.com/shorts/Q1dRnygJ1IY"
   },
   {
    "at": "2026-12-27T17:41-06:00",
@@ -79,7 +80,25 @@
    "thumb": "img/fb/reel_6.webp",
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
-   "url": "https://www.facebook.com/reel/30519214621013527/"
+   "url": "https://www.facebook.com/reel/30519214621013527/",
+   "youtube": "https://youtube.com/shorts/AzM4XxpxCC8"
+  },
+  {
+   "at": "2026-12-27T18:14-06:00",
+   "date": "2026-12-27",
+   "reel": "reel_7",
+   "format": "tile",
+   "scene": "boss",
+   "ship": "sovereign",
+   "tier": 3,
+   "feature": "core loop in four beats",
+   "hook": "You steer. The guns do the rest.",
+   "hook_style": "feature story",
+   "experiment": "first tile-style video (phone frame, headline beats, music)",
+   "thumb": "img/fb/reel_7.webp",
+   "platform": "youtube_short",
+   "posted_by": "interactive session",
+   "youtube": "https://youtube.com/shorts/RBPrR7kIlO8"
   }
  ]
 }

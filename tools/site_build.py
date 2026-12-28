@@ -342,6 +342,7 @@ INDEX = f'''
     <li><span><b>Shields and cooldowns.</b> A captured system is shielded for 6 hours. Lose a siege and you regroup for 10 minutes before trying that system again.</span></li>
     <li><span><b>Claim systems with a short siege.</b> Warp in, survive, destroy the garrison, and the system is yours.</span></li>
     <li><span><b>Build citadels up to rank 5.</b> Each rank multiplies the system's output and makes it harder for other pilots to siege.</span></li>
+    <li><span><b>Found a Capitol City.</b> It pays 100× and forges a super titan, and the whole server can come for it.</span></li>
     <li><span><b>Hold touching systems</b> for Cluster, Compact and Dominion block bonuses.</span></li>
     <li><span><b>Your systems stay yours.</b> AI factions fight each other for open space, but only another pilot can take a system you hold, and only after its 6-hour shield drops.</span></li>
     <li><span><b>Earn while you're away.</b> Territory pays credits even when you're offline.</span></li>
@@ -471,7 +472,7 @@ page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Downl
 # ------------------------------------------------------------------ guide
 ship_rows = ''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td class="m">{cl}</td><td class="m">{r}</td><td class="m">{credits(cost)}</td><td class="m">{sig}</td></tr>' for k,n,cl,r,cost,c,sig in SHIPS)
 GUIDE = f'''<div class="wrap doc">
-<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#defense">Defensive systems</a><a href="#builds">Build ideas</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#copilot">Copilot</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Missions and Tour</a><a href="#breach">Titan Breach</a><a href="#chat">Fleet chat</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
+<nav class="toc" aria-label="On this page"><a href="#start">Getting started</a><a href="#newpilot">New pilot help</a><a href="#combat">Combat</a><a href="#weapons">Weapons and cards</a><a href="#defense">Defensive systems</a><a href="#builds">Build ideas</a><a href="#sectors">Campaign</a><a href="#ships">Ships</a><a href="#copilot">Copilot</a><a href="#loadout">Loot and loadout</a><a href="#galaxy">Galaxy</a><a href="#arena">Arena</a><a href="#tour">Missions and Tour</a><a href="#capitol">Capitol City</a><a href="#breach">Titan Breach</a><a href="#chat">Fleet chat</a><a href="#pro">Loot Fleet Pro</a><a href="#controls">Controls</a></nav>
 <article class="prose">
 {crumbs("Player guide")}<span class="kick">Player guide</span>
 <h1>How to play Loot Fleet</h1>
@@ -615,6 +616,16 @@ GUIDE = f'''<div class="wrap doc">
 <li><b>Tour of Duty:</b> seasons last 8 weeks and have 50 levels on a horizontal reward rail. Claiming a daily mission adds 50 Tour XP, a weekly 150 and a monthly 300.</li>
 <li><b>Tracks:</b> Enlisted (free), Commissioned (20,000 credits per season) and Admiralty (included with Pro). Tracks stack, so you claim every track you own on each level. Level 25 unlocks the season ship paint on paid tracks, level 50 pays legendary parts, and every 250 XP past 50 is a bonus cache.</li></ul>
 
+<h2 id="capitol">Capitol City and the Imperion</h2>
+<p>A <b>Capitol City</b> is the seat of your empire. Each pilot can have one, on any normal system whose citadel is rank 5. It costs 25 million credits and takes 24 hours to build. Nobody can attack it during those 24 hours.</p>
+<ul><li><b>Income:</b> while the city stands, its system pays 100 times its normal rate. Outer rings pay far more, but rivals are closer.</li>
+<li><b>Who can attack:</b> only a pilot who holds one of the six systems around the city. Hold the whole ring yourself and a rival has to break it first.</li>
+<li><b>The siege:</b> three stages. Destroy six bastions, crack the dome before the bastions are rebuilt, then beat the Capitol Guardian and a copy of the owner's flagship. Each attacker gets one try every 4 hours.</li>
+<li><b>48 hours:</b> if your city falls, its income and its Forge stop, and you have 48 hours to win it back. You don't need a neighboring system to try, and you can try once an hour. A city you win back is shielded for 24 hours.</li>
+<li><b>If time runs out:</b> the city is gone for good, together with every super titan component you had not yet launched. You start over.</li>
+<li><b>City Breaker:</b> the first pilot to capture a city earns a 5 million credit bounty and the City Breaker mark beside their name in fleet chat.</li>
+<li><b>Titan Forge:</b> a standing Capitol runs five forge lines. There are ten components and the ship needs 25 of each. A component costs 30 million credits and takes 24 hours.</li>
+<li><b>Imperion:</b> with all 250 components, launch the super titan for 2.475 billion credits. It is about twice the size and twice the power of a Basilisk, with 40 fighters, the Judgment lance, six orbiting guns, an aura that slows and weakens enemies, and one return from death per run. The full price, city included, is 10 billion credits. It is never sold for money, needs no Pro, and stays yours even if your city later falls.</li></ul>
 <h2 id="breach">Titan Breach and Fleet Mail</h2>
 <p>The Event tab in Command runs one server-wide event a day. You need a free account to enter.</p>
 <ul><li><b>The run:</b> hold the breach through 19 waves. On wave 20, Vorath, the Breach Titan, tears through, and everything you hit it for in the next 3 minutes is your score.</li>

@@ -1,7 +1,7 @@
 // discord-feed-v2 · Loot Fleet live feed -> Discord (see supabase/discord-feed-v2.sql)
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
-const VER = '2.0.0';
+const VER = '2.1.0';
 const GIPHY = Deno.env.get(['GIPHY', 'API', 'KEY'].join('_')) ?? '';
 const MAX_BATTLES = 3;
 const NANO = false; // Nanocores are switched off in the game for now: their feed events are retired without a post
@@ -32,14 +32,20 @@ const COLOR: Record<string, number> = {
   capture: 0xff2e63, steal: 0xff2e63, conquer: 0x3df0ff, singularity: 0xb46bff, tier: 0xe8ff5a,
   level: 0x5d8bff, loot: 0xff4fd8, ship: 0x7dff6a, new_pilot: 0x8a93a8, throne: 0xffd23d, digest: 0x3df0ff, sitrep: 0xff7af5,
   arena_rank: 0x5affd0, nano: 0xff4fd8, god_roll: 0xfff06a, wealth: 0xffc94a, titan_order: 0xffd36a, titan_launch: 0xffd36a, breach_lead: 0xff3d5e, breach_results: 0xff9a3d,
+  cap_found: 0xffb35c, cap_ready: 0x4f78ff, cap_assault: 0xff2a3a, cap_repelled: 0x4f78ff, cap_taken: 0xff1f3a, cap_timer: 0xff9a2a, cap_retaken: 0x4f78ff, cap_destroyed: 0x8a1020, cap_parts: 0x7f9dff, cap_launch: 0xe0dacd,
 };
-const PRIO: Record<string, number> = { breach_results: 99, titan_launch: 98, breach_lead: 97, titan_order: 92, wealth: 70, arena_rank: 72, nano: 65, god_roll: 62, singularity: 100, throne: 95, steal: 90, loot: 80, tier: 75, conquer: 60, capture: 50, ship: 45, level: 40, new_pilot: 10 };
+const PRIO: Record<string, number> = { cap_launch: 120, cap_taken: 118, cap_destroyed: 117, cap_retaken: 116, cap_timer: 114, cap_assault: 112, cap_repelled: 111, cap_ready: 110, cap_found: 109, cap_parts: 108, breach_results: 99, titan_launch: 98, breach_lead: 97, titan_order: 92, wealth: 70, arena_rank: 72, nano: 65, god_roll: 62, singularity: 100, throne: 95, steal: 90, loot: 80, tier: 75, conquer: 60, capture: 50, ship: 45, level: 40, new_pilot: 10 };
 
 const pickG = (a: string[]) => a[Math.floor(Math.random() * a.length)];
 const esc = (s: unknown) => String(s ?? 'A pilot').replace(/[*_~`|>@#\\]/g, '').slice(0, 24) || 'A pilot';
 const fmt = (n: number) => n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(Math.round(n));
+// Capitol City: every event is its own post with the city's picture. @here only when a city falls, in its last six hours, and when an Imperion launches.
+const CAP_PING = new Set(['cap_taken', 'cap_timer6', 'cap_timer1', 'cap_launch']);
+const capPing = (e: Ev) => CAP_PING.has(e.kind === 'cap_timer' ? 'cap_timer' + e.data?.left : e.kind);
 const tile = (id: string) => { const [q, r] = String(id).split(',').map(Number); const ring = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); return `System ${id} · ring ${ring}`; };
 
+const capAt = (d: any) => `**${esc(d.sys) || 'the outer rings'}** (${tile(d.tile)})`;
+const ts = (x: unknown) => Math.floor((Date.parse(String(x)) || Date.now()) / 1000);
 type Ev = { id: number; kind: string; user_id: string | null; name: string | null; data: any; created_at: string };
 type Embed = Record<string, unknown> & { _p: number };
 
@@ -78,8 +84,8 @@ function embedFor(k: string, who: string, d: any, evs: Ev[]): Embed | null {
       return { ...base(`⬢ ${nm.toUpperCase()} NANOCORE · ${who}`, `**${who}** cracked a Nano crate and found a **${nm} Nanocore**: +${[2, 4, 6, 9, 12, 16, 22][r]}% damage, hull and speed plus ${[0, 2, 3, 4, 5, 6, 7][r]} buff slots to roll.${r === 6 ? '\n**A Relic core.** The odds were 0.06%.' : ''}`), color: RCOL[r], thumbnail: { url: ART(`nano-${r}.png`) } }; }
     case 'god_roll': return { ...base(`✦ GOD ROLL · ${who}`, `**${who}** rolled a Nanocore buff line in the **top 5%** of its range.\n-# ${d.n} god roll${d.n == 1 ? '' : 's'} so far`), color: 0xfff06a, thumbnail: { url: ART('nano-6.png') } };
     case 'wealth': { const mk = +d.mark || 0;
-      return { ...base(`💰 ${fmt(mk)} CREDITS · ${who}`, `**${who}** just crossed **${fmt(mk)}** credits in the bank.${mk >= 1e9 ? ' A billionaire commander. Titans cost 1B and up.' : ''}`), color: 0xffc94a, thumbnail: { url: ART('wealth.png') } }; }
-    case 'titan_order': { const k = TITANS.includes(d.ship) ? d.ship : 'aurelion', wk = { aurelion: 1, nyxara: 3, omnarch: 6 }[k as 'aurelion'], cost = { aurelion: '1B', nyxara: '3B', omnarch: '10B' }[k as 'aurelion'];
+      return { ...base(`💰 ${fmt(mk)} CREDITS · ${who}`, `**${who}** just crossed **${fmt(mk)}** credits in the bank.${mk >= 1e9 ? ' A billionaire commander.' : ''}`), color: 0xffc94a, thumbnail: { url: ART('wealth.png') } }; }
+    case 'titan_order': { const k = TITANS.includes(d.ship) ? d.ship : 'aurelion', wk = { aurelion: 1, nyxara: 3, omnarch: 6 }[k as 'aurelion'], cost = { aurelion: '100M', nyxara: '175M', omnarch: '275M' }[k as 'aurelion'];
       return { ...base(`★ A TITAN IS BEING BUILT · ${TITAN_NM[k].toUpperCase()}`, `**${who}** paid **${cost} credits** and laid down the keel of the **${TITAN_NM[k]}**. It leaves the dry dock <t:${Math.floor(Date.parse(d.ready) / 1000)}:R>.\n-# Titan class · Pro only · ${wk} week${wk > 1 ? 's' : ''} to build`), color: 0xffd36a, image: { url: ART(`titan-${k}.jpg`) } }; }
     case 'titan_launch': { const k = (d.ships || []).find((x: string) => TITANS.includes(x)) || 'aurelion';
       return { ...base(`★★ TITAN LAUNCHED · ${TITAN_NM[k].toUpperCase()}`, `The **${TITAN_NM[k]}** has left the dry dock under **${who}**. A colossal ship with its own aura and titan skill is now flying in the galaxy.`), color: 0xffd36a, image: { url: ART(`titan-${k}.jpg`) } }; }
@@ -87,6 +93,18 @@ function embedFor(k: string, who: string, d: any, evs: Ev[]): Embed | null {
     case 'breach_results': { const t = (d.top || []) as any[], md = ['🥇', '🥈', '🥉', '4.', '5.'];
       return { _p: PRIO.breach_results, color: 0xff9a3d, title: `🏆 TITAN BREACH RESULTS · ${d.day}`, url: PLAY, footer: foot, timestamp: new Date().toISOString(), image: { url: ART('breach.jpg') },
         description: (t.map((r, i) => `${md[i]} **${esc(r.name)}** · ${fmt(+r.score)} damage · ${SHIP_NAME(r.ship)}`).join('\n') || '_No one reached the titan._') + `\n\n-# ${d.n} pilot${d.n == 1 ? '' : 's'} fought · ranked caches sent by Fleet Mail · a new breach is open now` }; }
+    case 'cap_found': return { ...base(`🏗 A CAPITOL CITY RISES · ${who}`, `**${who}** paid **25M credits** and broke ground on a Capitol City in ${capAt(d)}. It is finished <t:${ts(d.ready)}:R> and cannot be attacked until then.\n-# A Capitol pays 100× the income and opens the Titan Forge.`), image: { url: ART('cap-build.jpg') } };
+    case 'cap_ready': return { ...base(`🏛 A CAPITOL CITY STANDS · ${who}`, `The dome is up over ${capAt(d)}. **${who}**'s Capitol now earns **100×** and its Titan Forge is lit.\n**Any pilot who holds a neighboring system can lay siege to it.**`), image: { url: ART('cap-city.jpg') } };
+    case 'cap_ring': return base(`⚠ THE RING IS BROKEN · ${esc(d.owner)}'s Capitol`, `**${who}** took a system right next to **${esc(d.owner)}**'s Capitol in ${esc(d.sys)}. A siege can start from there.`);
+    case 'cap_assault': return { ...base(d.retake ? `🚨 ${who} STORMS THEIR OWN CAPITOL` : `🚨 CAPITOL UNDER SIEGE · ${esc(d.owner)}`, d.retake ? `**${who}** is fighting to win the city in ${capAt(d)} back from **${esc(d.holder)}**. Live now.` : `**${who}** is storming **${esc(d.owner)}**'s Capitol City in ${capAt(d)}. Six bastions, the dome, then the owner's flagship. Live now.`), image: { url: ART('cap-siege.jpg') } };
+    case 'cap_repelled': { const st = ['', 'the bastions', 'the dome', 'the last stand'][Math.max(1, Math.min(3, +d.stage || 1))];
+      return base(d.retake ? `🛡 ${esc(d.holder)} KEEPS THE CITY` : `🛡 THE CAPITOL HOLDS · ${esc(d.owner)}`, `**${who}** broke against ${st} at ${capAt(d)}. ${d.retake ? 'The clock is still running.' : 'They can try again in 4 hours.'}`); }
+    case 'cap_taken': return { ...base(`🔥 A CAPITOL HAS FALLEN · ${esc(d.owner)}`, `**${who}** captured **${esc(d.owner)}**'s Capitol City in ${capAt(d)}.\n\n**${esc(d.owner)} must win it back <t:${ts(d.deadline)}:R>** (<t:${ts(d.deadline)}:f>) or the city and every super titan component in it are gone for good.\n-# City Breaker: ${who}`), image: { url: ART('cap-held.jpg') } };
+    case 'cap_timer': return { ...base(`⏳ ${d.left} HOUR${d.left == 1 ? '' : 'S'} TO SAVE ${who.toUpperCase()}'S CAPITOL`, `**${esc(d.holder)}** still holds the city in ${capAt(d)}. It burns <t:${ts(d.deadline)}:R> unless **${who}** takes it back.`), image: { url: ART('cap-held.jpg') } };
+    case 'cap_retaken': return { ...base(`⚔ THE CAPITOL IS FREE · ${who}`, `**${who}** broke **${esc(d.holder)}**'s occupation and won the city in ${capAt(d)} back. The dome is shielded for 24 hours.`), image: { url: ART('cap-city.jpg') } };
+    case 'cap_destroyed': return { ...base(`💥 A CAPITOL IS DESTROYED · ${who}`, `Forty-eight hours, and no rescue. **${esc(d.holder)}** burned **${who}**'s Capitol City to the ground${+d.lost > 0 ? `, and **${+d.lost} super titan components** with it` : ''}. The system in ${capAt(d)} is theirs. **${who}** starts over.`), image: { url: ART('cap-held.jpg') } };
+    case 'cap_parts': return { ...base(`⚒ SUPER TITAN ${d.parts}/250 · ${who}`, `**${who}**'s forge has finished **${d.parts} of 250** components for an **Imperion**. The dry dock hangs over ${capAt(d)}.${+d.parts >= 175 ? ' If anyone wants to stop it, now is the time.' : ''}`), thumbnail: { url: ART('imperion.jpg') } };
+    case 'cap_launch': return { ...base(`👑 THE IMPERION HAS LAUNCHED · ${who.toUpperCase()}`, `Two hundred and fifty components. **Ten billion credits.** **${who}** commands ${+d.nth === 1 ? '**the first super titan in Loot Fleet history**' : `super titan number **${+d.nth || '?'}**`}: the **Imperion**, twice a Basilisk in size and in power.`), image: { url: ART('imperion.jpg') } };
     case 'ship': {
       const ships: string[] = evs.flatMap(e => e.data.ships || []).filter((s: string) => SHIPS.indexOf(s) >= 10);
       if (ships.some(s => TITANS.includes(s))) return null;
@@ -274,6 +292,12 @@ Deno.serve(async (req) => {
   if (battles.length) {
     const { data: terr } = await db.from('territory_v2').select('tile_id,owner_id');
     for (const e of battles) { if (await battlePost(e, terr ?? [])) { done.add(e.id); await db.from('feed_v2_events').update({ posted_at: new Date().toISOString() }).eq('id', e.id); } }
+  }
+  // Capitol City events are never folded together and each goes out as its own message, so the clock and the picture belong to one city
+  for (const e of fresh.filter(e => e.kind.startsWith('cap_')).slice(0, 6)) {
+    const em = embedFor(e.kind, esc(e.name), e.data ?? {}, [e]);
+    if (em) { const { _p, ...x } = em; const ping = capPing(e); if (!await post({ ...(ping ? { content: '@here', allowed_mentions: { parse: ['everyone'] } } : {}), embeds: [x] })) continue; }
+    done.add(e.id); await db.from('feed_v2_events').update({ posted_at: new Date().toISOString() }).eq('id', e.id);
   }
   // group by pilot + kind (captures from another pilot are "steals")
   const groups = new Map<string, Ev[]>();

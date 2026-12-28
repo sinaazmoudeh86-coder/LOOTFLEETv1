@@ -374,7 +374,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
  </aside>
 </div>
 <div id="galH" class="hide"><div class="gctl"><button class="btn" data-gv="in" aria-label="Zoom in">+</button><button class="btn" data-gv="out" aria-label="Zoom out">−</button><button class="btn" data-gv="rot" aria-label="Rotate">⟳</button><button class="btn" data-gv="home" aria-label="Center on home">⌂</button></div><div class="gleg"><span style="--c:#3df0ff">You</span><span style="--c:#ff2e63">Enemy pilot</span><span style="--c:#ffb02e">Natural citadel</span><span style="--c:#e8ff5a">Boss system</span><span style="--c:#a39bcc">Unclaimed</span><span style="--c:#3a3a8a">Locked ring</span><span style="--c:#7ff8ff">Income stream</span></div></div>
-<div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><button id="chatB" class="hide" type="button" aria-label="Fleet chat"></button><section id="chatP" class="hide" aria-label="Fleet chat"></section><div id="mailM" class="hide" role="dialog" aria-modal="true" aria-label="Fleet Mail"></div><div id="dayM" class="hide" role="dialog" aria-modal="true" aria-label="Today in Loot Fleet"></div><div id="proM" class="hide"></div><div id="rankM" class="hide" role="dialog" aria-modal="true" aria-label="Pilot profile"></div><div id="alertM" class="hide" role="dialog" aria-modal="true" aria-label="Under attack"></div>
+<div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><button id="chatB" class="hide" type="button" aria-label="Fleet chat"></button><section id="chatP" class="hide" aria-label="Fleet chat"></section><div id="mailM" class="hide" role="dialog" aria-modal="true" aria-label="Fleet Mail"></div><div id="dayM" class="hide" role="dialog" aria-modal="true" aria-label="Today in Loot Fleet"></div><div id="proM" class="hide"></div><div id="rankM" class="hide" role="dialog" aria-modal="true" aria-label="Pilot profile"></div><div id="capM" class="hide" role="dialog" aria-modal="true" aria-label="Titan Forge"></div><div id="alertM" class="hide" role="dialog" aria-modal="true" aria-label="Under attack"></div>
 <div id="asb" class="hide"></div><div id="sesM" class="hide"></div>
 <style>
 .galv #tag{display:none}
@@ -466,6 +466,22 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 @media(max-width:600px){#asb{top:auto;bottom:120px;left:8px;width:200px;font-size:11px}body:has(#lvl.live:not(.hide)) #asb{display:none}}
 </style>
 <style>
+#capM{position:fixed;inset:0;z-index:64;display:grid;place-items:center;background:rgba(3,4,12,.84);backdrop-filter:blur(6px);padding:10px}#capM.hide{display:none}
+.capC{width:min(860px,100%);max-height:calc(100dvh - 20px);overflow:auto;border-radius:18px;padding:16px;background:linear-gradient(180deg,#0b1130,#070616 45%);border:1px solid rgba(143,176,255,.4);box-shadow:0 0 50px rgba(36,80,255,.28)}
+.cfH{display:flex;align-items:center;gap:10px}.cfH>div{flex:1}.cfH small,.capT>small,.capOf small,.capB small{font-size:11px;letter-spacing:.12em;color:#8fb0ff}.cfH h2{margin:0;font-size:28px;letter-spacing:.04em}.cfCr{display:flex;align-items:center;gap:5px;font-weight:700}.cfCr .ic{width:17px;height:17px;color:var(--gd)}
+.cfD{position:relative;margin-top:8px;border-radius:14px;background:radial-gradient(ellipse at 50% 60%,rgba(36,80,255,.24),rgba(5,6,20,.2) 70%);overflow:hidden}.cfD canvas,.capT canvas{border:0!important;background:none!important}.cfD canvas{display:block;width:min(560px,100%);height:auto;margin:0 auto}.cfN{position:absolute;left:14px;bottom:10px}.cfN b{display:block;font-size:34px;line-height:1}.cfN b em{font-style:normal;font-size:17px;color:var(--dim)}.cfN span{font-size:12px;color:var(--dim)}.cfT{height:8px!important;margin:8px 0 4px}.capC .tbar,.capT .tbar{height:6px;border-radius:4px;background:rgba(143,176,255,.16);overflow:hidden}.capC .tbar i,.capT .tbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#4f78ff,#a9c0ff)}.cfP.ok .tbar i{background:var(--lm)}
+.cfW{margin-top:10px;padding:12px;border-radius:12px;background:rgba(143,176,255,.08);border:1px solid rgba(143,176,255,.3)}.cfW.bad{background:rgba(255,46,74,.1);border-color:rgba(255,46,74,.5)}.cfW p{margin:4px 0 0;font-size:13.5px;color:var(--dim)}.cfW .btn{margin-top:10px}
+.capC .big.pri{width:100%;margin-top:10px}.cfGo{animation:cfgo 1.6s ease-in-out infinite}@keyframes cfgo{50%{box-shadow:0 0 34px rgba(143,176,255,.8)}}@media(prefers-reduced-motion:reduce){.cfGo{animation:none}}
+.cfLs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.cfL{position:relative;overflow:hidden;padding:9px 10px 12px;border-radius:10px;background:rgba(143,176,255,.09);border:1px solid rgba(143,176,255,.3);min-width:0}.cfL b{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cfL span{font-size:12px;color:var(--dim)}.cfL i{position:absolute;left:0;bottom:0;height:3px;background:#ffb35c}.cfL.em{opacity:.6;border-style:dashed}.cfAll{margin-top:8px;width:100%;justify-content:center;min-height:44px}
+.cfG{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.cfP{display:flex;flex-direction:column;padding:8px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);min-width:0}.cfP.ok{border-color:rgba(125,255,106,.45)}.cfP img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;background:#060a1c}.cfP b{font-size:13.5px;margin-top:6px;line-height:1.2}.cfP small{font-size:11.5px;color:var(--dim);flex:1}.cfP em{font-style:normal;font-size:12px;margin:4px 0}.cfP .tbar{margin-top:6px}.cfP .btn{justify-content:center;min-height:40px}.cfP .ok{display:flex;gap:4px;align-items:center;justify-content:center;min-height:40px;color:var(--lm);font-size:13px}.cfP .ok .ic{width:15px;height:15px}
+.cfF{margin:0 0 10px;padding-left:18px;font-size:13.5px;color:var(--dim)}.cfF li{margin:4px 0}
+@media(max-width:640px){.capC{padding:12px}.cfG{grid-template-columns:1fr 1fr}.cfLs{grid-template-columns:1fr 1fr}.cfH h2{font-size:23px}}
+.capB{display:flex;align-items:center;gap:12px;width:100%;margin-top:4px;margin-bottom:10px;padding:8px 12px 8px 8px;border-radius:13px;text-align:left;color:var(--ink);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 16%,transparent),rgba(10,8,28,.6));border:1px solid color-mix(in srgb,var(--c) 50%,transparent);cursor:pointer;font:inherit}.capB img{width:96px;height:56px;object-fit:cover;border-radius:8px;flex:none}.capB>span{flex:1;min-width:0}.capB small{display:block;color:var(--c)}.capB b{display:block;font-size:16px;line-height:1.25}.capB em{display:block;font-style:normal;font-size:12px;color:var(--dim)}.capB>.ic{width:18px;height:18px;transform:rotate(-90deg);color:var(--dim);flex:none}
+.capI{position:relative;margin-top:10px;border-radius:12px;overflow:hidden}.capI img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.capI span{position:absolute;left:8px;bottom:8px;padding:5px 10px;border-radius:9px;background:rgba(4,4,14,.82);border:1px solid var(--c);font-size:12.5px}.capI span b{color:var(--c);margin-right:7px;letter-spacing:.06em}
+.capHint{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;font-size:13px;color:var(--dim)}.capHint .ic{width:17px;height:17px;flex:none;color:#8fb0ff;margin-top:1px}.capHint b{color:var(--ink)}
+.capOf{margin-top:12px;border-radius:13px;overflow:hidden;border:1px solid rgba(143,176,255,.45);background:rgba(20,34,90,.3)}.capOf img{display:block;width:100%;aspect-ratio:16/8;object-fit:cover}.capOf>div{padding:12px}.capOf>div>b{display:block;font-size:18px}.capOf p{margin:6px 0 0;font-size:13.5px;color:var(--dim)}.capOf p b{color:var(--lm)}.capOf .wr{color:#ffb35c}.capOf .gd{color:var(--lm)}.capOf .big{width:100%;margin-top:10px}
+.capT{border-color:rgba(143,176,255,.5);background:radial-gradient(ellipse at 50% 35%,rgba(36,80,255,.25),rgba(7,6,22,.4) 70%);cursor:pointer}.capT>b{display:block;font-size:22px}.capT canvas{display:block;width:100%;height:auto}.capT p{margin:4px 0 8px;font-size:13.5px;color:var(--dim)}.capTf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:13px}.capTf .ok{display:flex;gap:4px;align-items:center;color:var(--lm)}
+.capAl{width:100%;border-radius:12px;display:block}.capCd{text-align:center;font-size:36px;font-weight:700;color:#ff4a62;margin-top:8px;line-height:1.1}.capCd small{display:block;font-size:11px;letter-spacing:.14em;color:var(--dim)}.cbk{color:#ffb35c;font-style:normal;margin-left:4px}
 #alertM{position:fixed;inset:0;z-index:66;display:grid;place-items:center;background:rgba(4,3,11,.8);backdrop-filter:blur(6px);padding:12px;overflow:auto}#alertM.hide{display:none}
 .alB{width:min(440px,100%);border-radius:18px;padding:18px;background:linear-gradient(180deg,#1d0b1d,#0c0718);border:1px solid rgba(255,46,99,.45);box-shadow:0 0 40px rgba(255,46,99,.25)}.alB h3{margin:0 0 4px;color:#ff2e63;letter-spacing:.12em;font-size:15px}.alB>p{margin:0 0 12px;color:var(--dim);font-size:13px}
 .alR{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);margin-bottom:8px}.alR>div{flex:1;min-width:0}.alR b{display:block;font-size:14px}.alR span{display:block;font-size:12px;color:var(--dim)}.alR .btn{flex:none}
@@ -1011,15 +1027,15 @@ SDEF('vesper','specter',{name:'Vesper',cls:'Hero',rank:15,cost:0,hero:'core',r:1
 
 // ---- TITAN CLASS (Pro only): gated by Pro history, ordered from the shipyard, built over real weeks ----
 const TITANS=['aurelion','nyxara','omnarch'];
-SDEF('aurelion','oblivion',{name:'Aurelion',cls:'Titan',titan:1,tier:1,proM:3,buildW:1,cost:1e9,rank:0,r:40,vs:1.6,col:'#ffd36a',aura:'#ffb02e',hp:1700,sh:1100,spd:232,dmg:2.6,rate:1.2,crit:.16,armor:.34,slots:6,bay:8,broad:1,payload:1,spec:'fighters',tsk:'solar',
+SDEF('aurelion','oblivion',{name:'Aurelion',cls:'Titan',titan:1,tier:1,proM:3,buildW:1,cost:1e8,rank:0,r:40,vs:1.6,col:'#ffd36a',aura:'#ffb02e',hp:1700,sh:1100,spd:232,dmg:2.6,rate:1.2,crit:.16,armor:.34,slots:6,bay:8,broad:1,payload:1,spec:'fighters',tsk:'solar',
  auraN:'Solar Corona',auraR:230,auraD:40,parts:['sovereign','eclipse'],sig:'Solar Corona aura · Solar Flare · 8 fighters',roles:['Titan','Burn','Sustain'],
  feats:['Solar Corona: everything inside the golden aura burns, and every kill in it restores shields','Solar Flare (titan skill): a 360° flare that scorches the screen and refills your shields','Sunforged hull: 1,700 hull, 1,100 shields, 34% armor','Titan bounty: +20% credits from every run'],
  desc:'A golden sun-ship forged around a living star. Three halo rings turn behind its crown while its corona burns the swarm to ash.'});
-SDEF('nyxara','oblivion',{name:'Nyxara',cls:'Titan',titan:1,tier:2,proM:6,buildW:3,cost:3e9,rank:0,r:42,vs:1.75,col:'#b46bff',aura:'#7a3dff',hp:2600,sh:1600,spd:226,dmg:3.4,rate:1.25,crit:.2,armor:.4,slots:6,bay:10,broad:1,payload:1,spec:'fighters',tsk:'horizon',
+SDEF('nyxara','oblivion',{name:'Nyxara',cls:'Titan',titan:1,tier:2,proM:6,buildW:3,cost:1.75e8,rank:0,r:42,vs:1.75,col:'#b46bff',aura:'#7a3dff',hp:2600,sh:1600,spd:226,dmg:3.4,rate:1.25,crit:.2,armor:.4,slots:6,bay:10,broad:1,payload:1,spec:'fighters',tsk:'horizon',
  auraN:'Event Shroud',auraR:260,auraD:55,parts:['leviathan','nemesis'],sig:'Event Shroud aura · Event Horizon · 10 fighters',roles:['Titan','Void','Control'],
  feats:['Event Shroud: the void aura crushes enemies inside it and swallows enemy fire that crosses it','Event Horizon (titan skill): tear open a singularity that drags in and crushes the whole swarm','Obsidian hull: 2,600 hull, 1,600 shields, 40% armor','Titan bounty: +20% credits from every run'],
  desc:'An obsidian void leviathan carrying a captive singularity. Light bends around its hull and the swarm is pulled into the dark.'});
-SDEF('omnarch','oblivion',{name:'Omnarch',cls:'Titan',titan:1,tier:3,proM:9,buildW:6,cost:1e10,rank:0,r:44,vs:1.9,col:'#9ff3ff',aura:'#ff5ad8',hp:3800,sh:2400,spd:240,dmg:4.4,rate:1.35,crit:.25,armor:.45,slots:6,bay:12,broad:1,payload:1,spec:'fighters',tsk:'prism',
+SDEF('omnarch','oblivion',{name:'Omnarch',cls:'Titan',titan:1,tier:3,proM:9,buildW:6,cost:2.75e8,rank:0,r:44,vs:1.9,col:'#9ff3ff',aura:'#ff5ad8',hp:3800,sh:2400,spd:240,dmg:4.4,rate:1.35,crit:.25,armor:.45,slots:6,bay:12,broad:1,payload:1,spec:'fighters',tsk:'prism',
  auraN:'Prism Halo',auraR:300,auraD:75,parts:['leviathan','sovereign'],sig:'Prism Halo aura · Prismatic Cataclysm · 12 fighters',roles:['Titan','Prism','Annihilation'],
  feats:['Prism Halo: a rainbow halo that shreds anything inside it and fires seven prism lances every few seconds','Prismatic Cataclysm (titan skill): seven colours of light strike every enemy on screen while you go untouchable','Crystal throne hull: 3,800 hull, 2,400 shields, 45% armor','Titan bounty: +20% credits from every run'],
  desc:'The Prism Throne. A trident of living crystal ringed by orbiting shards, splitting starlight into seven colours of annihilation.'});
@@ -1043,6 +1059,11 @@ SDEF('basilisk','oblivion',{name:'Basilisk',cls:'Titan',titan:1,tier:1.5,amd:3,b
  auraN:'Toxic Miasma',auraR:245,auraD:30,sig:'Toxic Miasma aura · Plague Bloom · 20 venom drones',roles:['Titan','Venom','Swarm'],
  feats:['Toxic Miasma: everything inside the green haze is poisoned and slowed by a quarter','Plague Bloom (titan skill): a wave of venom poisons and slows every enemy on screen','A swarm of twenty venom drones, with Venom and Corrosion on every hit','Black hull: 2,100 hull, 1,350 shields, 37% armor','Titan bounty: +20% credits from every run. No Pro needed, no dry dock, no wait'],
  desc:'The king of poisons. A black Titan crowned with fangs, trailing a haze that rots the swarm while twenty drones carry its venom across the sector.'});
+// ---- SUPER TITAN: earned only, assembled from 250 components in a Capitol City's Titan Forge ----
+SDEF('imperion','oblivion',{name:'Imperion',cls:'Super Titan',titan:1,cap:1,tier:4,parts:['leviathan','sovereign'],rank:0,cost:0,r:46,vs:1.515,col:'#8fb0ff',aura:'#2450ff',hp:4200,sh:2700,spd:236,dmg:5.6,rate:1.4,crit:.3,armor:.5,slots:6,bay:40,fdm:.6,broad:1,payload:1,spec:'fighters',tsk:'judgment',
+ auraN:'Sovereign Seal',auraR:330,auraD:60,sig:'Judgment · Crown of Six · Second Dawn · 40 fighters',roles:['Super Titan','Capital','Annihilation'],
+ feats:['Judgment (titan skill): the prow opens and one lance of light cuts across the whole sector','Crown of Six: six spires leave the hull, orbit the ship and fire on their own','Sovereign Seal: enemies inside the aura are slowed by a third and take 20% more damage','Second Dawn: once a run the captive star flares, and you are back from death with full shields','40 fighters, 4,200 hull, 2,700 shields, 50% armor','Titan bounty: +20% credits from every run. No Pro needed'],
+ desc:'Your Capitol, taken flight. Ivory hull, a living city on her back, and a captive star held in a crown of six spires.'});
 // GLB circuit colours are the authored ones; UI colours above are lightened for legibility.
 function migrateFleet(s){const nf={};for(const k in s.fleet||{}){const nk=SHIPS[k]&&!SHIP_MIG[k]?k:(SHIP_MIG[k]||k);if(!SHIPS[nk])continue;const up=(s.fleet[k]&&s.fleet[k].up)||{};if(!nf[nk])nf[nk]={up:{}};for(const u in up)nf[nk].up[u]=Math.max(nf[nk].up[u]||0,up[u])}
  if(!nf.razor)nf.razor={up:{}};s.fleet=nf;const m=k=>SHIPS[k]&&!SHIP_MIG[k]?k:(SHIP_MIG[k]||'razor');s.ship=m(s.ship);s.view=m(s.view);if(s.fs)s.fs=m(s.fs);if(!s.fleet[s.ship])s.ship='razor'}
@@ -1058,7 +1079,7 @@ const upCost=(k,l)=>{const v=500*Math.pow(1.6,l)*(SHIPS[k].titan?Math.pow(SHIPK.
    It cannot be shot down and enemies ignore it. Any owned hull can fly escort, Titans included (while Pro is active). */
 const CO={LV:50,DMG:.2,B0:.1,B1:.01,SC:.8,PACE:2,TEASE:25,KIT:['arc','missile','cluster','comet','siphon','mortar','ring']};
 function coOpen(){return S.lvl>=CO.LV}
-const titanOK=k=>!SHIPS[k].titan||!!SHIPS[k].bm||proOn(); // Pro Titans need Pro; the Black Market Titan is bought and needs nothing
+const titanOK=k=>!SHIPS[k].titan||!!SHIPS[k].bm||!!SHIPS[k].cap||proOn(); // Pro Titans need Pro; the Black Market Titan is bought and needs nothing
 function coOK(k){return!!(k&&k!==S.ship&&S.fleet[k]&&SHIPS[k]&&titanOK(k))}
 function coKey(){return coOpen()&&coOK(S.copilot)?S.copilot:null}
 function coBonus(k){return CO.B0+CO.B1*Math.min(10,((S.fleet[k]||{}).up||{}).spec||0)}
@@ -1066,7 +1087,7 @@ function coKit(k){const sh=SHIPS[k],w={};for(const x in sh.start||{})if(CO.KIT.i
 function coGuns(k){const sh=SHIPS[k];return['cannon',...Object.keys(coKit(k)),...(sh.bay?['fighters']:[]),...(sh.payload?['payload']:[]),...(sh.broad?['broad']:[])]}
 function coPow(eq,k){k=k||coKey();if(!k)return 0;const s=shipStats(k,eq),sh=SHIPS[k];return Math.round(CO.DMG*(s.dmg*s.rate*120*(s.multi+.5*s.pierce)*(1+s.crit)+(s.splash-1)*200+s.bay*45*(sh.fdm||1)+(sh.broad?90:0)+(sh.payload?140:0)))}
 // owned hulls that can fly escort: those whose bonus the pilot's ship can use first, then by what they bring
-function coList(){return[...SHIPK,...TITANS,...BMK].filter(k=>coOK(k)).sort((a,b)=>(coFits(b)-coFits(a))||coPow(null,b)-coPow(null,a))}
+function coList(){return[...SHIPK,...TITANS,...BMK,'imperion'].filter(k=>coOK(k)).sort((a,b)=>(coFits(b)-coFits(a))||coPow(null,b)-coPow(null,a))}
 function coSet(k){if(!coOpen()||(k&&!coOK(k)))return;const was=coKey();S.copilot=k||null;S.coSeen=1;save();try{pushSave();pushLB()}catch(_){}
  if(k){sfx('buy');ripple(0,0,1.4);toastMenu(`${SHIPS[k].name} is your copilot. +${Math.round(coBonus(k)*100)}% ${SPEC[SHIPS[k].spec].sys} damage for both ships.`);track('copilot_set',{ship:k,primary:S.ship})}
  else if(was){sfx('pick');toastMenu('Flying solo. Your copilot is back in the hangar.');track('copilot_clear',{ship:was})}}
@@ -1081,7 +1102,7 @@ const SKILLS={
  chrono:{name:'Chrono Field',desc:'Enemies and their fire crawl at 30% speed for 5s.',cd:24},
  nova:{name:'Nova Overload',desc:'Detonate your reactor. Huge blast around your ship.',cd:32}
 };
-const TSK={solar:{name:'Solar Flare',desc:'A 360° flare scorches every enemy nearby and refills your shields.',cd:22},horizon:{name:'Event Horizon',desc:'A singularity drags in and crushes the whole swarm.',cd:26},prism:{name:'Prismatic Cataclysm',desc:'Seven colours of light strike every enemy on screen. You are untouchable for 3s.',cd:30},venom:{name:'Plague Bloom',desc:'A wave of venom poisons and slows every enemy on screen.',cd:24}};
+const TSK={solar:{name:'Solar Flare',desc:'A 360° flare scorches every enemy nearby and refills your shields.',cd:22},horizon:{name:'Event Horizon',desc:'A singularity drags in and crushes the whole swarm.',cd:26},prism:{name:'Prismatic Cataclysm',desc:'Seven colours of light strike every enemy on screen. You are untouchable for 3s.',cd:30},judgment:{name:'Judgment',desc:'One lance of light cuts across the whole sector.',cd:26},venom:{name:'Plague Bloom',desc:'A wave of venom poisons and slows every enemy on screen.',cd:24}};
 const curSk=()=>(SHIPS[S.ship]&&SHIPS[S.ship].tsk)||S.skill,skDef=k=>SKILLS[k]||TSK[k];
 const MAPS=[
  {id:'verge',name:'Neon Verge',desc:'Training lanes at the edge of the grid.',grid:'#7b45ff',hi:'#3df0ff',wall:'#ff3d8b',fog:'#05030d',floor:'#0a0618',mix:{},boss:'The Lattice',bcol:'#ff2e63',tags:['Balanced swarm']},
@@ -1132,6 +1153,7 @@ const W_NEW=['rail','flak','needle','mines','cryo','prism','blade','ion','napalm
    State is in G.df. Damage intake goes through defHurt()/defFatal() inside hurt(); enemy fire is handled by defenses() before
    projectiles() moves it; defDraw() draws what stays on screen. */
 Object.assign(IC,{
+ crown:'<path d="M4 18h16M4.6 15 3 7l5 3.6L12 4l4 6.6L21 7l-1.6 8z"/>',
  plating:'<path d="M4 7.5 12 3.5l8 4-8 4z"/><path d="M4 12l8 4 8-4M4 16.5l8 4 8-4"/>',
  repair:'<rect x="7.5" y="8" width="9" height="8" rx="2.4"/><path d="M12 10.3v3.4M10.3 12h3.4"/><path d="M9.5 8 7.3 4.6M14.5 8l2.2-3.4M7.5 14.6 4.2 17M16.5 14.6l3.3 2.4"/>',
  barrier:'<path d="M2.8 18.6a9.2 9.2 0 0 1 18.4 0z"/><path d="M9 18.6v-3.3l3-1.7 3 1.7v3.3M12 13.6V9.5"/>',
@@ -1326,7 +1348,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.19.6';
+const LF_BUILD='2.20.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1500,7 +1522,7 @@ async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){se
 function toastMenu(t){let box=$('mts');if(!box){box=document.createElement('div');box.id='mts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
  for(const c of box.children)if(c.textContent===t)return;while(box.children.length>=3)box.firstChild.remove();const d=document.createElement('div');d.className='mtoast';d.textContent=t;box.appendChild(d);setTimeout(()=>d.remove(),4200)}
 // one overlay at a time: anything that would pop up waits while another sheet, modal or tour is open
-function overlayOpen(){if(G)return true;if(typeof HINTRO!=='undefined'&&HINTRO.on)return true;if(!$('login').classList.contains('hide'))return true;return!!document.querySelector('.modal:not(.hide),#pickS:not(.hide),#dayM:not(.hide),#mailM:not(.hide),#proM:not(.hide),#idleS:not(.hide),#coS:not(.hide),#mm:not(.hide),#alertM:not(.hide),#bmM:not(.hide)')}
+function overlayOpen(){if(G)return true;if(typeof HINTRO!=='undefined'&&HINTRO.on)return true;if(!$('login').classList.contains('hide'))return true;return!!document.querySelector('.modal:not(.hide),#pickS:not(.hide),#dayM:not(.hide),#mailM:not(.hide),#proM:not(.hide),#idleS:not(.hide),#coS:not(.hide),#mm:not(.hide),#alertM:not(.hide),#bmM:not(.hide),#capM:not(.hide)')}
 async function deleteAccount(){if(!AUTH.uid||!AUTH.client)return;
  if(!confirm('Delete your Loot Fleet account?\n\nThis permanently erases your cloud save, ships, galaxy systems and leaderboard entry. It cannot be undone.'))return;
  const t=prompt('Type DELETE to confirm.');if(t==null||t.trim().toUpperCase()!=='DELETE')return;
@@ -1901,7 +1923,7 @@ for(const k in MAT)addRim(MAT[k],'#8fd8ff',.7,2.4);
 const GEO={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(1,1,1,14).rotateZ(Math.PI/2),cylY:new THREE.CylinderGeometry(1,1,1,16),sph:new THREE.SphereGeometry(1,16,12),tor:new THREE.TorusGeometry(1,.18,8,24).rotateY(Math.PI/2),
  noz:new THREE.LatheGeometry([[.08,0],[.1,.02],[.12,.1],[.15,.22],[.17,.3],[.16,.32]].map(([r,h])=>new THREE.Vector2(r,h)),20).rotateZ(Math.PI/2),
  disc:new THREE.CircleGeometry(.14,20).rotateY(-Math.PI/2),flame:new THREE.ConeGeometry(.13,.9,16,1,true).rotateZ(Math.PI/2),dish:new THREE.SphereGeometry(1,16,8,0,TAU,0,Math.PI*.32)};
-function buildShip(kind){if(THEME&&THEME.buildShip){const m=THEME.buildShip(kind,{THREE,SHIPS,GEO});if(m)return m}if(SHIPS[kind]&&SHIPS[kind].bm)return buildBM(kind);if(SHIPS[kind]&&SHIPS[kind].titan)return buildTitan(kind);if(GLB[kind])return glbShip(kind);return buildShipProc(SHIP_PROC[kind]||kind)}
+function buildShip(kind){if(THEME&&THEME.buildShip){const m=THEME.buildShip(kind,{THREE,SHIPS,GEO});if(m)return m}if(SHIPS[kind]&&SHIPS[kind].cap)return buildImperion();if(SHIPS[kind]&&SHIPS[kind].bm)return buildBM(kind);if(SHIPS[kind]&&SHIPS[kind].titan)return buildTitan(kind);if(GLB[kind])return glbShip(kind);return buildShipProc(SHIP_PROC[kind]||kind)}
 function buildShipProc(kind){
  const g=new THREE.Group(),col=new THREE.Color((SHIPS_OLD[kind]||SHIPS_OLD.kestrel).col);
  const acc=new THREE.MeshStandardMaterial({color:col.clone().multiplyScalar(.12),metalness:.9,roughness:.22,emissive:col.clone().multiplyScalar(.07),envMapIntensity:1,flatShading:true});
@@ -2232,7 +2254,7 @@ function glbSwap(k){
  if(G&&G.arena)for(const b of G.arena.bots)if(b.ship===k&&b.model&&!b.model.userData.glb){const m=buildShip(k);m.userData.lm.color.copy(C(b.col,1.1));m.userData.em.color.copy(C(b.col,1.6));for(const f of m.userData.flames)f.material.color.copy(C(b.col,1));m.position.copy(b.model.position);m.rotation.copy(b.model.rotation);m.scale.copy(b.model.scale);m.visible=b.model.visible;scene.remove(b.model);scene.add(m);b.model=m}}
 
 const shipModels={};
-function shipModel(k){if(!shipModels[k]){shipModels[k]=buildShip(k);scene.add(shipModels[k])}return shipModels[k]}
+function shipModel(k){if(!shipModels[k]){shipModels[k]=buildShip(k);if(SHIPS[k].cap)shipModels[k].traverse(o=>{const M=o.material;if(M&&M.isMeshStandardMaterial&&!M.userData.dm){M.userData.dm=1;M.color.multiplyScalar(.6)}});scene.add(shipModels[k])}return shipModels[k]}
 let activeShip=null;
 function animShip(sm,thrust,dt){const u=sm.userData;if(u.tick)u.tick(dt,thrust,sm);for(const f of u.flames){const k=.2+thrust*.75+Math.random()*.12;f.scale.set(f.userData.s*k,f.userData.s*(.9+Math.random()*.2),f.userData.s*(.9+Math.random()*.2));f.position.x=f.userData.x-.45*f.userData.s*k}
  for(const r of u.spin)r.rotation.y+=dt*1.6;u.turrets.forEach((t,i)=>{t.rotation.y=(t.userData.b??(t.userData.b=t.rotation.y))+Math.sin(clock*.7+i*1.7)*.5});
@@ -2244,9 +2266,9 @@ function initThumbs(){if(thumbR)return;thumbR=new THREE.WebGLRenderer({antialias
  thumbS.add(new THREE.AmbientLight(0x8070b0,.8));const k1=new THREE.DirectionalLight(0xffffff,2.4);k1.position.set(5,4,6);thumbS.add(k1);const k2=new THREE.DirectionalLight(0x6fa8ff,1.6);k2.position.set(-6,2,-5);thumbS.add(k2);thumbS.userData.k2=k2;
  thumbCam=new THREE.PerspectiveCamera(30,1.6,.1,100);thumbCam.position.set(3.6,2.6,5.2);thumbCam.lookAt(0,.05,0)}
 function thumbModel(k){if(!thumbM[k]){const m=buildShip(k),c=SHIPS[k].col;m.userData.lm.color.copy(C(c,1));m.userData.em.color.copy(C(c,1.5));for(const f of m.userData.flames)f.material.color.copy(C(c,1));thumbS.add(m);thumbM[k]=m}return thumbM[k]}
-function drawThumbs(dt){thumbT+=dt;if(thumbT<1/30)return;thumbT=0;const cs=document.querySelectorAll('#panel canvas.thumb,#pickS canvas.thumb,#lgFleet canvas.thumb,#coS canvas.thumb,#bmM canvas.thumb');if(!cs.length)return;initThumbs();
+function drawThumbs(dt){thumbT+=dt;if(thumbT<1/30)return;thumbT=0;const cs=document.querySelectorAll('#panel canvas.thumb,#pickS canvas.thumb,#lgFleet canvas.thumb,#coS canvas.thumb,#bmM canvas.thumb,#capM canvas.thumb');if(!cs.length)return;initThumbs();
  if(!(typeof PXV!=='undefined'&&PXV.on)){let hq=false;for(const c of cs)if(c.classList.contains('hq')){hq=true;break}const tw=hq?480:240;if(thumbR.domElement.width!==tw)thumbR.setSize(tw,tw/1.6,false)}
- for(const cvs of cs){const rc=cvs.getBoundingClientRect();if(rc.bottom<0||rc.top>innerHeight)continue;const k=cvs.dataset.k;for(const key in thumbM)thumbM[key].visible=false;const m=thumbModel(k),bm=!!SHIPS[k].bm;m.visible=true;m.scale.setScalar(bm&&m.userData.titan?.66:1.05);m.rotation.set(-.06,clock*.5+SHIPK.indexOf(k)*.9+(bm?BMK.indexOf(k)*.9:0),0,'YXZ');thumbS.userData.k2.color.setHex(bm?0x39ff14:0x6fa8ff);animShip(m,.35,1/30);
+ for(const cvs of cs){const rc=cvs.getBoundingClientRect();if(rc.bottom<0||rc.top>innerHeight)continue;const k=cvs.dataset.k;for(const key in thumbM)thumbM[key].visible=false;if(capDockM)capDockM.visible=false;const dk=!!cvs.dataset.dock,m=dk?capDock():thumbModel(k),bm=!!SHIPS[k].bm;m.visible=true;m.scale.setScalar(SHIPS[k].cap?dk?.52:.46:bm&&m.userData.titan?.66:1.05);if(SHIPS[k].cap)m.userData.aura.visible=false;m.rotation.set(-.06,clock*.5+SHIPK.indexOf(k)*.9+(bm?BMK.indexOf(k)*.9:0),0,'YXZ');thumbS.userData.k2.color.setHex(bm?0x39ff14:0x6fa8ff);animShip(m,.35,1/30);
   thumbR.render(thumbS,thumbCam);const g=cvs.getContext('2d');g.clearRect(0,0,cvs.width,cvs.height);g.drawImage(thumbR.domElement,0,0,cvs.width,cvs.height)}}
 const shipLight=new THREE.PointLight(0x3df0ff,9000,520,1.6);scene.add(shipLight);
 // boss warships
@@ -2328,7 +2350,7 @@ let G=null;
 const CAMH={close:520,normal:720,wide:980};
 const ZMIN=.45,ZMAX=2.4,ZSTEP=1.18;
 const zoomV=()=>clamp(S.zoom||1,ZMIN,ZMAX);
-function camH(r=13){const a=W/H;return CAMH[S.cam]*zoomV()*(1+(r-13)/60)*(a<1?Math.pow(1/a,.55):1)}
+function camH(r=13){const a=W/H;return CAMH[S.cam]*zoomV()*(1+(r-13)/60)*(G&&G.p&&G.p.titan&&G.p.titan.cap?1.12:1)*(a<1?Math.pow(1/a,.55):1)}
 function VZ(k){return 1+Math.max(0,zoomV()*(W<H?1.25:1)-1)*k}
 function setZoom(z,quiet){S.zoom=clamp(Math.round(z*100)/100,ZMIN,ZMAX);save();zoomUI();if(!quiet&&G)ripple(G.p.x,G.p.y,.25)}
 function zoomUI(){const el=$('zmV');if(!el)return;const z=zoomV(),pct=Math.round(100/z);el.textContent=pct+'%';$('zmIn').disabled=z<=ZMIN+.001;$('zmOut').disabled=z>=ZMAX-.001}
@@ -2352,7 +2374,7 @@ function newGame(mode,opt){
  for(const k in sh.start||{})G.weap[k]=sh.start[k];
  for(let i=0;i<p.bay;i++)G.fgt.push({x:rand(-40,40),y:rand(-40,40),vx:0,vy:0,cd:rand(0,.6),t:null});coSetup();
  cam.x=0;cam.z=0;if(G.bh){p.y=700;cam.z=700}cam.h=camH(p.r);zoomUI();tip('zoom','Camera zoom','Use + and − on the right (or the mouse wheel, or pinch) to zoom out and see more of the fight.',6);drawTB();for(const k in dRows){dRows[k].remove();delete dRows[k]}$('dpsW').textContent='';$('dpsS').textContent='';applyDps();dpsUI();
- if(mode==='run'||mode==='idle')G.swarmT=G.tutS!=null?40:(tier<=1&&md<2?30:10);applyAssist();ghStart();$('trLog').classList.toggle('hide',!(G.tutS!=null&&AUTH.cloud&&!AUTH.uid));if(mode==='idle')idleStart();else $('idleH').classList.add('hide');show('hud');banner(mode==='run'?`${m.name.toUpperCase()} · ${SECT[G.sec].n.toUpperCase()}${tier>1?' · TIER '+tier:''}`:mode==='siege'?G.sg.title.toUpperCase():mode==='arena'?'ARENA · '+m.name.toUpperCase():'GAUNTLET · '+m.name.toUpperCase());if(mode==='arena'){tip('arena','Arena rules','Everyone is a target. Levels are worth 10 points and pilot kills 30. The game never pauses here: pick cards while you fly.',9)}if(mode==='siege')tip('siege','Siege','Survive until the garrison arrives, then destroy it to take the system.');if(mode==='endless')tip('endless','Endless gauntlet','No boss and no end. Waves scale forever, so see how long you last.');if(G.p.bay)tip('fighters','Fighter bay','Your fighters hunt on their own and fetch loot when the area is clear. Fighter mods make them stronger.');if(S.st.runs===2)tip('dps','Damage meter','The meter shows which weapons do the work. Press T to hide it.');ripple(0,0,1.2);
+ if(mode==='run'||mode==='idle')G.swarmT=G.tutS!=null?40:(tier<=1&&md<2?30:10);applyAssist();ghStart();$('trLog').classList.toggle('hide',!(G.tutS!=null&&AUTH.cloud&&!AUTH.uid));if(mode==='idle')idleStart();else $('idleH').classList.add('hide');show('hud');banner(mode==='run'?`${m.name.toUpperCase()} · ${SECT[G.sec].n.toUpperCase()}${tier>1?' · TIER '+tier:''}`:mode==='siege'?G.sg.title.toUpperCase():mode==='arena'?'ARENA · '+m.name.toUpperCase():'GAUNTLET · '+m.name.toUpperCase());if(mode==='arena'){tip('arena','Arena rules','Everyone is a target. Levels are worth 10 points and pilot kills 30. The game never pauses here: pick cards while you fly.',9)}if(mode==='siege')tip('siege','Siege','Survive until the garrison arrives, then destroy it to take the system.');if(mode==='endless')tip('endless','Endless gauntlet','No boss and no end. Waves scale forever, so see how long you last.');if(G.sg&&G.sg.cap)capSetup();if(G.p.bay)tip('fighters','Fighter bay','Your fighters hunt on their own and fetch loot when the area is clear. Fighter mods make them stronger.');if(S.st.runs===2)tip('dps','Damage meter','The meter shows which weapons do the work. Press T to hide it.');ripple(0,0,1.2);
 }
 function show(which){for(const id of['menu','hud','lvl','pause','over','rev'])$(id).classList.add('hide');$('lvl').classList.remove('live');$('pause').classList.remove('live');if(which!=='menu')$('galH').classList.add('hide');
  if(which==='menu'){$('menu').classList.remove('hide');renderMenu()}
@@ -2406,7 +2428,7 @@ function bmTrail(sm,p){if(clock-(p.bmC||0)<.1)return;p.bmC=clock;const A=BMA[p.k
  let o=fxS(FXF.DROP,0,_ev.x,_ev.z,_ev.y,rand(.45,.7),6,3.4,.22,1.5,.1,.95);o.vh=-6;o.gv=150;o.vx=(p.vx||0)*.3;o.vz=(p.vy||0)*.3;o.hot=.5;
  if(Math.random()<.55){o=fxS(FXF.SPLAT,3,_ev.x+rand(-5,5),_ev.z+rand(-5,5),1.4,rand(1.2,1.9),rand(7,11),rand(13,22),.1,.75,.05,.5);o.rot=rand(0,TAU);o.dl=.3;o.fi=.12}}
 let SRC='cannon',COF=0;const NOSND=()=>{}; // COF: 1 while the copilot's guns fire, so direct hits are counted as the copilot's
-function hitE(e,d,cc){if(e.dead)return;{const pm=(G.ptm||(G.ptm=ptMul()))[SRC];if(pm)d*=pm}if(e.slT>0&&G.mod.crS)d*=1+.12*G.mod.crS;if(e.bnT>0&&G.mast.napalm)d*=1.25;if(e.vnP>0&&G.p.vnc&&SRC!=='venom')d*=1+G.p.vnc;if(cc&&Math.random()<G.p.crit){d*=2;popNum(e,d)}if(e.type==='pilot')d=pilotAbsorb(e,d);if(e.esh>0){e.esh-=d;d*=.3;if(e.esh<=0){burst(e.x,e.y,'#3df0ff',14,260,200,e.r);ringFx(e.x,e.y,e.r+30,C('#3df0ff',2),.3)}}const dl=Math.max(0,Math.min(d,e.hp));{const sk=COF?'co':SRC;G.dt[sk]=(G.dt[sk]||0)+dl;G.db[sk]=(G.db[sk]||0)+dl}if(e.tb){G.br.dmg+=d;e.hp=e.max+d}e.hp-=d;e.hit=.07;const pp=G.p;if(pp.leech&&pp.sh<pp.shMax&&G.lb>0){const gn=Math.min(d*pp.leech,G.lb,pp.shMax-pp.sh);G.lb-=gn;pp.sh+=gn}if(e.hp<=0)kill(e)}
+function hitE(e,d,cc){if(e.dead)return;{const pm=(G.ptm||(G.ptm=ptMul()))[SRC];if(pm)d*=pm}if(e.slT>0&&G.mod.crS)d*=1+.12*G.mod.crS;if(e.bnT>0&&G.mast.napalm)d*=1.25;if(e.vnP>0&&G.p.vnc&&SRC!=='venom')d*=1+G.p.vnc;if(e.selU>G.t)d*=1.2;if(e.arx)d*=e.arx;if(cc&&Math.random()<G.p.crit){d*=2;popNum(e,d)}if(e.type==='pilot')d=pilotAbsorb(e,d);if(e.esh>0){e.esh-=d;d*=.3;if(e.esh<=0){burst(e.x,e.y,'#3df0ff',14,260,200,e.r);ringFx(e.x,e.y,e.r+30,C('#3df0ff',2),.3)}}const dl=Math.max(0,Math.min(d,e.hp));{const sk=COF?'co':SRC;G.dt[sk]=(G.dt[sk]||0)+dl;G.db[sk]=(G.db[sk]||0)+dl}if(e.tb){G.br.dmg+=d;e.hp=e.max+d}e.hp-=d;e.hit=.07;const pp=G.p;if(pp.leech&&pp.sh<pp.shMax&&G.lb>0){const gn=Math.min(d*pp.leech,G.lb,pp.shMax-pp.sh);G.lb-=gn;pp.sh+=gn}if(e.hp<=0)kill(e)}
 function popNum(e,d){if(G.nums.length>26)G.nums.shift();G.nums.push({x:e.x+rand(-8,8),y:e.y,h:e.r*2+20,t:0,v:Math.round(d)});critFx(e);sfx('crit')}
 function knock(e,fx,fy,s){if(e.type==='boss')return;const d=Math.hypot(e.x-fx,e.y-fy)||1;e.kb=.15;e.kbx=(e.x-fx)/d*s;e.kby=(e.y-fy)/d*s}
 function burst(x,y,c,n,sp=240,up=220,h=12){const cc=C(c,1.3);for(let i=0;i<n&&G.fx.length<PMAX;i++){const a=rand(0,TAU),s=rand(40,sp);G.fx.push({k:'p',x,y,h:h+rand(0,6),vx:Math.cos(a)*s,vy:Math.sin(a)*s,vh:rand(up*.2,up),g:1,life:rand(.35,.8),max:.8,c:cc})}}
@@ -2435,13 +2457,13 @@ function hurt(d){const p=G.p;if(p.inv>0||p.aegis>0||G.state!=='play')return;d=de
   if(d<=0){p.inv=.15;return}}
  p.hp-=d*(1-p.armor);p.inv=.6;p.hurtT=.45;G.shake=Math.max(G.shake,11);sfx('hurt');burst(p.x,p.y,'#ff3d8b',8);hurtFx(p);ripple(p.x,p.y,.6);
  if(p.hp<=0&&G.tutS!=null&&!G.boss){p.hp=1;p.inv=2;toast('Training shield caught you. Shields first, then hull.','#ffc94a')}
- if(p.hp<=0&&defFatal(p))return;
+ if(p.hp<=0&&(impDawn(p)||defFatal(p)))return;
  if(p.hp<=0&&G.arena){playerDown();return}
  if(p.hp<=0&&G.mode==='idle'){idleDown();return}
  if(p.hp<=0&&reviveOK()){offerRevive();return}
  if(p.hp<=0){p.hp=0;burst(p.x,p.y,p.col,140,560,560,20);flash(.6);activeShip.visible=false;endRun(false)}}
-function titanTick(dt){const p=G.p,T=p.titan;p.tA=(p.tA||0)+dt;if(p.tA<.25||p.hp<=0)return;const st=p.tA;p.tA=0;const R=T.auraR;SRC='aura_'+T.tsk;
- for(const e of G.en){if(e.dead)continue;if((e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){hitE(e,T.auraD*p.dmg*st*(e.type==='boss'?.6:1),false);if(T.tsk==='solar'&&e.dead)p.sh=Math.min(p.shMax,p.sh+p.shMax*.015);if(T.tsk==='venom'&&!e.dead){venomE(e,T.auraD*p.dmg*st*.5*(e.type==='boss'?.6:1),1);slowE(e,.25,.6)}}}
+function titanTick(dt){const p=G.p,T=p.titan;if(T.cap)impTick(dt);p.tA=(p.tA||0)+dt;if(p.tA<.25||p.hp<=0)return;const st=p.tA;p.tA=0;const R=T.auraR;SRC='aura_'+T.tsk;
+ for(const e of G.en){if(e.dead)continue;if((e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){hitE(e,T.auraD*p.dmg*st*(e.type==='boss'?.6:1),false);if(T.tsk==='solar'&&e.dead)p.sh=Math.min(p.shMax,p.sh+p.shMax*.015);if(T.tsk==='venom'&&!e.dead){venomE(e,T.auraD*p.dmg*st*.5*(e.type==='boss'?.6:1),1);slowE(e,.25,.6)}if(T.cap&&!e.dead){slowE(e,.33,.6);e.selU=G.t+.6}}}
  if(T.tsk==='horizon')G.eb=G.eb.filter(b=>!((b.x-p.x)**2+(b.y-p.y)**2<R*R&&Math.random()<.5));
  if(T.tsk==='prism'){p.tP=(p.tP||0)+st;if(p.tP>=3){p.tP=0;const PC=['#ff3d5e','#ff9a3d','#fff06a','#7dff6a','#3df0ff','#6a7bff','#ff5ad8'];G.en.filter(e=>!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<900*900).sort(()=>Math.random()-.5).slice(0,7).forEach((e,i)=>G.strikes.push({x:e.x,y:e.y,t:-i*.05,delay:.25,dmg:90*p.dmg,c:PC[i],src:'aura_prism'}))}}}
 function useSkill(){
@@ -2463,6 +2485,7 @@ function useSkill(){
  else if(k==='prism'){const PC=['#ff3d5e','#ff9a3d','#fff06a','#7dff6a','#3df0ff','#6a7bff','#ff5ad8'];const ts=G.en.filter(e=>!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<1150*1150).sort((a,b)=>b.max-a.max).slice(0,42);ts.forEach((e,i)=>G.strikes.push({x:e.x,y:e.y,t:-(i%7)*.07,delay:.35,dmg:240*p.dmg,c:PC[i%7]}));if(!ts.length)p.skillT=2;G.eb=[];p.aegis=Math.max(p.aegis||0,3);PC.forEach((c,i)=>ringFx(p.x,p.y,200+i*90,C(c,1.8),.6));G.shake=26;flash(.4);sfx('big');banner('PRISMATIC CATACLYSM')}
  else if(k==='venom'){let n=0;for(const e of G.en){if(e.dead||(e.x-p.x)**2+(e.y-p.y)**2>1050*1050)continue;n++;const boss=e.type==='boss';SRC='sk_venom';hitE(e,boss?Math.min(e.max*.02,1200*p.dmg):110*p.dmg,true);if(e.dead)continue;venomE(e,boss?Math.min(e.max*.04,2600*p.dmg):320*p.dmg,1);slowE(e,.45,4)}
   if(!n)p.skillT=2;for(let i=0;i<4;i++)ringFx(p.x,p.y,180+i*230,C(i%2?'#b6ff5a':BMC,2),.55+i*.14);venomBloom(p.x,p.y);G.shake=20;flash(.25);sfx('big');banner('PLAGUE BLOOM')}
+ else if(k==='judgment')impJudgment(p);
  else if(k==='nova'){explode(p.x,p.y,480,300*p.dmg,'#ffffff',3);ringFx(p.x,p.y,480,C(p.col,2.5),.6);G.eb=[];G.shake=24;flash(.8);sfx('big')}
 }
 
@@ -2561,7 +2584,7 @@ function tbHTML(){const p=G.p,ws=Object.keys(G.weap);let h=`<div class="tbg"><sm
 function drawTB(){if(G)$('tb').innerHTML=tbHTML()}
 
 /* ---------- damage meter ---------- */
-const SRCM={cannon:['Auto cannon','cannon'],missile:['Seeker Pods','missile','#ffb02e'],cluster:['Cluster Rack','cluster','#ff9a3d'],mortar:['Mortar Battery','mortar','#c8ff5a'],arc:['Arc Coil','arc','#9ff3ff'],siphon:['Siphon Field','siphon','#ff4dd2'],orbs:['Halo Orbs','orbs','#7dff6a'],turret:['Sentry Drop','turret','#ff7af5'],comet:['Ricochet Star','comet','#ffe95a'],ring:['Shock Ring','ring','#b88cff'],fighters:['Fighter wing','fleet','#ff7af5'],payload:['Siege torpedoes','missile','#b88cff'],broad:['Broadside','turret','#ff6a3d'],feedback:['Feedback loop','ring','#3df0ff'],rail:['Rail Lance','rail','#dfeeff'],flak:['Flak Burst','flak','#ffc46b'],needle:['Needle Swarm','needle','#c6ff3d'],mines:['Plasma Mines','mines','#ff3dac'],cryo:['Cryo Pulse','cryo','#bfe9ff'],prism:['Prism Shard','prism','#a98cff'],blade:['Storm Blades','blade','#5affd0'],ion:['Ion Beam','ion','#9ff3ff'],napalm:['Napalm Trail','napalm','#ff7a1a'],vortex:['Void Vortex','vortex','#7a5cff'],venom:['Venom','venom','#39ff14']};
+const SRCM={crown:['Crown of Six','star','#a9c0ff'],dawn:['Second Dawn','star','#dfe8ff'],cannon:['Auto cannon','cannon'],missile:['Seeker Pods','missile','#ffb02e'],cluster:['Cluster Rack','cluster','#ff9a3d'],mortar:['Mortar Battery','mortar','#c8ff5a'],arc:['Arc Coil','arc','#9ff3ff'],siphon:['Siphon Field','siphon','#ff4dd2'],orbs:['Halo Orbs','orbs','#7dff6a'],turret:['Sentry Drop','turret','#ff7af5'],comet:['Ricochet Star','comet','#ffe95a'],ring:['Shock Ring','ring','#b88cff'],fighters:['Fighter wing','fleet','#ff7af5'],payload:['Siege torpedoes','missile','#b88cff'],broad:['Broadside','turret','#ff6a3d'],feedback:['Feedback loop','ring','#3df0ff'],rail:['Rail Lance','rail','#dfeeff'],flak:['Flak Burst','flak','#ffc46b'],needle:['Needle Swarm','needle','#c6ff3d'],mines:['Plasma Mines','mines','#ff3dac'],cryo:['Cryo Pulse','cryo','#bfe9ff'],prism:['Prism Shard','prism','#a98cff'],blade:['Storm Blades','blade','#5affd0'],ion:['Ion Beam','ion','#9ff3ff'],napalm:['Napalm Trail','napalm','#ff7a1a'],vortex:['Void Vortex','vortex','#7a5cff'],venom:['Venom','venom','#39ff14']};
 function srcInfo(k){if(k==='co'){const c=(G&&G.co)||{};return['Copilot '+(c.name||''),'wing',c.col||'#9ff3ff',0]}if(k.startsWith('sk_')){const s2=k.slice(3),d=skDef(s2)||{name:s2};return[d.name,SKILLS[s2]?s2:IC[s2]?s2:'nova',s2==='venom'?BMC:'#ffe95a',1]}if(k.startsWith('aura_')){const T=SHIPS[S.ship]||{};return[T.auraN||'Titan aura','shield',T.aura||'#ffd36a',1]}const m=SRCM[k]||[k,'dmg','#ffffff'];return[m[0],m[1],m[2]||G.p.col,k==='feedback'?1:0]}
 const fmtK=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n));
 function dpsOf(k){if(!G.hist.length)return 0;let t=0;for(const h of G.hist)t+=h[k]||0;return t/G.hist.length}
@@ -2644,7 +2667,8 @@ function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.
  if(AR){const a=S.ar;a.m++;if(plc===1)a.w++;if(plc<=3)a.top++;a.k+=G.arena.me.kills;a.best=Math.max(a.best,G.lvl);const t0=rtName(a.rt),dr=arenaDelta(arenaRows());a.rt=Math.max(0,a.rt+dr);a.peak=Math.max(a.peak||0,a.rt);const t1=rtName(a.rt);if(t1!==t0)notes.unshift([t1[0]>t0[0]?`⬆ Promoted to ${t1[1]}!`:`Dropped to ${t1[1]}`,t1[2]]);track('arena_result',{place:plc,dr,rt:a.rt,rank:t1[1]});
   notes.unshift([`Placed #${plc} of 5 · arena rating ${a.rt} (${dr>=0?'+':''}${dr})`,plc===1?'#ffe95a':plc<=3?'#7dff6a':'#ff6a8a'])}
  if(G.sg){const sg=G.sg,t=TBY[sg.id];
-  if(sg.kind==='defend'){if(win&&S.gx.own[sg.id]){S.gx.raid=null;S.gx.sh[sg.id]=Date.now()+GX.SHIELD_H*H_MS;const bonus=tileOut(sg.id)*6;S.cr+=bonus;credits+=bonus;feed(`You defended ${t.name}.`,'#7dff6a');notes.unshift([`${t.name} held · shielded ${GX.SHIELD_H}h · +${num(bonus)} defense bonus`,'#7dff6a'])}
+  if(sg.cap)capEnd(win,notes);
+  else if(sg.kind==='defend'){if(win&&S.gx.own[sg.id]){S.gx.raid=null;S.gx.sh[sg.id]=Date.now()+GX.SHIELD_H*H_MS;const bonus=tileOut(sg.id)*6;S.cr+=bonus;credits+=bonus;feed(`You defended ${t.name}.`,'#7dff6a');notes.unshift([`${t.name} held · shielded ${GX.SHIELD_H}h · +${num(bonus)} defense bonus`,'#7dff6a'])}
    else if(S.gx.own[sg.id]){const f=S.gx.raid?S.gx.raid.f:0;loseTile(sg.id,f);notes.unshift([`${t.name} fell to ${FAC[f].n}`,'#ff6a8a'])}}
   else if(win){captureTile(sg.id);misCap();notes.unshift([`${t.name} is yours · +${cnum(tileOut(sg.id))} credits/hour`,'#7dff6a'])}
   else{S.gx.retry=S.gx.retry||{};S.gx.retry[sg.id]=Date.now()+GX.RETRY_M*60000;try{if(AUTH.uid&&sg.clone)AUTH.client.rpc('gx_defend_v2',{p_tile:sg.id,p_name:(S.callsign||'Pilot').slice(0,24)}).then(()=>{},()=>{})}catch(_){}notes.unshift([`Siege on ${t.name} failed. The warp fee is lost, and you can try this system again in ${GX.RETRY_M} minutes.`,'#ff6a8a'])}}
@@ -2671,7 +2695,7 @@ function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.
  misProgress({kills:G.kills,elites:G.elites,parts:parts.length,t:G.t,win:win&&!AR,end,tier:G.tier,cr:credits,arena:!!AR,ap:plc,ing:G.ingE||0});
  tdSweep();if(G.tutS!=null){S.tutDone=1;setTimeout(refSync,800);track('training_done',{win:win?1:0})}else if(G.mode==='run'&&win&&G.sec===2&&G.tier===1)track('planet_conquered',{planet:G.mi+1});track('run_end',{mode:G.mode||'run',win:win?1:0,level:G.lvl|0});save();pushLB();dpsReport();
  lastRun={win,mode:G.mode};arenaTeardown();
- const t=$('ovT');t.textContent=AR?(plc===1?'Arena victory':`Placed #${plc}`):G.sg?(win?(G.sg.kind==='defend'?'System defended':'System captured'):(G.sg.kind==='defend'?'System lost':'Siege failed')):G.br?(win?'Breach sealed':'Breach overrun'):win?'Sector cleared':end?'Gauntlet over':'Hull breached';t.className=win?'win':'lose';
+ const t=$('ovT');t.textContent=AR?(plc===1?'Arena victory':`Placed #${plc}`):G.sg&&G.sg.cap?(win?G.sg.cap.ret?'Capitol retaken':'Capitol captured':'Assault repelled'):G.sg?(win?(G.sg.kind==='defend'?'System defended':'System captured'):(G.sg.kind==='defend'?'System lost':'Siege failed')):G.br?(win?'Breach sealed':'Breach overrun'):win?'Sector cleared':end?'Gauntlet over':'Hull breached';t.className=win?'win':'lose';
  $('oTime').textContent=fmt(G.t);$('oKill').textContent=G.kills;countUp($('oCr'),credits,'+');countUp($('oXp'),pxp,'+');$('oPt').textContent=parts.length;$('oLvl').textContent=G.lvl;labOver(win,parts,labX0,oldL);
  {const rv=$('ovR');if(!win&&G.mode==='run'&&!AR&&G.tutS==null){rv.innerHTML=recapHTML(recap());rv.classList.remove('hide')}else{rv.innerHTML='';rv.classList.add('hide')}}
  const ox=$('ovX');ox.textContent='';for(const[n,c]of notes){const d=document.createElement('div');d.textContent=n;d.style.setProperty('--rc',c);if(n.startsWith('Submitting to the server'))d.className='brRes';ox.appendChild(d)}
@@ -2795,16 +2819,16 @@ let blkCache={v:-1,m:{}};
 function blocks(){if(blkCache.v===S.gx.v)return blkCache.m;const m={},seen=new Set();for(const id of ownedIds()){if(seen.has(id))continue;const comp=[],st=[id];seen.add(id);while(st.length){const c=st.pop();comp.push(c);for(const x of nbrs(TBY[c]))if(S.gx.own[x.id]&&!seen.has(x.id)){seen.add(x.id);st.push(x.id)}}for(const c of comp)m[c]=comp.length}blkCache={v:S.gx.v,m};return m}
 const BLK=[[20,'Dominion',12],[10,'Compact',8],[4,'Cluster',4]];
 const blkTier=n=>BLK.find(b=>n>=b[0])||null;
-function tileOut(id,asOwned){const t=TBY[id];if(!t||(!S.gx.own[id]&&!asOwned))return 0;let o=baseRate(t);const c=citRank(id);if(c&&t.type!=='cit')o*=1+c;const b=blkTier(blocks()[id]||0);if(b&&S.gx.own[id])o+=b[2];return Math.round(o)}
+function tileOut(id,asOwned){const t=TBY[id];if(!t||(!S.gx.own[id]&&!asOwned))return 0;let o=baseRate(t);const c=citRank(id);if(c&&t.type!=='cit')o*=1+c;if(capUp(id))o*=CAPC.MUL;const b=blkTier(blocks()[id]||0);if(b&&S.gx.own[id])o+=b[2];return Math.round(o)}
 const galIncome=()=>ownedIds().reduce((a,id)=>a+tileOut(id),0);
 function sealed(id,own){if(own==null)return false;for(const x of nbrs(TBY[id])){if(x.n===0)return false;if(x.n>GX.R)continue;if(ownerOf(x.id)!==own)return false}return true}
 const doors=(id,own)=>{const seen=new Set([id]),st=[id],out=[];while(st.length&&out.length<6){const c=st.pop();for(const x of nbrs(TBY[c])){if(x.n<1||x.n>GX.R||seen.has(x.id)||ownerOf(x.id)!==own)continue;seen.add(x.id);if(sealed(x.id,own))st.push(x.id);else out.push(x.id)}}return out};
 const left=(m,id)=>Math.max(0,(m[id]||0)-Date.now());
 const dur2=ms=>{const m=Math.ceil(ms/60000);return m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m'};
 function feed(txt,c){S.gx.feed.unshift({t:Date.now(),txt,c:c||'#a39bcc'});S.gx.feed.length=Math.min(S.gx.feed.length,24)}
-function settle(now=Date.now()){const g=S.gx;if(!g)return 0;if(now<=g.last)return 0;const dt=Math.min(now-g.last,(proOn()?PX.offH:GX.CAP_H)*H_MS);g.acc+=galIncome()*dt/H_MS;const w=Math.floor(g.acc);g.acc-=w;S.cr+=w;g.earned+=w;g.last=now;return w}
+function settle(now=Date.now()){const g=S.gx;if(!g)return 0;if(now<=g.last)return 0;const dt=Math.min(now-g.last,(proOn()?PX.offH:GX.CAP_H)*H_MS);g.acc+=(galIncome()-capExtra())*dt/H_MS;const w=Math.floor(g.acc);g.acc-=w;S.cr+=w;g.earned+=w;g.last=now;return w}
 function attackCheck(id){const t=TBY[id],o=ownerOf(id),riv=o!=null&&o!=='me',fee=feeFor(footOn(t)?{n:Math.max(1,outposts()),type:t.type}:t,riv),why=[];
- if(o==='me')return{fee:0,why:['yours'],riv};
+ if(o==='me')return{fee:0,why:['yours'],riv};if(capAt(id))why.push('A Capitol City stands here. It only falls to a city siege.');
  if(!ringOpen(t.n))why.push(t.n>GX.PR?`Deep Rim ring ${t.n} opens once you have conquered 10 campaign worlds (you have ${conqCount()}) and reached pilot level ${deepLv(t.n)} (you are ${S.lvl}).`:`Ring ${t.n} opens when you have cleared ${t.n} campaign Outposts (you have ${outposts()}).`);
  else if(t.type==='cit'&&t.n<=GX.PR&&conqCount()<t.n)why.push(`This natural citadel holds until you have conquered ${t.n} campaign worlds (you have ${conqCount()}).`);
  if(ownedIds().length>=galCap())why.push(`You hold ${ownedIds().length}/${galCap()} systems. Each planet you conquer raises the cap by 3.`);
@@ -2834,7 +2858,7 @@ function spawnClone(){const c=G.sg.clone,bd=c.build||{},k=SHIPS[c.ship]?c.ship:S
  G.en.push(e);G.clone=e;burst(e.x,e.y,e.col,60,420,420,e.r);ripple(e.x,e.y,1.4);banner(`CLONE · ${e.name.toUpperCase()} · LV ${lv}`);sfx('warn');
  tip('clone','Pilot clone','This copy of the defending pilot\'s ship flies with the level and weapons it had when it won this system. Destroy it and the guardian to take the tile.');return e}
 let CLONE_M=null;function cloneGone(){if(CLONE_M){scene.remove(CLONE_M);CLONE_M=null}}
-function cloneAI(e,dt){const p=G.p,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;e.jk+=dt*2.2;e.rot+=dt;
+function cloneAI(e,dt){if(e.cap){capAI(e,dt);return}const p=G.p,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;e.jk+=dt*2.2;e.rot+=dt;
  const want=330,rad=(d-want)/d,side=e.jd*(.75+.25*Math.sin(e.jk));let tx=dx*rad*1.4-dy/d*want*side*.9,ty=dy*rad*1.4+dx/d*want*side*.9;
  for(const q of G.pb){const rx=e.x-q.x,ry=e.y-q.y;if(rx*rx+ry*ry>150*150)continue;const vl=Math.hypot(q.vx,q.vy)||1;if((rx*q.vx+ry*q.vy)/vl<0)continue;tx+=-q.vy/vl*120*e.jd;ty+=q.vx/vl*120*e.jd}
  const tl=Math.hypot(tx,ty)||1,sp=e.spd*(e.slT>0?1-e.slw:1);e.vx+=(tx/tl*sp-e.vx)*Math.min(1,dt*3);e.vy+=(ty/tl*sp-e.vy)*Math.min(1,dt*3);
@@ -2843,10 +2867,10 @@ function cloneAI(e,dt){const p=G.p,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;
  e.cd-=dt*e.rate;if(e.cd<=0&&d<720){e.cd=.85/fx;const n=Math.min(2+e.nw,7);for(let i=0;i<n;i++){const aa=aim+(i-(n-1)/2)*.12;G.eb.push({x:e.x,y:e.y,vx:Math.cos(aa)*330,vy:Math.sin(aa)*330,r:6,life:3.5,dmg:e.dmg*.45,c:C(e.col,2.4)})}sfx('zap')}
  e.cd2-=dt;if(e.cd2<=0&&d<640){e.cd2=(5.5-Math.min(2,e.wl*.12))/fx;const n=16+e.nw*2;for(let i=0;i<n;i++){const aa=i*TAU/n+e.rot;G.eb.push({x:e.x,y:e.y,vx:Math.cos(aa)*210,vy:Math.sin(aa)*210,r:7,life:5,dmg:e.dmg*.6,c:C('#ff7a9a',2)})}ripple(e.x,e.y,.7)}
  e.cd3-=dt;if(e.cd3<=0&&d<600){e.cd3=8/fx;for(let i=0;i<Math.min(3,1+Math.floor(e.nw/2));i++)G.hz.push({k:'c',x:p.x+(p.vx||0)*.6+rand(-90,90),y:p.y+(p.vy||0)*.6+rand(-90,90),r:90,delay:1.1,t:0,dmg:e.dmg*1.4,c:'#ff2e63'})}}
-function cloneDraw(e,dt){const m=e.model;if(!m)return;m.visible=!e.dead;if(e.dead)return;const a=Math.atan2(e.vy||G.p.y-e.y,e.vx||G.p.x-e.x);
+function cloneDraw(e,dt){if(e.cap){capDraw(e);return}const m=e.model;if(!m)return;m.visible=!e.dead;if(e.dead)return;const a=Math.atan2(e.vy||G.p.y-e.y,e.vx||G.p.x-e.x);
  m.scale.setScalar(e.r*VZ(.3));m.position.set(e.x,12+e.r*.35+Math.sin(clock*3)*2,e.y);m.rotation.set(clamp(-(e.vx*Math.sin(a)-e.vy*Math.cos(a))*.002,-.5,.5),-a,0,'YXZ');animShip(m,.8,dt);
  if(e.hit>0&&m.userData.em)m.userData.em.color.setRGB(3,3,3);else if(m.userData.em)m.userData.em.color.copy(C(e.col,1.8))}
-function cloneDown(e){e.dead=1;G.kills++;burst(e.x,e.y,e.col,140,600,600,40);burst(e.x,e.y,'#ffffff',60,420,500,30);ripple(e.x,e.y,2.4);flash(.6);sfx('big');G.shake=20;if(e.model)e.model.visible=false;dropPart(e.x,e.y,2,1.5);
+function cloneDown(e){if(e.cap){capDown(e);return}e.dead=1;G.kills++;burst(e.x,e.y,e.col,140,600,600,40);burst(e.x,e.y,'#ffffff',60,420,500,30);ripple(e.x,e.y,2.4);flash(.6);sfx('big');G.shake=20;if(e.model)e.model.visible=false;dropPart(e.x,e.y,2,1.5);
  if(!G.boss||G.boss.dead){G.winT=3.2;G.p.inv=99;banner('CLONE DESTROYED · SYSTEM TAKEN');for(const o of G.en)if(!o.dead){o.dead=1;burst(o.x,o.y,o.col,6)}G.eb=[];G.hz=[];for(const l of G.loot)l.pull=1;for(const g of G.gems)g.pull=1}
  else banner('CLONE DESTROYED · NOW THE '+bossName().toUpperCase())}
 function captureTile(id){LIVE.build=buildSnap(id);if(AUTH.uid)setTimeout(()=>{try{pushOffer()}catch(_){}},3000);settle();const g=S.gx,o=ownerOf(id),t=TBY[id],pr=pRow(id);let cit=0;if(pr)cit=pr.citadel_lv||0;else if(o!=null&&o!=='me'){cit=g.rcit[id]||0;delete g.riv[id];delete g.rcit[id]}
@@ -2868,7 +2892,7 @@ function simEvent(live){const g=S.gx,now=Date.now(),R=Math.random(),f=Math.floor
   if(live){g.raid={id,f:af,until:now+GX.RAID_MIN*60000};feed(`${FAC[af].n} is attacking ${TBY[id].name}!`,'#ff6a8a');if(!G)toastMenu(`${TBY[id].name} is under attack!`);else toast(`${TBY[id].name} is under attack!`,'#ff6a8a')}
   else{g.raid={id,f:af,until:now};resolveRaid()}}}
 let galTickT=0;
-function galTick(force){if(!S.gx)return;const now=Date.now();if(!force&&now-galTickT<60000)return;galTickT=now;settle(now);liveSync();const g=S.gx,step=GX.SIM_MIN*60000;let n=0;
+function galTick(force){if(!S.gx)return;const now=Date.now();if(!force&&now-galTickT<60000)return;galTickT=now;settle(now);capEarn();liveSync();capSync();const g=S.gx,step=GX.SIM_MIN*60000;let n=0;
  while(now-g.simT>=step&&n<8){g.simT+=step;n++;simEvent(now-g.simT<step*2)}if(now-g.simT>=step)g.simT=now;
  if(!GX.AI_RAIDS)g.raid=null;if(g.raid&&now>g.raid.until)resolveRaid();save();if(!G&&S.tab==='gal')renderMenu()}
 function galWelcome(){if(!S.gx)return;const g=S.gx,away=Date.now()-g.last,w=settle();if(away>10*60000&&w>0){feed(`Your territory paid ${num(w)} credits while you were away.`,'#ffe95a');setTimeout(()=>toastMenu(`+${num(w)} credits from your territory`),600)}galTick(true)}
@@ -2926,7 +2950,7 @@ async function liveSync(force){if(!liveReady()){LIVE.on=false;return}if(LIVE.bus
   for(const id in old)if(!res.rows[id])liveApply(old[id],true);
   // a system we hold that the server doesn't know about gets (re)published, never silently dropped;
   // the server decides: if another pilot holds it, liveClaim's ok:false path hands it over.
-  for(const id of ownedIds())if(!res.rows[id]&&!LIVE.pend[id])LIVE.pend[id]=1;
+  for(const id of ownedIds())if(!LIVE.pend[id]&&(!res.rows[id]||res.rows[id].owner_id===AUTH.uid&&(res.rows[id].citadel_lv||0)<citRank(id)))LIVE.pend[id]=1;
   for(const id in LIVE.pend)if(g.own[id])liveClaim(id,undefined,true);else delete LIVE.pend[id];
   if(!LIVE.ch&&AUTH.client.channel){try{LIVE.ch=AUTH.client.channel('territory_v2').on('postgres_changes',{event:'*',schema:'public',table:'territory_v2'},p=>{liveApply(p.eventType==='DELETE'?p.old:p.new,p.eventType==='DELETE');save();if(!G&&S.tab==='gal')renderMenu()}).subscribe()}catch(e){}}
   g.v++;save();if(!G&&S.tab==='gal')renderMenu()}
@@ -3033,11 +3057,11 @@ function galRebuild(){const g=S.gx;galV=g.v;let tc=0,tp=0,bc=0,fc=0;
  TILES.forEach((t,i)=>{const[x,z]=hxy(t),h=tileH(t),o=ownerOf(t.id),open=ringOpen(t.n),oc=o!=null?ownerCol(o):null;
   setI(tileM,i,x,0,z,0,0,0,1,h,1,null);
   const pl=isP(o);tileM.setColorAt(i,o==='me'?C('#0a2630',1):pl?C('#4a0a1a',1):o!=null?C(oc,.12):open?C('#1c2350',1):C('#0e0f22',1));
-  setI(rimM,i,x,h+.3,z,0,0,0,1,1,1,o==='me'?C('#7ff8ff',2.2):pl?C(GX.PCOL,1.9):o!=null?C(oc,.75):open?C(t.type==='cit'?'#ffb02e':RMP(t.n).hi,t.type==='cit'?1.4:.8):C('#5a5aa8',.5));
+  const cc0=capAt(t.id);if(cc0)tileM.setColorAt(i,C('#05060f',1));setI(rimM,i,x,h+.3,z,0,0,0,1,1,1,cc0?C({build:'#ffb35c',held:'#ff1f3a',siege:'#ff1f3a',live:'#4f78ff'}[capSt(cc0)],1.1):o==='me'?C('#7ff8ff',2.2):pl?C(GX.PCOL,1.9):o!=null?C(oc,.75):open?C(t.type==='cit'?'#ffb02e':RMP(t.n).hi,t.type==='cit'?1.4:.8):C('#5a5aa8',.5));
   setI(dotM,i,x,h+.3,z,0,0,0,1,1,1,o==='me'?C('#ffffff',1.6):pl?C('#ff9db4',1.4):o!=null?C(oc,.45):open?C(RMP(t.n).hi,t.type==='field'?.0:.35):C('#000',0));
   if(o!=null){setI(fillM,fc++,x,h+.25,z,0,0,0,1,1,1,C(oc,o==='me'?.11:pl?.1:.05))}else if(open){setI(fillM,fc++,x,h+.25,z,0,0,0,1,1,1,C(RMP(t.n).hi,.022))}
   const cr=o==='me'?citRank(t.id):pl?((pRow(t.id)||{}).citadel_lv||0):o!=null?(g.rcit[t.id]||0):0;
-  if(t.type==='cit'||cr){const nat=t.type==='cit',hh=nat?64:20+cr*9,w=nat?13:7+cr,cc=nat?'#ffb02e':oc;
+  if(!capAt(t.id)&&(t.type==='cit'||cr)){const nat=t.type==='cit',hh=nat?64:20+cr*9,w=nat?13:7+cr,cc=nat?'#ffb02e':oc;
    setI(towM,tc,x,h,z,0,0,0,w,hh,w,null);setI(colM2,tc,x,h,z,0,0,0,w*1.3,hh*1.7,w*1.3,C(cc,.22));tc++;
    const nb=nat?4:1+cr;for(let k=0;k<nb&&bc<240;k++){const y=h+hh*(.18+k*(.7/nb)),rr=w*(1-(.18+k*(.7/nb))*.5)+1.5;setI(bandM,bc++,x,y,z,0,0,0,rr,rr,rr,C(cc,1.6))}
    setI(tipM,tp++,x,h+hh+8,z,0,0,0,4,8,4,C(cc,2.6))}});
@@ -3055,13 +3079,13 @@ function galRebuild(){const g=S.gx;galV=g.v;let tc=0,tp=0,bc=0,fc=0;
  galPk=ownedIds().map(id=>{const t=TBY[id],[x,z]=hxy(t);return{x,z,v:tileOut(id)}});
  const kp=[],kc=[],cc=C('#3df0ff',.6);for(const p of galPk){kp.push(p.x,2,p.z,0,2,0);kc.push(cc.r,cc.g,cc.b,cc.r*.2,cc.g*.2,cc.b*.2)}
  linkL.geometry.dispose();const kg=new THREE.BufferGeometry();kg.setAttribute('position',new THREE.Float32BufferAttribute(kp,3));kg.setAttribute('color',new THREE.Float32BufferAttribute(kc,3));linkL.geometry=kg}
-function renderGalaxy(dt){if(!S.gx)return;if(galV!==S.gx.v)galRebuild();
+function renderGalaxy(dt){if(!S.gx)return;if(galV!==S.gx.v)galRebuild();capMap();
  for(const k of['x','z','dist','yaw'])GV[k]+=(GV['t'+k]-GV[k])*Math.min(1,dt*6);
  const pitch=.84,cx=GV.x+Math.sin(GV.yaw)*Math.cos(pitch)*GV.dist,cz=GV.z+Math.cos(GV.yaw)*Math.cos(pitch)*GV.dist;galCam.position.set(cx,Math.sin(pitch)*GV.dist,cz);galCam.lookAt(GV.x,0,GV.z);
  galCam.aspect=W/H;galCam.updateProjectionMatrix();viewOff(galCam);
  gFloorMat.uniforms.uT.value=clock;wallMat.uniforms.uT.value=clock;
  let bm=0,sh=0,ob=0,pm=0;for(const t of TILES){const[x,z]=hxy(t),h=tileH(t),o=ownerOf(t.id);
-  if(o==='me'&&ob<120){setI(ownBm,ob++,x,h,z,0,0,0,GX.HS*.42,34+Math.sin(clock*2.2+t.q*1.3+t.r)*6,GX.HS*.42,C('#3df0ff',.22))}
+  if(capAt(t.id)){}else if(o==='me'&&ob<120){setI(ownBm,ob++,x,h,z,0,0,0,GX.HS*.42,34+Math.sin(clock*2.2+t.q*1.3+t.r)*6,GX.HS*.42,C('#3df0ff',.22))}
   else if(isP(o)&&pm<160){const f=(clock*.7+(t.q*7+t.r*3)*.13)%1;setI(pilMk,pm,x,h+26+Math.sin(clock*3+t.q)*3,z,0,clock*1.6,0,6,7,6,C(GX.PCOL,2.4));setI(pilRg,pm++,x,h+.7,z,0,0,0,GX.HS*(.5+f*.5),1,GX.HS*(.5+f*.5),C(GX.PCOL,1.6*(1-f)))}
   if(t.type==='boss'&&bm<80){const c=C('#e8ff5a',1.8);setI(bossMk,bm,x,h+14+Math.sin(clock*2+t.q)*3,z,0,clock*1.2+t.r,0,6,9,6,c);setI(bossRg,bm,x,h+.6,z,0,-clock*.8,0,GX.HS*.5,1,GX.HS*.5,C('#e8ff5a',.7));bm++}
   if(o!=null&&shieldLeft(t.id)){setI(shM2,sh++,x,h,z,0,clock*.25,0,GX.HS*.8,GX.HS*.45,GX.HS*.8,C(ownerCol(o),o==='me'?.7:.55))}}
@@ -3069,7 +3093,7 @@ function renderGalaxy(dt){if(!S.gx)return;if(galV!==S.gx.v)galRebuild();
  // packets: 2 per owned system, faster when it earns more
  let pc=0;for(const p of galPk){const d=Math.hypot(p.x,p.z)||1,sp=(90+Math.min(220,p.v))/d,ang=Math.atan2(p.x,p.z);for(let k=0;k<2&&pc<200;k++){const f=((clock*sp+k*.5+(p.x*.013))%1);setI(pktM,pc++,p.x*(1-f),3,p.z*(1-f),0,ang,0,1.8,1.8,10,C('#7ff8ff',1.8))}}
  fin(pktM,pc);
- const s=galSel&&TBY[galSel];selM.visible=selCol.visible=!!s;if(s){const[x,z]=hxy(s),h=tileH(s);selM.position.set(x,h+.8,z);selM.scale.setScalar(1+Math.sin(clock*5)*.03);selCol.setMatrixAt(0,new THREE.Matrix4().compose(new THREE.Vector3(x,h,z),new THREE.Quaternion(),new THREE.Vector3(1,70+Math.sin(clock*3)*6,1)));selCol.instanceMatrix.needsUpdate=true}
+ const s=galSel&&TBY[galSel];selM.visible=!!s;selCol.visible=!!s&&!capAt(s.id);if(s){const[x,z]=hxy(s),h=tileH(s);selM.position.set(x,h+.8,z);selM.scale.setScalar(1+Math.sin(clock*5)*.03);selCol.setMatrixAt(0,new THREE.Matrix4().compose(new THREE.Vector3(x,h,z),new THREE.Quaternion(),new THREE.Vector3(1,70+Math.sin(clock*3)*6,1)));selCol.instanceMatrix.needsUpdate=true}
  const rd=S.gx.raid&&TBY[S.gx.raid.id];raidM.visible=!!rd;if(rd){const[x,z]=hxy(rd),f=(clock*1.5)%1;raidM.position.set(x,tileH(rd)+1,z);raidM.scale.setScalar(1+f*.6);raidM.material.color.setRGB(3,.3,.5).multiplyScalar(1-f)}
  const hu=homeG.userData;hu.rings.forEach((r,i)=>r.rotation.z=clock*(i%2?-.6:.4)*(1+i*.3));hu.orb.rotation.y=clock*1.5;hu.orb.scale.setScalar(1+Math.sin(clock*3)*.12);
  galBgMat.uniforms.uT.value=clock;rpass.scene=galScene;rpass.camera=galCam;bloom.strength=.62;bloom.threshold=.32;bloom.radius=.35;composer.render();rpass.scene=scene;rpass.camera=camera}
@@ -3098,7 +3122,7 @@ function galGoFirst(){S.tab='gal';galInit();galSel=null;save();renderMenu();(asy
  if(G||S.tab!=='gal')return;FOOT.t=0;const id=galFirst();if(id){galFocus(id);galConfirm=null;renderMenu();galTop()}else toastMenu('No free system is in reach right now. Clear another Outpost in the Campaign to open the next ring.')})()}
 function tileChips(t){return`<div class="chipz"><span>${I('hex')}Ring ${t.n} · ${RNAME(t.n)}</span><span>${I(TTYPE[t.type].ic)}${TTYPE[t.type].n}</span><span style="color:${TRAR[t.rar].c}">${TRAR[t.rar].n}</span></div>`}
 function sheetHome(){const ids=ownedIds(),inc=galIncome();return`<div class="card2 gsheet" style="--oc:#8fb8ff"><div class="gsh"><span class="gi2">${I('hex')}</span><div><small>NEUTRAL · SAFE HARBOUR</small><b>Home Citadel</b></div></div><div class="gkv"><div><b>+${num(inc)}</b><span>credits / hour</span></div><div><b>${ids.length}/${galCap()}</b><span>systems</span></div><div><b>${ids.filter(i=>citRank(i)||TBY[i].type==='cit').length}</b><span>citadels</span></div><div><b>${num(S.gx.earned)}</b><span>earned all-time</span></div></div><p class="mut" style="margin:10px 0 0">Territory pays every hour, online or offline (up to ${GX.CAP_H} hours while you're away). Income lands in your credits automatically.</p></div>`}
-function tileSheet(id){if(id==='home')return sheetHome();const t=TBY[id],o=ownerOf(id),me=o==='me',riv=o!=null&&!me,col=ownerCol(o),pr=isP(o)?pRow(id):null;
+function tileSheet(id){if(id==='home')return sheetHome();if(capAt(id)&&TBY[id])return capSheet(id);const t=TBY[id],o=ownerOf(id),me=o==='me',riv=o!=null&&!me,col=ownerCol(o),pr=isP(o)?pRow(id):null;
  const base=Math.round((20+15*t.n)),rate=baseRate(t),cr=me?citRank(id):pr?(pr.citadel_lv||0):riv?(S.gx.rcit[id]||0):0,out=me?tileOut(id):Math.round(rate*(cr&&t.type!=='cit'?1+cr:1));
  const bl=me?blkTier(blocks()[id]||0):null,shL=shieldLeft(id),lkL=left(S.gx.lock,id),rtL=left(S.gx.retry||{},id);
  const kind=me?'YOUR SYSTEM':pr?'ENEMY PILOT':riv?'AI FACTION':'UNCLAIMED';
@@ -3124,19 +3148,19 @@ function tileSheet(id){if(id==='home')return sheetHome();const t=TBY[id],o=owner
  const tm=[];if(rtL)tm.push(`${I('lock')}Your retry ${dur2(rtL)}`);if(lkL)tm.push(`${I('lock')}Retake lock ${dur2(lkL)}`);if(me&&sealed(id,'me'))tm.push(`${I('shield')}Sealed: can't be attacked`);if(tm.length)h+=`<div class="chipz">${tm.map(x=>`<span>${x}</span>`).join('')}</div>`;
  if(me){const rd=S.gx.raid&&S.gx.raid.id===id;if(rd)h+=`<div class="graid">${I('skull')}<div><b>${FAC[S.gx.raid.f].n} is attacking</b><span>If you don't respond, defenses hold ${Math.round(resist(id)*100)}% of the time.</span></div></div>`;
   if(t.type==='cit')h+=`<p class="mut" style="margin:10px 0 0">Natural citadel: pays ×12 and is much harder for pilots to siege.</p>`;
-  else{const c=citRank(id);h+=`<p class="mut" style="margin:8px 0 0;font-size:12.5px">${c?`Citadel rank ${c}/5. `:''}${c<5?`${c?'Next rank':'A citadel'}: output ×${c+2}, +10% siege defense against pilots.`:'Max rank: output ×6.'}</p>`}}
+  else{const c=citRank(id);h+=`<p class="mut" style="margin:8px 0 0;font-size:12.5px">${c?`Citadel rank ${c}/5. `:''}${c<5?`${c?'Next rank':'A citadel'}: output ×${c+2}, +10% siege defense against pilots.`:'Max rank: output ×6.'}</p>`+capOffer(id)}}
  h+=tileChips(t)+`<div class="gparts mut">${base} base × ${TRAR[t.rar].m} ${TRAR[t.rar].n.toLowerCase()} × ${TTYPE[t.type].m} ${TTYPE[t.type].n.toLowerCase()}${cr&&t.type!=='cit'?` × ${1+cr} citadel rank ${cr}`:''}${bl?` + ${bl[2]} ${bl[1].toLowerCase()} block`:''}</div>`;
  if(me)h+=`<div class="acts"><button class="btn" data-gx="abandon">${galConfirm===id?'Tap again to abandon':'Abandon'}</button></div>`;
  return h+`</div>`}
 let galConfirm=null,galList='mine';
 function tabGal(){galInit();if(liveReady()&&Date.now()-LIVE.t>15000)liveSync();const g=S.gx,ids=ownedIds(),inc=galIncome(),bm=blocks(),big=Math.max(0,...Object.values(bm),0),bt=blkTier(big),nx=[...BLK].reverse().find(b=>big<b[0]);
  const np=new Set(Object.values(LIVE.rows).filter(r=>r.owner_id!==AUTH.uid).map(r=>r.owner_id)).size;
- let h=galSel?tileSheet(galSel):!ids.length?`<div class="gfirst">${I('hex')}<div><b>Claim your first system</b><span>Win one short siege and it pays credits every hour, even while you are offline.</span></div><button class="btn g" data-gx="first">Show me one</button></div>`:'';h+=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
+ let h=galSel?tileSheet(galSel):capStrip()+(!ids.length?`<div class="gfirst">${I('hex')}<div><b>Claim your first system</b><span>Win one short siege and it pays credits every hour, even while you are offline.</span></div><button class="btn g" data-gx="first">Show me one</button></div>`:'');h+=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
  <div class="glg"><span style="--c:#3df0ff">Yours</span><span style="--c:${GX.PCOL}">Enemy pilots</span><span style="--c:#b46bff">AI factions</span><span style="--c:#a39bcc">Unclaimed</span><span class="sd">Shielded ${GX.SHIELD_H}h after capture</span></div>`;{const ps=pushState();if(ps!=='na'&&LIVE.on)h+=`<button class="btn gpush ${ps==='on'?'on':''}" data-gx="push">${I('bell')} Attack alerts: ${ps==='on'?'On':ps==='blocked'?'Blocked':'Off'}</button>`};
  if(g.raid&&g.own[g.raid.id])h+=`<div class="graid big2">${I('skull')}<div><b>${TBY[g.raid.id].name} is under attack</b><span>${FAC[g.raid.f].n} · ${dur2(g.raid.until-Date.now())} to respond</span></div><button class="btn g" data-gsel="${g.raid.id}">View</button></div>`;
  h+=`<div class="gsum"><div><small>INCOME</small><b>+${cnum(inc)}<em>/h</em></b></div><div><small>SYSTEMS</small><b class="${ids.length>=galCap()?'bad':''}">${ids.length}/${galCap()}</b></div><div><small>BLOCK</small><b>${bt?bt[1]:'—'}</b><em>${bt?`${big} systems · +${bt[2]}/system`:'4 touching = Cluster'}${nx&&big?` · ${nx[0]-big} to ${nx[1]}`:''}</em></div></div>`;
  h+=galSel?'':`<div class="empty" style="margin-top:12px">Tap a system on the map. Drag to pan, scroll or pinch to zoom, right-drag to rotate.</div>`;
- const F={mine:['Mine',t=>ownerOf(t.id)==='me'],pvp:['Pilots',t=>isP(ownerOf(t.id))],open:['Available',t=>ownerOf(t.id)!=='me'&&!attackCheck(t.id).why.filter(w=>!/Warp fee/.test(w)).length],riv:['Rivals',t=>{const o=ownerOf(t.id);return o!=null&&o!=='me'}],cit:['Citadels',t=>t.type==='cit'||!!citRank(t.id)]};
+ const F={mine:['Mine',t=>ownerOf(t.id)==='me'],pvp:['Pilots',t=>isP(ownerOf(t.id))],open:['Available',t=>ownerOf(t.id)!=='me'&&!attackCheck(t.id).why.filter(w=>!/Warp fee/.test(w)).length],riv:['Rivals',t=>{const o=ownerOf(t.id);return o!=null&&o!=='me'}],cit:['Citadels',t=>t.type==='cit'||!!citRank(t.id)],...(Object.keys(CAP.by).length?{cap:['Capitols',t=>!!capAt(t.id)]}:{})};if(!F[galList])galList='mine';
  const list=TILES.filter(F[galList][1]).map(t=>({t,o:ownerOf(t.id),v:ownerOf(t.id)==='me'?tileOut(t.id):baseRate(t)})).sort((a,b)=>b.v-a.v).slice(0,30);
  h+=`<h3 class="sh">SYSTEMS<span class="mut">${list.length} shown</span></h3><div class="flt">${Object.entries(F).map(([k,[n]])=>`<button data-glist="${k}" class="${galList===k?'on':''}">${n}</button>`).join('')}</div>
  <div class="glist">${list.map(({t,o,v})=>`<button class="grow ${galSel===t.id?'on':''}" data-gsel="${t.id}" style="--oc:${ownerCol(o)}"><span class="gi3">${I(TTYPE[t.type].ic)}</span><span><b>${t.name}</b><small>Ring ${t.n} · ${esc(ownerName(o))}${shieldLeft(t.id)?' · shield '+dur2(shieldLeft(t.id)):''}</small></span><em>+${cnum(v)}/h</em></button>`).join('')||'<div class="empty">Nothing here yet.</div>'}</div>`;
@@ -3154,10 +3178,323 @@ function galClick(e){const q=s=>e.target.closest(s);let el;
   else if(a==='signup'){openSignup('galaxy');return true}
   else if(a==='push'){(async()=>{if(pushState()==='on'){await pushDisable();toastMenu('Attack alerts off on this device')}else{const ok=await pushEnable();toastMenu(ok?'Attack alerts on: we\'ll tell you when a pilot attacks':'Notifications are blocked. Allow them for lootfleet.com in your settings.')}renderMenu()})();return true}
   else if(a==='close'){galSel=null}else if(a==='warp'){if(isP(ownerOf(id))&&liveReady()){liveSync(true).then(()=>{if(!attackCheck(id).why.length)startSiege(id,false);else{toastMenu('That system changed hands or raised a shield. Check it again.');renderMenu()}});return true}startSiege(id,false);return true}else if(a==='defend'){startSiege(S.gx.raid.id,true);return true}
-  else if(a==='cit'){const t=TBY[id],c=citRank(id),cost=citCost(t,c||1);if(c<5&&S.cr>=cost){settle();S.cr-=cost;S.gx.own[id].cit=c+1;S.gx.v++;feed(`${c?'Ranked up':'Built'} a citadel on ${t.name} (rank ${c+1}).`,'#ffe95a');sfx('buy')}}
+  else if(a==='cit'){const t=TBY[id],c=citRank(id),cost=citCost(t,c||1);if(c<5&&S.cr>=cost){settle();S.cr-=cost;S.gx.own[id].cit=c+1;S.gx.v++;liveClaim(id,undefined,true);feed(`${c?'Ranked up':'Built'} a citadel on ${t.name} (rank ${c+1}).`,'#ffe95a');sfx('buy')}}
   else if(a==='abandon'){if(galConfirm===id){abandonTile(id);galConfirm=null;galSel=null}else{galConfirm=id}}}
  else return false;
  save();renderMenu();return true}
+
+const CAPART=(()=>{let R=null;const make=()=>{
+const CO='#2450ff',AM='#ffab4a',IV=0xe0dacd;
+const hsh=`float hh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}`;
+function plate(o){o=Object.assign({c:IV,m:.35,r:.42,S:4,win:0,line:.34,seam:0,cc:CO},o||{});
+ const m=new THREE.MeshStandardMaterial({color:o.c,metalness:o.m,roughness:o.r,envMapIntensity:o.env||.42,flatShading:!!o.flat,side:o.ds?THREE.DoubleSide:THREE.FrontSide});
+ m.onBeforeCompile=s=>{s.uniforms.uS={value:o.S};s.uniforms.uWin={value:o.win};s.uniforms.uL={value:o.line};s.uniforms.uSe={value:o.seam};s.uniforms.uCC={value:new THREE.Color(o.cc)};
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vPp,vPn;varying float vId;').replace('#include <begin_vertex>',`#include <begin_vertex>
+  vPp=position;vPn=normal;vId=0.;
+  #ifdef USE_INSTANCING
+  vec3 isc=vec3(length(instanceMatrix[0].xyz),length(instanceMatrix[1].xyz),length(instanceMatrix[2].xyz));vPp=position*isc;vId=fract(instanceMatrix[3].x*7.13+instanceMatrix[3].z*3.7);
+  #endif`);
+  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vPp,vPn;varying float vId;uniform float uS,uWin,uL,uSe;uniform vec3 uCC;'+hsh)
+  .replace('#include <color_fragment>',`#include <color_fragment>
+  vec3 pp=vPp*uS+vId*11.;vec3 an=abs(vPn);vec2 pq=an.y>.6?pp.xz:an.z>.55?pp.xy:pp.zy;pq.x*=.38;pq.x+=hh(vec2(floor(pq.y),2.))*5.;vec2 pf=abs(fract(pq)-.5);float pl=smoothstep(.455,.49,max(pf.x,pf.y));
+  vec2 pq2=pq*vec2(5.,2.6)+.3;vec2 pf2=abs(fract(pq2)-.5);float on2=step(.62,hh(floor(pq)));float pl2=smoothstep(.43,.48,max(pf2.x,pf2.y))*on2;
+  float tone=.8+.3*hh(floor(pq)+3.);diffuseColor.rgb*=tone*(1.-uL*pl)*(1.-uL*.5*pl2);
+  float seamv=uSe*pl*step(.8,hh(floor(pq.yy)+9.));
+  float wv=0.;if(uWin>0.&&an.y<.5){vec2 w=vec2(an.z>.55?vPp.x:vPp.z,vPp.y)*uWin+vId*7.;vec2 wf=fract(w);float lit=step(.45,hh(floor(w)+vId*31.))*(.5+.8*hh(floor(w)+5.));wv=lit*step(.22,wf.x)*step(wf.x,.78)*step(.25,wf.y)*step(wf.y,.72);diffuseColor.rgb*=1.-.6*step(.18,wf.x)*step(wf.x,.82)*step(.2,wf.y)*step(wf.y,.77);}`)
+  .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+  totalEmissiveRadiance+=uCC*seamv*0.+wv*mix(vec3(1.,.62,.24),vec3(.55,.75,1.),step(.86,vId))*2.1;`)};
+ m.customProgramCacheKey=()=>'plate'+(o.flat?1:0);return m}
+const _mm=new Map(),memo=(k,f)=>{let m=_mm.get(k);if(!m)_mm.set(k,m=f());return m};
+const glow=(c,i=2,op=1)=>memo('g'+c+i+op,()=>new THREE.MeshBasicMaterial({color:C(c,i),transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}));
+const solid=(c,i=2)=>memo('s'+c+i,()=>new THREE.MeshBasicMaterial({color:C(c,i),toneMapped:false}));
+// slab from a half outline (x forward, z out), mirrored, thickness h, base at y
+function slab(half,h,y,mat,bv=.05,mir=true){const s=new THREE.Shape();const P=mir?half.concat(half.slice().reverse().filter(p=>p[1]>.001).map(p=>[p[0],-p[1]])):half;P.forEach((p,i)=>i?s.lineTo(p[0],p[1]):s.moveTo(p[0],p[1]));s.closePath();
+ const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,h-2*bv),bevelEnabled:bv>0,bevelSize:bv,bevelThickness:bv,bevelSegments:2,curveSegments:16});g.rotateX(-Math.PI/2);g.translate(0,y+bv,0);const m=new THREE.Mesh(g,mat);return m}
+function edgeLine(half,y,c,i,w=.018){ // glowing tube following an outline on both sides
+ const g=new THREE.Group();for(const sd of[-1,1]){const pts=half.map(p=>new THREE.Vector3(p[0],y,p[1]*sd));const cv2=new THREE.CurvePath();for(let k=0;k<pts.length-1;k++)cv2.add(new THREE.LineCurve3(pts[k],pts[k+1]));g.add(new THREE.Mesh(new THREE.TubeGeometry(cv2,pts.length*14,w,5),solid(c,i*.72)))}return g}
+let _rt=null;const radTex=()=>{if(_rt)return _rt;const cn=document.createElement('canvas');cn.width=cn.height=256;const x=cn.getContext('2d'),gr=x.createRadialGradient(128,128,0,128,128,128);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.12,'rgba(255,255,255,.62)');gr.addColorStop(.35,'rgba(255,255,255,.16)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return _rt=new THREE.CanvasTexture(cn)};
+function radialSprite(c,sz,i=1){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:radTex(),color:C(c,i),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,toneMapped:false}));s.scale.setScalar(sz);return s}
+function rng(s){return m32(s)}
+function buildImp(opt){opt=opt||{};const G0=new THREE.Group(),P={};const part=k=>P[k]||(P[k]=new THREE.Group(),P[k].name=k,G0.add(P[k]),P[k]);
+ const iv=plate({S:3.2}),iv2=plate({S:5.5,c:0xd2ccc0}),dk=plate({c:0x1a2036,m:.85,r:.32,S:6,line:.4,env:1.2}),dks=plate({c:0x141a2e,m:.85,r:.3,S:5,line:.5,env:1.2}),gd=plate({c:0xc79a4a,m:1,r:.26,S:6,line:.25,env:1.3}),city=plate({c:0xded7c8,S:7,win:22,m:.2,r:.45}),cityD=plate({c:0x232b48,S:7,win:24,m:.6,r:.35});
+ // 1 KEEL: the dark spine and undercarriage
+ {const k=part('keel');k.add(slab([[4.3,0],[3.7,.17],[1.6,.42],[-1.2,.62],[-3.3,.7],[-3.6,.45],[-3.6,0]],.5,-.55,dks,.07));k.add(slab([[2.4,0],[1.6,.22],[-1,.36],[-2.9,.3],[-3.1,0]],.35,-.88,dk,.06));
+  k.add(edgeLine([[4.35,0],[3.7,.25],[1.6,.5],[-1.2,.7],[-3.3,.78]],-.3,CO,2.2,.014));
+  for(let i=0;i<9;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(.09,.34,1.5-Math.abs(i-5)*.09),dk);b.position.set(1.9-i*.62,-.42,0);k.add(b)}}
+ // 2 PLATING: ivory main hull in three tiers plus the great wings
+ {const k=part('plate');k.add(slab([[3.5,.1],[2.9,.34],[1.3,.66],[-.6,.98],[-2.2,1.12],[-3.2,.98],[-3.35,.5],[-3.35,0],[3.5,0]],.42,-.12,iv,.08));
+  k.add(slab([[2.35,.0],[2.1,.24],[.9,.48],[-.8,.72],[-2.4,.8],[-3.05,.6],[-3.05,0]],.3,.26,iv2,.07));k.add(slab([[1.55,0],[1.35,.18],[.4,.36],[-1,.5],[-2.3,.52],[-2.6,.3],[-2.6,0]],.24,.52,iv,.06));
+  k.add(edgeLine([[3.45,.14],[2.9,.42],[1.3,.75],[-.6,1.07],[-2.2,1.21],[-3.2,1.07]],.08,CO,2.4,.016));k.add(edgeLine([[2.3,.05],[2.1,.3],[.9,.55],[-.8,.79],[-2.4,.87]],.4,CO,1.7,.01));
+  // blade wings: swept forward like a closing hand
+  for(const sd of[-1,1]){const w=(pts,h,y,mt,bv)=>{const m=slab(pts.map(p=>[p[0],p[1]*sd]),h,y,mt,bv,false);return m};
+   const A=[[1.9,1.55],[1.0,1.62],[-.4,1.42],[-1.2,1.02],[-2.7,1.05],[-3.1,1.5],[-2.3,2.0],[-.9,2.28],[.7,2.2],[2.9,1.72]];k.add(w(sd<0?A.slice().reverse():A,.17,-.06,iv,.05));
+   const B=[[-.9,1.15],[-2.5,1.12],[-3.4,1.9],[-3.9,2.75],[-2.9,2.5],[-1.6,1.9]];k.add(w(sd<0?B.slice().reverse():B,.13,.12,iv2,.04));
+   const tb=(pts,w2,c,i)=>{const cv2=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(p[0],p[2],p[1]*sd)));k.add(new THREE.Mesh(new THREE.TubeGeometry(cv2,60,w2,6),solid(c,i*.72)))};
+   tb([[2.9,1.76,.03],[.7,2.27,.03],[-.9,2.35,.03],[-2.3,2.06,.03],[-3.1,1.55,.03]],.017,CO,2.6);tb([[1.9,1.5,.03],[1,1.56,.03],[-.4,1.36,.03],[-1.2,.98,.05]],.013,CO,2);tb([[-3.95,2.8,.19],[-2.9,2.57,.19],[-1.6,1.97,.19]],.014,CO,2.4);
+   for(let i=0;i<3;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(.16,.12,.75),dk);s.position.set(-.7-i*.55,0,1.25*sd);k.add(s)}}}
+ // 3 LENS: the split prow and the Judgment lance between its blades
+ {const k=part('lens');for(const sd of[-1,1]){const pts=[[2.3,.2],[3.6,.17],[5.6,.05],[5.9,.12],[4.6,.46],[2.7,.62]].map(p=>[p[0],p[1]*sd]);k.add(slab(sd<0?pts.reverse():pts,.24,.02,iv,.05,false));const cv2=new THREE.CatmullRomCurve3([[2.7,.66],[4.6,.5],[5.88,.14]].map(p=>new THREE.Vector3(p[0],.14,p[1]*sd)));k.add(new THREE.Mesh(new THREE.TubeGeometry(cv2,30,.015,6),solid(CO,1.9)))}
+  const bar=new THREE.Mesh(new THREE.CylinderGeometry(.085,.13,3,16).rotateZ(-Math.PI/2),gd);bar.position.set(3.5,.12,0);k.add(bar);for(let i=0;i<6;i++){const r=new THREE.Mesh(new THREE.TorusGeometry(.15-.006*i,.026,8,24).rotateY(Math.PI/2),i%2?gd:solid('#a9c4ff',2));r.position.set(2.6+i*.44,.12,0);k.add(r)}
+  const L=new THREE.Mesh(new THREE.OctahedronGeometry(.13,0),solid('#dfe9ff',3));L.scale.set(2.4,1,1);L.position.set(5.2,.12,0);k.add(L);const sp=radialSprite('#4f78ff',1.1,.7);sp.position.copy(L.position);k.add(sp)}
+ // 4 CITY / BRIDGE: terraced streets and the throne tower
+ {const k=part('bridge');const R=rng(77),mats=[city,cityD],N=[[],[]];const add=(x,y,z,w,h,d)=>{const t=R()<.3?1:0;N[t].push([x,y,z,w,h,d])};
+  const half=x=>x>.4?.3*(1.55-x)/1.15+.03:x>-2.3?.44:.3;
+  for(let x=1.25;x>-2.5;x-=.125)for(const sd of[-1,1]){const hw=half(x);for(let z=.05;z<hw;z+=.115){const c=1-Math.abs(z)/.6,bx=Math.exp(-Math.pow((x+.9)/1.05,2)),h=(.05+.62*bx*c*c)*(.55+.75*R());add(x+(R()-.5)*.03,.74,sd*(z+.01),.085+.03*R(),h,.075+.03*R())}}
+  for(let x=1.7;x>-2.9;x-=.16)for(const sd of[-1,1]){const z=(x>.9?.27*(2.1-x)/1.2+.12:x>-.8?.5+(.9-x)*.1:.66)+.02;if(R()<.85)add(x,.54,sd*z,.12,.05+.13*R(),.1)}
+  for(let x=2.4;x>-3;x-=.15)for(const sd of[-1,1]){const z=(x>1.3?.42+(2.4-x)*.17:x>-.6?.66+(1.3-x)*.13:.93);if(R()<.75)add(x,.29,sd*z,.12,.04+.08*R(),.1)}
+  N.forEach((L,i)=>{const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),mats[i],L.length),m=new THREE.Matrix4();L.forEach((b,j)=>im.setMatrixAt(j,m.makeScale(b[3],b[4],b[5]).setPosition(b[0],b[1],b[2])));k.add(im)});
+  const T=(x,z,r,h,mt=city)=>{const a=new THREE.Mesh(new THREE.CylinderGeometry(r*.55,r,h,8).translate(0,h/2,0),mt);a.position.set(x,.74,z);k.add(a);const b=new THREE.Mesh(new THREE.ConeGeometry(r*.55,h*.42,8).translate(0,h*.21,0),gd);b.position.set(x,.74+h,z);k.add(b);const c=new THREE.Mesh(new THREE.OctahedronGeometry(r*.18),solid('#cfe0ff',3));c.position.set(x,.74+h*1.44,z);k.add(c)};
+  T(-.75,0,.17,1.02);T(-.35,.17,.085,.66);T(-.35,-.17,.085,.66);T(-1.1,.2,.09,.72);T(-1.1,-.2,.09,.72);T(.15,0,.08,.5);T(.6,0,.06,.33)}
+ // 5 CORE: the captive star; 6 CROWN: halo and six spires; 
+ const cx=-2.15,cy=1.28;
+ {const k=part('core');const s=new THREE.Mesh(new THREE.SphereGeometry(.34,48,32),new THREE.ShaderMaterial({uniforms:{uT:{value:1.3}},toneMapped:false,vertexShader:`varying vec3 vN,vV,vQ;void main(){vN=normalize(normalMatrix*normal);vec4 w=modelViewMatrix*vec4(position,1.);vV=normalize(-w.xyz);vQ=position*9.;gl_Position=projectionMatrix*w;}`,fragmentShader:`varying vec3 vN,vV,vQ;uniform float uT;${NOISE}
+  void main(){float n=fbm(vQ.xy*1.2+vQ.z*.7+uT,5),f=pow(max(dot(vN,vV),0.),.6);vec3 c=mix(vec3(.3,.5,1.6),vec3(2.4,2.5,2.8),smoothstep(.25,.75,n*.8+f*.35));gl_FragColor=vec4(c*(.7+f*.8),1.);}`}));s.position.set(cx,cy,0);k.add(s);
+  const h=radialSprite('#3f68ff',2.9,.62);h.position.set(cx,cy,0);k.add(h);
+  for(const [r,a,b] of[[.5,.5,.2],[.58,-.6,1.1]]){const t=new THREE.Mesh(new THREE.TorusGeometry(r,.018,8,80),gd);t.position.set(cx,cy,0);t.rotation.set(a+Math.PI/2,b,0);k.add(t)}
+  for(const sd of[-1,1]){const cl=new THREE.Mesh(new THREE.CylinderGeometry(.05,.11,.75,8).translate(0,.375,0),iv2);cl.position.set(cx,.6,sd*.3);cl.rotation.x=-sd*.12;k.add(cl)}}
+ {const k=part('crown');const pv=new THREE.Group();pv.position.set(cx-.12,cy,0);pv.rotation.z=.16;k.add(pv);const tor=(r,w,mt,x=0)=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,w,12,120),mt);t.rotation.y=Math.PI/2;t.position.x=x;pv.add(t)};
+  tor(1.12,.085,iv);tor(1.12,.034,solid(CO,1.9),.085);tor(1.27,.03,gd);tor(.96,.022,gd);
+  for(let i=0;i<6;i++){const a=Math.PI/2+(i-2.5)*.62,big=1.05-.13*Math.abs(i-2.5);const g=new THREE.Group();g.rotation.x=a-Math.PI/2;const b=new THREE.Mesh(new THREE.ConeGeometry(.13,big*1.25,4).translate(0,big*.62,0),iv);b.scale.set(1.5,1,.62);b.position.y=1.15;g.add(b);const e=new THREE.Mesh(new THREE.ConeGeometry(.05,big*1.05,4).translate(0,big*.5,0),solid('#7f9dff',2.2));e.position.set(.13,1.2,0);e.scale.set(.7,1,.5);g.add(e);const j=new THREE.Mesh(new THREE.OctahedronGeometry(.085),solid('#e4ecff',3));j.position.y=1.15+big*1.32;g.add(j);const c=new THREE.Mesh(new THREE.BoxGeometry(.3,.16,.26),gd);c.position.y=1.14;g.add(c);pv.add(g)}
+  for(const sd of[-1,1]){const st=new THREE.Mesh(new THREE.BoxGeometry(.3,1.15,.12),dk);st.position.set(cx-.1,.72,sd*.86);st.rotation.x=sd*.32;k.add(st)}}
+ // 7 DRIVE
+ {const k=part('drive');for(const [z,y,r] of[[0,-.1,.36],[.62,-.05,.29],[-.62,-.05,.29],[1.12,.02,.2],[-1.12,.02,.2]]){const b=new THREE.Mesh(new THREE.CylinderGeometry(r*.72,r,.7,24,1,true).rotateZ(Math.PI/2),plate({c:0x2a3252,m:.9,r:.3,S:7,ds:1}));b.position.set(-3.6,y,z);b.rotation.y=Math.PI;k.add(b);const rr=new THREE.Mesh(new THREE.TorusGeometry(r,.035,8,40).rotateY(Math.PI/2),gd);rr.position.set(-3.95,y,z);k.add(rr);
+   const f=new THREE.Mesh(new THREE.CircleGeometry(r*.92,32).rotateY(-Math.PI/2),solid('#7fa2ff',1.6));f.position.set(-3.85,y,z);k.add(f);if(!opt.cold){for(const [q,w,o] of[[1,3.2,.35],[.6,2.3,.6]]){const cn=new THREE.Mesh(new THREE.CylinderGeometry(r*q,.01,w,24,1,true).rotateZ(-Math.PI/2),new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false,uniforms:{o:{value:o}},vertexShader:`varying float v;void main(){v=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying float v;uniform float o;void main(){gl_FragColor=vec4(mix(vec3(.12,.25,1.),vec3(.8,.9,1.6),v*v)*v*v*o*.95,1.);}`}));cn.position.set(-3.9-w/2,y,z);k.add(cn)}const s=radialSprite('#2f58ff',r*4.6,.5);s.position.set(-3.95,y,z);k.add(s)}}}
+ // greebles and gun batteries over plating and wings
+ {const k=part('plate'),R=rng(9),L=[],T=[];const put=(x,y,z,w,h,d)=>L.push([x,y,z,w,h,d]);
+  for(let i=0;i<260;i++){const x=2.7-R()*5.6,hw=x>1.3?.34+(2.9-x)*.2:x>-.6?.66+(1.3-x)*.17:.98,sd=R()<.5?-1:1;put(x,.29,sd*(hw*(.82+.13*R())),.05+.16*R(),.02+.035*R(),.03+.05*R())}
+  for(let i=0;i<240;i++){const x=1.9-R()*4.4,c=x>.7?1.72+(2.9-x)*.17:x>-.9?2.2:2.05-(-.9-x)*.2,sd=R()<.5?-1:1;put(x,.1,sd*(c-.12-R()*.42),.06+.2*R(),.02+.04*R(),.03+.06*R())}
+  for(let i=0;i<120;i++){const x=1.4-R()*4,sd=R()<.5?-1:1;put(x,-.5+R()*.3,sd*(.62-.12*Math.max(0,x)),.08+.16*R(),.05+.08*R(),.05)}
+  const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),plate({c:0x8f8a80,m:.6,r:.4,S:9,line:.2}),L.length),m=new THREE.Matrix4();L.forEach((b,j)=>im.setMatrixAt(j,m.makeScale(b[3],b[4],b[5]).setPosition(b[0],b[1],b[2])));k.add(im);
+  const gun=(x,y,z,s=1)=>{const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CylinderGeometry(.1,.12,.07,10),gd);const h=new THREE.Mesh(new THREE.BoxGeometry(.19,.09,.15),iv2);h.position.y=.08;g.add(b,h);for(const q of[-.045,0,.045]){const t=new THREE.Mesh(new THREE.CylinderGeometry(.013,.017,.34,6).rotateZ(Math.PI/2),dk);t.position.set(.22,.09,q);g.add(t)}g.position.set(x,y,z);g.scale.setScalar(s);k.add(g)};
+  for(const sd of[-1,1]){for(const [x,z] of[[1.95,1.72],[1.2,1.88],[.4,1.95],[-.5,1.9],[-1.4,1.7]])gun(x,.13,sd*z,1.05);for(const [x,z] of[[2.45,.27],[1.0,.6],[-.2,.84],[-1.05,.93]])gun(x,.32,sd*z,.9)}
+  for(const sd of[-1,1]){const f=(a,h,y,mt,bv)=>k.add(slab((sd<0?a.slice().reverse():a).map(p=>[p[0],p[1]*sd]),h,y,mt,bv,false));f([[1.5,1.74],[.4,1.74],[-.7,1.62],[-1.5,1.4],[-2.4,1.42],[-1.9,1.78],[-.7,2.02],[.6,1.98]],.05,.09,iv2,.02);f([[-1.5,1.5],[-2.6,1.6],[-3.3,2.25],[-2.7,2.1],[-1.8,1.78]],.04,.23,gd,.012)}}
+ // 8 HANGAR vaults on the flanks, 9 AEGIS projectors, 10 SEAL array
+ {const k=part('hangar');for(const sd of[-1,1]){const b=new THREE.Mesh(new THREE.BoxGeometry(2.1,.26,.3),iv2);b.position.set(-1.35,.02,sd*1.28);k.add(b);for(let i=0;i<8;i++){const d=new THREE.Mesh(new THREE.BoxGeometry(.17,.15,.02),solid(AM,1.7));d.position.set(-.5-i*.245,.02,sd*1.44);k.add(d);}const t=new THREE.Mesh(new THREE.BoxGeometry(2.2,.05,.36),gd);t.position.set(-1.35,.17,sd*1.28);k.add(t)}}
+ {const k=part('aegis');for(const sd of[-1,1])for(const x of[1.6,.3,-1.9]){const z=(x>1?.78:x>0?1:1.02)*sd;const b=new THREE.Mesh(new THREE.CylinderGeometry(.09,.13,.14,10),gd);b.position.set(x,.36,z*.93);k.add(b);const d=new THREE.Mesh(new THREE.SphereGeometry(.095,20,12,0,Math.PI*2,0,Math.PI/2),solid('#8fb0ff',2));d.position.set(x,.43,z*.93);k.add(d)}}
+ {const k=part('seal');for(const sd of[-1,1]){const m=new THREE.Mesh(new THREE.CylinderGeometry(.025,.05,1.1,6).translate(0,.55,0),gd);m.position.set(-2.75,.5,sd*.62);m.rotation.set(sd*.35,0,.35);k.add(m);const t=new THREE.Mesh(new THREE.TorusGeometry(.11,.016,6,24),solid('#cddcff',2.4));t.position.set(-3.13,1.5,sd*.98);k.add(t)}
+  if(opt.seal){const s=new THREE.Mesh(new THREE.PlaneGeometry(2,2),sealMat());s.rotation.x=-Math.PI/2;s.position.y=-.95;s.scale.setScalar(opt.seal);s.renderOrder=-1;k.add(s)}}
+ for(const k in P)fuse(P[k]);G0.userData.P=P;return G0}
+function sealMat(){return new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false,vertexShader:`varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`varying vec2 u;float rg(float r,float a,float w){return smoothstep(w,0.,abs(r-a));}
+ void main(){float r=length(u),a=atan(u.y,u.x);if(r>1.)discard;float v=rg(r,.97,.006)+rg(r,.93,.003)*.7+rg(r,.7,.003)*.6+rg(r,.45,.004)*.5;float tk=step(.5,fract(a*60./6.2832))*step(.935,r)*step(r,.965);v+=tk*.6;
+ for(int i=0;i<6;i++){float b=float(i)*1.0472;vec2 d=vec2(cos(b),sin(b));float q=abs(dot(u,vec2(-d.y,d.x))),l=dot(u,d);v+=smoothstep(.004,0.,q)*step(.45,l)*step(l,.93)*.55;vec2 c=u-d*.815;float h=max(abs(c.x)*.866+abs(c.y)*.5,abs(c.y));v+=rg(h,.075,.004)*.9;}
+ float hx=max(abs(u.x)*.866+abs(u.y)*.5,abs(u.y));v+=rg(hx,.55,.004)*.5;v+=.05*(1.-r);gl_FragColor=vec4(vec3(.24,.42,1.)*v*1.5,1.);}`})}
+// many small parts become one mesh per material: a whole ship or city is a few dozen draw calls
+function fuse(g){g.updateMatrixWorld(true);const inv=g.matrixWorld.clone().invert(),by=new Map(),m=new THREE.Matrix4(),n=new THREE.Matrix3();
+ g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.material.isShaderMaterial)return;let L=by.get(o.material);if(!L)by.set(o.material,L=[]);L.push(o)});
+ for(const[mat,L]of by){const P=[],N=[];for(const o of L){const q=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();m.multiplyMatrices(inv,o.matrixWorld);n.getNormalMatrix(m);const a=q.attributes.position.applyMatrix4(m).array,b=q.attributes.normal.applyNormalMatrix(n).array;P.push(a);N.push(b);o.parent.remove(o);q.dispose();o.geometry.dispose()}
+  const cat=A=>{let s=0;for(const a of A)s+=a.length;const r=new Float32Array(s);s=0;for(const a of A){r.set(a,s);s+=a.length}return r},G2=new THREE.BufferGeometry();G2.setAttribute('position',new THREE.BufferAttribute(cat(P),3));G2.setAttribute('normal',new THREE.BufferAttribute(cat(N),3));g.add(new THREE.Mesh(G2,mat))}}
+const holoM=(c,k)=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,uniforms:{c:{value:C(c,1)},k:{value:k}},vertexShader:`varying vec3 n,v,p;void main(){vec4 q=vec4(position,1.);
+#ifdef USE_INSTANCING
+q=instanceMatrix*q;
+#endif
+p=q.xyz;n=normalize(normalMatrix*normal);vec4 w=modelViewMatrix*q;v=normalize(-w.xyz);gl_Position=projectionMatrix*w;}`,fragmentShader:`varying vec3 n,v,p;uniform vec3 c;uniform float k;void main(){float f=pow(1.-abs(dot(n,v)),1.6);float s=.6+.4*step(.5,fract(p.y*22.));gl_FragColor=vec4(c*(.05+f*.75)*s*k,1.);}`});
+function holo(m,keep,c='#2f62ff',k=.55){const h=holoM(c,k);for(const key in m.userData.P){if(keep.includes(key))continue;const rm=[];m.userData.P[key].traverse(o=>{if(o.isMesh){if(o.material.isShaderMaterial)rm.push(o);else o.material=h}else if(o.isSprite)rm.push(o)});rm.forEach(o=>o.parent.remove(o))}return m}
+function hexPts(r,rot=0){return Array.from({length:6},(_,i)=>{const a=i*Math.PI/3+Math.PI/6+rot;return[Math.cos(a)*r,Math.sin(a)*r]})}
+function hexSlab(r,h,y,mt,bv=.06){return slab(hexPts(r),h,y,mt,bv,false)}
+function hexLine(r,y,c,i,w=.02){const p=hexPts(r).map(q=>new THREE.Vector3(q[0],y,q[1])),cp=new THREE.CurvePath();for(let k=0;k<6;k++)cp.add(new THREE.LineCurve3(p[k],p[(k+1)%6]));return new THREE.Mesh(new THREE.TubeGeometry(cp,120,w,6),solid(c,i))}
+const hexD=(x,z)=>{const a=Math.abs(x),b=Math.abs(z);return Math.max(a*.5+b*.8660254,a)};
+function domeMat(c,o,crack=0){return new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false,uniforms:{c:{value:C(c,1)},o:{value:o},k:{value:crack}},vertexShader:`varying vec3 p,vN,vV;void main(){p=position;vN=normalize(normalMatrix*normal);vec4 w=modelViewMatrix*vec4(position,1.);vV=normalize(-w.xyz);gl_Position=projectionMatrix*w;}`,fragmentShader:`varying vec3 p,vN,vV;uniform vec3 c;uniform float o,k;${NOISE}
+ vec4 hx(vec2 u){vec2 s=vec2(1.,1.7320508);vec4 h=floor(vec4(u,u-vec2(.5,1.))/s.xyxy)+.5;vec4 q=vec4(u-h.xy*s,u-(h.zw+.5)*s);return dot(q.xy,q.xy)<dot(q.zw,q.zw)?vec4(q.xy,h.xy):vec4(q.zw,h.zw+.5);}
+ void main(){float f=pow(1.-abs(dot(vN,vV)),2.2);vec2 u=vec2(atan(p.z,p.x)*5.7296,p.y*3.4);vec4 h=hx(u*.9);vec2 a=abs(h.xy);float e=.5-max(dot(a,vec2(.5,.8660254)),a.x);float ln=smoothstep(.06,.0,e);float cell=step(.86,h21(h.zw+2.))*.35;float cr=k*smoothstep(.06,0.,abs(fbm(u*.35+3.,5)-.5))*1.6;
+ float v=f*.8+ln*(.1+f*.5)+cell*(.2+f)+.02;v+=cr;v*=smoothstep(-.05,.5,p.y)*.6+.5;gl_FragColor=vec4(mix(c,vec3(1.6,1.5,1.5),cr*.4)*v*o,1.);}`})}
+function beamM(c,o){return new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,toneMapped:false,uniforms:{c:{value:C(c,1)},o:{value:o}},vertexShader:`varying float v;varying vec3 vN,vV;void main(){v=uv.y;vN=normalize(normalMatrix*normal);vec4 w=modelViewMatrix*vec4(position,1.);vV=normalize(-w.xyz);gl_Position=projectionMatrix*w;}`,fragmentShader:`varying float v;varying vec3 vN,vV;uniform vec3 c;uniform float o;void main(){float f=pow(abs(dot(vN,vV)),1.5);gl_FragColor=vec4(c*o*f*pow(1.-v,1.3),1.);}`})}
+function buildCity(o){o=Object.assign({dome:'#2f62ff',domeO:.34,crack:0,beam:1,frac:1,star:1,acc:CO,win:22,holo:0},o||{});const g=new THREE.Group();
+ const iv=plate({S:2.6}),iv2=plate({S:4.2,c:0xcfc9bc}),dk=plate({c:0x1a2036,m:.85,r:.34,S:3,line:.4,env:1}),gd=plate({c:0xc79a4a,m:1,r:.28,S:5,line:.2,env:1.2}),city=plate({c:0xd8d3c8,S:6,win:o.win,m:.2,r:.5}),cityD=plate({c:0x20294a,S:6,win:o.win*1.1,m:.6,r:.36}),rock=plate({c:0x4a4c66,m:.4,r:.75,S:2,line:.2,flat:1,env:1.1});
+ g.add(hexSlab(5,.5,-.5,dk,.1),hexSlab(4.7,.22,-.02,iv,.06),hexSlab(3.5,.3,.18,iv2,.07),hexSlab(2.2,.32,.46,iv,.07),hexSlab(1.05,.35,.76,iv2,.06));
+ g.add(hexLine(5.06,-.2,o.acc,1.9,.03),hexLine(4.72,.2,o.acc,1.2,.014),hexLine(3.53,.48,AM,1.1,.012),hexLine(2.23,.78,o.acc,1.6,.014),hexLine(1.08,1.11,AM,1.2,.012));
+ {const R=rng(4);const cn=new THREE.ConeGeometry(4.7,3.6,6,7).toNonIndexed(),p=cn.attributes.position;for(let i=0;i<p.count;i++){const s=m32(hs(Math.round(p.getX(i)*30),Math.round(p.getY(i)*30),Math.round(p.getZ(i)*30)));if(p.getY(i)<1.7){p.setX(i,p.getX(i)+(s()-.5)*.8);p.setZ(i,p.getZ(i)+(s()-.5)*.8);p.setY(i,p.getY(i)+(s()-.5)*.6)}}cn.computeVertexNormals();const m=new THREE.Mesh(cn,rock);m.rotation.set(Math.PI,Math.PI/6*0+Math.PI/6*0,0);m.position.y=-2.25;g.add(m);const f=radialSprite(o.acc,4.2,.35);f.position.y=-3.6;g.add(f)}
+ const R=rng(21),N=[[],[]],put=(x,y,z,w,h,d,r)=>N[R()<.34?1:0].push([x,y,z,w,h,d,r]);const lvl=d=>d<.88?1.1:d<1.87?.77:d<3.0?.47:.2;
+ for(let x=-4.6;x<4.6;x+=.17)for(let z=-4.6;z<4.6;z+=.17){const px=x+(R()-.5)*.05,pz=z+(R()-.5)*.05,d=hexD(px,pz);if(d>3.88||d<.42||Math.abs(d-.91)<.1||Math.abs(d-1.9)<.11||Math.abs(d-3.03)<.12)continue;const a=Math.atan2(pz,px);let av=9;for(let k=0;k<6;k++){const b=k*Math.PI/3+Math.PI/6,l=px*Math.cos(b)+pz*Math.sin(b);if(l>0)av=Math.min(av,Math.abs(-px*Math.sin(b)+pz*Math.cos(b)))}if(av<.13)continue;if(R()<.1)continue;
+  let h=(.1+1.55*Math.exp(-d*d/1.9)+.34*Math.exp(-Math.pow((d-2.7)/.35,2)))*(.45+.95*R());if(R()<.035)h*=1.8;h*=o.frac;if(h<.03)continue;put(px,lvl(d),pz,.095+.05*R(),h,.095+.05*R(),R()<.5?0:Math.PI/6);if(h>.7&&R()<.6)put(px,lvl(d)+h,pz,.05,.16*h+.05,.05,0)}
+ N.forEach((L,i)=>{const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),i?cityD:city,L.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();L.forEach((b,j)=>im.setMatrixAt(j,m.compose(new THREE.Vector3(b[0],b[1],b[2]),q.setFromEuler(e.set(0,b[6],0)),new THREE.Vector3(b[3],b[4],b[5]))));g.add(im)});
+ // avenues of light
+ for(let k=0;k<6;k++){const b=k*Math.PI/3+Math.PI/6;for(const [a,c,y] of[[1.15,2.12,.8],[2.3,3.42,.5],[3.6,4.6,.22]]){const m=new THREE.Mesh(new THREE.BoxGeometry(c-a,.012,.035),solid(AM,1.35));m.position.set(Math.cos(b)*(a+c)/2,y,Math.sin(b)*(a+c)/2);m.rotation.y=-b;g.add(m)}}
+ // throne spire
+ if(o.frac>=.95){const c=(r1,r2,h,y,mt,n=6)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,n).translate(0,h/2,0),mt);m.position.y=y;g.add(m)};c(.26,.42,1.5,1.1,city);c(.29,.29,.07,2.55,gd);c(.17,.24,1.25,2.6,cityD);c(.2,.2,.06,3.82,gd);c(.07,.15,.8,3.85,iv2);c(.0,.08,.75,4.62,gd);
+  for(let k=0;k<6;k++){const a=k*Math.PI/3,m=new THREE.Mesh(new THREE.CylinderGeometry(.03,.1,1.9,5).translate(0,.95,0),iv);m.position.set(Math.cos(a)*.5,1.1,Math.sin(a)*.5);m.rotation.set(Math.sin(a)*-.12,0,Math.cos(a)*.12);g.add(m)}
+  if(o.star){const y=5.75,s=new THREE.Mesh(new THREE.SphereGeometry(.24,32,24),solid('#c9d8ff',2.6));s.position.y=y;g.add(s);const h=radialSprite(o.acc,2.6,.8);h.position.y=y;g.add(h);for(const [r,a,b] of[[.42,.3,.2],[.55,-.5,.9],[.7,1.2,.1]]){const t=new THREE.Mesh(new THREE.TorusGeometry(r,.018,8,80),gd);t.position.y=y;t.rotation.set(a+Math.PI/2,b,0);g.add(t)}}
+  if(o.beam){const m=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,16,24,1,true).translate(0,8,0),beamM(o.acc,.9*o.beam));m.position.y=5.8;g.add(m)}}
+ // six bastions
+ for(let k=0;k<6;k++){const a=k*Math.PI/3+Math.PI/6,x=Math.cos(a)*4.78,z=Math.sin(a)*4.78,q=new THREE.Group();q.position.set(x,0,z);q.rotation.y=-a;const ad=(geo,mt,X,Y,Z)=>{const m=new THREE.Mesh(geo,mt);m.position.set(X,Y,Z);q.add(m);return m};
+  ad(new THREE.CylinderGeometry(.42,.52,.6,6).translate(0,.1,0),iv,0,0,0);ad(new THREE.CylinderGeometry(.3,.36,.5,6),dk,0,.62,0);ad(new THREE.TorusGeometry(.37,.03,6,6).rotateX(Math.PI/2),solid(o.acc,1.7),0,.45,0);
+  const f=ad(new THREE.ConeGeometry(.2,2.3,4).translate(0,1.15,0),iv,.06,.82,0);f.scale.z=.55;f.rotation.z=.13;const e=ad(new THREE.ConeGeometry(.07,1.95,4).translate(0,1,0),solid(o.acc,1.8),-.08,.86,0);e.scale.z=.5;e.rotation.z=.13;ad(new THREE.OctahedronGeometry(.11),solid('#dbe5ff',2.4),-.27,3.2,0);
+  for(const sd of[-1,1]){const b=ad(new THREE.BoxGeometry(.3,.14,.2),gd,.2,.72,sd*.3);for(const t of[-.05,.05])ad(new THREE.CylinderGeometry(.022,.03,.6,6).rotateZ(Math.PI/2),dk,.5,.76,sd*.3+t)}g.add(q)}
+ // walls between bastions
+ for(let k=0;k<6;k++){const p=hexPts(4.75),a=p[k],b=p[(k+1)%6],m=new THREE.Mesh(new THREE.BoxGeometry(4.0,.34,.16),iv2);m.position.set((a[0]+b[0])/2,.32,(a[1]+b[1])/2);m.rotation.y=-Math.atan2(b[1]-a[1],b[0]-a[0]);g.add(m)}
+ if(o.dome){const d=new THREE.Mesh(new THREE.SphereGeometry(5.55,96,48,0,Math.PI*2,0,Math.PI*.5),domeMat(o.dome,o.domeO,o.crack));d.scale.y=.93;d.position.y=.05;d.renderOrder=5;g.add(d);g.userData.dome=d}
+ fuse(g);return g}
+1
+function buildBast(acc){const q=new THREE.Group(),iv=plate({S:2.6,env:1}),dk=plate({c:0x1a2036,m:.85,r:.34,S:3,line:.4,env:1.4}),gd=plate({c:0xc79a4a,m:1,r:.28,S:5,line:.2,env:1.6}),ad=(geo,mt,X,Y,Z)=>{const m=new THREE.Mesh(geo,mt);m.position.set(X,Y,Z);q.add(m);return m};
+ ad(new THREE.CylinderGeometry(.9,1.1,.5,6).translate(0,.1,0),dk,0,0,0);ad(new THREE.CylinderGeometry(.62,.76,.6,6),iv,0,.5,0);ad(new THREE.TorusGeometry(.78,.05,6,6).rotateX(Math.PI/2),solid(acc,2),0,.36,0);
+ for(let k=0;k<3;k++){const a=k*TAU/3,f=ad(new THREE.ConeGeometry(.22,1.9,4).translate(0,.95,0),iv,Math.cos(a)*.5,.6,Math.sin(a)*.5);f.rotation.set(Math.sin(a)*.16,0,-Math.cos(a)*.16)}
+ ad(new THREE.OctahedronGeometry(.3),solid(acc,2.6),0,1.5,0);for(let k=0;k<6;k++){const a=k*TAU/6,b=ad(new THREE.CylinderGeometry(.06,.09,.9,6).rotateZ(Math.PI/2).translate(.45,0,0),gd,Math.cos(a)*.5,.74,Math.sin(a)*.5);b.rotation.y=-a}
+ fuse(q);return q}
+return{buildImp,buildCity,buildBast,sealMat,holo,solid,glow,radialSprite,beamM,domeMat}};return()=>R||(R=make())})();
+/* ===================== CAPITOL CITY, TITAN FORGE, IMPERION (2.20.0) =====================
+   One city per pilot, on a system whose citadel is rank 5. The server owns every clock and every change of hands (capitol-v2.sql);
+   this is the view, the siege and the ship. While a city stands its system pays 100 times. */
+// 10B in all: the city 25M, 250 components at 30M, the launch 2.475B. capitol-v2.sql holds the same prices
+const CAPC={COST:25e6,PART:30e6,LAUNCH:2.475e9,LINES:5,N:25,MUL:100};
+const CPT=[['keel','Ancestral Keel','The spine of the ship'],['drive','Exodus Drive','Five engines'],['core','Captive Star','Reactor and shields'],['plate','Ivory Bulwark','Hull and armor'],['hangar','Vault Hangars','Forty fighters'],['lens','Judgment Lens','The main weapon'],['bridge','Throne District','The city on its back'],['aegis','Aegis Emitters','Shield projectors'],['crown','Crown of Six','Six orbiting guns'],['seal','Sovereign Seal','The aura']];
+const CAP={ok:0,t:0,off:0,by:{},mine:null,comps:{},jobs:[],tries:{},brk:{},ship:null,busy:0,arm:null,ch:null,fly:0};
+const capNow=()=>Date.now()+CAP.off,capTs=x=>x?Date.parse(x)||0:0,capAt=id=>CAP.by[id]||null;
+const capMine=()=>CAP.mine&&CAP.mine.state!=='destroyed'?CAP.mine:null;
+const capUp=id=>{const c=CAP.mine;return!!(CAP.ok&&c&&c.tile_id===id&&c.state==='standing'&&S.gx.own[id])};
+const capParts=()=>CPT.reduce((a,[k])=>a+Math.min(CAPC.N,CAP.comps[k]||0),0);
+const capSys=c=>TBY[c.tile_id]?TBY[c.tile_id].name:'System '+c.tile_id;
+const capSt=c=>c.state==='building'?'build':c.state==='occupied'?'held':capTs(c.siege_until)>capNow()?'siege':'live';
+// what the city adds on top of its citadel, per hour. It is paid by capEarn from the server's times, never from the local clock
+const capExtra=()=>{const c=CAP.mine;return c&&capUp(c.tile_id)?baseRate(TBY[c.tile_id])*(1+citRank(c.tile_id))*(CAPC.MUL-1):0};
+function capEarn(){const c=CAP.mine,g=S.gx;if(!CAP.ok||!c||!g||!g.init||!TBY[c.tile_id])return 0;const up=capTs(c.up_at);if(!up)return 0;
+ const to=c.state==='standing'?capNow():capTs(c.taken_at),from=Math.max(g.capL||0,up);if(to<=from)return 0;
+ const dt=Math.min(to-from,(proOn()?PX.offH:GX.CAP_H)*H_MS),cit=S.gx.own[c.tile_id]?citRank(c.tile_id):5;g.capA=(g.capA||0)+baseRate(TBY[c.tile_id])*(1+cit)*(CAPC.MUL-1)*dt/H_MS;g.capL=to;const w=Math.floor(g.capA);g.capA-=w;S.cr+=w;g.earned+=w;return w}
+function capApply(d,quiet){if(!d||!S.gx)return;const was=CAP.mine,first=!CAP.ok;CAP.off=capTs(d.now)-Date.now();CAP.ok=1;CAP.t=Date.now();CAP.by={};CAP.mine=null;
+ for(const c of d.cities||[]){if(c.owner_id===AUTH.uid)CAP.mine=c;if(c.state!=='destroyed')CAP.by[c.tile_id]=c}
+ CAP.comps=d.comps||{};CAP.jobs=d.jobs||[];CAP.tries=d.tries||{};CAP.brk=d.breakers||{};CAP.ship=d.ship||null;
+ const g=S.gx;if(g.init){let ch=0;for(const id in CAP.by){const c=CAP.by[id],h=c.state==='occupied'?c.holder_id:c.owner_id;if(!TBY[id])continue;
+   if(h===AUTH.uid){if(!g.own[id]){settle();g.own[id]={t:Date.now(),cit:5};delete g.riv[id];ch=1}else if(g.own[id].cit<5){g.own[id].cit=5;ch=1}}else if(g.own[id]){settle();delete g.own[id];ch=1}}
+  const got=capEarn();if(got>5e4&&first&&!G)setTimeout(()=>toastMenu(`+${cnum(got)} credits from your Capitol City`),1200);g.v++;if(ch)liveSync(true)}
+ if(CAP.ship&&!S.fleet.imperion){S.fleet.imperion={up:{}};save()}
+ else if(!CAP.ship&&S.fleet.imperion){delete S.fleet.imperion;if(S.ship==='imperion'){S.ship=bmFb(S);S.view=S.ship}if(S.copilot==='imperion')S.copilot=null;if(S.view==='imperion')S.view=S.ship;save()}
+ const c=CAP.mine;if(!quiet&&was&&c&&was.state!==c.state){const m={standing:was.state==='occupied'?'Your Capitol is yours again. Shielded for 24 hours.':'Your Capitol City stands. The Titan Forge is open.',occupied:`${c.holder_name||'A rival'} captured your Capitol! 48 hours to win it back.`,destroyed:'Your Capitol City was destroyed, and its components with it.'}[c.state];if(m){if(G)toast(m,c.state==='standing'?'#8fb0ff':'#ff2e63');else toastMenu(m);if(c.state!=='standing')sfx('warn');feed(m,c.state==='standing'?'#8fb0ff':'#ff2e63')}}
+ capAlarm();save();if(!G){if(S.tab==='gal'||S.tab==='cmd'||S.tab==='fleet')renderMenu();if(!$('capM').classList.contains('hide'))capRender()}}
+async function capSync(force){if(!liveReady()||CAP.busy)return;if(!force&&Date.now()-CAP.t<45000)return;CAP.busy=1;CAP.t=Date.now();
+ try{const{data,error}=await AUTH.client.rpc('cap_state_v2');if(error)throw error;capApply(data);
+  if(!CAP.ch&&AUTH.client.channel){try{CAP.ch=AUTH.client.channel('cap_city_v2').on('postgres_changes',{event:'*',schema:'public',table:'cap_city_v2'},()=>{clearTimeout(CAP.tm);CAP.tm=setTimeout(()=>capSync(true),400)}).subscribe()}catch(_){}}}
+ catch(e){}finally{CAP.busy=0}}
+// a call that spends credits: publish the balance, ask the server, then take the price off
+async function capPay(fn,args,cost){if(CAP.fly)return null;CAP.fly=1;try{settle();capEarn();if(S.cr<cost)throw new Error(`You need ${cnum(cost)} credits.`);save();
+  for(let i=0;i<20&&AUTH.pushing;i++)await new Promise(r=>setTimeout(r,250));await pushSave();for(let i=0;i<20&&AUTH.pushing;i++)await new Promise(r=>setTimeout(r,250));if(AUTH.status==='error')throw new Error('Could not reach the server. Try again.');
+  const{data,error}=await AUTH.client.rpc(fn,args);if(error)throw error;S.cr-=cost;capApply(data,true);save();try{pushSave()}catch(_){}return data}
+ catch(e){toastMenu(String((e&&e.message)||'That did not work. Try again.').slice(0,120));return null}finally{CAP.fly=0;if(!$('capM').classList.contains('hide'))capRender();if(!G)renderMenu()}}
+const capNb=id=>nbrs(TBY[id]).filter(x=>S.gx.own[x.id]).length;
+function capWhy(id){const c=capAt(id),w=[];if(!c)return['The city is gone.'];const ret=c.state==='occupied'&&c.owner_id===AUTH.uid,try_=capTs(CAP.tries[c.owner_id])-capNow();
+ if(c.state==='building')w.push(`Still being built. It cannot be attacked for another ${dur2(capTs(c.ready_at)-capNow())}.`);
+ else if(c.state==='occupied'&&!ret)w.push(`${esc(c.owner_name)} has ${dur2(capTs(c.deadline)-capNow())} left to win it back. Nobody else can attack it until then.`);
+ else if(!ret){if(capTs(c.shield_until)>capNow())w.push(`City shield: open to attack in ${dur2(capTs(c.shield_until)-capNow())}.`);if(!capNb(id))w.push('You must hold one of the six systems around the city to lay siege.')}
+ if(try_>0)w.push(`Your fleet is regrouping. Next assault in ${dur2(try_)}.`);return w}
+// ---- founding: a rank 5 citadel on an ordinary system
+const capOffer=id=>{const t=TBY[id];if(t.type==='cit'||capMine())return'';const c=citRank(id);
+ if(c<5)return c?`<p class="capHint">${I('crown')}<span>Citadel rank 5 opens a plot for your <b>Capitol City</b>: ×100 income and the Titan Forge.</span></p>`:'';
+ if(!AUTH.uid)return`<p class="capHint">${I('crown')}<span>This plot can hold a <b>Capitol City</b>. Sign in to found one.</span></p>`;
+ const out=baseRate(t)*6*CAPC.MUL,nb=capNb(id);
+ return`<div class="capOf"><img src="img/cap/live.webp" alt="A Capitol City under its shield dome" loading="lazy"><div><small>THIS PLOT IS READY</small><b>Found your Capitol City</b><p>One per pilot. It earns <b>+${cnum(out)}/h</b> here (×100) and opens the Titan Forge. 24 hours to build, and nobody can attack it while it does. Lose it for 48 hours and it is gone for good, with every component inside.</p><p class="${nb<6?'wr':'gd'}">${nb<6?`You hold ${nb} of the 6 systems around it. A rival who takes one can lay siege, so fill the ring.`:'You hold all 6 systems around it. A rival has to break the ring first.'}</p><button class="big pri" data-cap="found" ${S.cr<CAPC.COST||CAP.fly?'disabled':''}>${CAP.arm==='found:'+id?'Tap again to confirm · ':I('crown')+' Found it · '}${cnum(CAPC.COST)} credits</button>${S.cr<CAPC.COST?`<p class="mut">You have ${cnum(S.cr)}.</p>`:''}</div></div>`};
+const capChip=c=>{const s=capSt(c),n=capNow();return s==='build'?['BUILDING',dur2(capTs(c.ready_at)-n)+' left','#ffb35c']:s==='held'?['OCCUPIED',dur2(Math.max(0,capTs(c.deadline)-n))+' until it burns','#ff2e4a']:s==='siege'?['UNDER SIEGE','by '+esc(c.siege_by||'a rival'),'#ff2e4a']:capTs(c.shield_until)>n?['SHIELDED',dur2(capTs(c.shield_until)-n),'#8fb0ff']:['STANDING','open to neighbors','#8fb0ff']};
+function capSheet(id){const c=capAt(id),t=TBY[id],me=c.owner_id===AUTH.uid,st=capSt(c),[l,sub,col]=capChip(c),ret=me&&c.state==='occupied',hold=c.holder_id===AUTH.uid&&c.state==='occupied',why=me&&!ret?[]:capWhy(id),out=baseRate(t)*6*CAPC.MUL;
+ let h=`<div class="card2 gsheet capS" style="--oc:${col}"><div class="gsh"><span class="gi2">${I('crown')}</span><div><small>CAPITOL CITY · Ring ${t.n}</small><b>${t.name}</b></div><button class="btn" data-gx="close" aria-label="Close">✕</button></div><div class="capI"><img src="img/cap/${st}.webp" alt="The city, ${l.toLowerCase()}"><span style="--c:${col}"><b>${l}</b>${sub}</span></div>`;
+ if(ret)h+=`<button class="big pri gwarp pvp" data-cap="siege" ${why.length||CAP.fly?'disabled':''}>${I('dmg')} Win it back · ${dur2(Math.max(0,capTs(c.deadline)-capNow()))} left</button>`;
+ else if(me)h+=`<button class="big pri gwarp" data-cap="open">${I('gear')} Open the Titan Forge</button>`;
+ else if(hold)h+=`<p class="gfoot">${I('hex')}<span><b>You hold this city.</b> If ${esc(c.owner_name)} cannot win it back in time, it burns and the system stays yours.</span></p>`;
+ else h+=`<button class="big pri gwarp pvp" data-cap="siege" ${why.length||CAP.fly?'disabled':''}>${I('dmg')} Storm the Capitol</button>`;
+ if(why.length)h+=`<ul class="gwhy">${why.map(w=>`<li>${w}</li>`).join('')}</ul>`;
+ h+=`<div class="gkey"><div class="gk1"><small>${me?'EARNS':'EARNS ITS OWNER'}</small><b>${c.state==='standing'?'+'+cnum(out):'0'}<em>/h</em></b><span>${c.state==='standing'?'×100 while it stands':'nothing until it stands'}</span></div><div class="gk2"><small>OWNER</small><b style="color:${me?'#3df0ff':GX.PCOL}">${me?'You':esc(c.owner_name)}${CAP.brk[c.owner_id]?' <i class="cbk" title="City Breaker">⚒</i>':''}</b><span>Super titan ${c.parts||0}/250</span></div></div>`;
+ if(!me||ret){const sc=capCfg(id);h+=`<div class="gsiege"><b>${I('dmg')} City siege · three stages</b><span>Break six bastions, crack the dome, then beat the guardian and a copy of ${esc(sc.clone.name)}'s ${(SHIPS[sc.clone.ship]||SHIPS.razor).name}. Tier ${sc.tier}, enemy damage ×${+SGD(sc.tier).toFixed(1)} · ${I('power')}${num(recPow(sc.mi,sc.tier))} recommended (you ${num(power(S.ship))}). ${ret?'One try an hour.':'One try every 4 hours. First to break a city: 5M bounty and the City Breaker title.'}</span></div>`}
+ else{const nb=capNb(id);h+=`<p class="capHint">${I('shield')}<span>${nb===6?'You hold the whole ring. A rival has to take a neighbor before they can lay siege.':`You hold <b>${nb} of 6</b> neighbors. Any rival on the ring can lay siege. If the city falls you have 48 hours to win it back, or it and every unlaunched component are gone.`}</span></p>`}
+ return h+tileChips(t)+'</div>'}
+// ---- the strip at the top of the galaxy page: your city, or what it takes to have one
+function capStrip(){const c=capMine();if(c){const[l,sub,col]=capChip(c),n=capParts();return`<button class="capB" style="--c:${col}" data-gsel="${c.tile_id}"><img src="img/cap/${capSt(c)}.webp" alt=""><span><small>YOUR CAPITOL · ${l}</small><b>${capSys(c)}</b><em>${sub}${CAP.ship?'':` · titan ${n}/250`}</em></span>${I('chev')}</button>`}
+ if(!CAP.ok)return'';const best=Math.max(0,...ownedIds().filter(i=>TBY[i].type!=='cit').map(citRank));return`<button class="capB" style="--c:#8fb0ff" data-cap="open"><img src="img/cap/live.webp" alt=""><span><small>${CAP.mine?'YOUR CITY BURNED':'CAPITOL CITY'}</small><b>${CAP.mine?'Raise a new Capitol':best>=5?'A plot is ready':'Build the seat of your empire'}</b><em>${best>=5?'Tap your rank 5 citadel on the map':`Citadel rank ${best}/5 · ×100 income · Titan Forge`}</em></span>${I('chev')}</button>`}
+// ---- the Titan Forge
+function capOpen(){$('capM').classList.remove('hide');capRender();capSync(true);track('forge_open',{parts:capParts()})}
+function capClose(){$('capM').classList.add('hide')}
+setInterval(()=>{if(!G&&!$('capM').classList.contains('hide')&&!document.hidden)capRender()},20000);
+function capRender(){const el=$('capM'),sc=el.querySelector('.capC'),top=sc?sc.scrollTop:0,c=capMine(),up=!!c&&c.state==='standing',n=capParts(),done=!!CAP.ship,ready=n>=250,run={};for(const j of CAP.jobs)run[j.comp]=(run[j.comp]||0)+1;
+ const free=CAPC.LINES-CAP.jobs.length,need=k=>CAPC.N-Math.min(CAPC.N,CAP.comps[k]||0)-(run[k]||0);
+ const lines=Array.from({length:CAPC.LINES},(_,i)=>{const j=CAP.jobs[i];if(!j)return`<div class="cfL em"><b>Line ${i+1}</b><span>${up?'Idle':'Closed'}</span></div>`;const p=CPT.find(x=>x[0]===j.comp),a=capTs(j.at),b=capTs(j.ready),stop=c&&c.state==='occupied',nw=stop?capTs(c.taken_at):capNow();return`<div class="cfL"><b>${p?p[1]:j.comp}</b><span>${stop?'Stopped':b<=capNow()?'Finishing':dur2(b-nw)}</span><i style="width:${clamp((nw-a)/(b-a)*100,0,100).toFixed(1)}%"></i></div>`}).join('');
+ const grid=CPT.map(([k,nm,d])=>{const h=Math.min(CAPC.N,CAP.comps[k]||0),r=run[k]||0,full=h>=CAPC.N;return`<div class="cfP${full?' ok':''}"><img src="img/cap/${k}.webp" alt="" loading="lazy"><b>${nm}</b><small>${d}</small><div class="tbar"><i style="width:${h/CAPC.N*100}%"></i></div><em>${h}/25${r?` · ${r} in the forge`:''}</em>${done?'':full?`<span class="ok">${I('check')}Complete</span>`:`<button class="btn" data-cap="forge:${k}" ${!up||free<1||need(k)<1||S.cr<CAPC.PART||CAP.fly?'disabled':''}>Forge · 30M</button>`}</div>`}).join('');
+ let head;if(!c)head=`<div class="cfW"><b>${CAP.mine?'Your city is gone. You start over.':'The Forge lives inside a Capitol City'}</b><p>${CAP.mine?done?'Your Imperion is still yours. Found a new Capitol on a rank 5 citadel to earn ×100 again.':'The city burned with every component in it. Found a new Capitol on a rank 5 citadel to begin again: 25M credits and 24 hours.':'Raise a citadel to rank 5 on any normal system, then found your Capitol there: 25M credits and 24 hours.'}</p></div>`;
+ else if(c.state==='building')head=`<div class="cfW"><b>The city is rising in ${capSys(c)}</b><p>The Forge opens in ${dur2(capTs(c.ready_at)-capNow())}.</p></div>`;
+ else if(c.state==='occupied')head=`<div class="cfW bad"><b>${esc(c.holder_name||'A rival')} holds your city</b><p>The Forge is stopped. Win the city back within ${dur2(Math.max(0,capTs(c.deadline)-capNow()))}. ${done?'If it burns, the city is gone.':`If it burns, the city and all ${n} components are gone for good.`}</p><button class="btn g" data-gsel2="${c.tile_id}">Go to the city</button></div>`;
+ else head='';
+ el.innerHTML=`<div class="capC"><div class="cfH"><div><small>THE TITAN FORGE</small><h2>Imperion</h2></div><span class="cfCr">${I('cred')}${cnum(S.cr)}</span><button class="btn" data-cap="close" aria-label="Close">✕</button></div>
+ <div class="cfD"><canvas class="thumb hq" data-k="imperion" data-dock="1" width="480" height="300" aria-label="The Imperion in dry dock, ${n} of 250 components"></canvas><div class="cfN"><b>${done?'LAUNCHED':n+'<em>/250</em>'}</b><span>${done?'She is in your fleet':'components'}</span></div></div><div class="tbar cfT"><i style="width:${done?100:n/2.5}%"></i></div>${head}
+ ${done?`<button class="big pri" data-cap="fly">${I('crown')} ${S.ship==='imperion'?'Flying now':'Fly the Imperion'}</button>`:ready?`<button class="big pri cfGo" data-cap="launch" ${!up||S.cr<CAPC.LAUNCH||CAP.fly?'disabled':''}>${CAP.arm==='launch'?'Tap again to light the star · ':I('crown')+' Launch the Imperion · '}2.475B credits</button>`:''}
+ ${done?'':`<h3 class="sh">FORGE LINES<span class="mut">${CAP.jobs.length}/${CAPC.LINES} running · 24 hours each</span></h3><div class="cfLs">${lines}</div>${up&&free>0&&!ready?`<button class="btn g cfAll" data-cap="fill" ${S.cr<CAPC.PART||CAP.fly?'disabled':''}>Fill ${Math.min(free,Math.floor(S.cr/CAPC.PART))||''} idle line${free>1?'s':''}</button>`:''}`}
+ <h3 class="sh">COMPONENTS<span class="mut">25 of each · 30M apiece</span></h3><div class="cfG">${grid}</div>
+${done?'':`<p class="capHint">${I('cred')}<span>An Imperion costs <b>10B credits</b> in all: 25M for the city, 7.5B for 250 components and 2.475B to launch.</span></p>`}
+ <h3 class="sh">WHAT SHE CAN DO</h3><ul class="cfF">${SHIPS.imperion.feats.map(f=>`<li>${f}</li>`).join('')}</ul>${statBars('imperion')}</div>`;
+ const q=el.querySelector('.capC');if(q)q.scrollTop=top}
+function capCard(){const n=capParts(),c=capMine(),own=S.fleet.imperion,s=SHIPS.imperion;return`<div class="card2 capT" data-cap="open" role="button" tabindex="0"><small>SUPER TITAN · EARNED, NEVER SOLD</small><b>Imperion</b><canvas class="thumb hq" data-k="imperion" width="480" height="300" aria-label="Imperion preview"></canvas><p>${s.desc}</p><div class="tbar"><i style="width:${own?100:n/2.5}%"></i></div><div class="capTf"><span>${own?'In your fleet':c?`${n}/250 components`:'Needs a Capitol City'}</span>${own?S.ship==='imperion'?`<span class="ok">${I('check')}Flying</span>`:'<button class="btn p" data-fly="imperion">Fly this titan</button>':`<button class="btn g" data-cap="open">${c?'Open the Forge':'How to get it'}</button>`}</div></div>`}
+function capArm(k){if(CAP.arm===k){CAP.arm=null;return true}CAP.arm=k;setTimeout(()=>{if(CAP.arm===k){CAP.arm=null;if(!G)renderMenu();if(!$('capM').classList.contains('hide'))capRender()}},4000);if(!$('capM').classList.contains('hide'))capRender();else renderMenu();return false}
+document.addEventListener('click',e=>{const t=e.target;if(t.id==='capM'){capClose();return}const q=t.closest('[data-gsel2]');if(q){capClose();goSystem(q.dataset.gsel2);return}
+ const b=t.closest('[data-cap]');if(!b||b.disabled||t.closest('[data-fly]'))return;const a=b.dataset.cap;e.preventDefault();
+ if(a==='open')capOpen();else if(a==='close')capClose();
+ else if(a==='fly'){if(S.fleet.imperion&&S.ship!=='imperion'){if(coKey()==='imperion')S.copilot=null;S.ship=S.view='imperion';save();sfx('buy');capRender();renderMenu()}}
+ else if(a==='found'){const id=galSel;if(!capArm('found:'+id))return;(async()=>{if(LIVE.rows[id]&&(LIVE.rows[id].citadel_lv||0)<5)await liveClaim(id,undefined,true);if(await capPay('cap_found_v2',{p_tile:id,p_name:S.callsign||'Pilot',p_sys:TBY[id].name},CAPC.COST)){sfx('level');toastMenu('Ground broken. Your Capitol City stands in 24 hours.');feed(`You founded a Capitol City on ${TBY[id].name}.`,'#ffb35c');track('capitol_found',{ring:TBY[id].n});renderMenu()}})()}
+ else if(a==='siege')capSiege(galSel);
+ else if(a==='launch'){if(!capArm('launch'))return;(async()=>{if(await capPay('cap_launch_v2',{p_name:S.callsign||'Pilot'},CAPC.LAUNCH)){S.ship=S.view='imperion';save();sfx('big');track('imperion_launch',{});capClose();S.tab='fleet';renderMenu();toastMenu('The Imperion is yours. The whole server just heard about it.')}})()}
+ else if(a==='fill'||a.startsWith('forge:'))(async()=>{const L=[];if(a==='fill'){const run={};for(const j of CAP.jobs)run[j.comp]=(run[j.comp]||0)+1;let f=Math.min(CAPC.LINES-CAP.jobs.length,Math.floor(S.cr/CAPC.PART));while(f-->0){const k=CPT.map(x=>x[0]).find(k=>(CAP.comps[k]||0)+(run[k]||0)<CAPC.N);if(!k)break;run[k]=(run[k]||0)+1;L.push(k)}}else L.push(a.slice(6));
+   let ok=0;for(const k of L){if(!await capPay('cap_forge_start_v2',{p_comp:k},CAPC.PART))break;ok++}if(ok){sfx('buy');track('forge_start',{n:ok})}})()});
+// ---- alarm: the city was taken while you were away, or is burning down
+function capAlarm(){const c=capMine();if(!c||c.state!=='occupied'||G||overlayOpen()||!$('login').classList.contains('hide'))return;const k=c.taken_at+'|'+(capTs(c.deadline)-capNow()<6*H_MS?6:capTs(c.deadline)-capNow()<24*H_MS?24:48);if(S.gx.capAl===k)return;S.gx.capAl=k;
+ $('alertM').innerHTML=`<div class="alB"><h3>🔥 YOUR CAPITOL HAS FALLEN</h3><p><b>${esc(c.holder_name||'A rival')}</b> holds your city in ${capSys(c)}. If time runs out the city is gone for good${CAP.ship||!capParts()?'':`, with all <b>${capParts()} super titan components</b>`}.</p><img class="capAl" src="img/cap/held.webp" alt="Your city under a red beam"><div class="capCd">${dur2(Math.max(0,capTs(c.deadline)-capNow()))}<small>LEFT TO SAVE IT</small></div><div class="alF"><button class="btn" data-al="close">Later</button><button class="big pri" data-al="go:${c.tile_id}">Go to the city</button></div></div>`;$('alertM').classList.remove('hide');sfx('warn')}
+
+/* ---- the siege: six bastions, the dome, then the guardian and the owner's flagship ---- */
+const CS={R:760,DR:205,S:36,BH:.22,DH:1.2,RB:50};
+function capCfg(id,def){const c=capAt(id)||{},t=TBY[id],r=LIVE.rows[id]||{},d=def||{name:c.state==='occupied'?c.holder_name:c.owner_name,power:r.power||0,ship:r.ship||'razor',build:r.build||null},ret=c.state==='occupied';
+ const tier=clamp(3+(t.type==='boss'?1:0)+Math.max(0,t.n-GX.PR),3,8);
+ return{id,kind:'pilot',bt:1e9,hp:1.6*clamp(.7*(d.power||1)/Math.max(1,power(S.ship)),.7,1.7),boss:'Capitol Guardian',tier,mi:Math.min(7,Math.max(1,t.n-1)),col:ret?'#ff2e4a':'#4f78ff',owner:c.owner_id||null,clone:{ship:d.ship||'razor',name:d.name||'Pilot',build:d.build||null,power:d.power||0},title:'Capitol · '+t.name,cap:{stage:1,ret,own:c.owner_name||'the owner',c:ret?'#ff2e4a':'#4f78ff',up:0,rb:CS.RB,sw:0,bm:0}}}
+async function capSiege(id){if(CAP.fly||capWhy(id).length)return;CAP.fly=1;renderMenu();try{const{data,error}=await AUTH.client.rpc('cap_assault_begin_v2',{p_tile:id,p_name:S.callsign||'Pilot'});if(error)throw error;const c=capCfg(id,data.def);c.cap.aid=data.id;CAP.t=0;CAP.fly=0;track('capitol_siege',{ret:data.retake?1:0});newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
+ catch(e){CAP.fly=0;toastMenu(String((e&&e.message)||'The siege could not start.').slice(0,120));capSync(true);renderMenu()}}
+async function capEnd(win,notes){const sg=G.sg,c=sg.cap,args={p_id:c.aid,p_win:!!win,p_stage:c.stage,p_name:S.callsign||'Pilot',p_power:power(S.ship),p_ship:S.ship,p_build:buildSnap(sg.id)};
+ notes.unshift(win?[c.ret?'Your Capitol is free. The dome is shielded for 24 hours.':`${c.own}'s Capitol has fallen. They have 48 hours to win it back.`,'#7dff6a']:[c.ret?`Thrown back at stage ${c.stage} of 3. You can try again in an hour.`:`Thrown back at stage ${c.stage} of 3. You can try again in 4 hours.`,'#ff6a8a']);
+ track('capitol_siege_end',{win:win?1:0,stage:c.stage});if(!c.aid)return;
+ for(let i=0;i<4;i++){try{const{data,error}=await AUTH.client.rpc('cap_assault_end_v2',args);if(error)throw error;
+   if(win&&data&&!(data.ok&&data.won))toastMenu(data.why==='changed'?'The city changed hands before your report arrived. The fight still paid out.':'The server did not accept this siege.');
+   else if(win&&data.bounty){toastMenu('City Breaker! A 5M bounty is waiting in Fleet Mail.');mailFetch()}
+   CAP.t=0;await capSync(true);liveSync(true);return}catch(e){if(e&&e.code==='P0001')return;await new Promise(r=>setTimeout(r,2500*(i+1)))}}}
+const CSM={city:null,bast:[],dome:null};
+function capClear(){if(CSM.city){scene.remove(CSM.city);CSM.city=null}for(const b of CSM.bast)scene.remove(b);CSM.bast=[];CSM.dome=null}
+function capSetup(){capClear();const c=G.sg.cap,A=CAPART(),p=G.p;p.y=1240;cam.z=p.y;
+ const g=A.buildCity({dome:c.c,domeO:.5,acc:c.c,beam:.35,star:1});g.scale.set(CS.S,CS.S*.62,CS.S);g.position.set(0,-6,0);scene.add(g);CSM.city=g;CSM.dome=g.userData.dome;CSM.dome.material=CSM.dome.material.clone();
+ for(let i=0;i<6;i++){const a=i*TAU/6+Math.PI/6,m=A.buildBast(c.c);m.scale.setScalar(46);scene.add(m);CSM.bast.push(m);capBast(i,a,1)}
+ banner(`STAGE 1 · BREAK THE SIX BASTIONS`);tip('capsiege','City siege','Six gun towers feed the dome. Destroy them in any order, then burn the dome down before they rebuild.',9)}
+function capHp(){return EDEF.boss.hp*G.dm.hp*G.sg.hp}
+function capBast(i,a,k){const hp=capHp()*CS.BH,e={type:'clone',cap:'bast',i,name:'Bastion',col:G.sg.cap.c,r:58,x:Math.cos(a)*CS.R,y:Math.sin(a)*CS.R,hp:hp*k,max:hp,armor:0,spd:0,dmg:15*G.dm.dmg,cd:rand(1.4,3),cd2:rand(3,6),hit:0,oh:0,rot:0,kb:0,kbx:0,kby:0,elite:true,sp:1,dead:0,xp:30,st:'walk',vx:0,vy:0,ang:a,rise:1};G.en.push(e);return e}
+const capBasts=()=>G.en.filter(e=>e.cap==='bast'&&!e.dead);
+function capAI(e,dt){const p=G.p,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,a=Math.atan2(dy,dx),fx=FXE();e.rise=Math.max(0,(e.rise||0)-dt);
+ if(e.cap==='bast'){e.rot=a;e.cd-=dt;if(e.cd<=0&&d<820){e.cd=1.7/fx;for(let i=-1;i<=1;i++){const q=a+i*.17;G.eb.push({x:e.x+Math.cos(q)*50,y:e.y+Math.sin(q)*50,vx:Math.cos(q)*270,vy:Math.sin(q)*270,r:7,life:4,dmg:e.dmg*.7,c:C(e.col,2.3)})}sfx('zap')}
+  e.cd2-=dt;if(e.cd2<=0&&d<900){e.cd2=rand(5,7)/fx;for(let i=0;i<2;i++)G.hz.push({k:'c',x:p.x+(p.vx||0)*.6+(i?rand(-130,130):0),y:p.y+(p.vy||0)*.6+(i?rand(-130,130):0),r:88,delay:1.2,t:0,dmg:e.dmg*1.3,c:e.col})}}
+ else{e.arx=capBasts().length?.5:1;const low=e.hp<e.max*.5;e.sw=(e.sw||0)+dt*(low?.5:.36);e.cd-=dt;if(e.cd<=0){e.cd=low?1.05:1.35;const n=low?4:3;for(let i=0;i<n;i++){const q=e.sw+i*TAU/n;G.hz.push({k:'b',x:Math.cos(q)*CS.DR*.9,y:Math.sin(q)*CS.DR*.9,x2:Math.cos(q)*2100,y2:Math.sin(q)*2100,w:44,delay:.9,dur:.35,t:0,dmg:22*G.dm.dmg,c:e.col})}}
+  e.cd2-=dt;if(e.cd2<=0){e.cd2=low?3.4:4.6;const n=20;for(let i=0;i<n;i++){const q=i*TAU/n+e.sw;G.eb.push({x:Math.cos(q)*CS.DR,y:Math.sin(q)*CS.DR,vx:Math.cos(q)*190,vy:Math.sin(q)*190,r:8,life:6,dmg:e.dmg*.6,c:C(e.col,2)})}ripple(0,0,1.2)}}}
+function capDraw(e){if(e.cap==='bast'){const m=CSM.bast[e.i];if(!m)return;m.visible=!e.dead;m.position.set(e.x,-70*(e.rise||0),e.y);m.rotation.y=-e.rot+clock*.2}}
+function capSceneTick(dt){if(!CSM.city)return;const c=G&&G.sg&&G.sg.cap;if(!c){capClear();return}const D=CSM.dome,d=G.en.find(e=>e.cap==='dome');CSM.city.rotation.y=0;if(D){const k=c.stage===1?0:d?1-d.hp/d.max:1;D.material.uniforms.k.value=k;D.material.uniforms.o.value=(c.stage===1?.5:.62)*(d&&d.hit>0?1.9:1);D.visible=c.stage<3}
+ if(c.stage>=2&&Math.random()<dt*(c.stage===3?9:4)){const a=rand(0,TAU),r=rand(20,CS.DR*.8);burst(Math.cos(a)*r,Math.sin(a)*r,Math.random()<.5?'#ff7a2a':'#ffb35c',7,160,260,20)}}
+function capDown(e){e.dead=1;G.kills++;const c=G.sg.cap;if(e.cap==='bast'){burst(e.x,e.y,e.col,90,520,520,40);burst(e.x,e.y,'#ffffff',40,380,420,30);ripple(e.x,e.y,2.2);flash(.3);sfx('big');G.shake=16;G.gems.push({x:e.x,y:e.y,v:e.xp,k:'x',sp0:0},{x:e.x+20,y:e.y,v:.35,k:'h',sp0:0});const n=capBasts().length;
+   if(c.stage===1){if(n)banner(`BASTION DOWN · ${n} LEFT`);else capStage2()}}
+ else if(c.stage===2){c.stage=3;for(const o of capBasts()){o.dead=1;burst(o.x,o.y,o.col,60,420,420,30)}G.eb=[];G.hz=[];burst(0,0,'#ffffff',200,800,800,60);burst(0,0,c.c,200,900,700,60);ripple(0,0,3.6);flash(.7);G.shake=30;sfx('big');ringFx(0,0,900,C(c.c,2.4),.8);capHeal(.35);banner('THE DOME IS DOWN · FACE THE OWNER');dropPart(0,0,3,2);G.sg.bt=G.t+3}}
+function capHeal(k){const p=G.p;p.hp=Math.min(p.maxHp,p.hp+p.maxHp*k);p.sh=p.shMax;ringFx(p.x,p.y,p.r*4,C('#7dff6a',2),.5)}
+function capStage2(){const c=G.sg.cap,hp=capHp()*CS.DH*.95;c.stage=2;c.rb=CS.RB;capHeal(.3);G.eb=[];const e={type:'clone',cap:'dome',name:'City dome',col:c.c,r:CS.DR,x:0,y:0,hp,max:hp,armor:0,spd:0,dmg:17*G.dm.dmg,cd:2.4,cd2:4,hit:0,oh:0,rot:0,kb:0,kbx:0,kby:0,elite:true,sp:1,dead:0,xp:40,st:'walk',vx:0,vy:0};G.en.push(e);banner('STAGE 2 · CRACK THE DOME');sfx('warn');ripple(0,0,3)}
+function capDirect(dt){const c=G.sg.cap;if(c.stage===2&&G.winT<=0){c.rb-=dt;if(c.rb<=0){c.rb=CS.RB;const up=new Set(capBasts().map(e=>e.i)),f=[0,1,2,3,4,5].filter(i=>!up.has(i));if(f.length){const i=pick(f),a=i*TAU/6+Math.PI/6;for(const o of G.en)if(o.cap==='bast'&&o.i===i)o.i=9;capBast(i,a,.5);banner('A BASTION IS REBUILT · THE DOME TAKES HALF DAMAGE');sfx('warn')}}}}
+function capObj(){const c=G.sg.cap;if(c.stage===1){const n=capBasts().length;return[`Break the bastions · ${6-n}/6`,'',(6-n)/6,'']}const d=G.en.find(e=>e.cap==='dome'&&!e.dead);return[capBasts().length?'Kill the rebuilt bastion, then the dome':'Crack the dome',fmt(Math.max(0,c.rb)),d?1-d.hp/d.max:1,c.rb<10?'warn':'']}
+// the bar at the top: the dome, or the bastion you are closest to
+const capBar=()=>{if(!G||!G.sg||!G.sg.cap||G.sg.cap.stage>2)return null;const p=G.p;let b=null,bd=950;for(const e of capBasts()){const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<bd){bd=d;b=e}}return(G.sg.cap.stage===2&&G.en.find(e=>e.cap==='dome'&&!e.dead))||b};
+
+/* ---- cities on the galaxy map ---- */
+const CMAP={g:{},T:{}};
+function capMap(){const seen={};for(const id in CAP.by){const c=CAP.by[id],t=TBY[id];if(!t)continue;const st=capSt(c);seen[id]=1;let m=CMAP.g[id];
+  if(!m||m.st!==st){if(m)galScene.remove(m.g);const A=CAPART();let T=CMAP.T[st];if(!T){T=CMAP.T[st]=A.buildCity(st==='build'?{frac:.42,dome:'#ffb35c',domeO:.22,star:0,beam:0,acc:'#ff9a2a',win:0}:st==='siege'?{dome:'#ff3a4a',domeO:.26,crack:1,acc:'#ff2a3a',beam:.3}:st==='held'?{dome:0,acc:'#ff1f3a',win:9,beam:.9}:{domeO:.24,beam:.8});T.traverse(o=>{const M=o.material;if(!M)return;if(M.isMeshStandardMaterial){M.envMapIntensity=.5;M.color.multiplyScalar(.42)}else if(M.isMeshBasicMaterial)o.material=new THREE.MeshBasicMaterial({color:M.color.clone().multiplyScalar(.4)});else if(M.isSpriteMaterial)M.color.multiplyScalar(.3)})}
+   m=CMAP.g[id]={st,g:T.clone()};m.g.scale.setScalar(6.9);galScene.add(m.g)}
+  const[x,z]=hxy(t);m.g.position.set(x,tileH(t)+4+Math.sin(clock*.8+t.q)*1.2,z);m.g.rotation.y=clock*.03;m.g.visible=true}
+ for(const id in CMAP.g)if(!seen[id]){galScene.remove(CMAP.g[id].g);delete CMAP.g[id]}}
+
+/* ---- Imperion: the model and her four powers ---- */
+function buildImperion(){const A=CAPART(),T=SHIPS.imperion,w=new THREE.Group(),m=A.buildImp({}),x=()=>new THREE.MeshBasicMaterial();m.scale.setScalar(.82);w.add(m);
+ const s=new THREE.Mesh(new THREE.PlaneGeometry(2,2),A.sealMat());s.rotation.x=-Math.PI/2;s.position.y=-.8;s.scale.setScalar(T.auraR/(T.r*1.1*T.vs));s.renderOrder=-1;w.add(s);const cones=[];m.userData.P.drive.traverse(o=>{if(o.isMesh&&o.material.isShaderMaterial)cones.push(o)});let star=null;m.userData.P.core.traverse(o=>{if(o.isMesh&&o.material.uniforms&&o.material.uniforms.uT)star=o});
+ w.userData={lm:x(),em:x(),acc:x(),flames:[],spin:[],turrets:[],lights:[x(),x(),x()],glb:1,titan:1,aura:s,imp:m,tick(dt,thr){for(const c of cones){const k=.55+thr*.6+Math.random()*.06;c.scale.set(k,1,1)}if(star)star.material.uniforms.uT.value=clock*.4;s.rotation.z=clock*.12}};return w}
+let capDockM=null,capDockK='';
+function capDock(){const A=CAPART(),keep=CAP.ship?CPT.map(x=>x[0]):CPT.map(x=>x[0]).filter(k=>(CAP.comps[k]||0)>=CAPC.N),k=keep.join();if(capDockM&&capDockK===k)return capDockM;if(capDockM&&thumbS)thumbS.remove(capDockM);capDockK=k;const m=buildImperion();m.userData.aura.visible=keep.includes('seal');A.holo(m.userData.imp,keep);thumbS.add(m);return capDockM=m}
+const IMP={CRD:21,CRR:640};
+let impM=null;
+function impDraw(p,dt){const on=G&&p.titan&&p.titan.cap&&p.hp>0&&G.state!=='over';if(!impM){if(!on)return;const g=new THREE.OctahedronGeometry(1,0);impM=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:C('#b8ccff',1.7),toneMapped:false}),6);impM.frustumCulled=false;scene.add(impM)}
+ impM.visible=!!on;if(!on)return;const R=p.r*p.titan.vs*2.35;for(let i=0;i<6;i++){const a=(p.crA||0)+i*TAU/6;setI(impM,i,p.x+Math.cos(a)*R,20+Math.sin(clock*2+i)*5,p.y+Math.sin(a)*R,0,-a,.35,6,20,6,null)}impM.instanceMatrix.needsUpdate=true}
+function impTick(dt){const p=G.p;p.crA=(p.crA||0)+dt*1.1;p.crT=(p.crT||0)-dt*(p.surge>0?2:1);
+ if(p.crT<=0&&p.hp>0){p.crT=.15;const i=p.crI=((p.crI||0)+1)%6,R=p.r*p.titan.vs*2.35,a=p.crA+i*TAU/6,x=p.x+Math.cos(a)*R,y=p.y+Math.sin(a)*R,t=nearest(x,y,IMP.CRR);if(t){const q=Math.atan2(t.y-y,t.x-x);G.pb.push({x,y,vx:Math.cos(q)*1100,vy:Math.sin(q)*1100,life:.75,dmg:IMP.CRD*p.dmg,pierce:1,hit:new Set(),c:C('#a9c0ff',2.6),w:2.2,s:.8,src:'crown',home:1,tg:t,fst:2})}}
+ const J=G.jd;if(J){J.t-=dt;J.n-=dt;const cx=Math.cos(J.a),cy=Math.sin(J.a);if(J.n<=0){J.n=.12;SRC='sk_judgment';for(const e of G.en){if(e.dead)continue;const dx=e.x-p.x,dy=e.y-p.y,l=dx*cx+dy*cy;if(l<-40||l>J.L||Math.abs(-dx*cy+dy*cx)>J.w+e.r)continue;const bg=e.type==='boss'||e.type==='clone';hitE(e,bg?Math.min(e.max*.022,1500*p.dmg):150*p.dmg,true)}
+   G.eb=G.eb.filter(b=>{const dx=b.x-p.x,dy=b.y-p.y,l=dx*cx+dy*cy;return l<0||l>J.L||Math.abs(-dx*cy+dy*cx)>J.w+20});const o=fxS(FXF.BEAM,1,p.x+cx*J.L/2,p.y+cy*J.L/2,16,.2,J.L,J.L,.75,.9,1.9,.95);o.rot=J.a;o.ar=J.w*2.3/J.L;o.hot=.8;const o2=fxS(FXF.BEAM,1,p.x+cx*J.L/2,p.y+cy*J.L/2,14,.24,J.L,J.L,.12,.25,1.1,.6);o2.rot=J.a;o2.ar=J.w*4.4/J.L;G.shake=Math.max(G.shake,11)}if(J.t<=0)G.jd=null}}
+function impJudgment(p){let best=null,bv=-1;for(const e of G.en){if(e.dead)continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d>1500)continue;const v=e.max*(e.type==='boss'||e.type==='clone'?5:1)/(1+d/900);if(v>bv){bv=v;best=e}}const a=best?Math.atan2(best.y-p.y,best.x-p.x):p.ang;G.jd={a,t:.85,n:0,w:92,L:2400};ringFx(p.x,p.y,p.r*4,C('#a9c0ff',2.6),.4);flash(.5);G.shake=24;ripple(p.x,p.y,2.6);sfx('big');banner('JUDGMENT')}
+// Second Dawn: once a run the captive star flares instead of dying
+function impDawn(p){if(!p.titan||!p.titan.cap||p.dawn)return false;p.dawn=1;p.hp=Math.round(p.maxHp*.5);p.sh=p.shMax;p.inv=Math.max(p.inv,3);p.hurtT=0;G.eb=[];SRC='dawn';explode(p.x,p.y,760,420*p.dmg,'#dfe8ff',3.4);for(let i=0;i<4;i++)ringFx(p.x,p.y,220+i*200,C(i%2?'#4f78ff':'#ffffff',2.4),.5+i*.14);burst(p.x,p.y,'#ffffff',160,700,700,40);flash(.8);G.shake=28;sfx('big');banner('SECOND DAWN');return true}
 
 /* ===================== CAMPAIGN: star systems, planets, sectors ===================== */
 // campaign galaxy: start on the rim, go any direction, the black hole at the centre is the hardest world
@@ -4011,6 +4348,17 @@ function chatSys(m){const d=m.meta||{},who=`<b>${esc(m.name||'A pilot')}</b>`,sh
   case'wealth':return{i:'cred',c:'#ffc94a',h:`${who} banked ${cnum(+d.mark||0)} credits`};
   case'titan_order':return{i:'star',c:'#ffd36a',big:1,h:`${who} laid the keel of the Titan ${shN(d.ship)}`};
   case'titan_launch':{const k=(d.ships||[]).find(x=>sh(x)&&sh(x).titan)||d.ship;return{i:'star',c:'#ffd36a',big:1,h:`${who} launched the Titan ${shN(k)}`}}
+  case'cap_found':return{i:'crown',c:'#ffb35c',big:1,h:`${who} is raising a <b>Capitol City</b> in ${esc(d.sys||'the outer rings')}<small>24 hours to build</small>`};
+  case'cap_ready':return{i:'crown',c:'#8fb0ff',big:1,h:`<b>${esc(m.name||'A pilot')}</b>'s <b>Capitol City</b> stands in ${esc(d.sys||'the outer rings')}<small>Neighbors can lay siege</small>`};
+  case'cap_ring':return{i:'hex',c:'#ff9a2a',h:`${who} broke the ring around <b>${esc(d.owner||'a pilot')}</b>'s Capitol`};
+  case'cap_assault':return{i:'dmg',c:'#ff2e4a',big:1,h:d.retake?`<em>LIVE</em>${who} is fighting to win their Capitol back`:`<em>LIVE</em>${who} is storming <b>${esc(d.owner||'a pilot')}</b>'s Capitol`};
+  case'cap_repelled':return{i:'shield',c:'#8fb0ff',h:d.retake?`${who} was thrown back. <b>${esc(d.holder||'The rival')}</b> still holds the city`:`<b>${esc(d.owner||'A pilot')}</b>'s Capitol held against ${who}<small>stage ${+d.stage||1} of 3</small>`};
+  case'cap_taken':return{i:'skull',c:'#ff2e4a',big:1,h:`<em>CAPITOL FALLEN</em>${who} captured <b>${esc(d.owner||'a pilot')}</b>'s city. 48 hours to win it back`};
+  case'cap_timer':return{i:'clock',c:'#ff9a2a',big:1,h:`<em>${+d.left||1} HOUR${+d.left===1?'':'S'} LEFT</em>to save <b>${esc(m.name||'a pilot')}</b>'s Capitol from <b>${esc(d.holder||'a rival')}</b>`};
+  case'cap_retaken':return{i:'crown',c:'#7dff6a',big:1,h:`${who} won their <b>Capitol City</b> back from <b>${esc(d.holder||'a rival')}</b>`};
+  case'cap_destroyed':return{i:'skull',c:'#ff2e4a',big:1,h:`<em>DESTROYED</em>${who}'s Capitol City burned under <b>${esc(d.holder||'a rival')}</b>`};
+  case'cap_parts':return{i:'gear',c:'#8fb0ff',big:1,h:`${who} has forged ${+d.parts||0} of 250 Imperion components`};
+  case'cap_launch':return{i:'crown',c:'#ffe95a',big:1,h:`<em>SUPER TITAN</em>${who} launched the <b>Imperion</b>`};
   case'news':return{i:'bell',c:'#3df0ff',big:1,h:`<em>UPDATE</em>${esc(m.txt||'')}`};
   case'announce':return{i:'bell',c:'#ffc94a',big:1,h:`<em>FLEET COMMAND</em>${esc(m.txt||'')}`}}
  return null}
@@ -4050,7 +4398,7 @@ function chatSub(){const el=$('chSub');if(!el)return;const day=Date.now()-864e5,
 function chatRow(m){const t=`<time>${chAgo(m.ts)}</time>`;
  if(m.kind==='sys'){const s=chatSys(m);return s?`<div class="chS ${s.big?'chBig':''}" style="--c:${s.c}"><span class="chI">${I(s.i)}</span><span class="chT">${s.h}</span>${t}</div>`:''}
  const mine=m.user_id===AUTH.uid,s=SHIPS[m.ship]||SHIPS[SHIP_MIG[m.ship]]||{},op=CHAT.menu===m.id,adm=CHAT.gate&&CHAT.gate.admin,can=!!AUTH.uid&&(!mine||adm);
- return`<div class="chM ${mine?'me':''} ${op?'op':''}" data-cid="${m.id}"><button class="chN" data-chu="${esc(m.user_id||'')}" style="--c:${s.col||'#9ff3ff'}" title="View pilot"><i>${+m.lvl||1}</i><b>${esc(m.name||'Pilot')}</b>${m.pro?'<span class="lbPro" title="Loot Fleet Pro">★</span>':''}</button><span class="chT">${esc(m.txt||'')}</span>${t}${can?`<button class="chO" data-chm="${m.id}" aria-label="Message options" aria-expanded="${op}">⋯</button>`:''}${op&&can?`<div class="chA">${mine?'':`<button data-cha="report">${I('flag')}Report</button><button data-cha="block">Block pilot</button>`}${adm?`<button class="dng" data-cha="hide">Hide for everyone</button>${mine?'':'<button class="dng" data-cha="ban24">Ban 24h</button><button class="dng" data-cha="ban168">Ban 7 days</button>'}`:''}<button data-cha="x">Cancel</button></div>`:''}</div>`}
+ return`<div class="chM ${mine?'me':''} ${op?'op':''}" data-cid="${m.id}"><button class="chN" data-chu="${esc(m.user_id||'')}" style="--c:${s.col||'#9ff3ff'}" title="View pilot"><i>${+m.lvl||1}</i><b>${esc(m.name||'Pilot')}</b>${m.pro?'<span class="lbPro" title="Loot Fleet Pro">★</span>':''}${CAP.brk[m.user_id]?'<span class="cbk" title="City Breaker">⚒</span>':''}</button><span class="chT">${esc(m.txt||'')}</span>${t}${can?`<button class="chO" data-chm="${m.id}" aria-label="Message options" aria-expanded="${op}">⋯</button>`:''}${op&&can?`<div class="chA">${mine?'':`<button data-cha="report">${I('flag')}Report</button><button data-cha="block">Block pilot</button>`}${adm?`<button class="dng" data-cha="hide">Hide for everyone</button>${mine?'':'<button class="dng" data-cha="ban24">Ban 24h</button><button class="dng" data-cha="ban168">Ban 7 days</button>'}`:''}<button data-cha="x">Cancel</button></div>`:''}</div>`}
 function chatList(){const L=$('chL');if(!L)return;let h='',day='';for(const m of CHAT.rows){if(!chatShown(m))continue;const dk=new Date(m.ts).toDateString();if(dk!==day){day=dk;h+=`<div class="chD">${chDay(m.ts)}</div>`}h+=chatRow(m)}
  const keep=L.scrollTop;L.innerHTML=h||`<p class="chE">${CHAT.err?esc(CHAT.err):CHAT.t&&!CHAT.busy?'No messages yet. Say hello.':'Opening the channel…'}</p>`;L.scrollTop=CHAT.stick?L.scrollHeight:keep;CHAT.era=Date.now();chatSub()}
 function chatFoot(){const F=$('chF');if(!F)return;const g=CHAT.gate,uid=AUTH.uid;let k,h;
@@ -4301,7 +4649,7 @@ function tabFleet(){
  const nOwn=Object.keys(S.fleet).filter(k=>SHIPS[k]).length,buy=SHIPK.some(flCanBuy);
  if(FLV.seg==='bm'&&!bmShop())FLV.seg='own';if(FLV.seg==='bm'&&!S.bmSeen){S.bmSeen=1;save()}
  const tabs=[['own','fleet','My ships',`<em>${nOwn}</em>`],['yard','cred','Shipyard',buy?'<span class="dot nw" aria-label="a ship you can buy"></span>':''],['titan','star','Titans',''],...(bmShop()?[['bm','venom','Market',S.bmSeen?'':'<span class="dot nw" aria-label="new"></span>']]:[])],seg=FLV.seg;
- return`<div class="cmdSub flSeg" role="tablist" aria-label="Fleet pages">${tabs.map(([id,ic,n,x])=>`<button role="tab" class="${seg===id?'on':''}" aria-selected="${seg===id}" data-fseg="${id}">${I(ic)}${n}${x}</button>`).join('')}</div>`+(seg==='yard'?flYard():seg==='titan'?`<div style="margin-top:4px">${titanCards()}</div>`:seg==='bm'?flBM():flMine())}
+ return`<div class="cmdSub flSeg" role="tablist" aria-label="Fleet pages">${tabs.map(([id,ic,n,x])=>`<button role="tab" class="${seg===id?'on':''}" aria-selected="${seg===id}" data-fseg="${id}">${I(ic)}${n}${x}</button>`).join('')}</div>`+(seg==='yard'?flYard():seg==='titan'?`<div style="margin-top:4px">${capCard()}${titanCards()}</div>`:seg==='bm'?flBM():flMine())}
 function flMine(){const ck=coKey(),k=S.fleet[S.view]?S.view:S.ship,own=S.fleet[k],list=coOpen()?coList():[];
  const order=[S.ship,...(ck?[ck]:[]),...Object.keys(S.fleet).filter(x=>SHIPS[x]&&x!==S.ship&&x!==ck).sort((a,b)=>power(b)-power(a))];
  const rail=order.map(x=>{const s=SHIPS[x],fly=x===S.ship,co=x===ck;return`<button class="flS${x===k?' on':''}${fly?' fly':co?' co':''}" data-view="${x}" aria-pressed="${x===k}" style="--sc:${s.col}"><canvas class="thumb" data-k="${x}" width="240" height="150" aria-hidden="true"></canvas><b>${s.name}</b><em>${fly?I('check')+'Flying':co?I('wing')+'Copilot':I('power')+cnum(power(x))}</em></button>`});
@@ -4916,7 +5264,7 @@ function skillsTick(dt){
  for(const s of G.strikes){s.t+=dt;if(!s.fired&&s.t>=s.delay){s.fired=1;SRC=s.src||(s.c?'sk_prism':'sk_lance');explode(s.x,s.y,s.c?130:110,s.dmg,s.c||'#9ff3ff',1);G.shake=Math.max(G.shake,8);flash(.08)}}
  G.strikes=G.strikes.filter(s=>s.t<s.delay+.3);
  if(G.p.aegis>0)for(const b of G.eb)if((b.x-G.p.x)**2+(b.y-G.p.y)**2<(G.p.r+44)**2){b.dead=1;burst(b.x,b.y,'#3df0ff',3,120,100)}}
-function director(dt){if(G.br){brDirector(dt);return}
+function director(dt){if(G.br){brDirector(dt);return}if(G.sg&&G.sg.cap)capDirect(dt);
  // first flight: three small rings of drones close in during the first seconds, so the guns have work from second one
  if(G.tutS!=null&&G.mode==='run'&&G.state==='play'){const w=G.tw||0;if(w<3&&G.t>[.45,4.2,12][w]){G.tw=w+1;const n=[6,8,10][w],p=G.p,R=Math.min(viewR()-70,w?380:240),kx=Math.min(1,Math.max(.4,(.519*(W/H)*camH(p.r)-26)/R));for(let i=0;i<n;i++){const a=i*TAU/n+w*.4,ex=clamp(p.x+Math.cos(a)*R*kx,-ARENA,ARENA),ey=clamp(p.y+Math.sin(a)*R,-ARENA,ARENA);spawn('drone',ex,ey,false);ringFx(ex,ey,34,C('#ff3d8b',1.8),.5)}}}
  const cm=G.mode==='run'||G.mode==='idle',t=G.mode==='idle'?G.t%IDLE.W:G.t,bossOn=G.boss&&!G.boss.dead;
@@ -5064,7 +5412,7 @@ const cam={x:0,z:0,h:720};const _v=new THREE.Vector3();
 const WHITE=new THREE.Color(2.2,2.2,2.2),GOLD=C('#ffe95a',1.8);
 function project(x,h,z){_v.set(x,h,z).project(camera);return{x:(_v.x*.5+.5)*W,y:(-_v.y*.5+.5)*H,in:_v.z<1&&Math.abs(_v.x)<=1&&Math.abs(_v.y)<=1}}
 const numEls=[];
-function clearWorld(){fx2Clear();cloneGone();for(const k in EM){fin(EM[k].body,0);fin(EM[k].glow,0)}for(const m of[halo,aimM,pbM,ebM,misM,torM,comM,comC,orbM,gemM,lootM,beamM,turM,turB,fgtM,fgtW,fgvM,fgvW,colM,bombM,mortM,markM,zoneM,vxM])fin(m,0);shM.visible=false;siM.visible=false;
+function clearWorld(){fx2Clear();cloneGone();capClear();if(impM)impM.visible=false;for(const k in EM){fin(EM[k].body,0);fin(EM[k].glow,0)}for(const m of[halo,aimM,pbM,ebM,misM,torM,comM,comC,orbM,gemM,lootM,beamM,turM,turB,fgtM,fgtW,fgvM,fgvW,colM,bombM,mortM,markM,zoneM,vxM])fin(m,0);shM.visible=false;siM.visible=false;
  bossG.visible=false;for(const o of hzPool.c)o.visible=false;for(const o of hzPool.b)o.visible=false;for(const o of ringPool)o.visible=false;pGeo.setDrawRange(0,0);aGeo.setDrawRange(0,0);aegM.visible=false;wellG.visible=false}
 let hangT=0;
 function render(dt){
@@ -5073,8 +5421,8 @@ function render(dt){
   clearWorld();arenaRender();if(S.tab!=='map'||!$('login').classList.contains('hide'))for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(S.tab==='gal'&&S.gx&&$('login').classList.contains('hide')){renderGalaxy(dt);return}if(S.tab==='map'&&$('login').classList.contains('hide')){if(CH.f!==S.sel.map){CH.f=S.sel.map;chFocus(S.sel.map,false);CH.x=CH.tx;CH.z=CH.tz}renderChart(dt);return}
   const k=S.view,s=SHIPS[k],sm=useShip(k);
   const sc=(22+s.r*1.5)*(s.titan?1.15:1);hangT+=dt;
-  sm.scale.setScalar(sc);sm.position.set(0,sc*.55+Math.sin(clock*1.6)*4,0);sm.rotation.set(Math.sin(clock*.8)*.06,clock*.35,0,'YXZ');animShip(sm,.45,dt);const co=coHangar(k,sc,dt);
-  shipLight.position.set(0,sc*2,0);shipLight.intensity=s.bm?2200:5000;shipLight.distance=900;key.intensity=2.2;rim.intensity=1.6;bloom.strength=.42;bloom.threshold=.55;bloom.radius=.3;
+  sm.scale.setScalar(s.cap?sc*.5:sc);sm.position.set(0,sc*.55+Math.sin(clock*1.6)*4,0);sm.rotation.set(Math.sin(clock*.8)*.06,clock*.35,0,'YXZ');animShip(sm,.45,dt);const co=coHangar(k,sc,dt);
+  shipLight.position.set(0,sc*2,0);shipLight.intensity=s.cap?900:s.bm?2200:5000;shipLight.distance=900;key.intensity=2.2;rim.intensity=1.6;bloom.strength=.42;bloom.threshold=.55;bloom.radius=.3;
   const sdT=$('side').getBoundingClientRect().top,va=H>W&&sdT>0?W/Math.max(1,sdT):9,dist=(sc*5.2+120)*Math.max(1,1.35/va)*(H>W&&sdT>0?Math.max(1,(W*.66)/Math.max(60,sdT-70)):1)*(co?1.22:1);camera.position.set(Math.sin(.6)*dist,dist*.62,Math.cos(.6)*dist);camera.lookAt(0,sc*.4,0);
   viewOff(camera);
   gridMat.uniforms.uP.value.set(0,0);spaceTick(dt,0,0);
@@ -5089,7 +5437,7 @@ function render(dt){
  // ship
  activeShip.visible=(G.state==='over'||G.state==='respawn')&&p.hp<=0?false:!(p.inv>0&&p.inv<5&&Math.floor(t*20)%2);
  activeShip.scale.setScalar(p.r*1.1*(SHIPS[S.ship].vs||1)*VZ(.32));activeShip.position.set(p.x,12+p.r*.35+Math.sin(clock*3)*2,p.y);ghDraw();locDraw(p);activeShip.rotation.set(p.bank,-p.ang,(p.pitch||0)+Math.sin(clock*1.7)*.025,'YXZ');
- activeShip.userData.lm.color.copy(p.surge>0?C('#ffe95a',1.4):C(p.col,1));animShip(activeShip,Math.min(1,Math.hypot(p.vx,p.vy)/p.spd)*(p.surge>0?1.4:1),dt);if(activeShip.visible)fx2Ship(activeShip,p,Math.min(1,Math.hypot(p.vx,p.vy)/p.spd)*(p.surge>0?1.4:1));coDraw(p,dt);defDraw(p,dt);
+ activeShip.userData.lm.color.copy(p.surge>0?C('#ffe95a',1.4):C(p.col,1));animShip(activeShip,Math.min(1,Math.hypot(p.vx,p.vy)/p.spd)*(p.surge>0?1.4:1),dt);if(activeShip.visible)fx2Ship(activeShip,p,Math.min(1,Math.hypot(p.vx,p.vy)/p.spd)*(p.surge>0?1.4:1));coDraw(p,dt);defDraw(p,dt);impDraw(p,dt);capSceneTick(dt);
  key.intensity=1.5;rim.intensity=1.9;key.position.set(p.x+500,420,p.y+600);key.target.position.set(p.x,0,p.y);key.target.updateMatrixWorld();bloom.strength=.5;bloom.threshold=.5;bloom.radius=.2;shipLight.position.set(p.x,40+p.r,p.y);shipLight.intensity=SHIPS[S.ship].bm?1900:3600;shipLight.distance=420+p.r*4;
  aegM.visible=p.aegis>0;if(aegM.visible){aegM.position.copy(activeShip.position);aegM.scale.setScalar(p.r*1.9+14);aegM.rotation.y=clock;aegM.material.uniforms.uT.value=clock;aegM.material.color.copy(C('#3df0ff',1.2+Math.sin(clock*20)*.3))}
  // enemies
@@ -5170,13 +5518,13 @@ function hud(){if(G&&G.p){const lw=G.state==='play'&&G.p.hp>0&&G.p.hp<G.p.maxHp*
  $('tm').textContent=fmt(G.t);$('kc').textContent=num(G.kills)+' kills';
  const b=G.boss,m=MAPS[G.mi],bn=bossName(),bt=G.sg?G.sg.bt:G.bossT||BOSS_T;arenaHud();ghHud();if(G.idle)idleHud();autoUI();
  labObj(b,m,bn,bt);
- {const cl=G.clone&&!G.clone.dead?G.clone:null,bb=b&&!b.dead?b:cl;$('boss').classList.toggle('hide',!bb);document.body.classList.toggle('bossOn',!!bb);if(bb){const bw=clamp(bb.hp/bb.max*100,0,100);$('bf').style.width=bw+'%';$('bfl').style.width=bw+'%';$('bpc').textContent=Math.ceil(bw)+'%';if(!hud.bi){hud.bi=1;$('bnI').innerHTML=I('skull')}$('bnm').textContent=(bb===cl?cl.name+' · clone':bn+(cl?' + clone':'')).toUpperCase()}}
+ {const cl=G.clone&&!G.clone.dead?G.clone:null,cd=capBar(),bb=b&&!b.dead?b:cl||cd;$('boss').classList.toggle('hide',!bb);document.body.classList.toggle('bossOn',!!bb);if(bb){const bw=clamp(bb.hp/bb.max*100,0,100);$('bf').style.width=bw+'%';$('bfl').style.width=bw+'%';$('bpc').textContent=Math.ceil(bw)+'%';if(!hud.bi){hud.bi=1;$('bnI').innerHTML=I('skull')}$('bnm').textContent=(cd&&bb===cd?cd.name:bb===cl?cl.name+' · clone':bn+(cl?' + clone':'')).toUpperCase()}}
  const sk=skDef(curSk()),cd=sk.cd*(1-p.cdr),fr=clamp(p.skillT/cd,0,1),el=$('sk');
  const sh2=fr>0?`<b style="font-size:20px">${Math.ceil(p.skillT)}s</b>`:I(SKILLS[curSk()]?curSk():IC[curSk()]?curSk():'nova')+sk.name;if(el.dataset.h!==sh2){el.innerHTML=sh2;el.dataset.h=sh2}
  el.style.background=`conic-gradient(rgba(5,3,13,.82) ${fr*360}deg,rgba(61,240,255,.22) 0)`;el.style.opacity=fr>0?.75:1}
 let lastT=performance.now(),hudT=0,dpsT2=0;
 function frame(now){const dt=Math.min(.033,(now-lastT)/1000);GFX.tick(Math.min(.25,Math.max(0,(now-lastT)/1000)||0));lastT=now;
- try{coachTick(Math.min(.05,(now-lastT)/1000||.016));galTick();update(G&&G.mode!=='arena'&&G.mode!=='idle'&&S.ovd&&proOn()?dt*PX.speed:dt);render(dt);if(!G&&(S.tab==='fleet'||!$('pickS').classList.contains('hide')||$('login').classList.contains('sv')&&!$('login').classList.contains('hide')))drawThumbs(dt);hudT-=dt;if(hudT<=0){hud();hudT=.05;dpsT2+=1;if(dpsT2>=5){dpsT2=0;dpsUI()}}}catch(err){console.error(err);errRep(err&&err.message,'frame',0,0,err&&err.stack)}
+ try{coachTick(Math.min(.05,(now-lastT)/1000||.016));galTick();update(G&&G.mode!=='arena'&&G.mode!=='idle'&&S.ovd&&proOn()?dt*PX.speed:dt);render(dt);if(!G&&(S.tab==='fleet'||!$('capM').classList.contains('hide')||!$('pickS').classList.contains('hide')||$('login').classList.contains('sv')&&!$('login').classList.contains('hide')))drawThumbs(dt);hudT-=dt;if(hudT<=0){hud();hudT=.05;dpsT2+=1;if(dpsT2>=5){dpsT2=0;dpsUI()}}}catch(err){console.error(err);errRep(err&&err.message,'frame',0,0,err&&err.stack)}
  requestAnimationFrame(frame)}
 
 /* ===================== UI 2.8 LAYER: HUD 2.0, results, hangar sheet ===================== */
@@ -5190,7 +5538,7 @@ function labObj(b,m,bn,bt){
  else if(G.mode==='endless'){L='Gauntlet · '+m.name;ic='skull'}
  else{Sx=G.tutS!=null?'Training':G.sg?G.sg.title:m.name+' T'+G.tier;
   const cl=G.clone&&!G.clone.dead?G.clone:null,cap=x=>x.replace(/^./,c=>c.toUpperCase());
-  if(b){if(b.dead){L=cl?'Destroy '+cl.name:'Target destroyed';K=cl?'boss':'done';ic=cl?'skull':'check'}else{L='Destroy '+bn+(cl?' and the clone':'');K='boss';ic='skull'}}
+  if(!b&&G.sg&&G.sg.cap&&G.sg.cap.stage<3){[L,T,P,K]=capObj();ic='hex'}else if(b){if(b.dead){L=cl?'Destroy '+cl.name:'Target destroyed';K=cl?'boss':'done';ic=cl?'skull':'check'}else{L='Destroy '+bn+(cl?' and the clone':'');K='boss';ic='skull'}}
   else{const left=bt-G.t;L=cap(bn);T=fmt(left);P=clamp(G.t/bt,0,1);ic='skull';if(left<=10)K='warn'}
   if(G.assist)L+=' · Assist'}
  const o=$('obj'),key=L+'|'+K+'|'+ic+'|'+Sx;

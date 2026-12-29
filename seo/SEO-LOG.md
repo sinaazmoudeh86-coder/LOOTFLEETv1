@@ -347,3 +347,15 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   Title/meta kept.
 - Watch: /space-survivors moving from "discovered" to indexed; "survivors-like space game" / "space survivors" impressions.
 - Next: /galaxy-conquest-game (421 words), /bullet-heaven-games (425), /games-like-vampire-survivors (499), /space-battle-game (534).
+
+## 2026-12-28 (hourly run, 22:40 CST)
+- Data: no Chrome in this cloud run; reused today's afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (success on both). No sitemap resubmit (no new URLs). Daily report already sent at 13:10.
+- Shipped (main 5304201, v2-launch f6b05e3, adapted: Capitol City sentence dropped, it doesn't exist on 2.8.x; all other claims checked in both sources):
+  /galaxy-conquest-game expanded from 4 short sections + 3 FAQs (~420 words) to 5 sections + 5 FAQs (~950 words): the six AI factions by name, warp fee,
+  10-minute regroup after a failed siege; system types (resource x1, combat x0.5, boss x1.5, natural citadel x12, one per ring 2-12) and rarity (x1.6/x2.2);
+  Cluster/Compact/Dominion (4/10/20 touching systems), sealed borders, citadel ranks 1-5 (output up to x6, +10% siege defence per rank), Capitol City (main only);
+  6 h shield, 24 h lockout after releasing, cap 8 +3 per conquered world up to 60 (+10 Pro); rings 1-8 by campaign Outposts, Deep Rim rings 9-12 (10 worlds +
+  pilot level 14-26); 12 h offline income (24 h Pro). New FAQs: how sieges work, how many systems. AI factions do NOT raid players (GX.AI_RAIDS false), so the
+  page doesn't claim they do. Links to /idle-space-game, /space-shooter-game, /spaceship-upgrade-game. Title/meta kept.
+- Watch: "galaxy conquest game" / "space territory game" impressions once GSC shows this page.
+- Next: /bullet-heaven-games (425 words, pos 7.4 with 15 impressions: page 1, so depth could win clicks), /games-like-vampire-survivors (499, pos 5.2), /space-battle-game (534).

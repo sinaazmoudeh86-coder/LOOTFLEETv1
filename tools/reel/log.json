@@ -33,7 +33,7 @@
    "platform": "facebook_reel",
    "posted_by": "evening session (Windows Chrome)",
    "stats": {
-    "read": "2026-12-29T12:08-06:00",
+    "read": "2026-12-29T17:10-06:00",
     "views": 50,
     "likes": 2,
     "comments": 0
@@ -55,7 +55,7 @@
    "at": "2026-12-24T19:16-06:00",
    "url": "https://www.facebook.com/reel/1581472520406861/",
    "stats": {
-    "read": "2026-12-29T12:08-06:00",
+    "read": "2026-12-29T17:10-06:00",
     "views": 49,
     "likes": 2,
     "comments": 0
@@ -75,8 +75,8 @@
    "url": "https://www.facebook.com/reel/1935028987664644/",
    "youtube": "https://youtube.com/shorts/Q1dRnygJ1IY",
    "stats": {
-    "read": "2026-12-29T12:08-06:00",
-    "views": 114,
+    "read": "2026-12-29T17:10-06:00",
+    "views": 116,
     "likes": 0,
     "comments": 0
    }
@@ -101,7 +101,7 @@
    "url": "https://www.facebook.com/reel/30519214621013527/",
    "youtube": "https://youtube.com/shorts/AzM4XxpxCC8",
    "stats": {
-    "read": "2026-12-29T12:08-06:00",
+    "read": "2026-12-29T17:10-06:00",
     "views": 75,
     "likes": 1,
     "comments": 0
@@ -151,8 +151,8 @@
    "url": "https://www.facebook.com/reel/1202933389346488/",
    "youtube": "https://youtube.com/shorts/yTZtadoW4_c",
    "stats": {
-    "read": "2026-12-29T12:08-06:00",
-    "views": 66,
+    "read": "2026-12-29T17:10-06:00",
+    "views": 68,
     "likes": 1,
     "comments": 0
    }
@@ -184,8 +184,8 @@
    "url": "https://www.facebook.com/reel/2158536381483281/",
    "youtube": "https://youtube.com/shorts/Uqw8EVayyEI",
    "stats": {
-    "read": "2026-12-29T12:08-06:00",
-    "views": 173,
+    "read": "2026-12-29T17:10-06:00",
+    "views": 174,
     "likes": 1,
     "comments": 0
    }
@@ -230,7 +230,7 @@
    "url": "https://www.facebook.com/reel/1403284728425084/",
    "youtube": "https://youtube.com/shorts/6Mbt-9MijTk",
    "stats": {
-    "read": "2026-12-29T12:08-06:00",
+    "read": "2026-12-29T17:10-06:00",
     "views": 40,
     "likes": 1,
     "comments": 0
@@ -276,8 +276,8 @@
    "url": "https://www.facebook.com/reel/1452288613350179/",
    "youtube": "https://youtube.com/shorts/xRQdmGbX6V8",
    "stats": {
-    "read": "2026-12-29T12:08-06:00",
-    "views": 347,
+    "read": "2026-12-29T17:10-06:00",
+    "views": 354,
     "likes": 1,
     "comments": 0
    }
@@ -319,7 +319,49 @@
    "thumb": "img/fb/reel_12.webp",
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
-   "url": "https://www.facebook.com/reel/30087564920878091/"
+   "url": "https://www.facebook.com/reel/30087564920878091/",
+   "stats": {
+    "read": "2026-12-29T17:10-06:00",
+    "views": 52,
+    "likes": 1,
+    "comments": 0
+   }
+  },
+  {
+   "at": "2026-12-29T17:18-06:00",
+   "date": "2026-12-29",
+   "reel": "reel_13",
+   "format": "tile",
+   "scene": "boss (--endgame, bossat 9)",
+   "ship": "sovereign",
+   "tier": 3,
+   "feature": "upgrade cards / build crafting",
+   "hook": "This build deletes swarms.",
+   "hook_style": "build brag",
+   "beats": [
+    "THIS BUILD / *DELETES* SWARMS",
+    "LEVEL UP. / PICK A *CARD* [cards]",
+    "STACK EVERY GUN / TO *MAX*",
+    "THEN THE *BOSS* / SHOWS UP",
+    "THE BUILD / *WINS*",
+    "SPEND THE LOOT ON / A BIGGER *FLEET* [fleet]"
+   ],
+   "caption_angle": "build crafting: pick a card each level, stack six guns to max",
+   "tags": [
+    "#lootfleet",
+    "#survivorslike",
+    "#roguelite",
+    "#spaceshooter",
+    "#idlegame",
+    "#browsergame",
+    "#indiedev"
+   ],
+   "experiment": "build-brag hook vs number-shock (reel_12) and escalation (reel_11); cards menu beat",
+   "oneshot": 0.948,
+   "thumb": "img/fb/reel_13.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/1509131671197615/"
   }
  ]
 }

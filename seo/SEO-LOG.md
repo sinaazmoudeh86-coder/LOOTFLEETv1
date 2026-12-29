@@ -423,3 +423,15 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   New FAQs: will it run on an older phone, can I get a notification when someone attacks my systems. Title/meta kept.
 - Watch: "mobile space shooter" / "space shooter for phone" / "space shooter browser mobile" impressions once GSC shows this page.
 - Next: /spaceship-upgrade-game (~720 words), then word counts for /spaceship-games, /roguelite-games, /shoot-em-up-games, /free-space-games; new GSC pull on the next Chrome run (indexing status of the expanded pages).
+
+## 2026-12-29 (hourly run, 04:40 CST)
+- Data: no Chrome in this cloud run; reused the 12-28 afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (main: success). No sitemap resubmit (no new URLs; lastmod updated). No notification (daily report is due on the first run after 13:00).
+- Shipped (main ed49a42, v2-launch 748d2e0, adapted: iPhone app only; also removed the pre-existing defensive-systems section, the copilot section and the copilot table row from the v2 copy, since 2.8.x has neither):
+  /spaceship-upgrade-game expanded from 5 sections + 3 FAQs (~720 words) to 6 sections + 5 FAQs (~1,070 words incl. chrome), angled at progression and
+  economy so it doesn't cannibalise /spaceship-games (hangar roster) or /space-survivors (card rules): rerolls (1 per run, +1 at Reactor upgrade 5), stacking
+  ship systems (Overclock +15% x8, Plating, Tractor beam, Split barrel); per-level effects of all 8 Fleet tracks (UPG in source), 10 levels each, Specialty
+  extras at 5/10; new "Where to spend your credits" (cost x1.6 per level, bigger hulls cost more, Best value arrow, Best upgrade button, fleet power);
+  loot: 5 part slots with their stat pools, 10 tiers by name, tier ceiling = world threat + 3 per Campaign Tier (T1 tops out at Mythic, Relic+ needs a higher
+  tier, Cosmic several tiers up), Auto-equip, salvage weaker commons. New FAQs: how many upgrade levels, how do I get better loot. Title/meta kept.
+- Watch: "spaceship upgrade game" / "space ship upgrade game" impressions once GSC shows this page.
+- Next: word counts for /spaceship-games, /roguelite-games, /shoot-em-up-games (pos 12.8, 27 impr) and /free-space-games; new GSC pull on the next Chrome run (indexing status of the expanded pages).

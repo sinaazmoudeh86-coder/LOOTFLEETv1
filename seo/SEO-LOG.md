@@ -312,3 +312,14 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   /galaxy-conquest-game, /roguelite-games, /mobile-space-shooter, /auto-shooter-game. Title/meta kept (no GSC impressions yet for this page).
 - Watch: this page appearing in GSC for "browser game no download" / "free browser games no download".
 - Next: /idle-space-game (thin), then /space-shooter-game (pos 15.2).
+
+## 2026-12-28 (hourly run, 19:40 CST)
+- Data: no Chrome in this cloud run; reused today's afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (success). No sitemap resubmit (no new URLs).
+- Shipped (main 2de0532, v2-launch 330d0ac, adapted: no weapon priority/build order, no update auto-resume, iPhone app only):
+  /idle-space-game expanded from 4 short sections + 3 FAQs to 5 sections + 5 FAQs (~1,000 words): Idle Endless (Idle button next to Launch,
+  ~1/5 of active credits), tier picker (power colour vs your ship, est. credits/min) + weapon priority, idle rules (wave every 4 min, respawn
+  backoff 1 s to 5 min, rewards halve at 1 h and stop at 3 h, one rare per 15 min, half rate in a hidden tab up to 2 h, keep-screen-awake),
+  galaxy income (468 systems, up to 12 h offline, 24 h Pro), Pilot Academy real-time courses + daily supply/missions. Links to /space-shooter-game,
+  /galaxy-conquest-game, /mobile-space-shooter. Title/meta kept (no GSC impressions yet).
+- Watch: "idle space game" / "idle space shooter" impressions.
+- Next: /space-shooter-game (pos 15.2, 10 impressions); then the remaining thin pages (check /space-battle-game, /spaceship-upgrade-game word counts).

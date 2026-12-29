@@ -47,6 +47,13 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | JayIsGames | SKIPPED: domain now shows casino spam pages (2026-12-28) | - |
 | Warp Door | SKIPPED: only 2014 pages found, looks dormant (2026-12-28) | - |
 | Indiecator | SKIPPED: PC-only coverage (2026-12-28) | - |
+| three.js forum, Showcase category | READY TO POST; posting limited to active members, needs moderator approval (2026-12-29) | - |
+| HTML5 Game Devs forum, Game Showcase board | READY TO POST (2026-12-29) | - |
+| GameSpew (email) | READY TO SEND (2026-12-29) | - |
+| Gamezebo (get-reviewed page) | READY TO SEND; read /get-reviewed/ first, page not readable this run (2026-12-29) | - |
+| Reddit r/threejs | DRAFT for Sina; rules not verified (2026-12-29) | - |
+| AppGamer (review request form) | SKIPPED: "Contact us for prices", looks paid (2026-12-29) | - |
+| PlayMyGame forum (freeflarum) | SKIPPED: brand new, 350 views, asks for an off-site password (2026-12-29) | - |
 
 ---
 
@@ -643,3 +650,90 @@ Checked and skipped this run: JayIsGames (search results for jayisgames.com now 
 
 ### Blocked on CAPTCHA/password
 - None hit (no browser). Still open: itch.io login for the Devlogs topic needs Sina's GitHub password (from 2026-12-24).
+
+---
+
+## 2026-12-29 (scheduled run, 13:44 UTC)
+
+No browser or Gmail tools in this cloud run (not linked to Sina's computer). No accounts were made, nothing was posted, Gmail was not touched. Everything below is READY TO POST / READY TO SEND for the next run with a browser. GA4 referrers (property 571157020): not checked; no GA4 access in this session. Facts: game 2.21.3; Android is live on Google Play since 2026-12-25 (app/RELEASE-LOG.md), so the Play link is fine to use.
+
+Still pending from earlier runs (all need a browser): Game Jolt account + page, IndieDB account + profile, Newgrounds upload, AlternativeTo, Y8 terms check, Product Hunt account, Alpha Beta Gamer contact, TIGSource post, TouchArcade thread, Bluesky account, DEV Community post, GameDev.net topic, Indie Hackers, Rokaplay form (check terms). Already sent, do not re-send: Armor Games, Pocket Gamer, ZazGames, Indie Games Plus. CrazyGames: submit on or after 2027-01-10.
+
+Checked and skipped this run: AppGamer (https://www.appgamer.com/review-request/ says "Contact us for prices", so coverage looks paid: never pay; ask Sina only if he wants it), PlayMyGame forum (https://itch.io/t/5610772/playmygame-forums: site "super new", 350 views, needs an off-site email/password), CoolGames (https://coolgames.com: a publisher/developer, no open submission page found, news stops in 2024), Funox (only a third-party article; its own terms unknown), Playszone (2014 thread, likely gone).
+
+### 33. three.js forum, Showcase category: READY TO POST
+- Why: Loot Fleet is built with Three.js, and the Showcase gets several browser games a week (e.g. "Eggnapper – A Free 3D Browser ... Game Built with Three.js", Dec 27 2026). Showcase picks are "considered for the three.js homepage".
+- Rules (https://discourse.threejs.org/t/about-the-showcase-category/25): "Use this category to showcase any projects you have created using three.js." Showcases need moderator approval; "posting here is restricted to active members" because of AI spam; don't post showcases in other categories. So: sign in with Google or GitHub (rafeekiwins@gmail.com / sinaazmoudeh86-coder), read and reply helpfully in a few Questions threads first, and post the showcase only once the account has a trust level that allows it. If it needs a CAPTCHA, stop and note it.
+- Attach portal-kit/shot-combat.png, portal-kit/shot-boss.png, portal-kit/shot-galaxy-map.png.
+- Exact title: `Loot Fleet: a neon 3D survivors-like space shooter, one HTML file, also shipped to iOS and Android`
+- Exact body:
+
+> Hi all, I'm Sina, the solo developer of Loot Fleet. It's a survivors-like (bullet heaven) space shooter: you only steer, your weapons aim and fire on their own, and every level-up is a pick between upgrade cards. A run is about two minutes and ends with a sector boss.
+>
+> Play (free, first flight needs no account): https://lootfleet.com
+> Also on itch.io: https://lootfleet.itch.io/loot-fleet
+>
+> A few three.js notes, since that's why I'm posting here:
+> - The whole game is one HTML file plus a vendored three.js; the same file is wrapped with Capacitor for the App Store and Google Play, so there is one codebase for every platform.
+> - Swarms are drawn with InstancedMesh, and the neon look comes from an UnrealBloomPass run at a low internal resolution so it stays cheap on phones.
+> - The camera is top-down with zoom, and off-screen threats get edge markers so the 3D view stays readable.
+>
+> Happy to go deeper on any of that. Feedback on performance on your device (and anything that looks off) is very welcome.
+>
+> iOS: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+> Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
+
+- Technique bullets checked against src/game.src.html this run (InstancedMesh, UnrealBloomPass at 256×256, off-screen markers per the top-down landing page).
+
+### 34. HTML5 Game Devs forum, Game Showcase board: READY TO POST
+- How (https://html5gamedevs.com/topic/873-guidelines-for-posting-in-this-board; board https://www.html5gamedevs.com/forum/8-game-showcase/): the board is for letting "other developers know about your game". Include one or more screenshots (about 800×600), a short description and the game link; prefix [WIP] only for unfinished games. Promotion is allowed as long as it's an HTML5 game. Make the account with rafeekiwins@gmail.com (Google sign-in if offered). Note: the forum is run by GameMonetize; post only, don't sign up for any monetization program.
+- Screenshots: portal-kit/shot-combat.png, portal-kit/shot-levelup.png (resize to about 800 px wide).
+- Exact title: `Loot Fleet – free neon 3D survivors-like space shooter (Three.js, keyboard + touch)`
+- Exact body:
+
+> I'm Sina, the solo dev. Loot Fleet is a 3D space shooter in the survivors-like style: you steer, your weapons aim and fire automatically, and each level-up offers a choice of upgrade cards. Survive about two minutes, then beat the sector boss.
+>
+> - 21 ships with their own skills, 19 weapons, 10 loot tiers
+> - 18-world campaign, galaxy map to take from AI factions, idle auto-farm
+> - Controls: WASD/arrows or drag to move, Space for the ship skill, Esc/P to pause
+>
+> Play: https://lootfleet.com (first flight needs no account) or https://lootfleet.itch.io/loot-fleet (no account at all)
+>
+> Built with Three.js in a single HTML file, also wrapped for iOS and Android. I'd love feedback on performance and on how readable the screen is when the swarms get big.
+
+### 35. GameSpew: READY TO SEND (one email)
+- How (https://www.gamespew.com/contact/): "If you're a publisher, developer or PR and would like to share your game with us, get in touch with us at hello@gamespew.com." They read everything but can't answer all. No fees for coverage (ads are a separate address; ignore it). Send once, never follow up.
+- Attach portal-kit/shot-combat.png and portal-kit/shot-boss.png.
+- Exact email:
+
+> **To:** hello@gamespew.com
+> **Subject:** Loot Fleet: free neon 3D survivors-like on iPhone, Android and the browser
+>
+> Hi GameSpew team,
+>
+> I'm Sina, and I make Loot Fleet on my own. It's a 3D space shooter in the survivors-like style: you only steer, your weapons aim and fire on their own, and every level-up is a pick between upgrade cards. Runs last about two minutes and end with a sector boss, and there's an 18-world campaign, 21 ships with their own skills and a galaxy map to take from AI factions for longer sessions.
+>
+> - iPhone: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+> - Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
+> - Browser (free, first flight needs no account): https://lootfleet.com
+> - Gameplay clip: https://lootfleet.com/media/gameplay.mp4
+>
+> Two screenshots are attached. I'm happy to answer questions or send anything else you need.
+>
+> Thanks,
+> Sina
+
+### 36. Gamezebo: READY TO SEND, process not read
+- Gamezebo is active (posts daily up to 2026-12-28) and covers "mobile, PC, and Switch"; its "Contact Us" link is https://www.gamezebo.com/get-reviewed/, which could not be read this run. Next run with a browser: open that page; if it's a free email/form, send the text below once; if it asks for payment, a "sponsored review" or terms, skip it and mark NEEDS SINA.
+- Text (subject/opening same as item 35, addressed "Hi Gamezebo team,"; lead with the iPhone and Android links, browser link last).
+
+### 37. Reddit r/threejs: DRAFT for Sina to post himself (browser can't reach Reddit)
+- Why: Three.js community subreddit; devs commonly share finished projects. Read the sidebar first and only post if project showcases are allowed (use a Showcase/Project flair if they have one). One post; answer comments.
+- Exact title: `I built a neon 3D survivors-like in a single HTML file with three.js and shipped it to iOS and Android`
+- Exact body: the three.js forum body from item 33 (same text, same check of the technique bullets).
+
+### Reddit drafts for Sina
+- New: r/threejs (item 37). Still waiting: r/WebGames (item 9), r/iosgaming (item 19; Saturdays only, next 2027-01-02), r/BulletHeaven (item 32).
+
+### Blocked on CAPTCHA/password
+- None hit (no browser).

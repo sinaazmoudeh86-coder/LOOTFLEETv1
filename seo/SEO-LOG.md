@@ -323,3 +323,15 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   /galaxy-conquest-game, /mobile-space-shooter. Title/meta kept (no GSC impressions yet).
 - Watch: "idle space game" / "idle space shooter" impressions.
 - Next: /space-shooter-game (pos 15.2, 10 impressions); then the remaining thin pages (check /space-battle-game, /spaceship-upgrade-game word counts).
+
+## 2026-12-28 (hourly run, 20:40 CST)
+- Data: no Chrome in this cloud run; reused today's afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (success). No sitemap resubmit (no new URLs).
+- Shipped (main 6803fc6, v2-launch 752fb7a; every new claim also checked in the v2-launch source, no changes needed):
+  /space-shooter-game expanded from 4 sections + 3 FAQs (~520 words) to 6 sections + 5 FAQs (~960 words): controls (WASD/arrows/drag, Space or round
+  button for the skill, sector = a few minutes), 18 worlds with their threats (Neon Verge to the Singularity, a boss per world), 8 ship skills (EMP Burst
+  at start, 7 unlocked by first conquest: Overdrive/Ember Reach, Phase Dash/Glass Moon, Gravity Well/Violet Rift, Aegis Shell/Static Field, Orbital
+  Lance/Crimson Nebula, Chrono Field/Void Spire, Nova Overload/The Core), Auto/High/Low graphics, modes (Campaign Tiers, Endless, Titan Breach, Arena).
+  New FAQs: controls; how many levels (18 worlds x 3 sectors). Links to /auto-shooter-game, /chromebook-games, /mobile-space-shooter, /galaxy-conquest-game.
+  Title/meta kept (pos 15.2, 10 impressions: ranking problem). Homepage reel cards rebuilt (reel 11).
+- Watch: /space-shooter-game position vs 15.2 and "space shooter game" / "free space shooter" impressions.
+- Next: remaining pages under ~550 words: /space-survivors (407), /galaxy-conquest-game (421), /bullet-heaven-games (425), /games-like-vampire-survivors (499), /space-battle-game (534).

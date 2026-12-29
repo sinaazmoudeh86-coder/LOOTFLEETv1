@@ -228,6 +228,7 @@
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1403284728425084/",
+   "youtube": "https://youtube.com/shorts/N3ESU_XQRfY",
    "stats": {
     "read": "2026-12-28T20:10-06:00",
     "views": 25,
@@ -272,7 +273,8 @@
    "thumb": "img/fb/reel_11.webp",
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
-   "url": "https://www.facebook.com/reel/1452288613350179/"
+   "url": "https://www.facebook.com/reel/1452288613350179/",
+   "youtube": "https://youtube.com/shorts/l0BJWZsuUcA"
   }
  ]
 }

@@ -359,3 +359,16 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   page doesn't claim they do. Links to /idle-space-game, /space-shooter-game, /spaceship-upgrade-game. Title/meta kept.
 - Watch: "galaxy conquest game" / "space territory game" impressions once GSC shows this page.
 - Next: /bullet-heaven-games (425 words, pos 7.4 with 15 impressions: page 1, so depth could win clicks), /games-like-vampire-survivors (499, pos 5.2), /space-battle-game (534).
+
+## 2026-12-28 (hourly run, 23:40 CST)
+- Data: no Chrome in this cloud run; reused today's afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (success on both). No sitemap resubmit (no new URLs). Daily report already sent at 13:10.
+- Shipped (main f048b95, v2-launch 6ffe31f; v2 keeps its own "Do I need an account?" answer (guest play), all other claims checked in both sources):
+  /bullet-heaven-games expanded from 4 short sections + 3 FAQs (~425 words) to 6 sections + 5 FAQs (~1,200 words incl. chrome), angled at screen-filling
+  fire so it doesn't cannibalise /space-survivors (card mechanics) or /auto-shooter-game (controls): all 19 weapons by real in-game name grouped by how they
+  cover the field (old copy said "arc lasers / missiles split into clusters / rail gun", which aren't the in-game names); synergy examples (Void Vortex ->
+  Rail Lance, Cryo Pulse -> Mortar Battery, mines/napalm kiting); live damage meter (DPS/peak/total) + end-of-run damage report; swarm growth and surges,
+  enemy roles, elites (7x hull, part/heal drops, cyan shields), world modifiers; boss 4-attack cycle with telegraphs and below-half escalation; sector
+  clocks 1:30/2:30/3:30, Endless best time, Titan Breach (19 waves, 3-min titan score, top 5 cache). New FAQs: bullet heaven vs bullet hell, how many weapons.
+  Title/meta kept.
+- Watch: /bullet-heaven-games CTR at pos ~7 (15 impr, 0 clicks); if still 0 clicks after ~7 days with more impressions, consider a title/meta test.
+- Next: /games-like-vampire-survivors (499 words, pos 5.2), /space-battle-game (534).

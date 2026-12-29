@@ -411,3 +411,15 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   /bullet-heaven-games and /space-survivors. Title/meta kept (no GSC impressions yet). Note: "arc laser" IS the in-game system name (Arc Coil), not an error.
 - Watch: "auto shooter game" / "auto shooter online" impressions once GSC shows this page.
 - Next: /mobile-space-shooter (~680 words), /spaceship-upgrade-game (~720), /chromebook-games body is ~620 but already wins clicks (leave); new GSC pull on the next Chrome run.
+
+## 2026-12-29 (hourly run, 03:40 CST)
+- Data: no Chrome in this cloud run; reused the 12-28 afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (success on both). No sitemap resubmit (no new URLs; lastmod updated). No notification (daily report is due on the first run after 13:00).
+- Shipped (main c4c5193, v2-launch bde3ec2, adapted: iPhone app only, no bottom-tab / level-up-cards-fit-without-scrolling layout claims (not on 2.8.x)):
+  /mobile-space-shooter expanded from 5 sections + 4 FAQs (~680 words) to 7 sections + 6 FAQs (~1,090 words incl. chrome), angled at playing on a phone
+  so it doesn't cannibalise /space-shooter-game or /idle-space-game: new "Settings that suit a phone" (graphics Auto lowers load on slow devices, Low = lower
+  resolution + fewer enemies, High = full res, sound toggle; portrait layout with tabs along the bottom and every level-up card + Reroll on screen (main);
+  Add to Home Screen opens from its own icon without the browser bar, via manifest display fullscreen); new "Alerts when your systems are under attack" (other
+  pilots can take systems while you are away; alerts in Settings when signed in; apps + browsers with web notifications; Keep screen awake in idle setup).
+  New FAQs: will it run on an older phone, can I get a notification when someone attacks my systems. Title/meta kept.
+- Watch: "mobile space shooter" / "space shooter for phone" / "space shooter browser mobile" impressions once GSC shows this page.
+- Next: /spaceship-upgrade-game (~720 words), then word counts for /spaceship-games, /roguelite-games, /shoot-em-up-games, /free-space-games; new GSC pull on the next Chrome run (indexing status of the expanded pages).

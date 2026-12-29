@@ -399,3 +399,15 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   battle other players, how long is a battle. Title/meta kept.
 - Watch: /space-battle-game moving to indexed; "space battle game" / "space battle games online" impressions.
 - Next: word counts for /spaceship-games, /spaceship-upgrade-game, /idle-space-game and the remaining pages; new GSC pull on the next Chrome run (indexing status of the expanded pages).
+
+## 2026-12-29 (hourly run, 02:40 CST)
+- Data: no Chrome in this cloud run; reused the 12-28 afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (success on both). No sitemap resubmit (no new URLs; lastmod updated). No notification (daily report is due on the first run after 13:00).
+- Shipped (main 94d2c09, v2-launch 01b08a3, adapted: no defensive systems, no build-order ranking, Cryo Pulse "slows to half speed" (no freeze on 2.8.x), iPhone app only):
+  /auto-shooter-game expanded from 5 sections + 3 FAQs (~660 words) to 6 sections + 5 FAQs (~1,000 words incl. chrome), angled at controls and positioning
+  so it doesn't cannibalise /bullet-heaven-games (arsenal) or /space-survivors (card rules): zoom buttons; deck growth (Seeker Pods/Arc Coil/Halo Orbs base,
+  6 by world conquest, 10 by pilot level, + auto cannon = 19); new "Steer to suit your weapons" section (mines/napalm reward loops, flak/orbs/blades reward
+  flying close, Rail Lance lines, Cryo + Void Vortex set up Mortar/Cluster, homing weapons self-target); skills (EMP Burst + 7 by conquest), damage meter
+  (T hides it); Idle button next to Launch, auto battle (Pro), build order ranking (main). New FAQs: do I need to aim, can the game play itself. FAQ links to
+  /bullet-heaven-games and /space-survivors. Title/meta kept (no GSC impressions yet). Note: "arc laser" IS the in-game system name (Arc Coil), not an error.
+- Watch: "auto shooter game" / "auto shooter online" impressions once GSC shows this page.
+- Next: /mobile-space-shooter (~680 words), /spaceship-upgrade-game (~720), /chromebook-games body is ~620 but already wins clicks (leave); new GSC pull on the next Chrome run.

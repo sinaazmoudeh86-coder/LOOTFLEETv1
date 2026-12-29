@@ -33,7 +33,7 @@
    "platform": "facebook_reel",
    "posted_by": "evening session (Windows Chrome)",
    "stats": {
-    "read": "2026-12-28T17:08-06:00",
+    "read": "2026-12-28T20:10-06:00",
     "views": 48,
     "likes": 2,
     "comments": 0
@@ -55,7 +55,7 @@
    "at": "2026-12-24T19:16-06:00",
    "url": "https://www.facebook.com/reel/1581472520406861/",
    "stats": {
-    "read": "2026-12-28T17:08-06:00",
+    "read": "2026-12-28T20:10-06:00",
     "views": 49,
     "likes": 2,
     "comments": 0
@@ -75,8 +75,8 @@
    "url": "https://www.facebook.com/reel/1935028987664644/",
    "youtube": "https://youtube.com/shorts/Q1dRnygJ1IY",
    "stats": {
-    "read": "2026-12-28T17:08-06:00",
-    "views": 100,
+    "read": "2026-12-28T20:10-06:00",
+    "views": 106,
     "likes": 0,
     "comments": 0
    }
@@ -101,8 +101,8 @@
    "url": "https://www.facebook.com/reel/30519214621013527/",
    "youtube": "https://youtube.com/shorts/AzM4XxpxCC8",
    "stats": {
-    "read": "2026-12-28T17:08-06:00",
-    "views": 64,
+    "read": "2026-12-28T20:10-06:00",
+    "views": 65,
     "likes": 1,
     "comments": 0
    }
@@ -151,8 +151,8 @@
    "url": "https://www.facebook.com/reel/1202933389346488/",
    "youtube": "https://youtube.com/shorts/yTZtadoW4_c",
    "stats": {
-    "read": "2026-12-28T17:08-06:00",
-    "views": 60,
+    "read": "2026-12-28T20:10-06:00",
+    "views": 61,
     "likes": 1,
     "comments": 0
    }
@@ -184,8 +184,8 @@
    "url": "https://www.facebook.com/reel/2158536381483281/",
    "youtube": "https://youtube.com/shorts/85VTd7w2ZQ8",
    "stats": {
-    "read": "2026-12-28T17:08-06:00",
-    "views": 80,
+    "read": "2026-12-28T20:10-06:00",
+    "views": 138,
     "likes": 1,
     "comments": 0
    }
@@ -227,7 +227,52 @@
    "thumb": "img/fb/reel_10.webp",
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
-   "url": "https://www.facebook.com/reel/1403284728425084/"
+   "url": "https://www.facebook.com/reel/1403284728425084/",
+   "stats": {
+    "read": "2026-12-28T20:10-06:00",
+    "views": 25,
+    "likes": 1,
+    "comments": 0
+   }
+  },
+  {
+   "at": "2026-12-28T20:15-06:00",
+   "date": "2026-12-28",
+   "reel": "reel_11",
+   "format": "tile",
+   "scene": "boss (--endgame, bossat 6.8)",
+   "ship": "sovereign",
+   "tier": 3,
+   "map": 3,
+   "feature": "bosses / 18-world campaign",
+   "hook": "The swarm is just the warm-up.",
+   "hook_style": "escalation/curiosity",
+   "beats": [
+    "THE SWARM IS JUST THE WARM-UP (live)",
+    "A SUPERCARRIER CLEARS THE SKY (live)",
+    "18 WORLDS TO CONQUER (campaign)",
+    "THEN THE BOSS SHOWS UP (live boss kill)",
+    "EARN YOUR OWN CARRIER (fleet)"
+   ],
+   "caption_angle": "fully upgraded supercarrier one-shots the swarm, boss down in ~2 s, 18 worlds each sector ending in a boss",
+   "tags": [
+    "#lootfleet",
+    "#spaceshooter",
+    "#survivorslike",
+    "#roguelite",
+    "#browsergame",
+    "#webgame",
+    "#indiedev"
+   ],
+   "experiment": "sovereign endgame + boss beat (repeating the tile+boss winner from reel_9)",
+   "oneshot": 0.923,
+   "hugging_avg": 0.0,
+   "around_avg": 85.0,
+   "fighters": 27,
+   "thumb": "img/fb/reel_11.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/1452288613350179/"
   }
  ]
 }

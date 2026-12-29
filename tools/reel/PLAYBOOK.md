@@ -137,3 +137,6 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - reel_10 (17:20 CST): hive, map 0, tier 3, wave 170 every 0.9 s, rail/arc/missile/flak: oneshot 0.997, hugging 0, around 124.5, 21 fighters; boss (bossat 6) dies in about 1.5 s. 10.5 s capture took 4 min.
 - Views 17:08 CST: reel_9 (tile + boss, 5 h) 80, already ahead of reel_8 (60) and reel_6 (64) at a day old; boss reel_5 100. Tile + boss beat is the current winner.
 - Next carriers in rotation: sovereign, slipstream, leviathan.
+- Views 20:10 CST: reel_9 (tile + boss, siphon build) 138, the best new reel so far; reel_10 (first --endgame, 3 h) 25; boss reel_5 106. Boss stories keep winning.
+- reel_11 (20:15 CST): sovereign, map 3, tier 3, wave 150 every 0.9 s, rail/arc/missile/flak/prism/comet, bossat 6.8, 11 s: oneshot 0.923, hugging 0, around 85, 27 fighters; Outpost Warden dies about 2.3 s after arriving. Feature: bosses / 18-world campaign (skipped "free in browser", a trailing plain claim). 11 s capture took about 4 min.
+- Next carriers: slipstream, leviathan, then hive.

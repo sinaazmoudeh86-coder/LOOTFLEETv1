@@ -385,3 +385,17 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   run length. Title/meta kept (pos 5.2).
 - Watch: /games-like-vampire-survivors clicks at pos ~5 (8 impr, 0 clicks Dec 20-26); "games like vampire survivors" / "vampire survivors in space" impressions.
 - Next: /space-battle-game (534 words, discovered-not-indexed), then check /spaceship-games and /spaceship-upgrade-game word counts; new GSC pull on the next Chrome run.
+
+## 2026-12-29 (hourly run, 01:40 CST)
+- Data: no Chrome in this cloud run; reused the 12-28 afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (success on both). No sitemap resubmit (no new URLs; lastmod updated). No notification (daily report is due on the first run after 13:00).
+- Shipped (main 199b020, v2-launch 997d44d, adapted: no escort-ship lines (no copilot on 2.8.x), no "one fighter in three" escort, phone FAQ says iPhone app only):
+  /space-battle-game (discovered-not-indexed) expanded from 4 short sections + 3 FAQs (~534 words) to 6 sections + 5 FAQs (~1,190 words incl. chrome),
+  angled at the battle itself and PvP so it doesn't cannibalise /spaceship-games (hangar), /bullet-heaven-games (arsenal) or /galaxy-conquest-game (map rules):
+  enemy roles, toughening hulls, surges, elites (7x hull, cyan shield from threat 5, faster from threat 7), sector clocks; boss cycle + below-half escalation;
+  carriers by wing size (Hive 6, Slipstream 7 fast, Sovereign 12, Leviathan 8 + torpedoes/broadsides), wing tows parts, 1 in 3 fighters escorts; up to 7
+  auto-firing weapons, 8 ship skills; escort ship from pilot level 50 (can't be shot down, lifts specialty damage); ranked Arena rules (score 10/level +
+  30/kill, respawn, 12 ranks Bronze-Eternal, top-3 raises rating, never pauses, AI fill); sieges = guardian + copy of the owner's ship at the level/weapons
+  it won with; campaign 18 worlds x 3 sectors to the Singularity, Endless, Titan Breach. Old copy's "arc lasers" (not an in-game name) fixed. New FAQs: can I
+  battle other players, how long is a battle. Title/meta kept.
+- Watch: /space-battle-game moving to indexed; "space battle game" / "space battle games online" impressions.
+- Next: word counts for /spaceship-games, /spaceship-upgrade-game, /idle-space-game and the remaining pages; new GSC pull on the next Chrome run (indexing status of the expanded pages).

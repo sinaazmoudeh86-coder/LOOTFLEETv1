@@ -47,7 +47,7 @@ Done on 2026-12-26:
 Done on 2026-12-27:
 
 - App Store privacy label published. All four Loot Coins packs removed from sale. Nightshade promo image saved, not submitted.
-- Mail: lootfleet.com MX points to the existing Microsoft 365 mailbox game@lootfleet.com; support@ and privacy@ are aliases of it. Test message sent 2026-12-28 15:55 CT: no bounce, so Microsoft 365 accepts it; it does not reach Gmail (no forwarding from game@). The website's outgoing mail records were not touched.
+- Mail: lootfleet.com MX points to the existing Microsoft 365 mailbox game@lootfleet.com; support@ and privacy@ are aliases of it. Test message sent 2026-12-28 15:55 CT: no bounce, so Microsoft 365 accepts it; that test was invisible because Gmail hides copies of your own mail. Second test the same evening from another address arrived: support@ forwards to the owner inbox and works. Google Play trader status declared by Sina 2026-12-28. The website's outgoing mail records were not touched.
 - Facebook: Meta app "Loot Fleet Poster" created for posting reels by API, edge function fb-post deployed, waiting for two secrets. reel_5 posted by hand.
 
 Waiting on Sina:

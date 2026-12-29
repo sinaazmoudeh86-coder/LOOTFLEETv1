@@ -302,3 +302,13 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   Homepage reel cards rebuilt (reel 10).
 - Watch: /free-space-games position (12.8 baseline, Dec 20-26) and "free space games"/"free space shooter games" impressions.
 - Next: /browser-games-no-download (still thin, and mentions defensive systems only on main), /idle-space-game, then /space-shooter-game (pos 15.2).
+
+## 2026-12-28 (hourly run, 18:40 CST)
+- Data: no Chrome in this cloud run; reused today's afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (success). No sitemap resubmit (no new URLs).
+- Shipped (main 5588a04, v2-launch 5c0e6d0, adapted: no defensive systems, iPhone app only, update reload "waits for the fight to end"):
+  /browser-games-no-download expanded from 4 one-line sections + 3 FAQs to 5 sections + 5 FAQs (~1,200 words): guest play with training
+  flight, WebGL + Auto/High/Low graphics + WebGL-off message, full game summary (Endless, Titan Breach, 468-system galaxy), guest vs cloud
+  saves (Google/Apple/email, offline retry), self-updating build (60 s countdown, never cuts a fight). Links to /chromebook-games,
+  /galaxy-conquest-game, /roguelite-games, /mobile-space-shooter, /auto-shooter-game. Title/meta kept (no GSC impressions yet for this page).
+- Watch: this page appearing in GSC for "browser game no download" / "free browser games no download".
+- Next: /idle-space-game (thin), then /space-shooter-game (pos 15.2).

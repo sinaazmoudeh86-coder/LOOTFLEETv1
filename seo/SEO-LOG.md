@@ -454,3 +454,6 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   - v2-launch only: removed "10 defensive systems" from the homepage glance table (2.8.x has no defensive systems; it would also have leaked into v2's llms.txt).
 - Watch: /llms.txt fetches in Vercel logs/GA can't be seen here; AI-citation check on Monday. /top-down-space-shooter indexing.
 - Next: GSC pull on the next Chrome run (request indexing for /top-down-space-shooter; indexing of the 12-28/29 expanded pages); daily report after 13:00. Content expansion is largely done (all landing pages 800-1,250 words); next gains should come from GSC data (CTR fixes once impressions accrue) rather than more pages.
+
+## 2026-12-29 (hourly run, 07:40 CST)
+- No change shipped. No Chrome (no new GSC/GA4 data); technical audit of all generated pages is clean (titles 26-66 chars, metas 145-161, canonicals, JSON-LD parses, homepage carousel images sized by CSS aspect-ratio so no CLS); deploys of main 5319b40 and v2-launch healthy. With 19 landing pages, all 800-1,250 words, another page or expansion now would be filler; waiting for GSC data (indexing + CTR) before the next change. Daily report due on the first run after 13:00 CST.

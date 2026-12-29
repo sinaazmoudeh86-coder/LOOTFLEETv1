@@ -372,3 +372,16 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   Title/meta kept.
 - Watch: /bullet-heaven-games CTR at pos ~7 (15 impr, 0 clicks); if still 0 clicks after ~7 days with more impressions, consider a title/meta test.
 - Next: /games-like-vampire-survivors (499 words, pos 5.2), /space-battle-game (534).
+
+## 2026-12-29 (hourly run, 00:40 CST)
+- Data: no Chrome in this cloud run; reused the 12-28 afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (success on both). No sitemap resubmit (no new URLs). No notification (daily report is due on the first run after 13:00).
+- Shipped (main 98f8eb0, v2-launch 155c826, adapted: Absolute zero is "double damage to slowed enemies" on 2.8.x, no freeze):
+  /games-like-vampire-survivors expanded from 4 short sections + 3 FAQs (~500 words) to 5 sections + 5 FAQs (~1,030 words incl. chrome), angled as a
+  comparison so it doesn't cannibalise /space-survivors (card rules) or /bullet-heaven-games (arsenal): "what carries over, and what it is called here"
+  (characters -> 21 ships with signature weapons and 3-7 slots; evolutions -> 10 masteries at weapon level 5, one per run, e.g. Rail Lance Overcharge,
+  Twin singularity, Firestorm +25%; passives -> mods/ship systems; 1 reroll +1 at reactor 5; gold -> credits and ship upgrades); "what is different"
+  (3D with zoom, 1:30/2:30/3:30 sectors + telegraphed boss, loot in 10 tiers kept on a lost run); meta game (campaign, Endless, Titan Breach, Arena,
+  468-system galaxy with hourly income). Old copy named "arc lasers / rail guns / auto cannons" (not in-game names): fixed. New FAQs: weapon evolutions,
+  run length. Title/meta kept (pos 5.2).
+- Watch: /games-like-vampire-survivors clicks at pos ~5 (8 impr, 0 clicks Dec 20-26); "games like vampire survivors" / "vampire survivors in space" impressions.
+- Next: /space-battle-game (534 words, discovered-not-indexed), then check /spaceship-games and /spaceship-upgrade-game word counts; new GSC pull on the next Chrome run.

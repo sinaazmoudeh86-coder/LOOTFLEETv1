@@ -6,7 +6,7 @@ The repo root is the deployed site (Vercel project `lootflee-tv1`, pushes to `ma
   Bump `const LF_BUILD='x.y.z'` in the source for every game change: browsers on an older build get a
   60-second "update" countdown and reload themselves.
 - Marketing site + landing pages + sitemap: `python3 tools/site_build.py` (needs Pillow) writes all
-  `*.html`, `sitemap.xml` and `robots.txt` at the repo root. Landing pages live in the `LANDS` list.
+  `*.html`, `sitemap.xml`, `robots.txt` and `llms.txt` at the repo root. Landing pages live in the `LANDS` list.
   New landing pages also go in the footer `<nav aria-label="Footer">` line.
   Sitemap `<lastmod>` only moves when a page's HTML changes: hashes and dates live in `tools/lastmod.json`
   (commit it with the build).

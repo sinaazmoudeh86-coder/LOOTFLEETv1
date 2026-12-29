@@ -21,7 +21,7 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | Mastodon #ScreenshotSaturday | AWAITING APPROVAL (2026-12-23) | - |
 | Armor Games (email pitch) | SENT 2026-12-24 (mygame@armorgames.com); awaiting reply | - |
 | Reddit r/WebGames | APPROVED by Sina 2026-12-23; Sina posts himself | - |
-| itch.io Community: Devlogs board | APPROVED; BLOCKED 2026-12-24 (itch login needs Sina's GitHub password) | - |
+| itch.io Community: Devlogs board | POSTED 2026-12-28 (keep updating it) | - |
 | Y8 | DRAFT: terms not verified, no account (2026-12-23 run 2) | - |
 | Product Hunt | READY TO POST (2026-12-24); needs a personal account 1 week old | - |
 | Playgama | NEEDS SINA DECISION (revenue-share sublicense) (2026-12-24) | - |
@@ -34,7 +34,7 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | Bluesky (#gamedev #indiedev) | READY TO POST; signup may have a CAPTCHA (2026-12-25) | - |
 | Kongregate (submission form) | SUBMITTED 2026-12-28 | - |
 | AddictingGames (Game Submissions ticket) | NEEDS SINA (submission agreement) | - |
-| Indie Game Reviewer (contact form) | FORM ERROR 2026-12-28, retry once | - |
+| Indie Game Reviewer (contact form) | SKIPPED: their form is broken (2 tries) | - |
 | GAMES.GG free listing | SUBMITTED 2026-12-28 | - |
 | DEV Community (#showdev #gamedev write-up) | READY TO POST (2026-12-27) | - |
 | GameDev.net "Your Announcements" forum | READY TO POST (2026-12-27) | - |
@@ -206,7 +206,7 @@ No browser tools in this cloud run, so no accounts were made and Gmail was not t
 
 > I'm the dev. Quick rundown: WASD or arrows to move (drag on mobile), Space for your ship's skill. Weapons fire automatically, so every level-up is about choosing the build. A run is about 2 minutes and ends with a boss. The first flight needs no signup; after that a free account saves your fleet. I'd love to hear which ship or weapon combo carried you and where the difficulty felt off.
 
-### 10. itch.io Community, Devlogs board: APPROVED by Sina (2026-12-23, exact text below). BLOCKED 2026-12-24: Windows Chrome not logged into itch (GitHub sign-in needs Sina's password). Post from the "lootfleet" itch account in the next run with a browser, with the two screenshots.
+### 10. itch.io Community, Devlogs board: APPROVED by Sina (2026-12-23, exact text below). BLOCKED 2026-12-24: Windows Chrome not logged into itch (GitHub sign-in needs Sina's password). Post from the "lootfleet" itch account in the next run with a browser, with the two screenshots. — **POSTED 2026-12-28: https://itch.io/t/8007509/loot-fleet-devlog-a-neon-3d-survivors-like-running-in-the-browser-and-on-iphone . Add an update reply with each notable patch. itch build replaced with 2.21.3 the same day.**
 - Rules (https://itch.io/board/10021/devlogs): the board is for sharing progress, "not a place for advertising a completed product". No dumping links and leaving. Start a topic you intend to keep updating. Screenshots are required. Low-effort posts get removed. So this has to be a real ongoing devlog: one topic, updated with each patch.
 - Attach `portal-kit/shot-combat.png` and `portal-kit/shot-hangar.png` inline.
 - Exact topic:
@@ -442,7 +442,7 @@ New assets this run (committed): `portal-kit/ag-thumb-720x468.jpg` (crop of the 
   10. Social: https://lootfleet.com
   - Also available elsewhere: `Yes: lootfleet.com, itch.io, the App Store and Google Play. The build contains no external links or ads.`
 
-### 23. Indie Game Reviewer: READY TO SEND (contact form, one message) — **TRIED 2026-12-28: their form answered "error trying to send". Retry on a later run, once**
+### 23. Indie Game Reviewer: READY TO SEND (contact form, one message) — **TRIED 2026-12-28: their form answered "error trying to send". Second try 2026-12-28 22:36: same error. SKIPPED, their form is broken**
 - How (https://indiegamereviewer.com/contact-indie-game-reviewer/, site updated 2026-12-01): contact form (name, email, subject, message). They want a full game, a download link or two codes, a trailer link and a short description. "IGR never charges for reviews." Real IGR staff write only from @indiegamereviewer.com addresses; ignore anyone else asking for money.
 - Exact message:
 

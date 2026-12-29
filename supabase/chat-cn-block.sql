@@ -1,0 +1,2 @@
+-- 2026-12-28: fleet chat is off for mainland China (Apple's China security-assessment answer is "No" because of this; do not remove without changing that answer).
+-- _geo_v2() = country from Cloudflare's cf-ipcountry header; _chat_opt_v2('enabled') returns 0 and chat_pull_v2 returns no rows when it is CN.

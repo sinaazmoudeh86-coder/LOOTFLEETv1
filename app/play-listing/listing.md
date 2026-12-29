@@ -119,4 +119,4 @@ Play Console > App content > Content ratings. Contact email as on the June certi
 - Feature graphic (1024 x 500): feature-graphic.png
 
 ## Preview video
-https://www.youtube.com/watch?v=edzBhrerQZY (unlisted, 16 s of gameplay from media/gameplay.mp4), sent for Google review 2026-12-28.
+https://www.youtube.com/watch?v=ZZJE7ZOtOcg (unlisted, 27.5 s sizzle reel, tools/reel/sizzle), sent for Google review 2026-12-29. It replaced edzBhrerQZY (16 s of gameplay).

@@ -335,3 +335,15 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   Title/meta kept (pos 15.2, 10 impressions: ranking problem). Homepage reel cards rebuilt (reel 11).
 - Watch: /space-shooter-game position vs 15.2 and "space shooter game" / "free space shooter" impressions.
 - Next: remaining pages under ~550 words: /space-survivors (407), /galaxy-conquest-game (421), /bullet-heaven-games (425), /games-like-vampire-survivors (499), /space-battle-game (534).
+
+## 2026-12-28 (hourly run, 21:40 CST)
+- Data: no Chrome in this cloud run; reused today's afternoon GSC/GA4 pull. lootfleet.com blocked from this network, so deploy confirmed via Vercel status (success). No sitemap resubmit (no new URLs). Daily report already went with the 13:10 run, so no notification.
+- Shipped (main f061cb0, v2-launch b75b1b9; every claim checked in both sources, no adaptation needed):
+  /space-survivors (one of the 6 "discovered, not indexed" pages) expanded from 4 short sections + 3 FAQs (~410 words) to 5 sections + 5 FAQs (~1,060 words),
+  angled at how the survivors-like build works so it doesn't cannibalise /games-like-vampire-survivors (comparison) or /bullet-heaven-games:
+  four card types (weapon to level 5, mods x3, 10 masteries one per run, 16 ship systems, Field repair fallback), 3-7 weapon slots by ship + specialty
+  mods (+1 level, offered more), RECOMMENDED tag, 1 reroll (+1 at reactor 5), Glass reactor risk card; deck growth (3 base weapons, sector-2 clears add
+  7 systems, world conquests add 6 weapons, 10 by pilot level = 19); Arena picks while the match runs; 1/2/3 keys. FAQ links /games-like-vampire-survivors.
+  Title/meta kept.
+- Watch: /space-survivors moving from "discovered" to indexed; "survivors-like space game" / "space survivors" impressions.
+- Next: /galaxy-conquest-game (421 words), /bullet-heaven-games (425), /games-like-vampire-survivors (499), /space-battle-game (534).

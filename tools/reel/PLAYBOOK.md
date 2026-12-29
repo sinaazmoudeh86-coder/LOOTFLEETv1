@@ -140,3 +140,11 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - Views 20:10 CST: reel_9 (tile + boss, siphon build) 138, the best new reel so far; reel_10 (first --endgame, 3 h) 25; boss reel_5 106. Boss stories keep winning.
 - reel_11 (20:15 CST): sovereign, map 3, tier 3, wave 150 every 0.9 s, rail/arc/missile/flak/prism/comet, bossat 6.8, 11 s: oneshot 0.923, hugging 0, around 85, 27 fighters; Outpost Warden dies about 2.3 s after arriving. Feature: bosses / 18-world campaign (skipped "free in browser", a trailing plain claim). 11 s capture took about 4 min.
 - Next carriers: slipstream, leviathan, then hive.
+
+## Daily read 2026-12-29 (12:06 CST run)
+- Facebook views (fb-stats, 12:08 CST): reel_11 sovereign supercarrier + boss 347 in 16 h, the best new reel by far (and beats every old post but one); reel_9 tile + boss 173; boss reel_5 114; reel_10 hive endgame 40 (posted at 17:20, the same COMBAT LOOK, so the hull/hook mattered: sovereign + "The swarm is just the warm-up" won). Likes 0-2, comments 0.
+- Tile vs full-screen: tile + boss reels (9, 11) now lead every full-screen reel. Tile is settled.
+- YouTube: yt_views still empty in the log, no cross-platform read.
+- Accounts: 3 new in the last 24 h (164 total), up from 0-1.
+- Changing: keep the boss beat in every reel (proven); give sovereign more turns in the carrier rotation; test number-shock hooks (reel_12) against escalation hooks (reel_11). plan.json "10 loot tiers" fixed: campaign tiers have no top tier (tier 2 x2 hull, tier 3 x10, then x5 per tier).
+- reel_12 (12:24 CST): slipstream, map 3, tier 3, wave 150/0.9 s, rail/arc/missile/flak/prism, bossat 6.8: oneshot 0.925, hugging 0, around 82.5, 22 fighters. First try at map 5 gave oneshot 0.848 (rejected). Feature: tier scaling, hook "TIER 3: 10X ENEMY HULL". Next carriers: sovereign, leviathan, hive.

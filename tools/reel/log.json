@@ -33,8 +33,8 @@
    "platform": "facebook_reel",
    "posted_by": "evening session (Windows Chrome)",
    "stats": {
-    "read": "2026-12-28T20:10-06:00",
-    "views": 48,
+    "read": "2026-12-29T12:08-06:00",
+    "views": 50,
     "likes": 2,
     "comments": 0
    }
@@ -55,7 +55,7 @@
    "at": "2026-12-24T19:16-06:00",
    "url": "https://www.facebook.com/reel/1581472520406861/",
    "stats": {
-    "read": "2026-12-28T20:10-06:00",
+    "read": "2026-12-29T12:08-06:00",
     "views": 49,
     "likes": 2,
     "comments": 0
@@ -75,8 +75,8 @@
    "url": "https://www.facebook.com/reel/1935028987664644/",
    "youtube": "https://youtube.com/shorts/Q1dRnygJ1IY",
    "stats": {
-    "read": "2026-12-28T20:10-06:00",
-    "views": 106,
+    "read": "2026-12-29T12:08-06:00",
+    "views": 114,
     "likes": 0,
     "comments": 0
    }
@@ -101,8 +101,8 @@
    "url": "https://www.facebook.com/reel/30519214621013527/",
    "youtube": "https://youtube.com/shorts/AzM4XxpxCC8",
    "stats": {
-    "read": "2026-12-28T20:10-06:00",
-    "views": 65,
+    "read": "2026-12-29T12:08-06:00",
+    "views": 75,
     "likes": 1,
     "comments": 0
    }
@@ -151,8 +151,8 @@
    "url": "https://www.facebook.com/reel/1202933389346488/",
    "youtube": "https://youtube.com/shorts/yTZtadoW4_c",
    "stats": {
-    "read": "2026-12-28T20:10-06:00",
-    "views": 61,
+    "read": "2026-12-29T12:08-06:00",
+    "views": 66,
     "likes": 1,
     "comments": 0
    }
@@ -184,8 +184,8 @@
    "url": "https://www.facebook.com/reel/2158536381483281/",
    "youtube": "https://youtube.com/shorts/Uqw8EVayyEI",
    "stats": {
-    "read": "2026-12-28T20:10-06:00",
-    "views": 138,
+    "read": "2026-12-29T12:08-06:00",
+    "views": 173,
     "likes": 1,
     "comments": 0
    }
@@ -230,8 +230,8 @@
    "url": "https://www.facebook.com/reel/1403284728425084/",
    "youtube": "https://youtube.com/shorts/6Mbt-9MijTk",
    "stats": {
-    "read": "2026-12-28T20:10-06:00",
-    "views": 25,
+    "read": "2026-12-29T12:08-06:00",
+    "views": 40,
     "likes": 1,
     "comments": 0
    }
@@ -274,7 +274,52 @@
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1452288613350179/",
-   "youtube": "https://youtube.com/shorts/xRQdmGbX6V8"
+   "youtube": "https://youtube.com/shorts/xRQdmGbX6V8",
+   "stats": {
+    "read": "2026-12-29T12:08-06:00",
+    "views": 347,
+    "likes": 1,
+    "comments": 0
+   }
+  },
+  {
+   "at": "2026-12-29T12:24-06:00",
+   "date": "2026-12-29",
+   "reel": "reel_12",
+   "format": "tile",
+   "scene": "boss (--endgame, bossat 6.8)",
+   "ship": "slipstream",
+   "tier": 3,
+   "map": 3,
+   "feature": "10 loot tiers / tier scaling",
+   "hook": "Tier 3: 10x enemy hull.",
+   "hook_style": "number shock",
+   "beats": [
+    "TIER 3: 10X ENEMY HULL (live)",
+    "STILL ONE SHOT EACH (live)",
+    "BETTER LOOT EVERY TIER (loot)",
+    "THEN THE BOSS GOES DOWN (live boss kill)"
+   ],
+   "caption_angle": "tier scaling (x10 hull at tier 3, x5 per tier after) vs a maxed strike carrier; rarer loot at higher tiers; bosses drop Rare or better",
+   "tags": [
+    "#lootfleet",
+    "#spaceshooter",
+    "#roguelite",
+    "#bullethell",
+    "#vampiresurvivorslike",
+    "#html5game",
+    "#mobilegames"
+   ],
+   "experiment": "slipstream carrier + number-shock hook on tier scaling, boss beat kept",
+   "oneshot": 0.925,
+   "hugging_avg": 0.0,
+   "around_avg": 82.5,
+   "fighters": 22,
+   "weap": "rail:5,arc:5,missile:5,flak:5,prism:5",
+   "thumb": "img/fb/reel_12.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/30087564920878091/"
   }
  ]
 }

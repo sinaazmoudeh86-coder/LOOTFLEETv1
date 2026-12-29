@@ -33,9 +33,9 @@
    "tier": 3,
    "scene": "horde",
    "weap": "arc:5,prism:4,missile:4,flak:4",
-   "feature": "10 loot tiers / tier scaling",
-   "hook": "Every tier hits 5x harder. This is tier 3.",
-   "kicker": "10 loot tiers. The rewards scale too."
+   "feature": "campaign tiers / tier scaling",
+   "hook": "Tier 3: 10x enemy hull. Still one shot.",
+   "kicker": "Each tier above 2 is 5x tougher, with rarer loot. There is no top tier."
   },
   {
    "ship": "talon",
@@ -128,5 +128,5 @@
    "kicker": "Siphon Field drains, Needle Swarm bleeds, vs boss"
   }
  ],
- "combat_look": "Since 2026-12-28 (Sina): every live-combat reel uses capture.py --endgame with a carrier (rotate sovereign, hive, slipstream, leviathan; eclipse/nemesis at most 1 in 4). Ship/weap/tier in the scene entries below are only feature ideas now. Accept only oneshot>=0.85, hugging_avg<=1, around_avg>=60."
+ "combat_look": "Since 2026-12-28 (Sina): every live-combat reel uses capture.py --endgame with a carrier (rotate sovereign, hive, slipstream, leviathan; eclipse/nemesis at most 1 in 4). Ship/weap/tier in the scene entries below are only feature ideas now. Accept only oneshot>=0.85, hugging_avg<=1, around_avg>=60. Map 5 at tier 3 fell short (oneshot 0.848 with slipstream); maps 0-3 pass."
 }

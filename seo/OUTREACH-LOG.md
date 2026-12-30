@@ -52,6 +52,12 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | GameSpew (email) | READY TO SEND (2026-12-29) | - |
 | Gamezebo (get-reviewed page) | READY TO SEND; read /get-reviewed/ first, page not readable this run (2026-12-29) | - |
 | Reddit r/threejs | DRAFT for Sina; rules not verified (2026-12-29) | - |
+| TouchTapPlay (email) | READY TO SEND (2026-12-30) | - |
+| Droid Gamers (email) | READY TO SEND; address hidden on page, read it in a browser (2026-12-30) | - |
+| IGDB (catalog entry) | READY TO POST; needs a Twitch account (2026-12-30) | - |
+| Indie Games Developer (IGD submit page) | READY TO POST; page not readable this run, check terms (2026-12-30) | - |
+| GamePix | NEEDS SINA DECISION (revenue-share SDK portal) (2026-12-30) | - |
+| Reddit r/AndroidGaming | DRAFT for Sina; rules not verified (2026-12-30) | - |
 | AppGamer (review request form) | SKIPPED: "Contact us for prices", looks paid (2026-12-29) | - |
 | PlayMyGame forum (freeflarum) | SKIPPED: brand new, 350 views, asks for an off-site password (2026-12-29) | - |
 
@@ -734,6 +740,89 @@ Checked and skipped this run: AppGamer (https://www.appgamer.com/review-request/
 
 ### Reddit drafts for Sina
 - New: r/threejs (item 37). Still waiting: r/WebGames (item 9), r/iosgaming (item 19; Saturdays only, next 2027-01-02), r/BulletHeaven (item 32).
+
+### Blocked on CAPTCHA/password
+- None hit (no browser).
+
+---
+## 2026-12-30 (scheduled run, 13:44 UTC)
+
+No browser or Gmail tools in this cloud run (not linked to Sina's computer). No accounts were made, nothing was posted, Gmail was not touched. Everything below is READY TO POST / READY TO SEND for the next run with a browser. GA4 referrers (property 571157020): not checked; no GA4 access in this session. Facts: web game 2.21.4; Android live on Google Play (com.lootfleet.app).
+
+Still pending from earlier runs (all need a browser): Game Jolt account + page, IndieDB account + profile, Newgrounds upload, AlternativeTo, Y8 terms check, Product Hunt account, Alpha Beta Gamer contact, TIGSource post, TouchArcade thread, Bluesky account, DEV Community post, GameDev.net topic, Indie Hackers, Rokaplay form (check terms), three.js forum showcase, HTML5 Game Devs showcase, GameSpew email, Gamezebo page. Already sent, do not re-send: Armor Games, Pocket Gamer, ZazGames, Indie Games Plus. CrazyGames: submit on or after 2027-01-10.
+
+Checked and skipped this run: Silvergames (no developer submission page found), MobyGames/PCGamingWiki (catalog wikis; low player value, leave for later).
+
+### 38. TouchTapPlay: READY TO SEND (one email)
+- How (https://www.touchtapplay.com/contact/): email contact@touchtapplay.com or use the form. For review requests "send us the review code ... (on iOS) or APK file on Android"; for free games they "appreciate it if you can send some premium currency". No fees mentioned; review policy (https://www.touchtapplay.com/review-policy/) says scores are never inflated. Loot Fleet is free, so no code is needed. Don't promise in-game currency unless Sina sets up a way to grant it.
+- Attach portal-kit/shot-combat.png and portal-kit/shot-boss.png.
+- Exact email:
+
+> **To:** contact@touchtapplay.com
+> **Subject:** Review request: Loot Fleet, a free neon 3D survivors-like for iPhone and Android
+>
+> Hi TouchTapPlay team,
+>
+> I'm Sina, the solo developer of Loot Fleet. It's a 3D space shooter in the survivors-like style built for touch: you drag to steer, your weapons aim and fire on their own, and every level-up is a pick between upgrade cards. A run lasts about two minutes and ends with a sector boss. For longer sessions there's an 18-world campaign, 21 ships with their own skills, a galaxy map to take from AI factions and an idle auto-farm.
+>
+> The game is free on both stores, so no code is needed:
+> - iPhone/iPad: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+> - Android: https://play.google.com/store/apps/details?id=com.lootfleet.app
+> - Gameplay clip: https://lootfleet.com/media/gameplay.mp4
+>
+> Two screenshots are attached. Happy to answer any questions.
+>
+> Thanks,
+> Sina
+
+### 39. Droid Gamers: READY TO SEND (one email), address not readable here
+- How (https://www.droidgamers.com/contact-us/): "You can submit requests for coverage to" an email address that the page hides behind Cloudflare email protection, so open the page in a browser to read it. They get "over 150 e-mails every week"; include "trailers, screenshots, and relevant information within your e-mail"; they can't reply to all. No fees mentioned (ignore the Advertise page). The site is still posting (sidebar story dated 2026-12-23). Send once; never follow up.
+- Attach portal-kit/shot-combat.png, portal-kit/shot-levelup.png, portal-kit/shot-galaxy-map.png.
+- Exact email:
+
+> **Subject:** Loot Fleet: free neon 3D survivors-like space shooter, now on Google Play
+>
+> Hi Droid Gamers team,
+>
+> I'm Sina, and I make Loot Fleet on my own. It just launched on Google Play. It's a 3D space shooter in the survivors-like style: you drag to steer, your weapons aim and fire automatically, and each level-up offers a choice of upgrade cards. Survive about two minutes, then beat the sector boss.
+>
+> - 21 ships, each with its own skill; 19 weapons; 10 loot tiers
+> - An 18-world campaign, a galaxy map to conquer from AI factions, and an idle auto-farm
+> - Free to play
+>
+> Google Play: https://play.google.com/store/apps/details?id=com.lootfleet.app
+> Gameplay clip: https://lootfleet.com/media/gameplay.mp4
+> It also runs in the browser (first flight needs no account): https://lootfleet.com
+>
+> Three screenshots are attached. Thanks for taking a look.
+>
+> Sina
+
+### 40. IGDB (Twitch's game database): READY TO POST
+- Why: IGDB feeds game data to Twitch and many apps, so a correct entry helps Loot Fleet show up as a game in streaming and catalog tools. Free; entries are reviewed (per https://games.gg/news/indie-game-free-listing-platforms/: sign in with Twitch, open the Games tab, select Add Game).
+- How: needs a Twitch account. Sign up with rafeekiwins@gmail.com; if Twitch asks for a CAPTCHA, phone code or password Claude can't type, stop and mark BLOCKED for Sina. Disclose developer role if asked.
+- Entry: Name "Loot Fleet"; platforms Web browser, iOS, Android; genres Shooter, Arcade; themes Science fiction, Action; player perspective Bird view / Isometric; game mode Single player; release date 2026 (use the App Store release date shown on the store page); websites https://lootfleet.com, the App Store and Google Play links, https://lootfleet.itch.io/loot-fleet. Cover portal-kit/cg-cover-800x1200.jpg; screenshots portal-kit/shot-*.png. Summary = the LISTING.md short description.
+
+### 41. Indie Games Developer (IGD): READY TO POST, process not read
+- Listed by https://games.gg/news/indie-game-free-listing-platforms/ as "Free coverage, not guaranteed" with optional paid extras; submit at https://devcentral.indiegamesdeveloper.com/submit-your-game/. That page could not be read this run. Next run with a browser: open it; use only the free option, never a paid one; if it asks to accept a licence or exclusivity, stop and mark NEEDS SINA.
+- Text: name Loot Fleet; short description and full description from portal-kit/LISTING.md; links lootfleet.com, App Store, Google Play, itch.io; media portal-kit/cg-cover-1920x1080.jpg and shot-*.png; trailer https://lootfleet.com/media/gameplay.mp4.
+
+### 42. GamePix: NEEDS SINA DECISION (revenue share)
+- GamePix is an HTML5 portal; developers join at https://partners.gamepix.com/join-us?t=developer and integrate the GamePix SDK. A 2022 third-party article (https://www.explosion.com/141473/gamepix/) says "All developers get a 45% revenue share"; GamePix's own terms were not read. It's an ad-revenue licence like Playgama/GameDistribution, so ask Sina before signing up.
+
+### 43. Reddit r/AndroidGaming: DRAFT for Sina to post himself (browser can't reach Reddit)
+- Why: Android is now live on Google Play. Read the sidebar first: the sub restricts developer self-promotion (often a weekly thread or a "[DEV]" tag and a ratio of other activity). Post only if the rules allow; otherwise put it in their developer/self-promo thread. One post; answer comments.
+- Exact title: `[DEV] Loot Fleet: a free neon 3D survivors-like space shooter I made solo, now on Google Play`
+- Exact body:
+
+> Hi all, I'm the solo developer. Loot Fleet is a survivors-like (bullet heaven) space shooter: you drag to steer, your weapons aim and fire on their own, and every level-up is a pick between upgrade cards. A run is about two minutes and ends with a boss; there's also an 18-world campaign, 21 ships with their own skills and an idle auto-farm.
+>
+> Google Play: https://play.google.com/store/apps/details?id=com.lootfleet.app
+>
+> It's free. I'd really like feedback on how the touch controls feel and how it runs on your phone (please mention the model).
+
+### Reddit drafts for Sina
+- New: r/AndroidGaming (item 43). Still waiting: r/WebGames (item 9), r/iosgaming (item 19; Saturdays only, next 2027-01-02), r/BulletHeaven (item 32), r/threejs (item 37).
 
 ### Blocked on CAPTCHA/password
 - None hit (no browser).

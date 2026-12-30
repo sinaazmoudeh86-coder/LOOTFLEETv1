@@ -1358,7 +1358,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.21.4';
+const LF_BUILD='2.22.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2688,7 +2688,7 @@ function endRun(win){if(G&&G.tutS!=null){S.tutDone=1;G.tutS=TUT.length}if(COACH.
   else if(sg.kind==='defend'){if(win&&S.gx.own[sg.id]){S.gx.raid=null;S.gx.sh[sg.id]=Date.now()+GX.SHIELD_H*H_MS;const bonus=tileOut(sg.id)*6;S.cr+=bonus;credits+=bonus;feed(`You defended ${t.name}.`,'#7dff6a');notes.unshift([`${t.name} held · shielded ${GX.SHIELD_H}h · +${num(bonus)} defense bonus`,'#7dff6a'])}
    else if(S.gx.own[sg.id]){const f=S.gx.raid?S.gx.raid.f:0;loseTile(sg.id,f);notes.unshift([`${t.name} fell to ${FAC[f].n}`,'#ff6a8a'])}}
   else if(win){captureTile(sg.id);misCap();notes.unshift([`${t.name} is yours · +${cnum(tileOut(sg.id))} credits/hour`,'#7dff6a'])}
-  else{S.gx.retry=S.gx.retry||{};S.gx.retry[sg.id]=Date.now()+GX.RETRY_M*60000;try{if(AUTH.uid&&sg.clone)AUTH.client.rpc('gx_defend_v2',{p_tile:sg.id,p_name:(S.callsign||'Pilot').slice(0,24)}).then(()=>{},()=>{})}catch(_){}notes.unshift([`Siege on ${t.name} failed. The warp fee is lost, and you can try this system again in ${GX.RETRY_M} minutes.`,'#ff6a8a'])}}
+  else{S.gx.retry=S.gx.retry||{};S.gx.retry[sg.id]=Date.now()+GX.RETRY_M*60000;try{if(AUTH.uid&&sg.clone)AUTH.client.rpc('gx_defend_v2',{p_tile:sg.id,p_name:(S.callsign||'Pilot').slice(0,24)}).then(()=>{},()=>{})}catch(_){}notes.unshift([`Siege on ${t.name} failed. The warp fee is lost. ${S.gx.fl===sg.id?'Your fleet is holding there, so the next try costs only the local price':'You can try this system again'} in ${GX.RETRY_M} minutes.`,'#ff6a8a'])}}
  if(boostOn()&&credits>0){const bb=Math.round(credits*.2);credits+=bb;notes.push([`Ally bonus · +${num(bb)} credits`,'#ff7af5'])}
  {const an=assistResult(win);if(an)notes.push(an)}ghEnd(win,notes);
  {const ig=NANO?ingotsFor(win,AR,plc):0;if(ig){nanoS();S.ing+=ig;G.ingE=ig;notes.push([`◭ +${ig} Prism Ingots`,'#9ff3ff'])}}
@@ -2834,6 +2834,28 @@ const baseRate=t=>Math.round((20+15*t.n)*TRAR[t.rar].m*TTYPE[t.type].m);
 const citRank=id=>(S.gx.own[id]&&S.gx.own[id].cit)||0;
 const citCost=(t,rank)=>Math.round(baseRate(t)*100*Math.max(1,rank)/10)*10;
 const feeFor=(t,riv)=>Math.round(25*Math.pow(t.n,1.7)*(t.type==='cit'?8:1)*(riv?1.4:1));
+// ---- the fleet has a place on the map (2.22): it sits where it last fought. The first jump costs the plain fee and every jump after that
+// multiplies it by FLT.G. Your own touching systems are free to cross, so distance counts from the nearest edge of the zone the fleet is in.
+const FLT={G:1.6,LOST_H:24,k:'',Z:[],D:{}};
+const hexDist=(a,b)=>Math.max(Math.abs(a.q-b.q),Math.abs(a.r-b.r),Math.abs(a.q+a.r-b.q-b.r));
+const HOMET={q:0,r:0,n:0,id:'home',name:'the Home Citadel'},flT=id=>TBY[id]||HOMET;
+function flAt(){const g=S.gx;if(!g||!g.init)return'home';const ids=Object.keys(g.own);if(!ids.length)return'home';
+ if(!g.fl||g.fl!=='home'&&!TBY[g.fl]){const m=blocks();let b=ids[0];for(const i of ids)if((m[i]||0)>(m[b]||0)||m[i]===m[b]&&(g.own[i].t||0)>(g.own[b].t||0))b=i;g.fl=b}
+ return g.fl}
+function flZone(){const g=S.gx,at=flAt(),k=(g?g.v:0)+'|'+at+'|'+(g?Object.keys(g.own).length:0);if(FLT.k===k)return FLT.Z;FLT.k=k;FLT.D={};const seen=new Set([at]),st=[at];
+ while(st.length)for(const x of nbrs(flT(st.pop())))if(g&&g.own[x.id]&&!seen.has(x.id)){seen.add(x.id);st.push(x.id)}
+ return FLT.Z=[...seen].map(flT)}
+const flN=()=>flZone().filter(t=>S.gx.own[t.id]).length;
+function flJ(t){const z=flZone();if(FLT.D[t.id]!=null)return FLT.D[t.id];let d=99;for(const a of z)d=Math.min(d,hexDist(a,t));return FLT.D[t.id]=d}
+const flLost=id=>{const l=S.gx.lost;return!!(l&&l[id]&&Date.now()-l[id]<FLT.LOST_H*36e5)};
+function flLose(id){const g=S.gx,l=g.lost=g.lost||{};for(const k in l)if(Date.now()-l[k]>FLT.LOST_H*36e5)delete l[k];l[id]=Date.now()}
+const flMul=t=>!Object.keys(S.gx.own).length||flLost(t.id)?1:Math.pow(FLT.G,Math.max(0,flJ(t)-1));
+const flMove=id=>{const g=S.gx;if(g.fl===id)return;g.fl=id;g.v++};
+const flFee=t=>Math.round(25*Math.pow(t.n,1.7)*flMul(t)); // moving to a zone you already own
+const flX=m=>m<10?'×'+(+m.toFixed(1)):'×'+num(Math.round(m));
+function flNote(t,fee){const j=flJ(t),m=flMul(t);if(!ownedIds().length)return'';const far=j>1&&m>1;
+ return`<p class="gfl ${m>=25?'hot':far?'far':''}">${I('speed')}<span>${far?`<b>${j} jumps from your fleet.</b> ${flX(m)} the local price of ${num(Math.round(fee/m))}. Fight from a zone next door and it costs that.`:flLost(t.id)&&j>1?`<b>Taken from you today.</b> You pay the local price for ${FLT.LOST_H} hours, and your fleet stays where it is.`:'<b>In reach of your fleet.</b> Lowest price.'}</span></p>`}
+const GPXB=[[2e3,'#4fe0b0','Under 2K'],[2e4,'#ffd34d','2K–20K'],[2e5,'#ff9a3d','20K–200K'],[2e6,'#ff4d4d','200K–2M'],[1/0,'#c02bff','Over 2M']],gpx=f=>GPXB.find(b=>f<b[0])||GPXB[4];
 let blkCache={v:-1,m:{}};
 function blocks(){if(blkCache.v===S.gx.v)return blkCache.m;const m={},seen=new Set();for(const id of ownedIds()){if(seen.has(id))continue;const comp=[],st=[id];seen.add(id);while(st.length){const c=st.pop();comp.push(c);for(const x of nbrs(TBY[c]))if(S.gx.own[x.id]&&!seen.has(x.id)){seen.add(x.id);st.push(x.id)}}for(const c of comp)m[c]=comp.length}blkCache={v:S.gx.v,m};return m}
 const BLK=[[20,'Dominion',12],[10,'Compact',8],[4,'Cluster',4]];
@@ -2847,7 +2869,7 @@ const dur2=ms=>{const m=Math.ceil(ms/60000);return m>=60?Math.floor(m/60)+'h '+(
 function feed(txt,c){S.gx.feed.unshift({t:Date.now(),txt,c:c||'#a39bcc'});S.gx.feed.length=Math.min(S.gx.feed.length,24)}
 function settle(now=Date.now()){const g=S.gx;if(!g)return 0;if(AUTH.uid&&AUTH.cloud&&!TS.ok)return 0; // signed in: wait for the server clock, nothing is lost meanwhile
  if(now<=g.last)return 0;const dt=Math.min(now-g.last,(proOn()?PX.offH:GX.CAP_H)*H_MS);g.acc+=(galIncome()-capExtra())*dt/H_MS;const w=Math.floor(g.acc);g.acc-=w;S.cr+=w;g.earned+=w;g.last=now;return w}
-function attackCheck(id){const t=TBY[id],o=ownerOf(id),riv=o!=null&&o!=='me',fee=feeFor(footOn(t)?{n:Math.max(1,outposts()),type:t.type}:t,riv),why=[];
+function attackCheck(id){const t=TBY[id],o=ownerOf(id),riv=o!=null&&o!=='me',fee=Math.round(feeFor(footOn(t)?{n:Math.max(1,outposts()),type:t.type}:t,riv)*flMul(t)),why=[];
  if(o==='me')return{fee:0,why:['yours'],riv};if(capAt(id))why.push('A Capitol City stands here. It only falls to a city siege.');
  if(!ringOpen(t.n))why.push(t.n>GX.PR?`Deep Rim ring ${t.n} opens once you have conquered 10 campaign worlds (you have ${conqCount()}) and reached pilot level ${deepLv(t.n)} (you are ${S.lvl}).`:`Ring ${t.n} opens when you have cleared ${t.n} campaign Outposts (you have ${outposts()}).`);
  else if(t.type==='cit'&&t.n<=GX.PR&&conqCount()<t.n)why.push(`This natural citadel holds until you have conquered ${t.n} campaign worlds (you have ${conqCount()}).`);
@@ -2856,7 +2878,7 @@ function attackCheck(id){const t=TBY[id],o=ownerOf(id),riv=o!=null&&o!=='me',fee
  if(left(S.gx.retry,id))why.push(`Regrouping after your failed siege: try again in ${dur2(left(S.gx.retry,id))}.`);
  if(left(S.gx.lock,id))why.push(`You abandoned this system. You can retake it in ${dur2(left(S.gx.lock,id))}.`);
  if(riv&&sealed(id,o))why.push(`Sealed: every neighbour belongs to ${ownerName(o)}. Break through a border system first.`);
- if(S.cr<fee)why.push(`Warp fee is ${num(fee)} credits. You have ${num(S.cr)}.`);
+ if(S.cr<fee)why.push(`Warp fee is ${num(fee)} credits. You have ${num(S.cr)}.${flMul(t)>1?' Attack from a closer zone to pay less.':''}`);
  return{fee,why,riv}}
 function siegeCfg(id,defend){const t=TBY[id],o=defend?S.gx.raid.f:ownerOf(id),riv=o!=null&&o!=='me',pr=isP(o)?pRow(id):null;
  const kind=defend?'defend':pr?'pilot':riv?'rival':t.type;
@@ -2865,7 +2887,7 @@ function siegeCfg(id,defend){const t=TBY[id],o=defend?S.gx.raid.f:ownerOf(id),ri
  if(kind==='pilot'||kind==='rival'){const own={field:[70,.28],combat:[70,.34],boss:[90,.6],cit:[100,1.4]}[t.type];C[0]=Math.max(C[0],own[0]);C[1]=Math.max(C[1],own[1]*(pr?1+.1*(pr.citadel_lv||0):1))}
  const tier=1+(t.type==='boss'?1:0)+(t.type==='cit'?3:0)+(riv?1:0)+Math.max(0,t.n-GX.PR);
  return{id,kind,bt:C[0],hp:C[1],boss:C[2],tier:Math.min(12,tier),mi:Math.min(7,t.n-1,!defend&&footOn(t)?Math.max(0,outposts()-1):7),col:riv?ownerCol(o):null,owner:pr?pr.owner_id:null,clone:pr?{ship:pr.ship,name:pr.owner_name||'Pilot',build:pr.build||null,power:pr.power||0}:null,title:(defend?'Defend ':'Siege · ')+t.name}}
-function startSiege(id,defend){const chk=defend?{fee:0,why:[]}:attackCheck(id);if(chk.why.length)return;S.cr-=chk.fee;save();const c=siegeCfg(id,defend);newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
+function startSiege(id,defend){const chk=defend?{fee:0,why:[]}:attackCheck(id);if(chk.why.length)return;S.cr-=chk.fee;if(!defend){track('warp',{jumps:flJ(TBY[id]),fee:chk.fee});if(!(flLost(id)&&flJ(TBY[id])>1))flMove(id)}save();const c=siegeCfg(id,defend);newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
 function buildSnap(id){if(!G||!G.p)return null;const p=G.p,w={};for(const k in G.weap||{})if(G.weap[k]&&!(WEAP[k]&&WEAP[k].def))w[k]=G.weap[k];let wt=0;try{wt=Math.round(baseRate(TBY[id]))}catch(_){}return{lvl:G.lvl,weap:w,f:{t:Math.round(G.t),k:G.kills,w:wt,cl:G.clone?G.clone.lvl:0},hp:Math.round(p.maxHp),sh:Math.round(p.shMax),dmg:+(p.dmg+(G.co?G.co.dmg:0)).toFixed(2),rate:+p.rate.toFixed(2),crit:+(p.crit||0).toFixed(2),spd:Math.round(p.spd),armor:+(p.armor||0).toFixed(2),ship:S.ship,v:LF_BUILD}}
 // ---- pilot clone: the ship that took this system, in the leveled state it won with ----
 function spawnClone(){const c=G.sg.clone,bd=c.build||{},k=SHIPS[c.ship]?c.ship:SHIPS[bd.ship]?bd.ship:'razor',s=SHIPS[k],bs=G.boss;
@@ -2895,7 +2917,7 @@ function cloneDown(e){if(e.cap){capDown(e);return}e.dead=1;G.kills++;burst(e.x,e
  else banner('CLONE DESTROYED · NOW THE '+bossName().toUpperCase())}
 function captureTile(id){LIVE.build=buildSnap(id);if(AUTH.uid)setTimeout(()=>{try{pushOffer()}catch(_){}},3000);settle();const g=S.gx,o=ownerOf(id),t=TBY[id],pr=pRow(id);let cit=0;if(pr)cit=pr.citadel_lv||0;else if(o!=null&&o!=='me'){cit=g.rcit[id]||0;delete g.riv[id];delete g.rcit[id]}
  g.own[id]={t:Date.now(),cit};g.sh[id]=Date.now()+GX.SHIELD_H*H_MS;g.v++;g.caps++;feed(`You captured ${t.name}${o!=null&&o!=='me'?' from '+ownerName(o):''}.`,'#7dff6a');liveClaim(id)}
-function loseTile(id,f){settle();const g=S.gx,c=citRank(id),t=TBY[id];delete g.own[id];liveRelease(id);g.riv[id]=f;if(c)g.rcit[id]=c;g.sh[id]=Date.now()+GX.SHIELD_H*H_MS;g.v++;if(g.raid&&g.raid.id===id)g.raid=null;
+function loseTile(id,f){settle();flLose(id);const g=S.gx,c=citRank(id),t=TBY[id];delete g.own[id];liveRelease(id);g.riv[id]=f;if(c)g.rcit[id]=c;g.sh[id]=Date.now()+GX.SHIELD_H*H_MS;g.v++;if(g.raid&&g.raid.id===id)g.raid=null;
  feed(`${FAC[f].n} seized ${t.name}. Retake it when the shield drops.`,'#ff6a8a');if(!G)toastMenu(`${FAC[f].n} seized ${t.name}!`)}
 function abandonTile(id){settle();const g=S.gx;delete g.own[id];liveRelease(id);g.lock[id]=Date.now()+GX.LOCK_H*H_MS;g.v++;if(g.raid&&g.raid.id===id)g.raid=null;feed(`You abandoned ${TBY[id].name}.`)}
 function resist(id){const t=TBY[id];if(t.type==='cit')return .85;const r=clamp(power(S.ship)/recPow(Math.min(7,t.n-1),1)-1,-.2,.3);return Math.min(.9,.35+.08*citRank(id)+r)}
@@ -2956,7 +2978,7 @@ function liveApply(r,del){if(!r||!r.tile_id||!TBY[r.tile_id])return;const id=r.t
  if(del){if(prev&&prev.owner_id!==AUTH.uid)feed(`${prev.owner_name||'A pilot'} let ${t.name} go.`,'#a39bcc');delete LIVE.rows[id];g.v++;return}
  LIVE.rows[id]=r;g.v++;
  if(r.owner_id===AUTH.uid)return;
- if(g.own[id]){settle(Math.min(Date.now(),Date.parse(r.captured_at||r.updated_at)||Date.now()));delete g.own[id];if(g.raid&&g.raid.id===id)g.raid=null;
+ if(g.own[id]){settle(Math.min(Date.now(),Date.parse(r.captured_at||r.updated_at)||Date.now()));delete g.own[id];flLose(id);if(g.raid&&g.raid.id===id)g.raid=null;
   const msg=`${r.owner_name||'A pilot'} captured ${t.name} from you. Retake it in ${dur2(Math.max(0,Date.parse(r.cooldown_until)-Date.now()))}.`;feed('⚔ '+msg,'#ff2e63');lossAdd(id,r);
   if(!G)toastMenu(`⚔ ${r.owner_name||'A pilot'} captured ${t.name}!`);else toast(`${t.name} was captured by ${r.owner_name||'a pilot'}`,'#ff2e63');save()}
  else if(!prev||prev.owner_id!==r.owner_id){const was=prev?prev.owner_name:null;if(Date.now()-Date.parse(r.captured_at||r.updated_at)<15*60000)feed(`${r.owner_name||'A pilot'} ${was?'took '+t.name+' from '+was:'claimed '+t.name}.`,GX.PCOL)}}
@@ -3075,6 +3097,13 @@ const wallMat=new THREE.ShaderMaterial({...ADD,side:THREE.DoubleSide,uniforms:{u
 const wallM=new THREE.Mesh(new THREE.BufferGeometry(),wallMat);wallM.frustumCulled=false;galScene.add(wallM);
 const borderL=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({vertexColors:true,...ADD}));galScene.add(borderL);
 {const n=1400,pos=new Float32Array(n*3);for(let i=0;i<n;i++){const a=Math.random()*TAU,e=Math.random()*.9+.08,d=4200+Math.random()*1200;pos[i*3]=Math.cos(a)*Math.cos(e)*d;pos[i*3+1]=Math.sin(e)*d-200;pos[i*3+2]=Math.sin(a)*Math.cos(e)*d}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));const pts=new THREE.Points(g,new THREE.PointsMaterial({size:2,color:0x7a8cff,sizeAttenuation:false,fog:false}));galScene.add(pts)}
+// the fleet: a bright dart over its system, a pulse on the ground, its name, and a line to the system you picked
+const flG=new THREE.Group();galScene.add(flG);const flD=new THREE.Mesh(new THREE.ConeGeometry(11,30,4).rotateX(Math.PI),new THREE.MeshBasicMaterial({color:new THREE.Color(1.5,2.1,2.3)})),flR=new THREE.Mesh(new THREE.RingGeometry(.86,1,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(1.6,2.2,2.4),...ADD}));
+const flS=(()=>{const c=document.createElement('canvas');c.width=320;c.height=72;const x=c.getContext('2d');x.fillStyle='rgba(4,8,22,.86)';x.strokeStyle='#7ff8ff';x.lineWidth=4;x.beginPath();x.roundRect?x.roundRect(4,4,312,64,18):x.rect(4,4,312,64);x.fill();x.stroke();x.fillStyle='#e9fdff';x.font='700 36px Chakra Petch,system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('YOUR FLEET',160,38);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,fog:false}));s.renderOrder=20;return s})();
+const flL=new THREE.Line(new THREE.BufferGeometry().setAttribute('position',new THREE.BufferAttribute(new Float32Array(75),3)),new THREE.LineBasicMaterial({color:new THREE.Color(1.6,1.5,.9),...ADD}));flL.frustumCulled=false;flG.add(flD,flR,flS);galScene.add(flL);
+function flDraw(){const on=ownedIds().length>0,a=flT(flAt()),home=a.id==='home',[x,z]=hxy(a),h=home?150:tileH(a)+(capAt(a.id)?95:a.type==='cit'?104:citRank(a.id)?48+citRank(a.id)*9:20),k=clamp(GV.dist/900,.75,1.9);flG.visible=on;flG.position.set(x,0,z);
+ flD.position.y=h+20*k+Math.sin(clock*2.4)*4;flD.scale.setScalar(k);flD.rotation.y=clock*1.3;const f=(clock*.55)%1;flR.position.y=(home?2:tileH(a))+1.2;flR.scale.setScalar(GX.HS*(.6+f*.9));flR.material.opacity=1-f;flS.position.y=h+52*k;flS.scale.set(96*k,21.6*k,1);
+ const s=galSel&&TBY[galSel];flL.visible=!!(on&&s&&flJ(s)>1);if(!flL.visible)return;let b=null,d=99;for(const q of flZone()){const e=hexDist(q,s);if(e<d){d=e;b=q}}const[x1,z1]=hxy(b),[x2,z2]=hxy(s),P=flL.geometry.attributes.position;for(let i=0;i<25;i++){const u=i/24;P.setXYZ(i,x1+(x2-x1)*u,10+Math.sin(u*Math.PI)*(20+d*9),z1+(z2-z1)*u)}P.needsUpdate=true}
 const tileH=t=>3+t.rar*1.5+(t.type==='boss'?2:0)+(t.type==='cit'?5:0);
 let galV=-1,galSel=null,galSelV=-1,galPk=[];
 const GV={x:0,z:80,dist:1500,yaw:0,tx:0,tz:80,tdist:1500,tyaw:0};
@@ -3084,8 +3113,9 @@ function galRebuild(){const g=S.gx;galV=g.v;let tc=0,tp=0,bc=0,fc=0;
   setI(tileM,i,x,0,z,0,0,0,1,h,1,null);
   const pl=isP(o);tileM.setColorAt(i,o==='me'?C('#0a2630',1):pl?C('#4a0a1a',1):o!=null?C(oc,.12):open?C('#1c2350',1):C('#0e0f22',1));
   const cc0=capAt(t.id);if(cc0)tileM.setColorAt(i,C('#05060f',1));setI(rimM,i,x,h+.3,z,0,0,0,1,1,1,cc0?C({build:'#ffb35c',held:'#ff1f3a',siege:'#ff1f3a',live:'#4f78ff'}[capSt(cc0)],1.1):o==='me'?C('#7ff8ff',2.2):pl?C(GX.PCOL,1.9):o!=null?C(oc,.75):open?C(t.type==='cit'?'#ffb02e':RMP(t.n).hi,t.type==='cit'?1.4:.8):C('#5a5aa8',.5));
+  const px=g.px&&o!=='me'&&!cc0&&open?gpx(attackCheck(t.id).fee)[1]:null;if(px)setI(rimM,i,x,h+.3,z,0,0,0,1,1,1,C(px,1.5));
   setI(dotM,i,x,h+.3,z,0,0,0,1,1,1,o==='me'?C('#ffffff',1.6):pl?C('#ff9db4',1.4):o!=null?C(oc,.45):open?C(RMP(t.n).hi,t.type==='field'?.0:.35):C('#000',0));
-  if(o!=null){setI(fillM,fc++,x,h+.25,z,0,0,0,1,1,1,C(oc,o==='me'?.11:pl?.1:.05))}else if(open){setI(fillM,fc++,x,h+.25,z,0,0,0,1,1,1,C(RMP(t.n).hi,.022))}
+  if(px)setI(fillM,fc++,x,h+.25,z,0,0,0,1,1,1,C(px,.3));else if(o!=null){setI(fillM,fc++,x,h+.25,z,0,0,0,1,1,1,C(oc,o==='me'?.11:pl?.1:.05))}else if(open){setI(fillM,fc++,x,h+.25,z,0,0,0,1,1,1,C(RMP(t.n).hi,.022))}
   const cr=o==='me'?citRank(t.id):pl?((pRow(t.id)||{}).citadel_lv||0):o!=null?(g.rcit[t.id]||0):0;
   if(!capAt(t.id)&&(t.type==='cit'||cr)){const nat=t.type==='cit',hh=nat?82:30+cr*9,w=nat?27:16+cr*1.9,cc=nat?'#ffb02e':oc;
    tileM.setColorAt(i,C('#04050c',1));setI(dotM,i,x,h+.3,z,0,0,0,.001,1,.001,null);
@@ -3106,7 +3136,7 @@ function galRebuild(){const g=S.gx;galV=g.v;let tc=0,tp=0,bc=0,fc=0;
  galPk=ownedIds().map(id=>{const t=TBY[id],[x,z]=hxy(t);return{x,z,v:tileOut(id)}});
  const kp=[],kc=[],cc=C('#3df0ff',.6);for(const p of galPk){kp.push(p.x,2,p.z,0,2,0);kc.push(cc.r,cc.g,cc.b,cc.r*.2,cc.g*.2,cc.b*.2)}
  linkL.geometry.dispose();const kg=new THREE.BufferGeometry();kg.setAttribute('position',new THREE.Float32BufferAttribute(kp,3));kg.setAttribute('color',new THREE.Float32BufferAttribute(kc,3));linkL.geometry=kg}
-function renderGalaxy(dt){if(!S.gx)return;if(galV!==S.gx.v)galRebuild();capMap();
+function renderGalaxy(dt){if(!S.gx)return;if(galV!==S.gx.v)galRebuild();capMap();flDraw();
  for(const k of['x','z','dist','yaw'])GV[k]+=(GV['t'+k]-GV[k])*Math.min(1,dt*6);
  const pitch=.84,cx=GV.x+Math.sin(GV.yaw)*Math.cos(pitch)*GV.dist,cz=GV.z+Math.cos(GV.yaw)*Math.cos(pitch)*GV.dist;galCam.position.set(cx,Math.sin(pitch)*GV.dist,cz);galCam.lookAt(GV.x,0,GV.z);
  galCam.aspect=W/H;galCam.updateProjectionMatrix();viewOff(galCam);
@@ -3138,7 +3168,7 @@ cv.addEventListener('wheel',e=>{if(!galActive())return;e.preventDefault();GV.tdi
 cv.addEventListener('contextmenu',e=>{if(galActive())e.preventDefault()});
 const gRay=new THREE.Raycaster(),gNdc=new THREE.Vector2();
 function galPick(x,y){gNdc.set(x/W*2-1,-(y/H)*2+1);gRay.setFromCamera(gNdc,galCam);const hit=gRay.intersectObject(tileM,false)[0];
- if(hit&&hit.instanceId!=null){galSel=TILES[hit.instanceId].id;sfx('pick')}else{const h2=gRay.intersectObject(homeG,true)[0];galSel=h2?'home':null}renderMenu();galTop()}
+ if(hit&&hit.instanceId!=null){galSel=TILES[hit.instanceId].id;galConfirm=null;sfx('pick')}else{const h2=gRay.intersectObject(homeG,true)[0];galSel=h2?'home':null}renderMenu();galTop()}
 function galTop(){if(!galSel)return;requestAnimationFrame(()=>{const p=$('panel');if(p)p.scrollTop=0;if(document.body.classList.contains('shMin')){const g=$('grab');g&&g.dispatchEvent(new PointerEvent('pointerdown',{clientY:0}));g&&g.dispatchEvent(new PointerEvent('pointerup',{clientY:0}))}})}
 function galFocus(id){const t=TBY[id];if(!t)return;const[x,z]=hxy(t);GV.tx=x;GV.tz=z+40;GV.tdist=Math.min(GV.tdist,900);galSel=id}
 // ---- galaxy panel ----
@@ -3149,6 +3179,10 @@ function galGoFirst(){S.tab='gal';galInit();galSel=null;save();renderMenu();(asy
  if(G||S.tab!=='gal')return;FOOT.t=0;const id=galFirst();if(id){galFocus(id);galConfirm=null;renderMenu();galTop()}else toastMenu('No free system is in reach right now. Clear another Outpost in the Campaign to open the next ring.')})()}
 function tileChips(t){return`<div class="chipz"><span>${I('hex')}Ring ${t.n} · ${RNAME(t.n)}</span><span>${I(TTYPE[t.type].ic)}${TTYPE[t.type].n}</span><span style="color:${TRAR[t.rar].c}">${TRAR[t.rar].n}</span></div>`}
 function sheetHome(){const ids=ownedIds(),inc=galIncome();return`<div class="card2 gsheet" style="--oc:#8fb8ff"><div class="gsh"><span class="gi2">${I('hex')}</span><div><small>NEUTRAL · SAFE HARBOUR</small><b>Home Citadel</b></div></div><div class="gkv"><div><b>+${num(inc)}</b><span>credits / hour</span></div><div><b>${ids.length}/${galCap()}</b><span>systems</span></div><div><b>${ids.filter(i=>citRank(i)||TBY[i].type==='cit').length}</b><span>citadels</span></div><div><b>${num(S.gx.earned)}</b><span>earned all-time</span></div></div><p class="mut" style="margin:10px 0 0">Territory pays every hour, online or offline (up to ${GX.CAP_H} hours while you're away). Income lands in your credits automatically.</p></div>`}
+// your own system: is the fleet's zone here, or does it have to fly over first?
+function flHere(id){const t=TBY[id];if(flJ(t)===0)return`<p class="gfl">${I('speed')}<span><b>${flAt()===id?'Your fleet is here.':'Inside your fleet\'s zone.'}</b> Everything around ${flN()>1?`these ${flN()} systems`:'this system'} is at the lowest price.</span></p>`;
+ const f=flFee(t);return`<button class="btn gredep" data-gx="redep" ${S.cr<f?'disabled':''}>${I('speed')} ${galConfirm==='r'+id?'Tap again to move':'Move fleet here'} · ${f<1e6?num(f):cnum(f)} credits</button><p class="gfl ${flMul(t)>=25?'hot':'far'}">${I('speed')}<span><b>${flJ(t)} jumps from your fleet.</b> Move it here to attack around this zone at the lowest price.</span></p>`}
+function flBar(){if(!ownedIds().length)return'';const a=flT(flAt()),n=flN();return`<div class="gflB"><button data-gsel="${a.id==='home'?'':a.id}" ${a.id==='home'?'disabled':''}>${I('speed')}<span><small>YOUR FLEET</small><b>${a.id==='home'?'Home Citadel':a.name}</b><em>${n>1?`zone of ${n} systems`:n?'a single system':'holding position'}</em></span></button><button data-gx="px" class="${S.gx.px?'on':''}" aria-pressed="${!!S.gx.px}">${I('cred')}<span><small>MAP COLORS</small><b>${S.gx.px?'Warp prices':'Owners'}</b><em>tap to switch</em></span></button></div>${S.gx.px?`<div class="glg">${GPXB.map(b=>`<span style="--c:${b[1]}">${b[2]}</span>`).join('')}</div>`:''}`}
 function tileSheet(id){if(id==='home')return sheetHome();if(capAt(id)&&TBY[id])return capSheet(id);const t=TBY[id],o=ownerOf(id),me=o==='me',riv=o!=null&&!me,col=ownerCol(o),pr=isP(o)?pRow(id):null;
  const base=Math.round((20+15*t.n)),rate=baseRate(t),cr=me?citRank(id):pr?(pr.citadel_lv||0):riv?(S.gx.rcit[id]||0):0,out=me?tileOut(id):Math.round(rate*(cr&&t.type!=='cit'?1+cr:1));
  const bl=me?blkTier(blocks()[id]||0):null,shL=shieldLeft(id),lkL=left(S.gx.lock,id),rtL=left(S.gx.retry||{},id);
@@ -3161,10 +3195,12 @@ function tileSheet(id){if(id==='home')return sheetHome();if(capAt(id)&&TBY[id])r
   if(rd)h+=`<button class="big pri gwarp pvp" data-gx="defend">${I('shield')} Defend now · ${dur2(S.gx.raid.until-Date.now())} left</button>`;
   else if(t.type!=='cit'){const c=citRank(id),cost=citCost(t,c||1);if(c<5)h+=`<button class="big pri gwarp" data-gx="cit" ${S.cr<cost?'disabled':''}>${I('arrowUp')} ${c?`Rank up citadel to ${c+1}`:'Build citadel'} · ${num(cost)} credits</button>`}}
  else{chk=attackCheck(id);sc=siegeCfg(id,false);
-  h+=`<button class="big pri gwarp ${pr?'pvp':''}" data-gx="warp" ${chk.why.length?'disabled':''}>${I('speed')} Warp &amp; ${pr?'attack '+esc(pr.owner_name||'pilot'):riv?'contest':'claim'} · ${num(chk.fee)} credits</button>`;
+  h+=`<button class="big pri gwarp ${pr?'pvp':''}" data-gx="warp" ${chk.why.length?'disabled':''}>${I('speed')} ${galConfirm==='w'+id?'Tap again: ':''}Warp &amp; ${pr?'attack '+esc(pr.owner_name||'pilot'):riv?'contest':'claim'} · ${chk.fee<1e6?num(chk.fee):cnum(chk.fee)} credits</button>`;
+  if(ringOpen(t.n))h+=flNote(t,chk.fee);
   if(chk.why.length)h+=`<ul class="gwhy">${chk.why.map(w=>`<li>${w}</li>`).join('')}</ul>`;
   if(t.n<=GX.PR&&(!ringOpen(t.n)||(t.type==='cit'&&conqCount()<t.n)))h+=`<button class="btn" data-gx="camp" style="width:100%;margin-top:8px;justify-content:center">${I('map')} Open the Campaign</button>`;
   if(footOn(t)&&!chk.why.length)h+=`<p class="gfoot">${I('hex')}<span><b>First foothold.</b> The inner rings are full, so ring ${t.n} is open to you until you hold a system.</span></p>`}
+ if(me)h+=flHere(id);
  // 3) worth + owner + status
  const st=shL?`${I('shield')}${me?'Shielded':'Shield'} ${dur2(shL)}`:riv?`${I('dmg')}Open to attack`:me?`${I('check')}Yours`:`${I('check')}Free to claim`;
  h+=`<div class="gkey"><div class="gk1"><small>WORTH</small><b>+${cnum(out)}<em>/h</em></b><span>${me?'credits per hour':'credits per hour once yours'}</span></div><div class="gk2"><small>OWNER</small><b style="color:${col}">${esc(ownerName(o))}</b><span>${st}</span></div></div>`;
@@ -3182,15 +3218,16 @@ function tileSheet(id){if(id==='home')return sheetHome();if(capAt(id)&&TBY[id])r
 let galConfirm=null,galList='mine';
 function tabGal(){galInit();if(liveReady()&&Date.now()-LIVE.t>15000)liveSync();const g=S.gx,ids=ownedIds(),inc=galIncome(),bm=blocks(),big=Math.max(0,...Object.values(bm),0),bt=blkTier(big),nx=[...BLK].reverse().find(b=>big<b[0]);
  const np=new Set(Object.values(LIVE.rows).filter(r=>r.owner_id!==AUTH.uid).map(r=>r.owner_id)).size;
- let h=galSel?tileSheet(galSel):capStrip()+(!ids.length?`<div class="gfirst">${I('hex')}<div><b>Claim your first system</b><span>Win one short siege and it pays credits every hour, even while you are offline.</span></div><button class="btn g" data-gx="first">Show me one</button></div>`:'');h+=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
+ let h=galSel?tileSheet(galSel):capStrip()+(!ids.length?`<div class="gfirst">${I('hex')}<div><b>Claim your first system</b><span>Win one short siege and it pays credits every hour, even while you are offline.</span></div><button class="btn g" data-gx="first">Show me one</button></div>`:'');if(!galSel)h+=flBar();h+=`<div class="glive ${LIVE.on?'on':''}"><i></i><b>${LIVE.on?'LIVE TURF WAR':liveReady()?(LIVE.why==='off'?'LOCAL MAP':'CONNECTING…'):'LOCAL MAP'}</b><span>${LIVE.on?`${np} rival pilot${np===1?'':'s'} on the map · updates in real time`:liveReady()?(LIVE.why==='off'?'The shared map isn\'t set up on the server yet. Your systems are kept on this device.':'Reaching the shared map…'):(PORTAL?'Your galaxy is saved on this device. AI factions expand, but never take your systems.':'Create a free account to fight real pilots for territory.')}</span>${AUTH.cloud&&!AUTH.uid?'<button class="btn g" data-gx="signup">Join</button>':''}</div>
  <div class="glg"><span style="--c:#3df0ff">Yours</span><span style="--c:${GX.PCOL}">Enemy pilots</span><span style="--c:#b46bff">AI factions</span><span style="--c:#a39bcc">Unclaimed</span><span class="sd">Shielded ${GX.SHIELD_H}h after capture</span></div>`;{const ps=pushState();if(ps!=='na'&&LIVE.on)h+=`<button class="btn gpush ${ps==='on'?'on':''}" data-gx="push">${I('bell')} Attack alerts: ${ps==='on'?'On':ps==='blocked'?'Blocked':'Off'}</button>`};
  if(g.raid&&g.own[g.raid.id])h+=`<div class="graid big2">${I('skull')}<div><b>${TBY[g.raid.id].name} is under attack</b><span>${FAC[g.raid.f].n} · ${dur2(g.raid.until-Date.now())} to respond</span></div><button class="btn g" data-gsel="${g.raid.id}">View</button></div>`;
  h+=`<div class="gsum"><div><small>INCOME</small><b>+${cnum(inc)}<em>/h</em></b></div><div><small>SYSTEMS</small><b class="${ids.length>=galCap()?'bad':''}">${ids.length}/${galCap()}</b></div><div><small>BLOCK</small><b>${bt?bt[1]:'—'}</b><em>${bt?`${big} systems · +${bt[2]}/system`:'4 touching = Cluster'}${nx&&big?` · ${nx[0]-big} to ${nx[1]}`:''}</em></div></div>`;
+ if(galSel)h+=flBar();
  h+=galSel?'':`<div class="empty" style="margin-top:12px">Tap a system on the map. Drag to pan, scroll or pinch to zoom, right-drag to rotate.</div>`;
  const F={mine:['Mine',t=>ownerOf(t.id)==='me'],pvp:['Pilots',t=>isP(ownerOf(t.id))],open:['Available',t=>ownerOf(t.id)!=='me'&&!attackCheck(t.id).why.filter(w=>!/Warp fee/.test(w)).length],riv:['Rivals',t=>{const o=ownerOf(t.id);return o!=null&&o!=='me'}],cit:['Citadels',t=>t.type==='cit'||!!citRank(t.id)],...(Object.keys(CAP.by).length?{cap:['Capitols',t=>!!capAt(t.id)]}:{})};if(!F[galList])galList='mine';
- const list=TILES.filter(F[galList][1]).map(t=>({t,o:ownerOf(t.id),v:ownerOf(t.id)==='me'?tileOut(t.id):baseRate(t)})).sort((a,b)=>b.v-a.v).slice(0,30);
+ const list=TILES.filter(F[galList][1]).map(t=>({t,o:ownerOf(t.id),v:ownerOf(t.id)==='me'?tileOut(t.id):baseRate(t)})).sort((a,b)=>galList==='open'?flJ(a.t)-flJ(b.t)||b.v-a.v:b.v-a.v).slice(0,30);
  h+=`<h3 class="sh">SYSTEMS<span class="mut">${list.length} shown</span></h3><div class="flt">${Object.entries(F).map(([k,[n]])=>`<button data-glist="${k}" class="${galList===k?'on':''}">${n}</button>`).join('')}</div>
- <div class="glist">${list.map(({t,o,v})=>`<button class="grow ${galSel===t.id?'on':''}" data-gsel="${t.id}" style="--oc:${ownerCol(o)}"><span class="gi3">${I(TTYPE[t.type].ic)}</span><span><b>${t.name}</b><small>Ring ${t.n} · ${esc(ownerName(o))}${shieldLeft(t.id)?' · shield '+dur2(shieldLeft(t.id)):''}</small></span><em>+${cnum(v)}/h</em></button>`).join('')||'<div class="empty">Nothing here yet.</div>'}</div>`;
+ <div class="glist">${list.map(({t,o,v})=>`<button class="grow ${galSel===t.id?'on':''}" data-gsel="${t.id}" style="--oc:${ownerCol(o)}"><span class="gi3">${I(TTYPE[t.type].ic)}</span><span><b>${t.name}</b><small>Ring ${t.n} · ${esc(ownerName(o))}${shieldLeft(t.id)?' · shield '+dur2(shieldLeft(t.id)):''}${o!=='me'&&ids.length?` · ${flJ(t)} jump${flJ(t)===1?'':'s'}`:''}</small></span><em>+${cnum(v)}/h</em></button>`).join('')||'<div class="empty">Nothing here yet.</div>'}</div>`;
  h+=`<h3 class="sh">CONTESTED SPACE</h3><div class="gfeed">${g.feed.slice(0,8).map(f=>`<div style="--fc:${f.c}"><i></i><span>${esc(f.txt)}</span><small>${dur2(Date.now()-f.t)} ago</small></div>`).join('')}</div>`;
  const st=FAC.map((f,i)=>({f,n:factionTiles(i).filter(id=>!pRow(id)).length})).sort((a,b)=>b.n-a.n),mx=Math.max(ids.length,...st.map(x=>x.n),...liveBoard().map(x=>x.c),1);
  const pb=liveBoard().map(x=>({f:{n:esc(x.n),c:GX.PCOL},n:x.c}));
@@ -3204,7 +3241,10 @@ function galClick(e){const q=s=>e.target.closest(s);let el;
   else if(a==='first'){galGoFirst();return true}
   else if(a==='signup'){openSignup('galaxy');return true}
   else if(a==='push'){(async()=>{if(pushState()==='on'){await pushDisable();toastMenu('Attack alerts off on this device')}else{const ok=await pushEnable();toastMenu(ok?'Attack alerts on: we\'ll tell you when a pilot attacks':'Notifications are blocked. Allow them for lootfleet.com in your settings.')}renderMenu()})();return true}
-  else if(a==='close'){galSel=null}else if(a==='warp'){if(isP(ownerOf(id))&&liveReady()){liveSync(true).then(()=>{if(!attackCheck(id).why.length)startSiege(id,false);else{toastMenu('That system changed hands or raised a shield. Check it again.');renderMenu()}});return true}startSiege(id,false);return true}else if(a==='defend'){startSiege(S.gx.raid.id,true);return true}
+  else if(a==='close'){galSel=null}else if(a==='px'){S.gx.px=S.gx.px?0:1;S.gx.v++}
+  else if(a==='redep'){const t=TBY[id],f=flFee(t);if(galConfirm!=='r'+id)galConfirm='r'+id;else{galConfirm=null;if(S.gx.own[id]&&S.cr>=f){S.cr-=f;track('fleet_move',{jumps:flJ(t),fee:f});flMove(id);sfx('buy');toastMenu(`Your fleet is now at ${t.name}`)}}}
+  else if(a==='warp'&&flMul(TBY[id])>=10&&galConfirm!=='w'+id){galConfirm='w'+id}
+  else if(a==='warp'){galConfirm=null;if(isP(ownerOf(id))&&liveReady()){liveSync(true).then(()=>{if(!attackCheck(id).why.length)startSiege(id,false);else{toastMenu('That system changed hands or raised a shield. Check it again.');renderMenu()}});return true}startSiege(id,false);return true}else if(a==='defend'){startSiege(S.gx.raid.id,true);return true}
   else if(a==='cit'){const t=TBY[id],c=citRank(id),cost=citCost(t,c||1);if(c<5&&S.cr>=cost){settle();S.cr-=cost;S.gx.own[id].cit=c+1;S.gx.v++;liveClaim(id,undefined,true);feed(`${c?'Ranked up':'Built'} a citadel on ${t.name} (rank ${c+1}).`,'#ffe95a');sfx('buy')}}
   else if(a==='abandon'){if(galConfirm===id){abandonTile(id);galConfirm=null;galSel=null}else{galConfirm=id}}}
  else return false;
@@ -3397,10 +3437,12 @@ async function capPay(fn,args,cost){if(CAP.fly)return null;CAP.fly=1;try{settle(
   const{data,error}=await AUTH.client.rpc(fn,args);if(error)throw error;capApply(data,true);save();try{pushSave()}catch(_){}return data}
  catch(e){toastMenu(String((e&&e.message)||'That did not work. Try again.').slice(0,120));return null}finally{CAP.fly=0;if(!$('capM').classList.contains('hide'))capRender();if(!G)renderMenu()}}
 const capNb=id=>nbrs(TBY[id]).filter(x=>S.gx.own[x.id]).length;
+// storming a Capitol is free from the fleet's own zone; from a foothold far away you pay for the trip. Winning your own city back is always free.
+const capFee=id=>{const c=capAt(id),t=TBY[id];return!c||c.owner_id===AUTH.uid||flMul(t)<=1?0:Math.round(feeFor(t,true)*flMul(t))};
 function capWhy(id){const c=capAt(id),w=[];if(!c)return['The city is gone.'];const ret=c.state==='occupied'&&c.owner_id===AUTH.uid,try_=capTs(CAP.tries[c.owner_id])-capNow();
  if(c.state==='building')w.push(`Still being built. It cannot be attacked for another ${dur2(capTs(c.ready_at)-capNow())}.`);
  else if(c.state==='occupied'&&!ret)w.push(`${esc(c.owner_name)} has ${dur2(capTs(c.deadline)-capNow())} left to win it back. Nobody else can attack it until then.`);
- else if(!ret){if(capTs(c.shield_until)>capNow())w.push(`City shield: open to attack in ${dur2(capTs(c.shield_until)-capNow())}.`);if(!capNb(id))w.push('You must hold one of the six systems around the city to lay siege.')}
+ else if(!ret){if(capTs(c.shield_until)>capNow())w.push(`City shield: open to attack in ${dur2(capTs(c.shield_until)-capNow())}.`);if(!capNb(id))w.push('You must hold one of the six systems around the city to lay siege.');if(S.cr<capFee(id))w.push(`The trip costs ${num(capFee(id))} credits. You have ${num(S.cr)}.`)}
  if(try_>0)w.push(`Your fleet is regrouping. Next assault in ${dur2(try_)}.`);return w}
 // ---- founding: a rank 5 citadel on an ordinary system
 const capOffer=id=>{const t=TBY[id];if(t.type==='cit'||capMine())return'';const c=citRank(id);
@@ -3412,9 +3454,9 @@ const capChip=c=>{const s=capSt(c),n=capNow();return s==='build'?['BUILDING',dur
 function capSheet(id){const c=capAt(id),t=TBY[id],me=c.owner_id===AUTH.uid,st=capSt(c),[l,sub,col]=capChip(c),ret=me&&c.state==='occupied',hold=c.holder_id===AUTH.uid&&c.state==='occupied',why=me&&!ret?[]:capWhy(id),out=baseRate(t)*6*CAPC.MUL;
  let h=`<div class="card2 gsheet capS" style="--oc:${col}"><div class="gsh"><span class="gi2">${I('crown')}</span><div><small>CAPITOL CITY · Ring ${t.n}</small><b>${t.name}</b></div><button class="btn" data-gx="close" aria-label="Close">✕</button></div><div class="capI"><img src="img/cap/${st}.webp" alt="The city, ${l.toLowerCase()}"><span style="--c:${col}"><b>${l}</b>${sub}</span></div>`;
  if(ret)h+=`<button class="big pri gwarp pvp" data-cap="siege" ${why.length||CAP.fly?'disabled':''}>${I('dmg')} Win it back · ${dur2(Math.max(0,capTs(c.deadline)-capNow()))} left</button>`;
- else if(me)h+=`<button class="big pri gwarp" data-cap="open">${I('gear')} Open the Titan Forge</button>`;
+ else if(me)h+=`<button class="big pri gwarp" data-cap="open">${I('gear')} Open the Titan Forge</button>`+flHere(id);
  else if(hold)h+=`<p class="gfoot">${I('hex')}<span><b>You hold this city.</b> If ${esc(c.owner_name)} cannot win it back in time, it burns and the system stays yours.</span></p>`;
- else h+=`<button class="big pri gwarp pvp" data-cap="siege" ${why.length||CAP.fly?'disabled':''}>${I('dmg')} Storm the Capitol</button>`;
+ else h+=`<button class="big pri gwarp pvp" data-cap="siege" ${why.length||CAP.fly?'disabled':''}>${I('dmg')} ${galConfirm==='c'+id?'Tap again: ':''}Storm the Capitol${capFee(id)?` · ${cnum(capFee(id))} credits`:''}</button>${capFee(id)?flNote(t,capFee(id)):''}`;
  if(why.length)h+=`<ul class="gwhy">${why.map(w=>`<li>${w}</li>`).join('')}</ul>`;
  h+=`<div class="gkey"><div class="gk1"><small>${me?'EARNS':'EARNS ITS OWNER'}</small><b>${c.state==='standing'?'+'+cnum(out):'0'}<em>/h</em></b><span>${c.state==='standing'?'×100 while it stands':'nothing until it stands'}</span></div><div class="gk2"><small>OWNER</small><b style="color:${me?'#3df0ff':GX.PCOL}">${me?'You':esc(c.owner_name)}${CAP.brk[c.owner_id]?' <i class="cbk" title="City Breaker">⚒</i>':''}</b><span>Super titan ${c.parts||0}/250</span></div></div>`;
  if(!me||ret){const sc=capCfg(id);h+=`<div class="gsiege"><b>${I('dmg')} City siege · three stages</b><span>Break six bastions, crack the dome, then beat the guardian and a copy of ${esc(sc.clone.name)}'s ${(SHIPS[sc.clone.ship]||SHIPS.razor).name}. Tier ${sc.tier}, enemy damage ×${+SGD(sc.tier).toFixed(1)} · ${I('power')}${num(recPow(sc.mi,sc.tier))} recommended (you ${num(power(S.ship))}). ${ret?'One try an hour.':'One try every 4 hours. First to break a city: 5M bounty and the City Breaker title.'}</span></div>`}
@@ -3463,7 +3505,7 @@ const CS={R:760,DR:205,S:36,BH:.22,DH:1.2,RB:50};
 function capCfg(id,def){const c=capAt(id)||{},t=TBY[id],r=LIVE.rows[id]||{},d=def||{name:c.state==='occupied'?c.holder_name:c.owner_name,power:r.power||0,ship:r.ship||'razor',build:r.build||null},ret=c.state==='occupied';
  const tier=clamp(3+(t.type==='boss'?1:0)+Math.max(0,t.n-GX.PR),3,8);
  return{id,kind:'pilot',bt:1e9,hp:1.6*clamp(.7*(d.power||1)/Math.max(1,power(S.ship)),.7,1.7),boss:'Capitol Guardian',tier,mi:Math.min(7,Math.max(1,t.n-1)),col:ret?'#ff2e4a':'#4f78ff',owner:c.owner_id||null,clone:{ship:d.ship||'razor',name:d.name||'Pilot',build:d.build||null,power:d.power||0},title:'Capitol · '+t.name,cap:{stage:1,ret,own:c.owner_name||'the owner',c:ret?'#ff2e4a':'#4f78ff',up:0,rb:CS.RB,sw:0,bm:0}}}
-async function capSiege(id){if(CAP.fly||capWhy(id).length)return;CAP.fly=1;renderMenu();try{const{data,error}=await AUTH.client.rpc('cap_assault_begin_v2',{p_tile:id,p_name:S.callsign||'Pilot'});if(error)throw error;const c=capCfg(id,data.def);c.cap.aid=data.id;c.cap.t0=Date.now();CAP.t=0;CAP.fly=0;track('capitol_siege',{ret:data.retake?1:0});newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
+async function capSiege(id){if(CAP.fly||capWhy(id).length)return;const fee=capFee(id);if(fee&&galConfirm!=='c'+id){galConfirm='c'+id;renderMenu();return}galConfirm=null;CAP.fly=1;renderMenu();try{const{data,error}=await AUTH.client.rpc('cap_assault_begin_v2',{p_tile:id,p_name:S.callsign||'Pilot'});if(error)throw error;const c=capCfg(id,data.def);c.cap.aid=data.id;c.cap.t0=Date.now();CAP.t=0;CAP.fly=0;S.cr-=fee;if(flJ(TBY[id])<=1||!data.retake)flMove(id);save();track('capitol_siege',{ret:data.retake?1:0});newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
  catch(e){CAP.fly=0;toastMenu(String((e&&e.message)||'The siege could not start.').slice(0,120));capSync(true);renderMenu()}}
 async function capEnd(win,notes){const sg=G.sg,c=sg.cap,args={p_id:c.aid,p_win:!!win,p_stage:c.stage,p_name:S.callsign||'Pilot',p_power:power(S.ship),p_ship:S.ship,p_build:buildSnap(sg.id)};
  notes.unshift(win?[c.ret?'Your Capitol is free. The dome shield is up.':`${c.own}'s Capitol has fallen. They have 48 hours to win it back.`,'#7dff6a']:[c.ret?`Thrown back at stage ${c.stage} of 3. You can try again in an hour.`:`Thrown back at stage ${c.stage} of 3. You can try again in 4 hours.`,'#ff6a8a']);
@@ -4565,22 +4607,15 @@ const pnHex=(x,y,r)=>Array.from({length:6},(_,i)=>{const a=Math.PI/6+i*Math.PI/3
 function pnRing(){const R=41,D=R*Math.sqrt(3)+3,cx=190,cy=116;let h='';for(let i=0;i<6;i++){const a=i*Math.PI/3,x=cx+Math.cos(a)*D,y=cy+Math.sin(a)*D*.866/.866,en=i===0;h+=`<polygon points="${pnHex(x,y,R-2)}" fill="${en?'rgba(255,46,99,.28)':'rgba(61,240,255,.13)'}" stroke="${en?'#ff2e63':'#3df0ff'}" stroke-width="2.4"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle" fill="${en?'#ff8fae':'#9ff3ff'}" font-size="13" font-weight="700">${en?'RIVAL':'YOURS'}</text>`}
  return`<svg class="pnSvg" viewBox="0 0 380 232" role="img" aria-label="Your Capitol in the middle of six systems. Five are yours. A rival holds the sixth and can attack from there.">${h}<polygon points="${pnHex(cx,cy,R-1)}" fill="rgba(79,120,255,.4)" stroke="#8fb0ff" stroke-width="3"/><path d="M${cx-19} ${cy+14}h38M${cx-17} ${cy+7}l-4-22 12 9 9-17 9 17 12-9-4 22z" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M${cx+D/2+6} ${cy-9}l-9 9 9 9" fill="none" stroke="#ff2e63" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
 const pnStage=k=>`<svg viewBox="0 0 64 54" aria-hidden="true">${k===1?Array.from({length:6},(_,i)=>{const a=i*Math.PI/3;return`<circle cx="${(32+Math.cos(a)*20).toFixed(1)}" cy="${(27+Math.sin(a)*20).toFixed(1)}" r="5" fill="#ffb35c"/>`}).join('')+'<circle cx="32" cy="27" r="8" fill="none" stroke="#8fb0ff" stroke-width="2.5"/>':k===2?'<path d="M8 44a24 24 0 0 1 48 0z" fill="rgba(79,120,255,.3)" stroke="#8fb0ff" stroke-width="2.5"/><path d="M34 20l-6 9 8 4-6 11" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>':'<path d="M6 27l20-9-5 9 5 9z" fill="#ff2e63"/><path d="M58 27l-20-9 5 9-5 9z" fill="#3df0ff"/>'}</svg>`;
-const PATCH={id:'2.20',ver:'2.20',date:'December 27, 2026',go:['gal','Open the Galaxy'],slides:[
- {k:'Capitol',ic:'crown',img:'img/cap/n-city.webp',h:'Capitol City is here',p:'The seat of your empire. One city per pilot, and the whole server can see where it stands.',
-  g:()=>`<div class="pnF"><div><b>×100</b><span>income from its system</span></div><div><b>1</b><span>city per pilot</span></div><div><b>48 h</b><span>to save it if it falls</span></div></div>`},
- {k:'Found it',ic:'hex',h:'How to found yours',p:'Any normal system will do. Outer rings pay the most, but rivals are closer.',
-  g:()=>{const own=S.gx&&S.gx.init?ownedIds().filter(i=>TBY[i].type!=='cit'):[],b=Math.max(0,...own.map(citRank));return`<div class="pnSteps">${pnStep('arrowUp','Rank 5','citadel on a system you own')}${pnStep('cred','25M','credits to break ground')}${pnStep('clock','24 h','to build, and nobody can attack')}${pnStep('star','×100','income once it stands')}</div><div class="pnY"><small>WHERE YOU ARE</small>${pnBar('Best citadel',b,5,`rank ${b} of 5`,'#3df0ff')}${pnBar('Credits',S.cr,25e6,`${cnum(S.cr)} of 25M`,'#ffe95a')}</div>`}},
- {k:'Defend',ic:'shield',h:'Your neighbors are your wall',p:'Only a pilot who holds one of the six systems around your city can attack it. Hold all six and they have to break the ring first.',g:pnRing},
- {k:'Siege',ic:'dmg',img:'img/cap/n-siege.webp',h:'A siege has three stages',p:'Attackers get one try every 4 hours. The first to break a city earns 5M credits and the City Breaker mark in chat.',
-  g:()=>`<div class="pnSt"><div>${pnStage(1)}<b>1 · Bastions</b><small>Destroy six gun towers</small></div><div>${pnStage(2)}<b>2 · Dome</b><small>Crack it before they rebuild</small></div><div>${pnStage(3)}<b>3 · Owner</b><small>Beat the guardian and a copy of their ship</small></div></div>`},
- {k:'48 hours',ic:'clock',img:'img/cap/n-held.webp',h:'If it falls, you have 48 hours',p:'Income and the Forge stop. You can fight for it once an hour, from anywhere.',
-  g:()=>`<div class="pnT"><i></i>${[['0 h','City falls'],['24 h','Warning'],['42 h','6 h left'],['48 h','Time is up']].map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('')}</div><div class="pnO"><div class="ok"><b>${I('check')}You win it back</b><span>The city stands again with its shield up: 24 hours the first time in a week.</span></div><div class="no"><b>${I('skull')}Time runs out</b><span>The city and every unlaunched component are gone for good. You start over.</span></div></div>`},
- {k:'Forge',ic:'gear',h:'The Titan Forge',p:'A standing Capitol builds super titan components: ten kinds, 25 of each, 24 hours apiece, five at a time.',
-  g:()=>`<div class="pnG">${CPT.map(([k,n])=>`<figure><img src="img/cap/${k}.webp" alt="${n}"><figcaption>${n}</figcaption></figure>`).join('')}</div><div class="pnC" role="img" aria-label="Total 10 billion credits: city 25 million, 250 components 7.5 billion, launch 2.475 billion"><b>10B credits in all</b><i><u style="flex:7.5;--c:#4f78ff">250 components · 7.5B</u><u style="flex:2.475;--c:#ffb35c">Launch · 2.475B</u></i><small>That includes 25M for the city itself.</small></div>`},
- {k:'Imperion',ic:'star',img:'img/cap/n-ship.webp',h:'Imperion, the first super titan',p:'Twice the size of a Basilisk. Earned, never sold, and no Pro needed. Once launched she is yours, even if your city falls.',
-  g:()=>`<div class="pnY"><small>POWER BEFORE UPGRADES</small>${pnBar('Basilisk',3370,6700,'3,370','#39ff14')}${pnBar('Omnarch',5475,6700,'5,475','#9ff3ff')}${pnBar('Imperion',6650,6700,'6,650','#8fb0ff')}</div><div class="pnW"><span><b>Judgment</b>one lance across the sector</span><span><b>Crown of Six</b>six orbiting guns</span><span><b>Sovereign Seal</b>slows and weakens enemies</span><span><b>Second Dawn</b>back from death, once a run</span></div>`},
- {k:'Changes',ic:'missions',h:'Also in this update',p:'',
-  g:()=>`<div class="pnL"><h4>Pro Titans cost far less</h4>${[['Aurelion','1B','100M'],['Nyxara','3B','175M'],['Omnarch','10B','275M']].map(([n,a,b])=>`<div class="pr"><span>${n}</span><s>${a}</s>${I('chev')}<b>${b}</b></div>`).join('')}<h4>Galaxy</h4><p>${I('check')}Citadels have a new look you can see through the glow. Count the lit rings to read a citadel's rank.</p><p>${I('check')}Your citadel ranks now show on every pilot's map and count in your defense.</p><p>${I('check')}City news goes out in fleet chat, Fleet Mail and Discord as it happens.</p><h4>Fair play</h4><p>${I('shield')}Timers and income now follow the server clock, and shields can't be traded between friends.</p><h4>New pilots</h4><p>${I('check')}The hangar opens up step by step: Tour of Duty at pilot level 4, the Titan yard and the Market at level 8.</p><h4>Safer saves</h4><p>${I('shield')}Fixed a rare bug where refreshing the page could reset a pilot to level 1. Your fleet now always loads fully before anything is saved.</p><h4>Later</h4><p>${I('cog')}Read this again any time from Settings, or tap the version number.</p></div>`}]};
+function pnWarp(){const R=17,D=R*Math.sqrt(3)+1,own={'-2,0':1,'-2,1':1,'-3,1':1,'-3,2':1,'-2,-1':1,'-1,-1':1},zn=Object.keys(own).map(k=>k.split(',').map(Number)),COL=['','#4fe0b0','#4fe0b0','#ffd34d','#ff9a3d','#ff4d4d','#c02bff','#c02bff'];let h='';
+ for(let r=-2;r<=2;r++)for(let q=-5;q<=5;q++){const x=190+(q+r/2)*D,y=80+r*D*.866;if(x<22||x>358)continue;const me=own[q+','+r],d=me?0:Math.min(...zn.map(([a,b])=>Math.max(Math.abs(a-q),Math.abs(b-r),Math.abs(a+b-q-r)))),c=me?'#3df0ff':COL[Math.min(7,d)];h+=`<polygon points="${pnHex(x,y,R-1)}" fill="${c}" fill-opacity="${me?.3:.2}" stroke="${c}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${me?'#e9fdff':c}">${me?(q===-2&&r===0?'▲':''):d}</text>`}
+ return`<svg class="pnSvg" viewBox="0 0 380 160" role="img" aria-label="Your zone in blue with your fleet in it. Systems next to the zone are one jump away, and the number of jumps and the price rise the farther you go.">${h}</svg><div class="glg" style="justify-content:center"><span style="--c:#3df0ff">Your zone, ▲ fleet</span><span style="--c:#4fe0b0">Cheap</span><span style="--c:#c02bff">Very expensive</span></div>`}
+const PATCH={id:'2.22',ver:'2.22',date:'December 30, 2026',go:['gal','Open the Galaxy'],slides:[
+ {k:'Your fleet',ic:'speed',h:'Your fleet has a place on the map',p:'It sits where it last fought. The farther you warp from there, the more it costs, so holding one solid zone beats jumping all over the galaxy.',g:pnWarp},
+ {k:'Prices',ic:'cred',h:'Every jump multiplies the price',p:'The first jump costs what it always did. Each one after that is ×1.6.',
+  g:()=>`<div class="pnY"><small>A RIVAL'S SYSTEM ON RING 8</small>${pnBar('1 jump',.6,6,'1,200','#4fe0b0')}${pnBar('4 jumps',1.5,6,'4,915','#ffd34d')}${pnBar('8 jumps',3,6,'32K','#ff9a3d')}${pnBar('12 jumps',4.5,6,'211K','#ff4d4d')}${pnBar('16 jumps',6,6,'1.4M','#c02bff')}</div>`},
+ {k:'How to use it',ic:'hex',h:'Make your zone work for you',p:'',
+  g:()=>`<div class="pnL"><p>${I('check')}<span><b>Touching systems are free to cross.</b> Join your systems up and your fleet reaches everything around them at the lowest price.</span></p><p>${I('check')}<span><b>You can move your fleet</b> to another zone you own. It costs the same per jump.</span></p><p>${I('check')}<span><b>Lost a far siege?</b> Your fleet holds there, so the next try costs only the local price.</span></p><p>${I('check')}<span><b>Someone took your system?</b> Win it back at the local price for 24 hours, wherever your fleet is. Winning back your own Capitol is free.</span></p><p>${I('check')}<span><b>See it all at once:</b> switch the map colors to Warp prices.</span></p><h4>Also fixed</h4><p>${I('shield')}Sieges and Titan Breach runs you finish very fast now always count.</p></div>`}]};
 const PN={i:0,on:0,x:null};
 function patchOpen(i){if(!PATCH||G)return;PN.on=1;PN.i=i||0;S.patch=PATCH.id;save();$('patchM').innerHTML=`<div class="pnC0"><div class="pnTop"><div><small>WHAT'S NEW · ${PATCH.date.toUpperCase()}</small><b>Update ${PATCH.ver}</b></div><button class="dayX" data-pn="x" aria-label="Close">✕</button></div><div class="pnTabs" role="tablist">${PATCH.slides.map((s,j)=>`<button role="tab" data-pn="${j}">${I(s.ic)}<span>${s.k}</span></button>`).join('')}</div><div class="pnS" id="pnS"></div><div class="pnNav"><button class="btn" data-pn="prev">Back</button><span id="pnN"></span><button class="big pri" data-pn="next" id="pnGo"></button></div></div>`;
  $('patchM').classList.remove('hide');pnGo(PN.i);track('patch_open',{v:PATCH.id})}
@@ -6489,6 +6524,9 @@ body:has(#hud:not(.hide)) #nextS,body:has(#login:not(.hide)) #nextS{display:none
 .glg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:0 0 10px;font-size:11.5px;color:#a39bcc}.glg span{display:flex;align-items:center;gap:5px}.glg span:before{content:'';width:10px;height:10px;border-radius:3px;background:var(--c);box-shadow:0 0 6px var(--c)}.glg .sd:before{background:none;border:1px dashed #a39bcc;box-shadow:none}
 .gpil{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,46,99,.1);border:1px solid rgba(255,46,99,.4);font-size:12.5px}.gpil b{display:block;color:#ff6b8e}.gpil span{color:#c9c2e6;line-height:1.4}.gpil .ic{color:#ff2e63;flex:none;width:20px;height:20px}
 @media (max-width:520px){.glive{flex-wrap:wrap}.glive span{flex-basis:100%}}
+.gfl{display:flex;gap:9px;align-items:flex-start;margin:9px 2px 0;font-size:13.5px;line-height:1.4;color:#a9f3d8}.gfl svg{width:17px;height:17px;flex:none;margin-top:1px}.gfl b{color:#fff}.gfl.far{color:#ffd58a}.gfl.hot{color:#ff9aa8}
+.gredep{width:100%;margin-top:10px;justify-content:center;min-height:44px}
+.gflB+.glg{margin-top:9px}.gflB{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.gflB button{display:flex;gap:9px;align-items:center;text-align:left;padding:10px 11px;border-radius:12px;background:rgba(61,240,255,.07);border:1px solid rgba(61,240,255,.3);color:#fff;font:inherit;min-width:0;cursor:pointer}.gflB button[disabled]{cursor:default}.gflB svg{width:20px;height:20px;flex:none;color:#7ff8ff}.gflB span{min-width:0}.gflB small,.gflB em{display:block;font-style:normal;font-size:11px;color:var(--dim)}.gflB small{letter-spacing:.1em}.gflB b{display:block;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gflB .on{border-color:#ffd34d;background:rgba(255,211,77,.1)}.gflB .on svg{color:#ffd34d}
 .gwarp.pvp{background:linear-gradient(90deg,#ff2e63,#ff6a3d);color:#fff}</style>
 <style>.gsave{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 6px 0 11px;border-radius:99px;border:1px solid rgba(255,201,74,.7);background:linear-gradient(90deg,rgba(255,201,74,.18),rgba(255,106,61,.12));color:#ffe2a0;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;animation:gsp 2.4s ease-in-out infinite}
 .gsave i{width:8px;height:8px;border-radius:50%;background:#ffc94a;box-shadow:0 0 8px #ffc94a}.gsave b{background:#ffc94a;color:#1a1004;border-radius:99px;padding:3px 10px;font-size:12px;letter-spacing:.04em}

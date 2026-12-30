@@ -823,6 +823,9 @@ Checked and skipped this run: Silvergames (no developer submission page found), 
 >
 > It's free. I'd really like feedback on how the touch controls feel and how it runs on your phone (please mention the model).
 
+### Sina's reply (2026-12-30)
+- Sina: "do all these things without me". The next run with a browser or Gmail sends and posts every READY TO POST / READY TO SEND item without asking. The fixed limits still apply: no passwords, no CAPTCHAs, no payments, one email per contact. GamePix (item 42) still waits for Sina's answer on the revenue-share terms.
+
 ### Reddit drafts for Sina
 - New: r/AndroidGaming (item 43). Still waiting: r/WebGames (item 9), r/iosgaming (item 19; Saturdays only, next 2027-01-02), r/BulletHeaven (item 32), r/threejs (item 37).
 

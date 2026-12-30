@@ -25,39 +25,39 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | Reddit r/WebGames | APPROVED by Sina 2026-12-23; Sina posts himself | - |
 | itch.io Community: Devlogs board | POSTED 2026-12-28 (keep updating it) | - |
 | Y8 | DRAFT: terms not verified, no account (2026-12-23 run 2) | - |
-| Product Hunt | READY TO POST (2026-12-24); needs a personal account 1 week old | - |
+| Product Hunt | DONE: launch scheduled for Tue 2027-01-12, 12:01am PT (2026-12-30) | https://www.producthunt.com/posts/loot-fleet |
 | Playgama | NEEDS SINA DECISION (revenue-share sublicense) (2026-12-24) | - |
 | GameDistribution | NEEDS SINA DECISION (revenue-share licence) (2026-12-24) | - |
-| Alpha Beta Gamer (site/YouTube pitch) | READY TO SEND; contact address not found yet (2026-12-24) | - |
-| TIGSource forum (Playtesting board) | READY TO POST; rules not verified (2026-12-24) | - |
+| Alpha Beta Gamer (site/YouTube pitch) | DONE: emailed Admin@alphabetagamer.com 2026-12-30; do not email again | https://www.alphabetagamer.com/contact-us/ |
+| TIGSource forum (Playtesting board) | BLOCKED (password + CAPTCHA at signup) (2026-12-30) | https://forums.tigsource.com/index.php?action=register |
 | Pocket Gamer (reviews email) | SENT 2026-12-28 | - |
-| TouchArcade forums (iPhone/iPad Games) | READY TO POST (2026-12-25) | - |
+| TouchArcade forums (iPhone/iPad Games) | SKIPPED: TouchArcade has shut down (2026-12-30) | - |
 | Reddit r/iosgaming | DRAFT for Sina; Saturday only, [Dev] tag (2026-12-25) | - |
-| Bluesky (#gamedev #indiedev) | READY TO POST; signup may have a CAPTCHA (2026-12-25) | - |
+| Bluesky (#gamedev #indiedev) | BLOCKED (password + birth date at signup) (2026-12-30) | https://bsky.app |
 | Kongregate (submission form) | SUBMITTED 2026-12-28 | - |
 | AddictingGames (Game Submissions ticket) | NEEDS SINA (submission agreement) | - |
 | Indie Game Reviewer (contact form) | SKIPPED: their form is broken (2 tries) | - |
 | GAMES.GG free listing | SUBMITTED 2026-12-28 | - |
-| DEV Community (#showdev #gamedev write-up) | READY TO POST (2026-12-27) | - |
-| GameDev.net "Your Announcements" forum | READY TO POST (2026-12-27) | - |
+| DEV Community (#showdev #gamedev write-up) | NEEDS SINA: DEV bans AI-written posts that promote your own product (2026-12-30) | https://dev.to/devteam/guidelines-for-ai-assisted-articles-on-dev-17n6 |
+| GameDev.net "Your Announcements" forum | DONE: live, approved by moderators 2026-12-30 | https://gamedev.net/forums/topic/721258-webiosandroidfree-loot-fleet-neon-3d-survivors-like-space-shooter-threejs/ |
 | "HTML5 Indie Games" submission form (Google Form) | SUBMITTED 2026-12-28 | - |
-| Indie Hackers (Show IH / Product Launches) | READY TO POST; comment in a few threads first (2026-12-27) | - |
+| Indie Hackers (Show IH / Product Launches) | NEEDS SINA: a few genuine comments first, over several days (2026-12-30) | https://www.indiehackers.com/sign-up |
 | ZazGames (email) | SENT 2026-12-28 | - |
 | Indie Games Plus (editors email) | SENT 2026-12-28 | - |
-| Rokaplay (pitch form) | READY TO POST; publisher, check form terms first (2026-12-28) | - |
+| Rokaplay (pitch form) | SKIPPED: pitch page is gone (2026-12-30) | - |
 | Reddit r/BulletHeaven | DRAFT for Sina; rules not verified (2026-12-28) | - |
 | JayIsGames | SKIPPED: domain now shows casino spam pages (2026-12-28) | - |
 | Warp Door | SKIPPED: only 2014 pages found, looks dormant (2026-12-28) | - |
 | Indiecator | SKIPPED: PC-only coverage (2026-12-28) | - |
-| three.js forum, Showcase category | READY TO POST; posting limited to active members, needs moderator approval (2026-12-29) | - |
-| HTML5 Game Devs forum, Game Showcase board | READY TO POST (2026-12-29) | - |
-| GameSpew (email) | READY TO SEND (2026-12-29) | - |
-| Gamezebo (get-reviewed page) | READY TO SEND; read /get-reviewed/ first, page not readable this run (2026-12-29) | - |
+| three.js forum, Showcase category | NEEDS SINA: active members only, because of AI posts (2026-12-30) | https://discourse.threejs.org/t/about-the-showcase-category/25 |
+| HTML5 Game Devs forum, Game Showcase board | BLOCKED (password at signup, no Google sign-in) (2026-12-30) | https://www.html5gamedevs.com/register/ |
+| GameSpew (email) | DONE: emailed hello@gamespew.com 2026-12-30; do not email again | https://www.gamespew.com/contact/ |
+| Gamezebo (email) | DONE: emailed editor@gamezebo.com 2026-12-30; do not email again | https://www.gamezebo.com/get-reviewed/ |
 | Reddit r/threejs | DRAFT for Sina; rules not verified (2026-12-29) | - |
-| TouchTapPlay (email) | READY TO SEND (2026-12-30) | - |
-| Droid Gamers (email) | READY TO SEND; address hidden on page, read it in a browser (2026-12-30) | - |
-| IGDB (catalog entry) | READY TO POST; needs a Twitch account (2026-12-30) | - |
-| Indie Games Developer (IGD submit page) | READY TO POST; page not readable this run, check terms (2026-12-30) | - |
+| TouchTapPlay (email) | DONE: emailed contact@touchtapplay.com 2026-12-30; do not email again | https://www.touchtapplay.com/contact/ |
+| Droid Gamers (email) | DONE: emailed editor@droidgamers.com 2026-12-30; do not email again | https://www.droidgamers.com/contact-us/ |
+| IGDB (catalog entry) | DONE: submitted 2026-12-30, waiting for IGDB validation | https://www.igdb.com/games/loot-fleet |
+| Indie Games Developer (IGD free form) | DONE: submitted 2026-12-30, waiting for their approval | https://devcentral.indiegamesdeveloper.com/submit-your-game-free-form/ |
 | GamePix | NEEDS SINA DECISION (revenue-share SDK portal) (2026-12-30) | - |
 | Reddit r/AndroidGaming | DRAFT for Sina; rules not verified (2026-12-30) | - |
 | AI Game Jam (joinaigamejam.com) | Sina asked to submit (2026-12-30); rules unread, jam opens 2027-01-01 | - |
@@ -261,7 +261,7 @@ No browser or Gmail tools in this cloud run (not linked to Sina's computer), so 
 
 Still pending from earlier runs (need a browser): Game Jolt account + page, IndieDB account + profile, itch.io Devlogs topic (blocked on itch login), Newgrounds upload, AlternativeTo submission, Y8 terms check. Armor Games email went out 2026-12-24; do not email them again.
 
-### 12. Product Hunt: READY TO POST
+### 12. Product Hunt: READY TO POST — **DONE, scheduled for 2027-01-12; see the browser run at the end**
 - Rules read (https://help.producthunt.com/posting/how-to-post-a-product, https://help.producthunt.com/en/articles/17834537-4-build-your-product-page, https://help.producthunt.com/en/articles/481909-how-can-i-get-access-to-post): must be posted from a **personal** account (company accounts can't post); new accounts wait one week before posting; maker posts their own product ("I made this"); launch can be scheduled up to 30 days ahead and runs midnight to midnight Pacific; scheduled launches are reviewed; "Ask for feedback, never for upvotes." Whether games get featured was not confirmed (that help article was unreadable this run).
 - Plan: next browser run, sign up with Google (rafeekiwins@gmail.com) as a personal account in Sina's name, then schedule the launch for a weekday at least 8 days later (account-age rule). Logo `portal-kit/cg-cover-800x800.jpg` (resize to 240×240), gallery `portal-kit/shot-combat.png`, `shot-boss.png`, `shot-galaxy-map.png`, `shot-hangar.png` (1270×760). Tags: Games, Web App, iOS. Pricing: Free (in-app purchases). Link https://lootfleet.com. Sina should be free to answer comments on launch day.
 - Name (≤40): `Loot Fleet`
@@ -288,7 +288,7 @@ Still pending from earlier runs (need a browser): Game Jolt account + page, Indi
 - What it is: large HTML5 distribution network (named on MDN's list of portals, https://developer.mozilla.org/en-US/docs/Games/Publishing_games/Game_distribution). Secondhand (Playgama's FAQ, above): non-exclusive licence (developer agreement §2.1), roughly 33% developer revenue share, €100 payout threshold, and their SDK is required for ads. Not verified against GameDistribution's own agreement.
 - Why it needs Sina: revenue-share licence + SDK integration. Recommendation: lower priority than Playgama/CrazyGames because of the lower share and the extra SDK work.
 
-### 15. Alpha Beta Gamer (indie-game site + YouTube channel): READY TO SEND, contact not found
+### 15. Alpha Beta Gamer (indie-game site + YouTube channel): READY TO SEND, contact not found — **DONE, emailed 2026-12-30; see the browser run at the end**
 - What it is: alphabetagamer.com and the Alpha Beta Gamer YouTube channel highlight indie games and playtests; its Discord (https://discord.com/servers/alpha-beta-gamer-1335117595573092382, ~6.5k members) has "Indie Game Highlights" and "Playtest Sign Ups" channels. No submission email was visible this run.
 - Next browser run: open alphabetagamer.com, find its "submit a game"/contact page and use it once with the text below. Don't join the Discord just to drop a link.
 - Exact pitch:
@@ -308,7 +308,7 @@ Still pending from earlier runs (need a browser): Game Jolt account + page, Indi
 > Thanks for all the indie coverage,
 > Sina
 
-### 16. TIGSource forums, Playtesting board: READY TO POST (rules not verified)
+### 16. TIGSource forums, Playtesting board: READY TO POST (rules not verified) — **BLOCKED (password + CAPTCHA); see the browser run at the end**
 - Why: long-running indie dev forum; the Playtesting board is for asking for feedback on playable builds, which fits a dev-first post better than an ad. Rules page could not be read this run, so the next browser run must read the board's pinned rules first and only post if self-made playable builds are allowed. One topic only; reply to feedback.
 - Account: register with rafeekiwins@gmail.com, username "lootfleet". The forum may use a CAPTCHA at signup: stop there and note it for Sina.
 - Exact post:
@@ -366,7 +366,7 @@ Still pending from earlier runs (all need a browser): Game Jolt account + page, 
 > Thanks for reading,
 > Sina
 
-### 18. TouchArcade forums, iPhone/iPad Games: READY TO POST
+### 18. TouchArcade forums, iPhone/iPad Games: READY TO POST — **SKIPPED, site has shut down; see the browser run at the end**
 - How: a forum answer on released games (https://devforums.toucharcade.com/threads/rules-for-posting-games.412978) says "just start a thread in the iPhone/iPad Games forum and add the bracketed country label to the title"; it links the official rules thread (https://toucharcade.com/community/threads/how-to-post-ios-games-on-the-toucharcade-forums-please-read.303736/), which wasn't read this run. Read it first in the browser run and follow it. Staff best practices (https://devforums.toucharcade.com/threads/how-to-post-upcoming-ios-games-and-or-beta-tests-on-the-toucharcade-forums.303740): a descriptive title leading with game and studio name, GIFs/media, and use the thread as a running devlog. One thread only; reply to comments, no bumping.
 - Account: register with rafeekiwins@gmail.com, username "lootfleet". Stop at any CAPTCHA.
 - Images: `portal-kit/shot-combat.png`, `shot-levelup.png`, `shot-boss.png`.
@@ -402,7 +402,7 @@ Still pending from earlier runs (all need a browser): Game Jolt account + page, 
 >
 > I'd love feedback on performance on older devices and on whether the first minute explains itself. Happy to answer anything.
 
-### 20. Bluesky (#gamedev #indiedev #screenshotsaturday): READY TO POST
+### 20. Bluesky (#gamedev #indiedev #screenshotsaturday): READY TO POST — **BLOCKED (password + birth date); see the browser run at the end**
 - Why: active indie dev community with feeds that collect #gamedev and #ScreenshotSaturday posts. Self-posting your own game is normal there; keep it to real progress posts, not repeated ads.
 - Account: sign up at bsky.app with rafeekiwins@gmail.com, handle "lootfleet.bsky.social", display name "Loot Fleet (Sina)", bio below. Signup may show a CAPTCHA: stop and note it for Sina. Avatar `portal-kit/cg-cover-800x800.jpg`, banner `portal-kit/cg-cover-1920x1080.jpg`.
 - Bio: `Solo dev of Loot Fleet, a neon 3D survivors-like space shooter. Free in the browser and on iPhone. https://lootfleet.com`
@@ -501,7 +501,7 @@ Still pending from earlier runs (all need a browser or Gmail): Game Jolt account
 
 Technical facts checked in the repo for the write-ups: Three.js with UnrealBloomPass for the neon glow, InstancedMesh for swarms, one source HTML file (src/game.src.html, ~960 KB), iOS and Android apps wrapped with Capacitor, current game version 2.19.6.
 
-### 25. DEV Community (dev.to), #showdev: READY TO POST
+### 25. DEV Community (dev.to), #showdev: READY TO POST — **NEEDS SINA (DEV's AI-content rule); see the browser run at the end**
 - How: sign up at dev.to with GitHub (sinaazmoudeh86-coder) or rafeekiwins@gmail.com, then write a post. #showdev is "for showing off projects and launching products"; keep it "community-driven and not overly corporate or salesy" (tag moderator guidance, https://dev.to/cicirello/about-the-showdev-tag-from-one-of-the-showdev-moderators-3beh). One post only. Cover image: portal-kit/cg-cover-1920x1080.jpg; add one screenshot from portal-kit/shot-*.png.
 - Tags (max 4): showdev, gamedev, threejs, javascript
 - Title: `I built a neon 3D survivors-like in one HTML file with Three.js`
@@ -530,7 +530,7 @@ Technical facts checked in the repo for the write-ups: Three.js with UnrealBloom
 
 - Before posting, check the bloom claim: the code calls `UnrealBloomPass(new THREE.Vector2(256,256), ...)`, so "low internal resolution" holds; drop the "gave back most of the frame time" clause if Sina can't confirm it.
 
-### 26. GameDev.net "Your Announcements" forum: READY TO POST
+### 26. GameDev.net "Your Announcements" forum: READY TO POST — **DONE, live 2026-12-30; see the browser run at the end**
 - How: register at gamedev.net (rafeekiwins@gmail.com), post one topic in https://gamedev.net/forums/forum/28-your-announcements/ . The forum is for making "a web site or game project known"; current posts use a "[Web]" / "[Free]" title prefix. Read the pinned "Does my [your] post belong here?" thread and the Community Guidelines (gamedev.net/guidelines/) before posting. Optional follow-up the forum itself recommends: a GameDev.net Projects page with the same copy. Attach portal-kit/shot-*.png (2 images).
 - Title: `[Web][iOS][Android][Free] Loot Fleet – neon 3D survivors-like space shooter (Three.js)`
 - Body:
@@ -560,7 +560,7 @@ Technical facts checked in the repo for the write-ups: Three.js with UnrealBloom
   - Other platforms: `https://lootfleet.itch.io/loot-fleet , https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473 , https://play.google.com/store/apps/details?id=com.lootfleet.app`
   - Open-source?: `No`
 
-### 28. Indie Hackers: READY TO POST (comment first, then one post)
+### 28. Indie Hackers: READY TO POST (comment first, then one post) — **NEEDS SINA (comment first); see the browser run at the end**
 - How: sign up at indiehackers.com (Google, rafeekiwins@gmail.com). Community norm: don't make the launch post your first activity, don't post in several groups, don't ask for upvotes (per a third-party guide, https://startupdirectorysubmit.pages.dev/guides/indie-hackers-launch, and an IH member post from 2026-06-07). So: leave 2-3 useful comments on other game/indie threads over a few days, then post once, in "Show IH" (or "Product Launches"). Not a group with any fee or terms.
 - Title: `I'm a solo dev shipping one web game to the browser, iOS and Android – here's what's working`
 - Body:
@@ -635,7 +635,7 @@ Checked and skipped this run: JayIsGames (search results for jayisgames.com now 
 > Thanks for reading,
 > Sina
 
-### 31. Rokaplay (family-friendly game distribution): READY TO POST, terms not checked
+### 31. Rokaplay (family-friendly game distribution): READY TO POST, terms not checked — **SKIPPED, pitch page is gone; see the browser run at the end**
 - How (https://rokaplay.helpscoutdocs.com/article/23-you-want-to-pitch-your-game): fill in "our submit form" (Asana form linked from that page). They want a "family-friendly game"; Loot Fleet has no gore; the version on lootfleet.com has a text chat (portal builds and apps do not), so say so. The page states no terms. Rokaplay is a publisher/distributor, so before submitting, read the Asana form: if it asks to accept a licence, revenue share or exclusivity, stop and mark NEEDS SINA DECISION.
 - Pitch text for the form's description field:
 
@@ -670,7 +670,7 @@ Still pending from earlier runs (all need a browser): Game Jolt account + page, 
 
 Checked and skipped this run: AppGamer (https://www.appgamer.com/review-request/ says "Contact us for prices", so coverage looks paid: never pay; ask Sina only if he wants it), PlayMyGame forum (https://itch.io/t/5610772/playmygame-forums: site "super new", 350 views, needs an off-site email/password), CoolGames (https://coolgames.com: a publisher/developer, no open submission page found, news stops in 2024), Funox (only a third-party article; its own terms unknown), Playszone (2014 thread, likely gone).
 
-### 33. three.js forum, Showcase category: READY TO POST
+### 33. three.js forum, Showcase category: READY TO POST — **NEEDS SINA (active members only); see the browser run at the end**
 - Why: Loot Fleet is built with Three.js, and the Showcase gets several browser games a week (e.g. "Eggnapper – A Free 3D Browser ... Game Built with Three.js", Dec 27 2026). Showcase picks are "considered for the three.js homepage".
 - Rules (https://discourse.threejs.org/t/about-the-showcase-category/25): "Use this category to showcase any projects you have created using three.js." Showcases need moderator approval; "posting here is restricted to active members" because of AI spam; don't post showcases in other categories. So: sign in with Google or GitHub (rafeekiwins@gmail.com / sinaazmoudeh86-coder), read and reply helpfully in a few Questions threads first, and post the showcase only once the account has a trust level that allows it. If it needs a CAPTCHA, stop and note it.
 - Attach portal-kit/shot-combat.png, portal-kit/shot-boss.png, portal-kit/shot-galaxy-map.png.
@@ -694,7 +694,7 @@ Checked and skipped this run: AppGamer (https://www.appgamer.com/review-request/
 
 - Technique bullets checked against src/game.src.html this run (InstancedMesh, UnrealBloomPass at 256×256, off-screen markers per the top-down landing page).
 
-### 34. HTML5 Game Devs forum, Game Showcase board: READY TO POST
+### 34. HTML5 Game Devs forum, Game Showcase board: READY TO POST — **BLOCKED (password); see the browser run at the end**
 - How (https://html5gamedevs.com/topic/873-guidelines-for-posting-in-this-board; board https://www.html5gamedevs.com/forum/8-game-showcase/): the board is for letting "other developers know about your game". Include one or more screenshots (about 800×600), a short description and the game link; prefix [WIP] only for unfinished games. Promotion is allowed as long as it's an HTML5 game. Make the account with rafeekiwins@gmail.com (Google sign-in if offered). Note: the forum is run by GameMonetize; post only, don't sign up for any monetization program.
 - Screenshots: portal-kit/shot-combat.png, portal-kit/shot-levelup.png (resize to about 800 px wide).
 - Exact title: `Loot Fleet – free neon 3D survivors-like space shooter (Three.js, keyboard + touch)`
@@ -710,7 +710,7 @@ Checked and skipped this run: AppGamer (https://www.appgamer.com/review-request/
 >
 > Built with Three.js in a single HTML file, also wrapped for iOS and Android. I'd love feedback on performance and on how readable the screen is when the swarms get big.
 
-### 35. GameSpew: READY TO SEND (one email)
+### 35. GameSpew: READY TO SEND (one email) — **DONE, emailed 2026-12-30; see the browser run at the end**
 - How (https://www.gamespew.com/contact/): "If you're a publisher, developer or PR and would like to share your game with us, get in touch with us at hello@gamespew.com." They read everything but can't answer all. No fees for coverage (ads are a separate address; ignore it). Send once, never follow up.
 - Attach portal-kit/shot-combat.png and portal-kit/shot-boss.png.
 - Exact email:
@@ -732,7 +732,7 @@ Checked and skipped this run: AppGamer (https://www.appgamer.com/review-request/
 > Thanks,
 > Sina
 
-### 36. Gamezebo: READY TO SEND, process not read
+### 36. Gamezebo: READY TO SEND, process not read — **DONE, emailed 2026-12-30; see the browser run at the end**
 - Gamezebo is active (posts daily up to 2026-12-28) and covers "mobile, PC, and Switch"; its "Contact Us" link is https://www.gamezebo.com/get-reviewed/, which could not be read this run. Next run with a browser: open that page; if it's a free email/form, send the text below once; if it asks for payment, a "sponsored review" or terms, skip it and mark NEEDS SINA.
 - Text (subject/opening same as item 35, addressed "Hi Gamezebo team,"; lead with the iPhone and Android links, browser link last).
 
@@ -756,7 +756,7 @@ Still pending from earlier runs (all need a browser): Game Jolt account + page, 
 
 Checked and skipped this run: Silvergames (no developer submission page found), MobyGames/PCGamingWiki (catalog wikis; low player value, leave for later).
 
-### 38. TouchTapPlay: READY TO SEND (one email)
+### 38. TouchTapPlay: READY TO SEND (one email) — **DONE, emailed 2026-12-30; see the browser run at the end**
 - How (https://www.touchtapplay.com/contact/): email contact@touchtapplay.com or use the form. For review requests "send us the review code ... (on iOS) or APK file on Android"; for free games they "appreciate it if you can send some premium currency". No fees mentioned; review policy (https://www.touchtapplay.com/review-policy/) says scores are never inflated. Loot Fleet is free, so no code is needed. Don't promise in-game currency unless Sina sets up a way to grant it.
 - Attach portal-kit/shot-combat.png and portal-kit/shot-boss.png.
 - Exact email:
@@ -778,7 +778,7 @@ Checked and skipped this run: Silvergames (no developer submission page found), 
 > Thanks,
 > Sina
 
-### 39. Droid Gamers: READY TO SEND (one email), address not readable here
+### 39. Droid Gamers: READY TO SEND (one email), address not readable here — **DONE, emailed 2026-12-30; see the browser run at the end**
 - How (https://www.droidgamers.com/contact-us/): "You can submit requests for coverage to" an email address that the page hides behind Cloudflare email protection, so open the page in a browser to read it. They get "over 150 e-mails every week"; include "trailers, screenshots, and relevant information within your e-mail"; they can't reply to all. No fees mentioned (ignore the Advertise page). The site is still posting (sidebar story dated 2026-12-23). Send once; never follow up.
 - Attach portal-kit/shot-combat.png, portal-kit/shot-levelup.png, portal-kit/shot-galaxy-map.png.
 - Exact email:
@@ -801,12 +801,12 @@ Checked and skipped this run: Silvergames (no developer submission page found), 
 >
 > Sina
 
-### 40. IGDB (Twitch's game database): READY TO POST
+### 40. IGDB (Twitch's game database): READY TO POST — **DONE, submitted 2026-12-30; see the browser run at the end**
 - Why: IGDB feeds game data to Twitch and many apps, so a correct entry helps Loot Fleet show up as a game in streaming and catalog tools. Free; entries are reviewed (per https://games.gg/news/indie-game-free-listing-platforms/: sign in with Twitch, open the Games tab, select Add Game).
 - How: needs a Twitch account. Sign up with rafeekiwins@gmail.com; if Twitch asks for a CAPTCHA, phone code or password Claude can't type, stop and mark BLOCKED for Sina. Disclose developer role if asked.
 - Entry: Name "Loot Fleet"; platforms Web browser, iOS, Android; genres Shooter, Arcade; themes Science fiction, Action; player perspective Bird view / Isometric; game mode Single player; release date 2026 (use the App Store release date shown on the store page); websites https://lootfleet.com, the App Store and Google Play links, https://lootfleet.itch.io/loot-fleet. Cover portal-kit/cg-cover-800x1200.jpg; screenshots portal-kit/shot-*.png. Summary = the LISTING.md short description.
 
-### 41. Indie Games Developer (IGD): READY TO POST, process not read
+### 41. Indie Games Developer (IGD): READY TO POST, process not read — **DONE, submitted 2026-12-30; see the browser run at the end**
 - Listed by https://games.gg/news/indie-game-free-listing-platforms/ as "Free coverage, not guaranteed" with optional paid extras; submit at https://devcentral.indiegamesdeveloper.com/submit-your-game/. That page could not be read this run. Next run with a browser: open it; use only the free option, never a paid one; if it asks to accept a licence or exclusivity, stop and mark NEEDS SINA.
 - Text: name Loot Fleet; short description and full description from portal-kit/LISTING.md; links lootfleet.com, App Store, Google Play, itch.io; media portal-kit/cg-cover-1920x1080.jpg and shot-*.png; trailer https://lootfleet.com/media/gameplay.mp4.
 
@@ -840,3 +840,40 @@ Checked and skipped this run: Silvergames (no developer submission page found), 
   - If the jam only takes games built during the 28 days, an existing game like Loot Fleet isn't eligible. Don't submit it. Mark SKIPPED and tell Sina.
   - If the terms grant rights, a licence, exclusivity or IP to the organisers, or charge a fee, stop and mark NEEDS SINA.
   - Otherwise sign in with Google (rafeekiwins@gmail.com), fill the form from portal-kit/LISTING.md, use portal-kit/cg-cover-1920x1080.jpg, shot-*.png and the trailer https://lootfleet.com/media/gameplay.mp4, give the links lootfleet.com and itch.io, and submit. Stop at any CAPTCHA.
+
+---
+
+## 2026-12-30 (browser run, evening, Claude in Chrome)
+
+Worked through every READY TO POST and READY TO SEND item. No passwords typed, no CAPTCHAs solved, no payments, no exclusivity. GA4 referrers: not checked this run.
+
+### DONE
+Emails, one each from rafeekiwins@gmail.com. All five are in Gmail's Sent folder, with no bounces about 25 minutes later. The press kit link was added to each.
+- GameSpew (35): hello@gamespew.com
+- TouchTapPlay (38): contact@touchtapplay.com
+- Droid Gamers (39): editor@droidgamers.com (address read from their contact page)
+- Gamezebo (36): editor@gamezebo.com. Their page is a free email pitch, no payment.
+- Alpha Beta Gamer (15): Admin@alphabetagamer.com. The site only features games in development, so one added sentence suggests Loot Fleet for their YouTube channels instead. Google Play, gameplay clip and press kit links were added.
+
+Posts and listings:
+- GameDev.net (26): live at https://gamedev.net/forums/topic/721258-webiosandroidfree-loot-fleet-neon-3d-survivors-like-space-shooter-threejs/ . New account "lootfleet" (Google sign-in). Added "This post was written with AI help", because their terms ask for disclosure. Screenshots are a press kit link, since the image button only opens a file picker. Reply to comments there.
+- IGDB (40): https://www.igdb.com/games/loot-fleet (IGDB ID 439931, change 3359880), waiting for validation. Sent from the existing Twitch account Rafeekilol, with a comment saying it's from the developer. The description was rewritten because IGDB doesn't allow copied store text. iOS release date 2026-07-09 (App Store); Android and web are set to 2026 only. Optional: verify as the developer at https://www.igdb.com/verification to speed it up.
+- Indie Games Developer (41): free form accepted ("Thank you for your game submission"). No public link until they approve it.
+- Product Hunt (12): scheduled for Tue 2027-01-12, 12:01am PT (2:01am CT): https://www.producthunt.com/posts/loot-fleet . Edit or move it at https://www.producthunt.com/posts/loot-fleet/edit . New account in the name Sina Azmoudeh; the username is still @anis_lohre (taken from the Google account name). Copy corrected: first flight needs no account, and Android is out. Sina needs to be around on launch day to answer comments. Never ask for upvotes.
+
+### NEEDS SINA
+- DEV Community (25): DEV's rules say AI-assisted articles must be disclosed and must not promote your own business. The draft was written by AI and promotes the game, so it wasn't posted. Sina can write his own version.
+- three.js forum (33): the Showcase is limited to active members "due to a massive influx of low-effort AI posts". It needs Sina's own participation first, so no account was made.
+- Indie Hackers (28): Google sign-in works, but the plan needs a few genuine comments over several days before the post. No account made.
+
+### BLOCKED on password/CAPTCHA (Sina signs up, then a run can post)
+- TIGSource (16): password and picture CAPTCHA. The Playtesting board rules are still unread.
+- HTML5 Game Devs (34): password only, no Google sign-in.
+- Bluesky (20): password and birth date.
+
+### SKIPPED
+- TouchArcade (18): the site now shows only "It was a good run. Game over." and the forum address no longer resolves.
+- Rokaplay (31): the pitch page returns "Page Not Found" and the site shows no pitch form.
+
+### Note
+- The Google account behind rafeekiwins@gmail.com is named "anis lohre", so these emails arrive from "anis lohre" but are signed Sina (checked in Sent). Changing the name in Gmail settings (Accounts, "Send mail as") would fix it.

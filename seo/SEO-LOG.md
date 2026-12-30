@@ -548,3 +548,8 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 
 ## 2026-12-30 (hourly run, 13:40 CST, daily report)
 - No change shipped. No Chrome (no new GSC/GA4 data; latest pull is still 12-28: GSC Dec 20-26 7 clicks / 231 impressions / pos 9.1; GA4 Dec 21-27 19 organic sessions). Only non-SEO commits in the last 24 h; main deploy 113c95a healthy (Vercel success). Daily report sent (nothing shipped in 24 h; next steps need Chrome: GSC pull, indexing requests, sitemap resubmit; suggested turning on "Require this computer").
+
+## 2026-12-30 (14:10 CST, live request from Sina: "go create tons of backlinks")
+- Shipped /press (press kit: fact sheet, one-line/short/long descriptions, key features, 6 screenshots, gameplay video, logo, official links, copy-paste link line, contact). Footer link on every page, sitemap (priority 0.4), llms.txt, BreadcrumbList + WebPage JSON-LD. Main 0d43351 and v2-launch 03ba758 (no Android app, no defensive systems), both Vercel success. Purpose: a linkable asset so every pitch/listing in seo/OUTREACH-LOG.md can point reviewers and directories at one page.
+- Not done on purpose: mass/automated links (profile, comment, forum-signature, link-exchange, PBN or paid links). They break Google's spam policies and this routine's limits, and risk a manual action on a new domain. Backlinks keep coming from the outreach queue (portals, directories, press emails), which needs a browser run or Sina to post.
+- Next: resubmit sitemap in Search Console on the next Chrome run (new URL /press).

@@ -6,6 +6,8 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 
 > **Facts changed on 2026-12-28 (game 2.21):** on lootfleet.com the first flight needs no account, after it a free account is required. The phone apps and the itch.io build can be played without one. lootfleet.com has a text chat for signed-in players; the apps and itch.io build do not. Don't write "no signup" about lootfleet.com without "for the first flight".
 
+> **Since 2026-12-30:** link https://lootfleet.com/press (press kit: facts, descriptions, screenshots, video, logo) in every email pitch and listing that has a "press kit" or "more info" field.
+
 ## Coverage so far
 | Place | Status | Link |
 |---|---|---|

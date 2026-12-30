@@ -1375,7 +1375,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.21.3';
+const LF_BUILD='2.21.4';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3480,11 +3480,12 @@ const CS={R:760,DR:205,S:36,BH:.22,DH:1.2,RB:50};
 function capCfg(id,def){const c=capAt(id)||{},t=TBY[id],r=LIVE.rows[id]||{},d=def||{name:c.state==='occupied'?c.holder_name:c.owner_name,power:r.power||0,ship:r.ship||'razor',build:r.build||null},ret=c.state==='occupied';
  const tier=clamp(3+(t.type==='boss'?1:0)+Math.max(0,t.n-GX.PR),3,8);
  return{id,kind:'pilot',bt:1e9,hp:1.6*clamp(.7*(d.power||1)/Math.max(1,power(S.ship)),.7,1.7),boss:'Capitol Guardian',tier,mi:Math.min(7,Math.max(1,t.n-1)),col:ret?'#ff2e4a':'#4f78ff',owner:c.owner_id||null,clone:{ship:d.ship||'razor',name:d.name||'Pilot',build:d.build||null,power:d.power||0},title:'Capitol · '+t.name,cap:{stage:1,ret,own:c.owner_name||'the owner',c:ret?'#ff2e4a':'#4f78ff',up:0,rb:CS.RB,sw:0,bm:0}}}
-async function capSiege(id){if(CAP.fly||capWhy(id).length)return;CAP.fly=1;renderMenu();try{const{data,error}=await AUTH.client.rpc('cap_assault_begin_v2',{p_tile:id,p_name:S.callsign||'Pilot'});if(error)throw error;const c=capCfg(id,data.def);c.cap.aid=data.id;CAP.t=0;CAP.fly=0;track('capitol_siege',{ret:data.retake?1:0});newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
+async function capSiege(id){if(CAP.fly||capWhy(id).length)return;CAP.fly=1;renderMenu();try{const{data,error}=await AUTH.client.rpc('cap_assault_begin_v2',{p_tile:id,p_name:S.callsign||'Pilot'});if(error)throw error;const c=capCfg(id,data.def);c.cap.aid=data.id;c.cap.t0=Date.now();CAP.t=0;CAP.fly=0;track('capitol_siege',{ret:data.retake?1:0});newGame('siege',{mi:c.mi,tier:c.tier,siege:c})}
  catch(e){CAP.fly=0;toastMenu(String((e&&e.message)||'The siege could not start.').slice(0,120));capSync(true);renderMenu()}}
 async function capEnd(win,notes){const sg=G.sg,c=sg.cap,args={p_id:c.aid,p_win:!!win,p_stage:c.stage,p_name:S.callsign||'Pilot',p_power:power(S.ship),p_ship:S.ship,p_build:buildSnap(sg.id)};
  notes.unshift(win?[c.ret?'Your Capitol is free. The dome shield is up.':`${c.own}'s Capitol has fallen. They have 48 hours to win it back.`,'#7dff6a']:[c.ret?`Thrown back at stage ${c.stage} of 3. You can try again in an hour.`:`Thrown back at stage ${c.stage} of 3. You can try again in 4 hours.`,'#ff6a8a']);
  track('capitol_siege_end',{win:win?1:0,stage:c.stage});if(!c.aid)return;
+ if(win)await new Promise(r=>setTimeout(r,Math.max(0,7000-(Date.now()-c.t0)))); // the server takes no win under 5 seconds
  for(let i=0;i<4;i++){try{const{data,error}=await AUTH.client.rpc('cap_assault_end_v2',args);if(error)throw error;
    if(win&&data&&!(data.ok&&data.won))toastMenu(data.why==='changed'?'The city changed hands before your report arrived. The fight still paid out.':'The server did not accept this siege.');
    else if(win&&data.bounty){toastMenu('City Breaker! A 5M bounty is waiting in Fleet Mail.');mailFetch()}

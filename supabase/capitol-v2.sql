@@ -133,8 +133,8 @@ begin
   if u is null or not found then raise exception 'Unknown assault.'; end if;
   if a.done_at is not null then return jsonb_build_object('ok',false,'why','done'); end if;
   select * into c from public.cap_city_v2 where owner_id=a.city for update;
-  -- a siege cannot be won faster than its three stages can be flown, and a stale one no longer counts
-  v_won:=coalesce(p_win,false) and now()-a.at between interval '40 seconds' and interval '60 minutes';
+  -- a strong ship really can win in 12 seconds, so the floor only stops instant claims (the game waits for it); a stale siege no longer counts
+  v_won:=coalesce(p_win,false) and now()-a.at between interval '5 seconds' and interval '60 minutes';
   update public.cap_assault_v2 set done_at=now(),won=v_won,stage=greatest(1,least(3,coalesce(p_stage,1))) where id=p_id;
   if not found then return jsonb_build_object('ok',false); end if;
   if c.state='destroyed' or (a.retake and c.state<>'occupied') or (not a.retake and (c.state<>'standing' or c.shield_until>now())) then update public.cap_assault_v2 set won=false where id=p_id; return jsonb_build_object('ok',false,'why','changed'); end if;

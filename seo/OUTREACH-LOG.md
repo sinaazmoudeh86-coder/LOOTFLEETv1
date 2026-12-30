@@ -60,6 +60,7 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | Indie Games Developer (IGD submit page) | READY TO POST; page not readable this run, check terms (2026-12-30) | - |
 | GamePix | NEEDS SINA DECISION (revenue-share SDK portal) (2026-12-30) | - |
 | Reddit r/AndroidGaming | DRAFT for Sina; rules not verified (2026-12-30) | - |
+| AI Game Jam (joinaigamejam.com) | Sina asked to submit (2026-12-30); rules unread, jam opens 2027-01-01 | - |
 | AppGamer (review request form) | SKIPPED: "Contact us for prices", looks paid (2026-12-29) | - |
 | PlayMyGame forum (freeflarum) | SKIPPED: brand new, 350 views, asks for an off-site password (2026-12-29) | - |
 
@@ -831,3 +832,11 @@ Checked and skipped this run: Silvergames (no developer submission page found), 
 
 ### Blocked on CAPTCHA/password
 - None hit (no browser).
+
+### 44. AI Game Jam (https://joinaigamejam.com/#/submit): Sina asked to submit (2026-12-30), NOT SUBMITTED yet
+- What is known (from the site's HTML meta text): "Asmongold's $100,000 AI Game Jam · 2027", "Build a game in 28 days", runs "January 1 – February 1, 2027", $100,000 in cash prizes plus 5,000 gifted subscriptions. There's a "Sign in" button, plus Rules, Terms, FAQ and Submit pages that only render with JavaScript.
+- Why not done: the workspace's network blocks joinaigamejam.com (proxy 403), and this run has no browser, so the rules, terms and submit form could not be read.
+- Next run with a browser, on or after 2027-01-01: read #/rules, #/faq and #/terms first.
+  - If the jam only takes games built during the 28 days, an existing game like Loot Fleet isn't eligible. Don't submit it. Mark SKIPPED and tell Sina.
+  - If the terms grant rights, a licence, exclusivity or IP to the organisers, or charge a fee, stop and mark NEEDS SINA.
+  - Otherwise sign in with Google (rafeekiwins@gmail.com), fill the form from portal-kit/LISTING.md, use portal-kit/cg-cover-1920x1080.jpg, shot-*.png and the trailer https://lootfleet.com/media/gameplay.mp4, give the links lootfleet.com and itch.io, and submit. Stop at any CAPTCHA.

@@ -124,7 +124,7 @@ def nav(active):
 
 FOOT = f'''<footer><div class="wrap">
  <div><a class="logo" href="index.html"><img src="logo.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
- <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="mobile-space-shooter.html">Mobile space shooter</a><a href="top-down-space-shooter.html">Top-down space shooter</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="mobile-space-shooter.html">Mobile space shooter</a><a href="top-down-space-shooter.html">Top-down space shooter</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="press.html">Press kit</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}<span data-pt>Play free</span></a></div>
@@ -1178,10 +1178,89 @@ for k,name,title,desc,h1,lead,img,alt,secs,faqs in LANDS:
       {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faqs]}]}
     page(k+'.html', title, desc, '', land_html(k,name,h1,lead,img,alt,secs,faqs), '<script type="application/ld+json">'+_json.dumps(ld)+'</script>')
 
+# ------------------------------------------------------------------ press kit (/press)
+# A plain fact sheet for journalists, directories, YouTubers and anyone writing about the game, so they can
+# describe and link it correctly. Facts come from the homepage "At a glance" table; keep them in sync.
+_PRESS_SHOTS=[('shot-combat.webp','Combat: the ship steers through a swarm while its weapons fire on their own'),
+ ('shot-levelup.webp','Level-up: pick 1 of 3 upgrade cards'),('shot-boss.webp','A sector boss fight'),
+ ('shot-galaxy-map.webp','The shared 468-system galaxy map'),('shot-hangar.webp','The hangar with 21 ships'),
+ ('shot-arena.webp','The five-pilot Arena')]
+def _press_shots():
+    out=''
+    for f,alt in _PRESS_SHOTS:
+        sm=_small(f); W=_PILsize(f)
+        ss=f' srcset="img/{sm} 800w, img/{f} {W}w" sizes="(max-width: 900px) 100vw, 380px"' if sm else ''
+        out+=f'<figure style="margin:0"><a href="img/{f}"><img src="img/{f}"{ss} alt="{alt}" loading="lazy" style="width:100%;height:auto;border-radius:10px"></a><figcaption style="font-size:.9em;color:var(--dim2)">{alt}</figcaption></figure>'
+    return f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:16px 0">{out}</div>'
+_PRESS_SNIP=html.escape('<a href="https://lootfleet.com/">Loot Fleet</a>, a free 3D space shooter you can play in the browser')
+PRESS = f'''<div class="wrap doc">
+<nav class="toc" aria-label="On this page"><a href="#facts">Fact sheet</a><a href="#about">Description</a><a href="#features">Features</a><a href="#media">Screenshots and video</a><a href="#links">Links</a><a href="#contact">Contact</a></nav>
+<article class="prose">
+{crumbs("Press kit")}<span class="kick">Press kit</span>
+<h1>Loot Fleet press kit</h1>
+<p class="lead">Everything you need to write about, list or stream Loot Fleet: the facts, ready-to-use descriptions, screenshots, the gameplay video and the official links. All of it may be used freely in coverage, reviews, videos and game listings.</p>
+
+<h2 id="facts">Fact sheet</h2>
+<table><tbody>
+<tr><th scope="row">Name</th><td>Loot Fleet</td></tr>
+<tr><th scope="row">Developer</th><td>Loot Fleet, an independent one-person studio</td></tr>
+<tr><th scope="row">Genre</th><td>3D space shooter in the survivors-like (bullet heaven) style, with a campaign, loot and a shared galaxy map</td></tr>
+<tr><th scope="row">Platforms</th><td>Any modern web browser (PC, Mac, Chromebook, phones and tablets), iPhone and iPad (App Store), Android (Google Play)</td></tr>
+<tr><th scope="row">Price</th><td>Free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats</td></tr>
+<tr><th scope="row">Account</th><td>Not needed for the first flight in the browser; a free account (Google, Apple or email) keeps progress after that. Optional in the phone apps</td></tr>
+<tr><th scope="row">Content</th><td>18 campaign worlds, 21 hangar ships, 19 weapons, 10 defensive systems, loot in 10 tiers</td></tr>
+<tr><th scope="row">Modes</th><td>Campaign, Idle Endless, a live 468-system galaxy turf war, a five-pilot Arena, 8-week Tour of Duty seasons</td></tr>
+<tr><th scope="row">Website</th><td><a href="https://lootfleet.com/">lootfleet.com</a></td></tr>
+<tr><th scope="row">Press contact</th><td><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></td></tr>
+</tbody></table>
+
+<h2 id="about">Description</h2>
+<p><b>One line:</b> Loot Fleet is a free neon 3D space shooter you play in the browser: you steer, your weapons fire on their own, and every level-up is a pick between upgrade cards.</p>
+<p><b>Short:</b> Loot Fleet is a free 3D space shooter in the survivors-like style. You only steer and dodge; your weapons aim and fire automatically while enemy swarms close in. Each level you pick 1 of 3 upgrade cards, and each sector ends with a boss. Between runs you collect loot in ten tiers, unlock 21 ships and fight for systems on a shared galaxy map. It runs in any modern browser with no download, and on iPhone, iPad and Android.</p>
+<p><b>Long:</b> Loot Fleet takes the auto-firing, upgrade-card loop of survivors-like games and puts it in a neon 3D starfield. A sector run is short: survive the swarm, stack weapons, crits, shields and drones into a build, then beat the boss. Around that loop sits a longer game: an 18-world campaign, a hangar of 21 ships that each fly differently (from nimble interceptors to supercarriers with fighter wings), loot in ten tiers, an idle mode that keeps farming while you are away, a live 468-system galaxy where players and their fleets capture and hold systems, a five-pilot Arena and 8-week Tour of Duty seasons. The game is free to play; an optional Pro subscription speeds up progress but never changes ship stats.</p>
+
+<h2 id="features">Key features</h2>
+<ul>
+<li>Auto-firing combat: you steer, the weapons aim and shoot themselves</li>
+<li>Pick 1 of 3 upgrade cards every level and build a different fleet each run</li>
+<li>21 hangar ships across classes from Interceptor to Supercarrier, each with its own skill</li>
+<li>19 weapons, 10 defensive systems and loot in ten tiers</li>
+<li>18 campaign worlds with bosses, plus Idle Endless for when you are away</li>
+<li>A shared 468-system galaxy map and a five-pilot Arena</li>
+<li>Plays in the browser with no download; also on iPhone, iPad and Android</li>
+</ul>
+
+<h2 id="media">Screenshots and video</h2>
+<p>Click a screenshot for the full-size image. You may use these in articles, videos and listings.</p>
+{_press_shots()}
+<p>Gameplay video (30 seconds, MP4): <a href="media/gameplay.mp4">full size</a> · <a href="media/gameplay-720.mp4">720p</a>. Logo and app icon: <a href="icon-512.png">512 × 512 PNG</a>. Social card: <a href="img/og.jpg">1200 × 630 JPG</a>.</p>
+
+<h2 id="links">Official links</h2>
+<ul>
+<li>Play in the browser: <a href="https://lootfleet.com/">lootfleet.com</a></li>
+<li>iPhone and iPad: <a href="https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473" rel="noopener">App Store</a></li>
+<li>Android: <a href="https://play.google.com/store/apps/details?id=com.lootfleet.app" rel="noopener">Google Play</a></li>
+<li>itch.io: <a href="https://lootfleet.itch.io/loot-fleet" rel="noopener">lootfleet.itch.io/loot-fleet</a></li>
+<li>Facebook: <a href="https://www.facebook.com/lootfleet" rel="noopener">facebook.com/lootfleet</a></li>
+<li>Player guide: <a href="guides.html">lootfleet.com/guides</a></li>
+</ul>
+<p>If you link to the game, the homepage is the best place to send readers. A ready-made line you can copy:</p>
+<pre style="white-space:pre-wrap;word-break:break-word"><code>{_PRESS_SNIP}</code></pre>
+
+<h2 id="contact">Contact</h2>
+<p>For interviews, review access, questions or anything missing from this page, email <a href="mailto:support@lootfleet.com">support@lootfleet.com</a>. A real person reads every message.</p>
+</article></div>'''
+_PRESS_LD={'@context':'https://schema.org','@graph':[
+ {'@type':'WebPage','name':'Loot Fleet Press Kit','url':SITE+'/press','isPartOf':{'@type':'WebSite','name':'Loot Fleet','url':SITE+'/'},'about':{'@type':'VideoGame','name':'Loot Fleet','url':SITE+'/'}},
+ {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Press kit','item':SITE+'/press'}]}]}
+page('press.html','Loot Fleet Press Kit: Fact Sheet, Screenshots and Video',
+ 'Loot Fleet press kit: fact sheet, ready-to-use descriptions, screenshots, the gameplay video, logo and official links for the free 3D browser space shooter.',
+ '', PRESS,'<script type="application/ld+json">'+_json.dumps(_PRESS_LD)+'</script>')
+
 # sitemap + robots
 from datetime import date as _d
 _today=_d.today().isoformat()
-_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('delete-account',0.3,'yearly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
+_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('press',0.4,'monthly'),('delete-account',0.3,'yearly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
 # lastmod moves only when a page's HTML changes (hashes kept in tools/lastmod.json)
 import hashlib as _h
 _lmf=os.path.join(os.path.dirname(os.path.abspath(__file__)),'lastmod.json')
@@ -1215,7 +1294,8 @@ _llms=('# Loot Fleet\n\n> Loot Fleet is a free 3D space shooter you play in the 
   + ''.join(f'- {_txt(a)}: {_txt(b)}\n' for a,b in _rows) +
   f'\n## Play\n\n- [Play Loot Fleet]({SITE}/game): starts in the browser, first flight needs no account\n'
   f'- [Player guide]({SITE}/guides): controls, weapons, builds, ships, loot, galaxy, Arena\n'
-  f'- [Support]({SITE}/support): saves, sign-in, Pro and billing help\n\n## What kind of game it is\n\n'
+  f'- [Support]({SITE}/support): saves, sign-in, Pro and billing help\n'
+  f'- [Press kit]({SITE}/press): fact sheet, descriptions, screenshots, video and official links\n\n## What kind of game it is\n\n'
   + ''.join(f'- [{_txt(_ld[k][0]).split(" · ")[0]}]({SITE}/{k}): {_txt(_ld[k][1])}\n' for k,_ in LAND_LINKS) +
   f'\n## Optional\n\n- [Privacy policy]({SITE}/privacy)\n- [Terms]({SITE}/terms)\n- Contact: support@lootfleet.com\n')
 open(os.path.join(OUT,'llms.txt'),'w',encoding='utf-8').write(_llms)

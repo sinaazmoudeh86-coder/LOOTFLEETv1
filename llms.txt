@@ -16,6 +16,7 @@
 - [Play Loot Fleet](https://lootfleet.com/game): starts in the browser, first flight needs no account
 - [Player guide](https://lootfleet.com/guides): controls, weapons, builds, ships, loot, galaxy, Arena
 - [Support](https://lootfleet.com/support): saves, sign-in, Pro and billing help
+- [Press kit](https://lootfleet.com/press): fact sheet, descriptions, screenshots, video and official links
 
 ## What kind of game it is
 

@@ -33,7 +33,7 @@
    "platform": "facebook_reel",
    "posted_by": "evening session (Windows Chrome)",
    "stats": {
-    "read": "2026-12-29T17:10-06:00",
+    "read": "2026-12-29T20:07-06:00",
     "views": 50,
     "likes": 2,
     "comments": 0
@@ -55,7 +55,7 @@
    "at": "2026-12-24T19:16-06:00",
    "url": "https://www.facebook.com/reel/1581472520406861/",
    "stats": {
-    "read": "2026-12-29T17:10-06:00",
+    "read": "2026-12-29T20:07-06:00",
     "views": 49,
     "likes": 2,
     "comments": 0
@@ -75,7 +75,7 @@
    "url": "https://www.facebook.com/reel/1935028987664644/",
    "youtube": "https://youtube.com/shorts/Q1dRnygJ1IY",
    "stats": {
-    "read": "2026-12-29T17:10-06:00",
+    "read": "2026-12-29T20:07-06:00",
     "views": 116,
     "likes": 0,
     "comments": 0
@@ -101,7 +101,7 @@
    "url": "https://www.facebook.com/reel/30519214621013527/",
    "youtube": "https://youtube.com/shorts/AzM4XxpxCC8",
    "stats": {
-    "read": "2026-12-29T17:10-06:00",
+    "read": "2026-12-29T20:07-06:00",
     "views": 75,
     "likes": 1,
     "comments": 0
@@ -151,7 +151,7 @@
    "url": "https://www.facebook.com/reel/1202933389346488/",
    "youtube": "https://youtube.com/shorts/yTZtadoW4_c",
    "stats": {
-    "read": "2026-12-29T17:10-06:00",
+    "read": "2026-12-29T20:07-06:00",
     "views": 68,
     "likes": 1,
     "comments": 0
@@ -184,7 +184,7 @@
    "url": "https://www.facebook.com/reel/2158536381483281/",
    "youtube": "https://youtube.com/shorts/Uqw8EVayyEI",
    "stats": {
-    "read": "2026-12-29T17:10-06:00",
+    "read": "2026-12-29T20:07-06:00",
     "views": 174,
     "likes": 1,
     "comments": 0
@@ -230,7 +230,7 @@
    "url": "https://www.facebook.com/reel/1403284728425084/",
    "youtube": "https://youtube.com/shorts/6Mbt-9MijTk",
    "stats": {
-    "read": "2026-12-29T17:10-06:00",
+    "read": "2026-12-29T20:07-06:00",
     "views": 40,
     "likes": 1,
     "comments": 0
@@ -276,8 +276,8 @@
    "url": "https://www.facebook.com/reel/1452288613350179/",
    "youtube": "https://youtube.com/shorts/xRQdmGbX6V8",
    "stats": {
-    "read": "2026-12-29T17:10-06:00",
-    "views": 354,
+    "read": "2026-12-29T20:07-06:00",
+    "views": 357,
     "likes": 1,
     "comments": 0
    }
@@ -321,8 +321,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/30087564920878091/",
    "stats": {
-    "read": "2026-12-29T17:10-06:00",
-    "views": 52,
+    "read": "2026-12-29T20:07-06:00",
+    "views": 67,
     "likes": 1,
     "comments": 0
    }
@@ -361,7 +361,48 @@
    "thumb": "img/fb/reel_13.webp",
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
-   "url": "https://www.facebook.com/reel/1509131671197615/"
+   "url": "https://www.facebook.com/reel/1509131671197615/",
+   "stats": {
+    "read": "2026-12-29T20:07-06:00",
+    "views": 41,
+    "likes": 1,
+    "comments": 0
+   }
+  },
+  {
+   "at": "2026-12-29T20:24-06:00",
+   "date": "2026-12-29",
+   "reel": "reel_14",
+   "format": "tile",
+   "scene": "boss (--endgame, bossat 6.2)",
+   "ship": "leviathan",
+   "tier": 3,
+   "feature": "idle auto-farm",
+   "hook": "It pays me while I'm offline.",
+   "hook_style": "idle brag",
+   "beats": [
+    "IT PAYS ME / WHILE I'M *OFFLINE*",
+    "WIN ONE *SIEGE*. / KEEP THE SYSTEM [galaxy]",
+    "SPEND IT ON A / *SUPERCARRIER*",
+    "THE *BOSS* / DOESN'T LAST",
+    "LOG BACK IN. / UPGRADE *AGAIN* [fleet]"
+   ],
+   "caption_angle": "idle income: held star systems pay credits every hour, even offline; spend it on a supercarrier",
+   "tags": [
+    "#lootfleet",
+    "#idlegame",
+    "#spaceshooter",
+    "#survivorslike",
+    "#webgame",
+    "#freegames",
+    "#mobilegames"
+   ],
+   "experiment": "idle/offline-income hook (first since COMBAT LOOK); leviathan's first reel; galaxy menu beat",
+   "oneshot": 0.903,
+   "thumb": "img/fb/reel_14.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/1253462160679363/"
   }
  ]
 }

@@ -1,0 +1,3 @@
+-- 2026-12-30. Strong ships finish fights in 10-25 s (Pro flies at 1.5x), so the server's minimum times threw out honest wins.
+-- Live values now: cap_assault_end_v2 5 s (was 40), claim_tile_v2 rival captures 6 s apart (was 35), breach_submit_v2 60 s (was 130).
+-- Applied as migrations capitol_siege_fast_wins_count and fast_wins_count_claims_and_breach. Older .sql files may still show the old numbers.

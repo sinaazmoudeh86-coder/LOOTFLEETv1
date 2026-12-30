@@ -6,7 +6,7 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Track / status | Notes |
 |---|---|---|---|---|
-| 2026-12-29 | 2.0.10 (code 2017) | 2.21.3 | internal, draft (uploaded) | Run 52549995948. Production promotion pending: no Chrome in this run. 2.0.9 is live, so nothing is in review: in Play Console promote library bundle 2017 to production (full rollout, release notes from app/play-listing/whatsnew/whatsnew-en-US) and send for review. |
+| 2026-12-29 | 2.0.10 (code 2017) | 2.21.3 | production, sent for Google review (Dec 30, early morning CT) | Run 52549995948. Promoted by hand from library bundle 2017, full rollout. |
 | 2026-12-28 | 2.0.9 (code 2016) | 2.21.0 | LIVE in production (approved Dec 28) | Run 52323595862. 2.0.8 is live. Promoted by hand in Play Console from library bundle 2016: full rollout, release notes from app/play-listing/whatsnew/whatsnew-en-US. |
 | 2026-12-27 | 2.0.8 (code 2015) | 2.19.6 | production, sent for Google review (Dec 27, evening CT) | Run 52128457810. Promoted by hand in Play Console from library bundle 2015: full rollout, release notes from app/play-listing/whatsnew/whatsnew-en-US. |
 | 2026-12-26 | 2.0.7 (code 2014) | 2.19.5 | production, LIVE: approved and released by Google by 12:03 CT (sent for review 11:50 CT) | Run 51966564551. Adds the store rating sheet and links into the app. Promoted by hand in Play Console: new production release from library bundle 2014, two-line release notes (app/play-listing/whatsnew/whatsnew-en-US), full rollout. Sent in one submission with the new Data safety form; Play was still running its quick checks when it was sent. One warning, as on every build: no deobfuscation file. |

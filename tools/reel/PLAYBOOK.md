@@ -152,3 +152,11 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - reel_13 (17:18 CST): sovereign, map 3, tier 3, wave 150/0.9 s, rail/arc/missile/flak/prism/comet, bossat 9, 14 s: oneshot 0.948, hugging 0, around 84.3, 27 fighters. Feature: upgrade cards / build crafting, hook "THIS BUILD DELETES SWARMS" (build brag) + cards menu beat. Next carriers: leviathan, hive, slipstream.
 - Views 20:07 CST: reel_13 (sovereign, build-brag "THIS BUILD DELETES SWARMS", 3 h) 41; reel_12 (number-shock, 8 h) 67; reel_11 357. Neither number-shock nor build-brag is near the escalation hook yet.
 - reel_14 (20:24 CST): leviathan, map 3, tier 3, wave 150/0.9 s, rail/arc/missile/flak/prism (leviathan's cap of 6 includes its own signature weapon, so only 5 --weap keys fit; 6 aborted with "too many weapons"), bossat 6.2, 10.5 s: oneshot 0.903, hugging 0, around 128, 19 fighters; boss down by about 11 s. Feature: idle auto-farm (offline income, GX.CAP_H 12 h), hook "IT PAYS ME WHILE I'M OFFLINE" + galaxy and fleet menu beats. Next carriers: hive, slipstream, sovereign.
+
+## Daily read 2026-12-30 (12:06 CST run)
+- Facebook views (fb-stats, 12:10 CST): reel_11 sovereign + escalation hook "The swarm is just the warm-up" 359 (still the best new reel); reel_9 tile + boss siphon 183; boss reel_5 119; splash "Oops" 90; chain lightning 80; reel_12 number-shock 77 (24 h); reel_13 build-brag 67 (19 h); reel_14 idle/offline 48 (16 h); reel_10 hive "No fire button" 43. Likes 0-2, comments 0.
+- Pattern: escalation/payoff hooks with a boss (reels 5, 9, 11) beat claim-style hooks (number-shock, build brag, idle brag, "no fire button") 2-5x. The hull alone does not explain it (sovereign reel_13 only 67).
+- YouTube: yt_views still empty in the log, no cross-platform read.
+- Accounts: 0 new in the last 24 h (164 total).
+- Changing: back to escalation hooks ("X. Then Y.") with the boss payoff for the next reels; claim-style hooks only as the 30% experiment.
+- reel_15 (12:22 CST): hive, map 0, tier 3, wave 170/0.9 s, rail/arc/missile/flak, bossat 6.8, 12 s: oneshot 0.996, hugging 0, around 154, 21 fighters; Outpost Warden down about 1.5 s after arriving. Feature: galaxy map conquest, hook "CLEAR THE SKY. THEN CLAIM IT" (escalation) + two galaxy menu beats. Next carriers: slipstream, sovereign, leviathan.

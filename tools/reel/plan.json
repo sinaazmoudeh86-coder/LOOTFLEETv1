@@ -128,5 +128,5 @@
    "kicker": "Siphon Field drains, Needle Swarm bleeds, vs boss"
   }
  ],
- "combat_look": "Since 2026-12-28 (Sina): every live-combat reel uses capture.py --endgame with a carrier (rotate sovereign, hive, slipstream, leviathan; eclipse/nemesis at most 1 in 4). Ship/weap/tier in the scene entries below are only feature ideas now. Accept only oneshot>=0.85, hugging_avg<=1, around_avg>=60. Map 5 at tier 3 fell short (oneshot 0.848 with slipstream); maps 0-3 pass."
+ "combat_look": "Since 2026-12-28 (Sina): every live-combat reel uses capture.py --endgame with a carrier (rotate sovereign, hive, slipstream, leviathan; eclipse/nemesis at most 1 in 4). Ship/weap/tier in the scene entries below are only feature ideas now. Accept only oneshot>=0.85, hugging_avg<=1, around_avg>=60. Map 5 at tier 3 fell short (oneshot 0.848 with slipstream); maps 0-3 pass. 2026-12-30: escalation hooks ('X. Then Y.', boss payoff) lead claim hooks 2-5x in views; prefer them for ~70% of reels."
 }

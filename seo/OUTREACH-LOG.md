@@ -63,6 +63,14 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | AI Game Jam (joinaigamejam.com) | Sina asked to submit (2026-12-30); rules unread, jam opens 2027-01-01 | - |
 | AppGamer (review request form) | SKIPPED: "Contact us for prices", looks paid (2026-12-29) | - |
 | PlayMyGame forum (freeflarum) | SKIPPED: brand new, 350 views, asks for an off-site password (2026-12-29) | - |
+| Foundplay (browser-game discovery) | READY TO POST (2026-12-31) | https://foundplay.io/submit |
+| Vibe1Up (indie/AI-made game discovery) | READY TO POST (2026-12-31) | https://vibe1up.com/submit/ |
+| iDev.Games (HTML5 host + community) | READY TO POST if Google sign-in; else BLOCKED (2026-12-31) | https://idev.games/upload-your-game |
+| Indie Insights (streamer show, Google Form) | READY TO POST (2026-12-31) | https://docs.google.com/forms/d/19L0BEnd-rDCS-CIiMpKwL0t9Lecorr1iFfwl5Xo7pk4/viewform |
+| GameSkinny (review request Google Form, 2016) | TRY ONCE; SKIP if the form is closed (2026-12-31) | https://docs.google.com/forms/d/16_vJzBm2mf2Hsw8gPLlMD9qYdPd8YTFeqHo837bIVhw/viewform |
+| MobyGames (catalog, iPhone/Android entry) | DRAFT: check sign-in first (2026-12-31) | https://www.mobygames.com/info/contribute/ |
+| Reddit r/playmygame, r/IndieDev, r/indiegames | DRAFT for Sina; rules not verified (2026-12-31) | - |
+| GitHub repo "About" website field | NEEDS SINA: still shows lootflee-tv1.vercel.app (2026-12-31) | https://github.com/sinaazmoudeh86-coder/LOOTFLEETv1 |
 
 ---
 
@@ -877,3 +885,50 @@ Posts and listings:
 
 ### Note
 - The Google account behind rafeekiwins@gmail.com is named "anis lohre", so these emails arrive from "anis lohre" but are signed Sina (checked in Sent). Changing the name in Gmail settings (Accounts, "Send mail as") would fix it.
+
+
+---
+
+## 2026-12-31 (live request from Sina: "make a ton of back links", 11:00 CST)
+
+Cloud run with no browser and no email, so nothing was posted from here. New, vetted places only (none of these were in the log before). Facts are from lootfleet.com/press and portal-kit/LISTING.md. Same rules as always: no passwords, no CAPTCHAs, no payments or paid "boosts", no exclusivity, one email per contact. Not doing on purpose: mass profile/comment/forum-signature links, link swaps, PBNs, paid links, or badge-for-link directories (Google spam policies; a manual action would sink a new domain).
+
+### 45. Foundplay: READY TO POST
+- What: free browser-game discovery site; "No SDK and no exclusivity"; Play buttons open the game where its maker published it, so the listing sends players (and a link) to lootfleet.com. Sign-in is an emailed 6-digit code or Google, no password. Optional paid "Boost" from $7.50: do NOT buy.
+- Steps: https://foundplay.io/submit → sign in with Google (rafeekiwins@gmail.com) → paste https://lootfleet.com/ → check the auto-filled fields and replace them with the text below → cover portal-kit/cg-cover-1920x1080.jpg if asked → publish. Some listings go to review; note the listing URL once live.
+- Title: Loot Fleet
+- Description: use the "Short" description from lootfleet.com/press (starts "Loot Fleet is a free 3D space shooter in the survivors-like style.").
+
+### 46. Vibe1Up: READY TO POST
+- What: indie game discovery site (hello@vibe1up.com), seeded from the Cursor Vibe Jam 2026 archive plus daily finds. Free listing, no account; optional paid promotion $9/$19/$29: do NOT buy. No badge or link required.
+- Steps: https://vibe1up.com/submit/ → official page URL https://lootfleet.com/ → platform "Browser game" → release stage: released → AI-usage field: answer honestly, the same way as the itch.io AI disclosure (made with AI help) → creator email rafeekiwins@gmail.com, handle lootfleet → promotion interest: no → leave AI tool/prompt fields empty → tick the consent box only if it covers just publishing the listing → submit.
+
+### 47. iDev.Games: READY TO POST if it offers Google sign-in, otherwise BLOCKED (password)
+- What: HTML5 game host and community (about 2,200 games). Uploads go live at once, then get moderated. Free; it hosts the files and offers an embed. Exclusivity not stated: read its terms before uploading, and stop (NEEDS SINA) if they claim exclusivity, a licence beyond hosting, or a fee.
+- Steps: https://idev.games/upload-your-game → build the zip with `python3 tools/build_portal.py itch` (saves stay on the device, no accounts) → upload dist/lootfleet-itch.zip, 1280×720 → full description, controls and tags from portal-kit/LISTING.md (it already links lootfleet.com) → thumbnail portal-kit/itch-cover-630x500.jpg, screenshots portal-kit/shot-*.png.
+
+### 48. Indie Insights (streamer show): READY TO POST
+- What: Google Form for a streamer's indie-game show; the Webpage field "will be included in the Youtube video description". No date on the form, so it may be quiet. Free; no terms or exclusivity.
+- Fields: Game Name: Loot Fleet · Dev: Loot Fleet (Sina Azmoudeh) · Email: support@lootfleet.com · Game Link: https://lootfleet.com/ · Webpage: https://lootfleet.com/ · Build Type: released / full game · Presskit: https://lootfleet.com/press · Feature bullet points: the first six "Key features" on lootfleet.com/press · Notes: "Free in the browser (first flight needs no account), also on iPhone, iPad and Android." · Twitter/Steam fields: leave empty.
+
+### 49. GameSkinny review request: TRY ONCE
+- The form comes from a 2016 article (https://www.gameskinny.com/culture/need-a-review-for-your-indie-game-look-no-further/), so it may be closed. If it still takes responses, fill it with the same facts as 48 (free, no key needed). If it says it no longer accepts responses, mark SKIPPED.
+
+### 50. MobyGames: DRAFT (check sign-in first)
+- What: long-running game catalog; anyone can contribute and entries are checked before they appear. Its standards say a game counts as released once it is "distributed in the manner intended", which the iPhone release (2026-07-09) meets. Browser games are not clearly in scope, so add it as iPhone (and Android) first and only add Browser if the platform list has it.
+- Next browser run: open https://www.mobygames.com/info/contribute/ and check how sign-up works. A password at sign-up means BLOCKED for Sina. Otherwise add the game with a neutral, rewritten description (no store copy, like IGDB), developer "Loot Fleet", the six press-kit screenshots, and the official site https://lootfleet.com/.
+
+### 51. Reddit drafts for Sina (browser can't reach Reddit)
+Check each subreddit's rules and its self-promotion ratio before posting; post one per day, not all at once, and answer comments.
+- r/playmygame: Title "[Web/iOS/Android] Loot Fleet: a free neon 3D survivors-like where your guns fire themselves". Body: the "Short" description from lootfleet.com/press, then "Play: https://lootfleet.com (first flight needs no account). I'm the solo dev and would love feedback on the first 5 minutes: is it clear what to do, and is the difficulty fair?"
+- r/IndieDev: a short dev story (what you learned getting hundreds of enemies, bullets and bloom to run smoothly on phones in three.js), one GIF or the 30-second clip, link in the post or first comment.
+- r/indiegames: the 30-second gameplay clip (lootfleet.com/media/gameplay.mp4) with title "Loot Fleet: my free 3D space shooter where you only steer and the weapons aim themselves" and the link in a comment.
+
+### 52. GitHub repo website field: NEEDS SINA (1 minute)
+- The public repo github.com/sinaazmoudeh86-coder/LOOTFLEETv1 still lists https://lootflee-tv1.vercel.app as its website. The cloud proxy refuses repo-settings changes. Fix: open the repo → the gear icon next to "About" → Website https://lootfleet.com → Save (optional description: "Loot Fleet: free 3D survivors-like space shooter that runs in the browser").
+
+### Checked and left out
+- MIX / Indie Fan Fest showcases: $600 entry fee (plus $500 if selected), exclusive video debut; deadlines passed. Paid, so out.
+- AI Built Games (aibuiltgames.com): needs a badge on the game page that links back (a link-for-link swap) plus 80% AI-written code. Out.
+- GX.games, Discord Activities, YouTube Playables: these are distribution platforms that need their own SDK or export path, not backlink listings. Leave them to a separate decision.
+- PCGamingWiki: PC games only.

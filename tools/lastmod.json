@@ -1,23 +1,23 @@
 {
  "/": {
-  "date": "2026-12-30",
-  "sha": "0f56018883596436240ef88a1089b45a719deeca02f96847b592e3b0d69fa65a"
+  "date": "2026-12-31",
+  "sha": "980aad91adc739539aa82099e46d4e79508a1f6faa17df52e3f617361e6de4ce"
  },
  "auto-shooter-game": {
   "date": "2026-12-30",
   "sha": "18d6837a67f0a1ce96dd53fb1a0c58c63f138e6892bebe8cca98855a876b070b"
  },
  "browser-games-no-download": {
-  "date": "2026-12-30",
-  "sha": "8d28a9eb2d46bc74a6a397d6308b44a31fc71cb3eb9ae1f492ffe268edf088a8"
+  "date": "2026-12-31",
+  "sha": "28fe4abb6c927039c0d16840933b8834ec81624f56b7445f6ab3ec40e4945d37"
  },
  "bullet-heaven-games": {
-  "date": "2026-12-30",
-  "sha": "ec7583f3199090068c4c2127dde3c834c3022b7dbf9e7653553d01cfe578128a"
+  "date": "2026-12-31",
+  "sha": "b1c66bc4f871ca1522cc7d6c6b41b0a12b5a2263b1464ced044e72fddfeac702"
  },
  "chromebook-games": {
-  "date": "2026-12-30",
-  "sha": "14884142f0060f9cdf7c09475662d779cc3e8ce7789d92a9f86c7893cb16d1bc"
+  "date": "2026-12-31",
+  "sha": "76b10f4986d1d11f99f2c5a00967f55d5d850af2890016d154d34ffedbfab745"
  },
  "delete-account": {
   "date": "2026-12-27",
@@ -64,8 +64,8 @@
   "sha": "92d302bda5c41b9615b6fee8ec4ca50b5773b398cd7fef01657bcbee8d851828"
  },
  "shoot-em-up-games": {
-  "date": "2026-12-30",
-  "sha": "aa52d805a8fa6191da9d7655c8cf3132896b2eaf2a6bb42e2ab938270e000740"
+  "date": "2026-12-31",
+  "sha": "265d989524cc47f4fcf81abf7a05bc6211b21b1f626beeb4044417391967de17"
  },
  "space-battle-game": {
   "date": "2026-12-30",
@@ -80,8 +80,8 @@
   "sha": "f6902457a5064e5e134efefb912a10ff8668d8a4f1217f11960ed7597c4200a1"
  },
  "spaceship-games": {
-  "date": "2026-12-30",
-  "sha": "4d91c797ade4ab56a49ba4efe6984021d92006d1d50abbd91785b0ae4637de56"
+  "date": "2026-12-31",
+  "sha": "0ef3049f559a11cdec0913df74bccf52a7cf43f90187d1db8147818d0cd049f8"
  },
  "spaceship-upgrade-game": {
   "date": "2026-12-30",
@@ -96,7 +96,7 @@
   "sha": "1f5adf0cb7379c550ad92f9e775621cd27ffd9946416d7414f24829ecfd9be7a"
  },
  "top-down-space-shooter": {
-  "date": "2026-12-30",
-  "sha": "cf5879c844104200bb1e9bbe5494c239e6628cc05d454b06a3e20241f1d00984"
+  "date": "2026-12-31",
+  "sha": "1abe89b9f50d3bbd7cba9cee9cea387fc4b154f99fae46f0ac4577e6e0b35f16"
  }
 }

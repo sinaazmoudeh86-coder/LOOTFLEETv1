@@ -8,7 +8,7 @@
 - Account: Not needed to start. A free account (Google, Apple or email) saves your fleet to the cloud
 - How it plays: You steer and dodge; your weapons aim and fire on their own. Each level you pick 1 of 3 upgrade cards
 - Content: 18 campaign worlds, 21 hangar ships, 19 weapons, loot in 10 tiers, Campaign Tiers with no cap
-- Play it as: A space shooter, an auto shooter, a bullet heaven or survivors-like game, a roguelite, a spaceship collector, an idle space game or a galaxy conquest game
+- Play it as: A space shooter, a shoot 'em up, an auto shooter, a bullet heaven or survivors-like game, a roguelite, a spaceship collector, a space battle game, an idle space game or a galaxy conquest game
 - Modes: Campaign, Idle Endless, a live 468-system galaxy turf war, a five-pilot Arena, 8-week Tour of Duty seasons
 
 ## Play

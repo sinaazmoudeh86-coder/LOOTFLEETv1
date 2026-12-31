@@ -623,6 +623,69 @@
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1761546285342335/"
+  },
+  {
+   "at": "2026-12-31T13:05-06:00",
+   "date": "2026-12-31",
+   "reel": "reel_19",
+   "format": "tile",
+   "scene": "boss (--endgame, bossat 5.8)",
+   "ship": "sovereign",
+   "tier": 3,
+   "feature": "bosses / 18-world campaign",
+   "hook": "Survive the swarm. Then the boss.",
+   "hook_style": "escalation",
+   "beats": [
+    {
+     "head": "SURVIVE THE SWARM. / THEN THE *BOSS*.",
+     "sub": "Free space survivors game, no download",
+     "screen": "live",
+     "secs": 3.2
+    },
+    {
+     "head": "A SUPERCARRIER / AND ITS *WING*",
+     "sub": "Its fighters hunt down the swarm for you",
+     "screen": "live",
+     "secs": 2.6
+    },
+    {
+     "head": "HERE IT COMES… / *GONE*.",
+     "sub": "Most enemies die in one hit",
+     "screen": "live",
+     "secs": 4.6
+    },
+    {
+     "head": "18 WORLDS. / A BOSS IN *EACH*",
+     "sub": "Clear one sector, then push deeper",
+     "screen": "campaign",
+     "secs": 2.6
+    },
+    {
+     "head": "PLAY *FREE* IN / YOUR BROWSER",
+     "sub": "Or on iPhone and Android. Search Loot Fleet",
+     "screen": "fleet",
+     "secs": 2.8
+    }
+   ],
+   "caption_angle": "escalation + boss kill on screen + free/no-download conversion ending",
+   "tags": [
+    "#lootfleet",
+    "#spaceshooter",
+    "#vampiresurvivorslike",
+    "#freegames",
+    "#webgame",
+    "#gamedev",
+    "#idlegame"
+   ],
+   "experiment": "conversion beat at the end (play free in browser / phone) + 'no download' in the first sub line",
+   "oneshot": 0.931,
+   "hugging_avg": 0.0,
+   "around_avg": 96.7,
+   "fighters": 27,
+   "thumb": "img/fb/reel_19.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/1134170449610688/"
   }
  ]
 }

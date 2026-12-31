@@ -172,3 +172,11 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - Accounts: 0 new in the last 24 h (164 total). Views are up but not turning into sign-ups yet.
 - Changing: keep escalation + boss as the default; next experiment is the caption/first beat naming the "free, no download" angle more directly to push installs.
 - reel_18 (12:24 CST): leviathan, map 3, tier 3, wave 160/0.9 s, rail/arc/missile/flak/prism (+ its signature ring at level 1, so do not claim "every gun maxed" on leviathan), bossat 6.4, 12 s: oneshot 0.932, hugging 0, around 165, 19 fighters. Boss only down to 66% by the end of the boss beat (10.8 s), so the headline became "WATCH IT MELT" instead of "DELETED": with leviathan use bossat about 5 if the story needs the kill. Feature: 19 weapons (counted in WEAP in game.src.html, unlocked by pilot level), hook "STACK THE GUNS. THEN WATCH." + cards and fleet menu beats. Next carriers: hive, slipstream, sovereign.
+
+## Quality rules (Sina 2026-12-31: "do more and better")
+- Default to escalation hooks ("X. Then Y.") with the boss payoff, about 70% of reels; claim hooks only as the experiment.
+- If a headline says the boss dies, the kill must happen inside the clip: the boss must arrive at least 3 s before the boss beat ends (sovereign and hive kill it in about 2 s, leviathan needs about 5 s). Check the boss bar in the still.
+- Leviathan's signature weapon stays at level 1: say how many guns are maxed, never "every gun".
+- Last beat is the conversion beat: free in the browser and on iPhone and Android, no download, search Loot Fleet. Views are not turning into sign-ups yet (0 new accounts on 2026-12-30/31).
+- Check one still per beat before posting, not just the action frame.
+- reel_19 (13:05 CST, extra reel on Sina's "do more and better"): sovereign, map 3, tier 3, wave 150/0.9 s, rail/arc/missile/flak/prism/comet, bossat 5.8, 11.4 s: oneshot 0.931, hugging 0, around 96.7, 27 fighters; boss killed on screen about 1.8 s after arriving ("Target destroyed" at clip 7.6 s). Hook "SURVIVE THE SWARM. THEN THE BOSS." (escalation) + campaign (18 worlds, 18 bosses, counted in MAPS) and a conversion end beat "PLAY FREE IN YOUR BROWSER". Experiment: conversion line in the first sub and last beat.

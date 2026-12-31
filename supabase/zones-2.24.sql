@@ -48,6 +48,11 @@ $$ insert into public.mail_v2(user_id,kind,title,body,img,go,pushed_at) values(p
 create or replace function public.gx_num_v2(n numeric) returns text language sql immutable set search_path='' as
 $$ select case when n>=1e9 then trim(trailing '.' from trim(trailing '0' from to_char(n/1e9,'FM999990.99')))||'B' when n>=1e6 then trim(trailing '.' from trim(trailing '0' from to_char(n/1e6,'FM999990.9')))||'M' else to_char(n,'FM999,999,990') end $$;
 
+-- rival alerts go to Fleet Mail at any hour, but only buzz a phone between 9am and 10pm where the pilot is
+create or replace function public.gx_awake_v2(u uuid) returns boolean language sql stable security definer set search_path='' as
+$$ select extract(hour from (now() at time zone 'UTC')+make_interval(mins=>coalesce((select max(tz_off) from public.push_subs_v2 where user_id=u),-360)))::int between 9 and 21 $$;
+revoke all on function public.gx_awake_v2(uuid) from public,anon,authenticated;
+
 -- ---------------------------------------------------------------- claiming: the zone rules
 do $do$
 declare d text;
@@ -136,7 +141,7 @@ begin
     for r in select distinct t.owner_id from territory_v2 t join gx_zone_v2 z on z.user_id=t.owner_id where t.owner_id<>new.user_id and t.owner_id is distinct from pid and (case when zn=2 then z.deep_at else z.outer_at end) is not null
       and not exists(select 1 from gx_ping_v2 p where p.user_id=t.owner_id and p.kind='zone' and p.at>now()-interval '20 hours') loop
       insert into gx_ping_v2(user_id,kind) values(r.owner_id,'zone') on conflict(user_id,kind) do update set at=now();
-      perform mail_pic_v2(r.owner_id,'war','💰 '||coalesce(new.name,'A pilot')||' just took '||mx||' credits an hour','They claimed '||(new.data->>'sysn')||' in the '||znm||' (ring '||(new.data->>'ring')||'). Its shield drops in 6 hours. Take it from them, or claim the ground around it before they do.',pic,tile);
+      perform mail_pic_v2(r.owner_id,'war','💰 '||coalesce(new.name,'A pilot')||' just took '||mx||' credits an hour','They claimed '||(new.data->>'sysn')||' in the '||znm||' (ring '||(new.data->>'ring')||'). Its shield drops in 6 hours. Take it from them, or claim the ground around it before they do.',pic,tile,gx_awake_v2(r.owner_id));
     end loop;
   elsif pid is not null then
     perform mail_send_v2(pid,'war','⚔ System '||tile||' was taken',
@@ -170,7 +175,7 @@ begin
   for r in select t.owner_id,bool_or(public.cap_near_v2(t.tile_id,i->>'tile')) nx from public.territory_v2 t where t.owner_id<>o
     and not exists(select 1 from public.gx_ping_v2 p where p.user_id=t.owner_id and p.kind='cap' and p.at>now()-interval '20 hours') group by t.owner_id loop
     insert into public.gx_ping_v2(user_id,kind) values(r.owner_id,'cap') on conflict(user_id,kind) do update set at=now();
-    perform public.mail_pic_v2(r.owner_id,'war',p_title,p_lead||' '||case when r.nx then 'You hold a system right next to it, so you can attack now.' else 'Take one of the six systems around '||(i->>'sys')||' (ring '||(i->>'ring')||') and you can lay siege.' end||' If the city falls and is not won back in 48 hours, every part inside is gone.','img/dc/cap-siege.jpg',i->>'tile');
+    perform public.mail_pic_v2(r.owner_id,'war',p_title,p_lead||' '||case when r.nx then 'You hold a system right next to it, so you can attack now.' else 'Take one of the six systems around '||(i->>'sys')||' (ring '||(i->>'ring')||') and you can lay siege.' end||' If the city falls and is not won back in 48 hours, every part inside is gone.','img/dc/cap-siege.jpg',i->>'tile',public.gx_awake_v2(r.owner_id));
   end loop;
 end $$;
 

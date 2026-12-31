@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-30",
-  "sha": "d1ec144dd5e1f2d5ad927ebfbac85ab2506404935504e83cf17307ed471159d2"
+  "date": "2026-12-31",
+  "sha": "c20c2f546bf313307ba2317f86f7052e23884b07a8ee3f1736f6e755bcce9e71"
  },
  "auto-shooter-game": {
   "date": "2026-12-30",
@@ -24,12 +24,12 @@
   "sha": "fa0c4fdaae8d8eb190ecf0c9e48a4e5b181f28be85344cfdb4aa9be64b4c294c"
  },
  "free-space-games": {
-  "date": "2026-12-30",
-  "sha": "dc81898068235a27325c7569b3eab85f28190df5ce1281eefe77e1a96a8172c2"
+  "date": "2026-12-31",
+  "sha": "5069af0faafd603c59566da9ccf96cffdfdfd45cd09fcdcb3d6ccbc4b755e831"
  },
  "galaxy-conquest-game": {
-  "date": "2026-12-30",
-  "sha": "d2ba8aee6836a0cb0db3d3e6df6528ee583ed8600b7ff639da4ada6cb38f40e7"
+  "date": "2026-12-31",
+  "sha": "0f6dffa90c24efc33386c029af6d6d5b633aa8c0aa17c0bb995aeb43b55fb1be"
  },
  "game": {
   "date": "2026-12-30",

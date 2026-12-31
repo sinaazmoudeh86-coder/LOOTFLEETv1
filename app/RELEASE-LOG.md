@@ -6,6 +6,7 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Track / status | Notes |
 |---|---|---|---|---|
+| 2026-12-31 | 2.0.12 (code 2019) | 2.22.0 | internal, draft (uploaded) | Run 52988625176. Production promotion pending: no Chrome in this run. Supersedes 2.0.11 (never promoted). If 2.0.10's review is done, promote library bundle 2019 to production in Play Console (full rollout, release notes from app/play-listing/whatsnew/whatsnew-en-US) and send for review. |
 | 2026-12-30 | 2.0.11 (code 2018) | 2.21.4 | internal, draft (uploaded) | Run 52778324087. Production promotion pending: no Chrome in this run. 2.0.10 was sent for Google review early Dec 30; once that review is done, promote library bundle 2018 to production in Play Console (full rollout, release notes from app/play-listing/whatsnew/whatsnew-en-US) and send for review. |
 | 2026-12-29 | 2.0.10 (code 2017) | 2.21.3 | production, sent for Google review (Dec 30, early morning CT) | Run 52549995948. Promoted by hand from library bundle 2017, full rollout. |
 | 2026-12-28 | 2.0.9 (code 2016) | 2.21.0 | LIVE in production (approved Dec 28) | Run 52323595862. 2.0.8 is live. Promoted by hand in Play Console from library bundle 2016: full rollout, release notes from app/play-listing/whatsnew/whatsnew-en-US. |
@@ -22,6 +23,7 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Status | Notes |
 |---|---|---|---|---|
+| 2026-12-31 | 2.0.12 (build 2028) | 2.22.0 | uploaded, not submitted | Run 52988627832 on macos-15-intel, upload succeeded (same notice 90725 about the iOS 27 SDK). Submission pending: no browser in this run. Supersedes 2.0.11 (build 2027, never submitted). Nothing is in review, so once Sina signs in to App Store Connect: rename the prepared 2.0.10 page to 2.0.12 (or create 2.0.12), attach build 2028, What's New below, release automatically, finish the iPad preview, then Add for Review. |
 | 2026-12-30 | 2.0.11 (build 2027) | 2.21.4 | uploaded, not submitted | Run 52778328243 on macos-15-intel, upload succeeded (same notice 90725 about the iOS 27 SDK). Submission pending: no browser in this run. Nothing is in review (2.0.10 was never submitted), so once Sina signs in to App Store Connect, the prepared 2.0.10 page can be renamed to 2.0.11 with build 2027 attached (or create 2.0.11), What's New below, release automatically, then Add for Review. |
 | 2026-12-29 | 2.0.10 (build 2026) | 2.21.3 | version page prepared, NOT submitted: App Store Connect signed out before the iPad preview went in | Run 52460165370. Build 2026 attached, What's New written, iPhone app preview (sizzle reel) uploaded as the first tile. Left to do once Sina signs in: add zz-sizzle-ipad.mp4 (reel-media branch) as the iPad 13" preview, set both poster frames to about 2 s, then Add for Review. Do not build another 2.0.10. |
 | 2026-12-28 | 2.0.9 (build 2025) | 2.21.0 | LIVE (Ready for Distribution, Dec 28 evening CT) | Run 52323599842 on macos-15-intel, upload succeeded (same Apple notice 90725 about the iOS 27 SDK from April 2027). Review notes updated: the app opens straight into a training flight. 2.0.8 is live. |
@@ -62,6 +64,14 @@ Waiting on Sina:
 - Trailers: both files were delivered to Sina; the YouTube upload (needed for the Play listing video) and the App Store preview upload are his, because the files are larger than the 3.8 MB the browser tool can upload.
 - App Store Connect shows two notices for China mainland distribution, both due by Jan 31, 2027: a security assessment and an AI-generated content (AIGC) services declaration.
 - Play target audience (18 and over only today, set Jun 30), the trader status declaration (due Feb 2027) and the Korea rating number in App Store Connect.
+
+## What's New (2026-12-31, app 2.0.12 / game 2.22.0)
+
+- Your fleet now has a place on the galaxy map, right where it last fought
+- Warping far from your fleet costs more, so a solid home zone pays off
+- Systems that touch your zone are free to cross
+- Move your fleet to any system you hold
+- Small fixes and polish
 
 ## What's New (2026-12-30, app 2.0.11 / game 2.21.4)
 

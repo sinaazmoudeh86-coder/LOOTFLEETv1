@@ -50,6 +50,7 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 | /auto-shooter-game | auto shooter game | auto-firing weapons |
 | /mobile-space-shooter | mobile space shooter | play on phone, touch controls |
 | /top-down-space-shooter | top down space shooter | top-down shooter 3D, browser |
+| /space-rpg-game | space RPG game (since 12-31) | free space RPG, space action RPG browser |
 
 ## Baseline (2026-12-21)
 - GA4 (property 571157020), last 28 days: 18 sessions, 100% Direct, 0 Organic.

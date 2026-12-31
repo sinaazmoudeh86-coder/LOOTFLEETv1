@@ -76,6 +76,10 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | Windows Report "50 best browser games" list | READY TO POST, tip form (2026-12-31) | - |
 | Gaming.net "Best survival games on iOS & Android" | READY TO POST, contact form (2026-12-31) | - |
 | TapTap | NEEDS SINA DECISION (agreement terms; needs Android APK) (2026-12-31) | - |
+| YagmanX (Twitch streamer) indie game form | READY TO POST (2026-12-31) | - |
+| GuruGamer "Top 10 roguelike games on mobile" | READY TO SEND (2026-12-31) | - |
+| VGTimes "28 best mobile roguelikes" | READY TO POST, feedback form (2026-12-31) | - |
+| IndieGameInn (YouTube) | NEEDS SINA (he records a gameplay video) (2026-12-31) | - |
 
 ---
 
@@ -1021,4 +1025,44 @@ No new subs this run; the calendar in item 57 stands (next: r/iosgaming on Sat 2
 
 ### Blocked on CAPTCHA/password
 Nothing new. Earlier blocks (TIGSource, Bluesky, HTML5 Game Devs) still need Sina to sign up.
+
+## 2026-12-31 (live request from Sina: "do more", 14:40 CST)
+Context: Sina turned on "Require this computer" for this task, the SEO, daily report and app release tasks today, so from 2027-01-01 runs have Claude in Chrome on his PC. Use Claude in Chrome (not the built-in browser, which is signed out). This session was still cloud-only, so these are drafts for tomorrow's run.
+
+### 63. YagmanX's Indie Game Appreciation Form (Twitch streamer): READY TO POST
+- Twitch streamer YagmanX (twitch.tv/YagmanX) plays indie games submitted through https://www.surveymonkey.com/r/9FR8T56 ; no guarantee it gets played, no fee or terms seen. Submit once.
+- Fields: Game title "Loot Fleet"; Developer "Sina (solo dev)"; Link https://lootfleet.com ; Developer social: the Loot Fleet YouTube channel (@LootFleetGame); Genre "Survivors-like / roguelite space shooter (3D)"; Key/access "Free in the browser, no download; first flight needs no account. Also free on iPhone: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473"; Other info "Press kit with screenshots, video and logo: https://lootfleet.com/press . A run lasts a few minutes, so it fits a quick segment on stream."
+
+### 64. GuruGamer, "Top 10 Roguelike Games to Play on Mobile 2026": READY TO SEND (one email)
+- By John Drake, published 2026-09-28 (https://gurugamer.com/mobile-games/top-10-roguelike-games-to-play-on-mobile-2026-27363). Site contact: gurugamerin@gmail.com (footer). Send once from rafeekiwins@gmail.com.
+- Subject: "For John Drake: a free mobile roguelite for your top 10 list (Loot Fleet)"
+- Body:
+  "Hi John,
+
+  I'm Sina, the solo developer of Loot Fleet. I read your Top 10 Roguelike Games to Play on Mobile and wanted to suggest my game for an update or a future list.
+
+  Loot Fleet is a free neon 3D survivors-like in space: you steer, your weapons fire on their own, and every level-up offers three upgrade cards. Each run builds toward a boss; between runs you equip loot and upgrade one of 21 ships. No ads in the middle of runs, and it's free to play.
+
+  iPhone: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473
+  Browser (no download): https://lootfleet.com
+  Press kit: https://lootfleet.com/press
+
+  Android is coming soon. Thanks for reading, and no worries if it isn't a fit.
+
+  Sina"
+- Before sending, check the claim "No ads in the middle of runs" against the current game (src/game.src.html); drop that sentence if unsure.
+
+### 65. VGTimes, "28 Best Roguelike and Roguelite Games for Mobile": READY TO POST (feedback form, once)
+- By Anastasiia Sokolova, published 2026-10-12 (https://vgtimes.com/top-and-the-best/170779-best-mobile-roguelike-games.html). Route: the site feedback form https://vgtimes.com/index.php?do=feedback (not yet seen; if it has a CAPTCHA, stop and note it).
+- Subject: "Suggestion for '28 Best Roguelike and Roguelite Games for Mobile'"
+- Message: "Hello, a suggestion for Anastasiia Sokolova's list of the best mobile roguelikes. I'm the solo developer of Loot Fleet, a free 3D survivors-like space shooter on iPhone (Android coming): weapons fire on their own, you pick one of three upgrades each level, fight a boss each run, and upgrade your ship with loot between runs. App Store: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473 . It also plays free in the browser: https://lootfleet.com . Press kit: https://lootfleet.com/press . Thank you! Sina"
+
+### 66. IndieGameInn (YouTube channel @indiegameinn): NEEDS SINA (a video from him)
+- The channel publishes gameplay videos that developers record themselves (no trailers or devlogs). Free. Rules from the owner's itch.io post (https://itch.io/t/6519176/a-new-free-platform-to-show-indie-games-to-players, June 2026): title starts "[INNDEV – <nickname>]", and the video must say "Thank you IndieGameInn for releasing this video." Submission is a Google Form linked in that thread. The full rules are on the channel; read them first.
+- Sina: if you want it, record 3-5 minutes of real gameplay (a full run to the boss), add that line at the end, and a run with a browser can fill in the form. The channel looked quiet after August 2026, so it's low priority.
+
+### Checked and left out
+- play-best-games.com (PlayCanvas forum, 2020): stale one-person portal that needs its own API for browser games.
+- "Global Indie Game (p)review questionnaire" and the marketingforgames.com Tally form: creator directories, not game submissions.
+- LoreMistress spotlight form: tabletop games only.
 

@@ -24,6 +24,7 @@ Replace guesses with real Search Console queries as soon as a run has Chrome (Pe
 | 15 | What are free space shooter games for iPhone? | best | /mobile-space-shooter (SERP is App Store listings; page targets the browser/phone angle) | yes |
 | 16 | What are auto-shooter games where the weapons fire by themselves? | best | /auto-shooter-game | yes |
 | 17 | What are free space roguelite games I can play online? | best | /roguelite-games (retargeted 12-28) | yes |
+| 18 | What is a free space RPG I can play in my browser? | best | /space-rpg-game (added 12-31) | yes |
 
 ## Weekly citation log
 | Week | Questions checked | Cited (which) | Who was cited instead |

@@ -8,7 +8,7 @@
 - Account: Not needed to start. A free account (Google, Apple or email) saves your fleet to the cloud
 - How it plays: You steer and dodge; your weapons aim and fire on their own. Each level you pick 1 of 3 upgrade cards
 - Content: 18 campaign worlds, 21 hangar ships, 19 weapons, 10 defensive systems, loot in 10 tiers, Campaign Tiers with no cap
-- Play it as: A space shooter, a shoot 'em up, an auto shooter, a bullet heaven or survivors-like game, a roguelite, a spaceship collector, a space battle game, an idle space game or a galaxy conquest game
+- Play it as: A space shooter, a shoot 'em up, an auto shooter, a bullet heaven or survivors-like game, a roguelite, a space RPG, a spaceship collector, a space battle game, an idle space game or a galaxy conquest game
 - Modes: Campaign, Idle Endless, a live 468-system galaxy turf war, a five-pilot Arena, 8-week Tour of Duty seasons
 
 ## Play
@@ -37,6 +37,7 @@
 - [Auto Shooter Game: Free 3D Space Shooter Online](https://lootfleet.com/auto-shooter-game): A free auto shooter game in your browser. In Loot Fleet your weapons aim and fire on their own: you steer, dodge the swarm and pick upgrades. No download.
 - [Mobile Space Shooter: Play Free on Your Phone](https://lootfleet.com/mobile-space-shooter): A free mobile space shooter that runs in your phone browser: drag to steer, your guns fire on their own. No download, or get the iPhone and Android apps.
 - [Top-Down Space Shooter: Free 3D Game in Your Browser](https://lootfleet.com/top-down-space-shooter): A free top-down space shooter in 3D. Steer from above, dodge swarms and telegraphed boss beams while your guns auto-fire. Browser or phone, no download.
+- [Space RPG Game: Free 3D Action RPG in Your Browser](https://lootfleet.com/space-rpg-game): A free space RPG you play in your browser. Level up your pilot, loot parts in ten rarity tiers, upgrade 21 ships and push harder Campaign Tiers. No download.
 
 ## Optional
 

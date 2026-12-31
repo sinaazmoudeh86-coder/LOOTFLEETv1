@@ -71,6 +71,11 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | MobyGames (catalog, iPhone/Android entry) | DRAFT: check sign-in first (2026-12-31) | https://www.mobygames.com/info/contribute/ |
 | Reddit r/playmygame, r/IndieDev, r/indiegames | DRAFT for Sina; rules not verified (2026-12-31) | - |
 | GitHub repo "About" website field | NEEDS SINA: still shows lootflee-tv1.vercel.app (2026-12-31) | https://github.com/sinaazmoudeh86-coder/LOOTFLEETv1 |
+| IndieDEV.space 4 Year Jam (itch.io) | READY TO POST (2026-12-31) | https://itch.io/jam/indiedevspace |
+| Pro Game Guides "Best Browser Games" list | READY TO SEND (2026-12-31) | - |
+| Windows Report "50 best browser games" list | READY TO POST, tip form (2026-12-31) | - |
+| Gaming.net "Best survival games on iOS & Android" | READY TO POST, contact form (2026-12-31) | - |
+| TapTap | NEEDS SINA DECISION (agreement terms; needs Android APK) (2026-12-31) | - |
 
 ---
 
@@ -966,3 +971,54 @@ Read each sub's sidebar the day you post. Don't cross-post the same text, reply 
 | Mon 2027-01-25 | r/AndroidGaming (weekly dev thread if the sidebar requires it) | item 43 |
 | Thu 2027-01-28 | r/indiegames (30 s gameplay clip) | item 51 |
 After a month, post updates only when there is real news (a big patch, a new mode), in the subs where the first post did well.
+
+## 2026-12-31 (scheduled run, 19:44 UTC)
+No browser or Gmail tools in this cloud run (not linked to Sina's computer). No accounts were made, nothing was posted, Gmail was not touched. Everything below is READY TO POST / READY TO SEND for the next run with a browser. Still pending from earlier runs and needing a browser: Game Jolt and IndieDB accounts, items 45-50 and 54. GA4 referrers (property 571157020): not checked; there's no GA4 access in this session.
+
+### 58. IndieDEV.space 4 Year Jam (itch.io): READY TO POST
+- What it is: a long-running itch.io jam for tiny teams by Lost Astronaut Studios, open 2025-02-01 to 2028-04-20 (https://itch.io/jam/indiedevspace, read from a stored copy dated 2026-12-10). Already-released games are explicitly welcome ("games already available"), must be polished and "friendly", from solo devs or small teams with little marketing. No fee, no prize, no rights or exclusivity terms seen. Peer voting ("Worth Playing"), "Best in Show", "Love Letter" picks.
+- Next browser run (signed in as "lootfleet" on itch.io): re-read the jam page for current rules first; if they still match, click "Join Jam", then "Submit your project" and pick https://lootfleet.itch.io/loot-fleet. Fill the marketing fields with the "Short" description from portal-kit/LISTING.md and link https://lootfleet.com/press. Don't post in their Discord just to drop a link.
+- Submission note (if the form has a free-text field): "Solo-dev project. Loot Fleet is a free neon 3D survivors-like in space: you steer, the guns fire themselves, every level-up offers three cards, and between runs you equip loot and upgrade your ship. Plays in the browser, also on iPhone. Made by one person with no marketing budget, which seemed like exactly the spirit of this jam."
+
+### 59. Pro Game Guides, "Best Browser Games in 2026 (No Download)": READY TO SEND (one email)
+- List by Bianca Versoza and Nebojša Prijić (Managing Editor), updated 2026-11-16, "added one more game" (https://progameguides.com/lists/best-browser-games/). Their contact page gives contact (@) progameguides.com for editorial (https://progameguides.com/contact-us/). Send once from rafeekiwins@gmail.com.
+- Subject: "A free 3D browser game for your Best Browser Games list: Loot Fleet"
+- Body:
+  "Hi Nebojša and Bianca,
+
+  I'm Sina, the solo developer of Loot Fleet, and I saw your Best Browser Games list was refreshed in November. I'd like to suggest my game for a future update.
+
+  Loot Fleet is a free neon 3D space shooter that runs in the browser with no download: you steer a starfighter, the weapons fire on their own, and every level-up offers three upgrade cards, in the style of Vampire Survivors. Between runs you equip loot in ten tiers and upgrade your ship, and there's a live galaxy territory war between player alliances. The first flight needs no account.
+
+  Play: https://lootfleet.com
+  Press kit (screenshots, video, logo, facts): https://lootfleet.com/press
+
+  It's also on iPhone if you cover mobile. Thanks for reading, and no worries if it isn't a fit.
+
+  Sina
+  Loot Fleet"
+
+### 60. Windows Report, "50 All-Time Best Browser Games": READY TO POST (their tip form, once)
+- List by Afam Onyimadu, last updated 2025-10-05 though titled 2026, so a refresh may be due (https://windowsreport.com/best-browser-games-all-time/). No email shown; the "Tip us" form is the route (https://windowsreport.com/tip-us/). Fields: name, email (rafeekiwins@gmail.com), subject, message. If the form has a CAPTCHA, stop and note it for Sina.
+- Subject: "Game suggestion for '50 All-Time Best Browser Games': Loot Fleet"
+- Message: "Hi Windows Report team, a suggestion for Afam Onyimadu's '50 All-Time Best Browser Games' list when it's next updated. I'm the solo developer of Loot Fleet, a free 3D space shooter that runs in any browser on Windows with no download or install: you fly a neon starfighter, the guns fire themselves, and you pick upgrades each level in the style of Vampire Survivors, then equip loot between runs. First flight needs no account. Play: https://lootfleet.com . Press kit with screenshots and video: https://lootfleet.com/press . Thanks! Sina"
+
+### 61. Gaming.net, "10 Best Survival Games on iOS & Android": READY TO POST (contact form, once)
+- Mobile list by Amar Roy, published 2026-10-18, updated 2026-12-17 (https://www.gaming.net/best-survival-games-on-ios-android/). Route: https://www.gaming.net/contact-us/ (name, email, subject, message). Stop at any CAPTCHA.
+- Subject: "Suggestion for Amar Roy's mobile survival list: Loot Fleet (free, iPhone)"
+- Message: "Hi, I'm Sina, the solo developer of Loot Fleet. I'd like to suggest it to Amar Roy for the '10 Best Survival Games on iOS & Android' list, or a future survivors-like roundup. It's a free neon 3D space shooter in the Vampire Survivors mould: survive the swarm with weapons that fire on their own, choose one of three upgrade cards each level, and beat the boss; between runs you equip loot and upgrade one of 21 ships. iPhone: https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473 (Android is coming; it also plays free in the browser at https://lootfleet.com). Press kit: https://lootfleet.com/press . Thanks for considering it! Sina"
+
+### 62. TapTap: NEEDS SINA DECISION (agreement terms), and waits for the Android build
+- TapTap lists Android games and takes APK uploads only (https://developer.taptap.io/docs/store/store-creategame); iOS and web aren't covered, so nothing can be listed until the Android build exists.
+- The developer agreement (https://developer.taptap.io/docs/store/store-devagreement, dated 2021-12-29) has no listing fee or revenue share for free games and a non-exclusive licence, but it does have binding terms: the TapTap version must never be older than on any other Android store (6.10); if you stop updating, TapTap may update the game itself (7.5); taking the game down needs 90 days' written notice (9.1). Per the standing limits, a run won't accept these. Sina: say yes or no once Android is live.
+
+### Checked and left out
+- GOG submission: PC games only.
+- FRVR's "Best Browser Games" guide: FRVR runs its own games and no developer-submission route was found; not pitched.
+
+### Reddit drafts for Sina
+No new subs this run; the calendar in item 57 stands (next: r/iosgaming on Sat 2027-01-02 with item 19).
+
+### Blocked on CAPTCHA/password
+Nothing new. Earlier blocks (TIGSource, Bluesky, HTML5 Game Devs) still need Sina to sign up.
+

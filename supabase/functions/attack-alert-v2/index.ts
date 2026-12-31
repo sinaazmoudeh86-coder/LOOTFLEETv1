@@ -8,7 +8,7 @@
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 import webpush from 'npm:web-push@3.6.7';
 
-const VER = '2.2.1';
+const VER = '2.3.0';
 const NANO = false; // Nanocores and Prism Ingots are switched off in the game for now: no ingot wording or art in pushes
 const KEY = Deno.env.get(['FEED', 'KEY'].join('_')) ?? '';
 const FCM_SA = Deno.env.get(['FCM', 'SERVICE', 'ACCOUNT'].join('_')) ?? '';
@@ -159,20 +159,24 @@ Deno.serve(async (req) => {
     const victim = e.data?.prev_id;
     if (victim && victim !== e.user_id) {
       const tile = String(e.data.tile ?? '');
-      sent += await notify(victim, { title: `⚔ ${esc(e.name)} took System ${tile}`, body: `${esc(e.name)} broke your guardian with a ${String(e.data.ship || 'ship')} (power ${e.data.power ?? '?'}). Warp back and retake it when the shield drops.`, url: `/game?sys=${encodeURIComponent(tile)}`, tag: `loss-${tile}`, image: ART('breach.jpg') });
+      const zn = +e.data.zone || 0;
+      if (zn) { const nm = String(e.data.sysn || 'a system').replace(/[^A-Za-z ]/g, ''), mx = (+e.data.max || 0).toLocaleString('en-US');
+        sent += await notify(victim, { title: `💥 You just lost ${mx} credits an hour`, body: `${esc(e.name)} took ${nm} in the ${zn === 2 ? 'Deep Void' : 'Outer Reach'}. Win it back at the local price for the next 24 hours, once its shield drops.`, url: `/game?sys=${encodeURIComponent(tile)}`, tag: `loss-${tile}`, image: ART(zn === 2 ? 'zone-deep.jpg' : 'zone-outer.jpg') });
+      } else sent += await notify(victim, { title: `⚔ ${esc(e.name)} took System ${tile}`, body: `${esc(e.name)} broke your guardian with a ${String(e.data.ship || 'ship')} (power ${e.data.power ?? '?'}). Warp back and retake it when the shield drops.`, url: `/game?sys=${encodeURIComponent(tile)}`, tag: `loss-${tile}`, image: ART('breach.jpg') });
     }
     await db.from('feed_v2_events').update({ alerted_at: new Date().toISOString() }).eq('id', e.id);
   }
   // 2) Fleet Mail: rewards, titan builds and defense reports become push notifications (losses already pushed above)
   let mailed = 0;
-  try { const { data: ms } = await db.from('mail_v2').select('id,user_id,kind,title,body,reward').is('pushed_at', null).gt('created_at', since).order('id').limit(100);
+  try { const { data: ms } = await db.from('mail_v2').select('id,user_id,kind,title,body,reward,img,go').is('pushed_at', null).gt('created_at', since).order('id').limit(100);
     for (const m of ms ?? []) {
       await db.from('mail_v2').update({ pushed_at: new Date().toISOString() }).eq('id', m.id);
       if (m.kind === 'war' && /was taken|You captured/.test(m.title)) continue;
       if (m.kind === 'system' && !m.reward) continue;
       const rw = m.reward || {}, bits = [rw.cr ? `${Math.round(rw.cr).toLocaleString()} credits` : '', NANO && rw.ing ? `◭ ${rw.ing} ingots` : '', rw.part != null ? 'a rare part' : ''].filter(Boolean).join(' + ');
-      const img = m.kind === 'titan' ? ART('titan-aurelion.jpg') : /Breach/.test(m.title) ? ART('breach.jpg') : m.kind === 'war' ? ART('rank-3.png') : NANO && rw.ing ? ART('ingot.png') : ART('wealth.png');
-      mailed += await notify(m.user_id, { title: m.title.slice(0, 80), body: (bits ? `📬 ${bits} waiting in Fleet Mail. ` : '') + String(m.body || '').slice(0, 140), url: '/game?mail=1', tag: `mail-${m.id}`, image: img });
+      const own = /^img\/[\w\/-]+\.(jpg|webp|png)$/.test(m.img || '') ? `https://lootfleet.com/${m.img}` : '', to = /^-?\d{1,2},-?\d{1,2}$/.test(m.go || '') ? `/game?sys=${encodeURIComponent(m.go)}` : m.go === 'gal' ? '/game?tab=gal' : '/game?mail=1';
+      const img = own ? own : m.kind === 'titan' ? ART('titan-aurelion.jpg') : /Breach/.test(m.title) ? ART('breach.jpg') : m.kind === 'war' ? ART('rank-3.png') : NANO && rw.ing ? ART('ingot.png') : ART('wealth.png');
+      mailed += await notify(m.user_id, { title: m.title.slice(0, 80), body: (bits ? `📬 ${bits} waiting in Fleet Mail. ` : '') + String(m.body || '').slice(0, 140), url: to, tag: `mail-${m.id}`, image: img });
     } } catch (err) { console.error('mail push', String(err).slice(0, 160)); }
   // 3) engagement, every 15 minutes
   let eng = { nudged: 0 };

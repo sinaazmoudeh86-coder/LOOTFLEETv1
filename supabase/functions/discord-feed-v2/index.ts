@@ -1,7 +1,7 @@
 // discord-feed-v2 · Loot Fleet live feed -> Discord (see supabase/discord-feed-v2.sql)
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
-const VER = '2.1.0';
+const VER = '2.2.0';
 const GIPHY = Deno.env.get(['GIPHY', 'API', 'KEY'].join('_')) ?? '';
 const MAX_BATTLES = 3;
 const NANO = false; // Nanocores are switched off in the game for now: their feed events are retired without a post
@@ -32,9 +32,9 @@ const COLOR: Record<string, number> = {
   capture: 0xff2e63, steal: 0xff2e63, conquer: 0x3df0ff, singularity: 0xb46bff, tier: 0xe8ff5a,
   level: 0x5d8bff, loot: 0xff4fd8, ship: 0x7dff6a, new_pilot: 0x8a93a8, throne: 0xffd23d, digest: 0x3df0ff, sitrep: 0xff7af5,
   arena_rank: 0x5affd0, nano: 0xff4fd8, god_roll: 0xfff06a, wealth: 0xffc94a, titan_order: 0xffd36a, titan_launch: 0xffd36a, breach_lead: 0xff3d5e, breach_results: 0xff9a3d,
-  cap_found: 0xffb35c, cap_ready: 0x4f78ff, cap_assault: 0xff2a3a, cap_repelled: 0x4f78ff, cap_taken: 0xff1f3a, cap_timer: 0xff9a2a, cap_retaken: 0x4f78ff, cap_destroyed: 0x8a1020, cap_parts: 0x7f9dff, cap_launch: 0xe0dacd,
+  cap_found: 0xffb35c, cap_ready: 0x4f78ff, cap_assault: 0xff2a3a, cap_repelled: 0x4f78ff, cap_taken: 0xff1f3a, cap_timer: 0xff9a2a, cap_retaken: 0x4f78ff, cap_destroyed: 0x8a1020, cap_parts: 0x7f9dff, cap_launch: 0xe0dacd, cap_forge: 0xffb35c, cap_open: 0xff2a3a, zone_open: 0xffb347, zone_launch: 0xff6ae0,
 };
-const PRIO: Record<string, number> = { cap_launch: 120, cap_taken: 118, cap_destroyed: 117, cap_retaken: 116, cap_timer: 114, cap_assault: 112, cap_repelled: 111, cap_ready: 110, cap_found: 109, cap_parts: 108, breach_results: 99, titan_launch: 98, breach_lead: 97, titan_order: 92, wealth: 70, arena_rank: 72, nano: 65, god_roll: 62, singularity: 100, throne: 95, steal: 90, loot: 80, tier: 75, conquer: 60, capture: 50, ship: 45, level: 40, new_pilot: 10 };
+const PRIO: Record<string, number> = { zone_launch: 125, cap_launch: 120, cap_open: 113, cap_forge: 107, zone_open: 106, cap_taken: 118, cap_destroyed: 117, cap_retaken: 116, cap_timer: 114, cap_assault: 112, cap_repelled: 111, cap_ready: 110, cap_found: 109, cap_parts: 108, breach_results: 99, titan_launch: 98, breach_lead: 97, titan_order: 92, wealth: 70, arena_rank: 72, nano: 65, god_roll: 62, singularity: 100, throne: 95, steal: 90, loot: 80, tier: 75, conquer: 60, capture: 50, ship: 45, level: 40, new_pilot: 10 };
 
 const pickG = (a: string[]) => a[Math.floor(Math.random() * a.length)];
 const esc = (s: unknown) => String(s ?? 'A pilot').replace(/[*_~`|>@#\\]/g, '').slice(0, 24) || 'A pilot';
@@ -42,7 +42,11 @@ const fmt = (n: number) => n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : n >= 1e6 ? (n
 // Capitol City: every event is its own post with the city's picture. @here only when a city falls, in its last six hours, and when an Imperion launches.
 const CAP_PING = new Set(['cap_taken', 'cap_timer6', 'cap_timer1', 'cap_launch']);
 const capPing = (e: Ev) => CAP_PING.has(e.kind === 'cap_timer' ? 'cap_timer' + e.data?.left : e.kind);
-const tile = (id: string) => { const [q, r] = String(id).split(',').map(Number); const ring = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); return `System ${id} · ring ${ring}`; };
+const tile = (id: string) => { const [q, r] = String(id).split(',').map(Number); const ring = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); return `System ${id} · ${ring > 14 ? 'Deep Void, ' : ring > 12 ? 'Outer Reach, ' : ''}ring ${ring}`; };
+const MAPURL = (t: unknown) => `${PLAY}?sys=${encodeURIComponent(String(t ?? ''))}`;
+const CPT: Record<string, string> = { keel: 'Ancestral Keel', drive: 'Exodus Drive', core: 'Captive Star', plate: 'Ivory Bulwark', hangar: 'Vault Hangars', lens: 'Judgment Lens', bridge: 'Throne District', aegis: 'Aegis Emitters', crown: 'Crown of Six', seal: 'Sovereign Seal' };
+const made = (m: any) => Object.entries(m ?? {}).map(([k, n]) => `${n}× ${CPT[k] ?? 'part'}`).join(', ');
+const ZONE = [null, { n: 'Outer Reach', m: 4, c: 0xffb347, img: 'zone-outer.jpg' }, { n: 'Deep Void', m: 12, c: 0xff6ae0, img: 'zone-deep.jpg' }] as const;
 
 const capAt = (d: any) => `**${esc(d.sys) || 'the outer rings'}** (${tile(d.tile)})`;
 const ts = (x: unknown) => Math.floor((Date.parse(String(x)) || Date.now()) / 1000);
@@ -54,7 +58,23 @@ function embedFor(k: string, who: string, d: any, evs: Ev[]): Embed | null {
   const foot = { text: 'Loot Fleet · lootfleet.com' };
   const base = (title: string, desc: string, ship?: string, extra: Record<string, unknown> = {}) =>
     ({ _p: PRIO[k] ?? 0, color: COLOR[k] ?? 0x3df0ff, title, description: desc, url: PLAY, footer: foot, timestamp: evs[evs.length - 1].created_at, ...(SHIP_IMG(ship) ? { thumbnail: { url: SHIP_IMG(ship) } } : {}), ...extra });
+  // everything a rival needs to know about a Capitol: parts, forge lines, what is at stake, who is next to it, and a link that opens the map on it
+  const capFields = () => {
+    const p = Math.max(0, Math.min(250, +d.parts || 0)), foe = (d.nb_foe ?? []) as string[], fil = p ? Math.max(1, Math.round(p / 12.5)) : 0;
+    return [
+      { name: `Imperion · ${p}/250 parts`, value: `\`${'█'.repeat(fil)}${'░'.repeat(20 - fil)}\` ${Math.floor(p / 2.5)}%`, inline: false },
+      { name: 'In the forge', value: (d.lines ?? []).length ? (d.lines as any[]).map(l => `**${l.n}× ${CPT[l.comp] ?? 'part'}** · done <t:${ts(l.ready)}:R>`).join('\n') : 'Nothing right now', inline: true },
+      { name: 'At stake', value: `**${fmt(+d.stake || 0)}** credits of parts\n+5M to the first pilot who breaks it`, inline: true },
+      { name: 'Can it be attacked?', value: d.open ? '🔴 **Yes, right now.** No shield.' : d.shield ? `🛡 Shielded until <t:${ts(d.shield)}:t> (<t:${ts(d.shield)}:R>)` : 'Not yet', inline: false },
+      { name: 'Way in', value: `${foe.length ? `**${foe.map(esc).join(', ')}** ${foe.length === 1 ? 'is' : 'are'} already next to it. ` : ''}${+d.nb_own >= 6 ? 'All 6 neighbors belong to the owner: break one first.' : `The owner holds ${+d.nb_own || 0} of the 6 systems around it: take one of the others and lay siege.`}`, inline: false },
+      { name: 'Location', value: `[📍 **${esc(d.sys)}** · ring ${d.ring} · open it on the map](${MAPURL(d.tile)})`, inline: false },
+    ]; };
   switch (k) {
+    case 'cap_forge': return { ...base(d.open ? `🎯 GO ATTACK ${who.toUpperCase()}'S CAPITOL · A SUPER TITAN IS BEING BUILT` : `⚒ ${who} IS BUILDING A SUPER TITAN`, `**${who}** just started forging **${made(d.made)}** in ${capAt(d)}.${d.open ? `\n**The city has no shield. Stop it before the Imperion flies.**` : ''}`), url: MAPURL(d.tile), fields: capFields(), thumbnail: { url: `${SITE}/img/cap/${CPT[Object.keys(d.made ?? {})[0]] ? Object.keys(d.made)[0] : 'keel'}.webp` } };
+    case 'cap_open': return { ...base(`🎯 SHIELD DOWN · ${who.toUpperCase()}'S CAPITOL CAN BE ATTACKED`, `The shield over **${who}**'s city in ${capAt(d)} just dropped.`), url: MAPURL(d.tile), fields: capFields(), thumbnail: { url: ART('cap-siege.jpg') } };
+    case 'zone_open': { const z = ZONE[+d.zone === 2 ? 2 : 1]!;
+      return { ...base(`${+d.zone === 2 ? '🟣' : '🟠'} ${who.toUpperCase()} CAN ENTER THE ${z.n.toUpperCase()}`, `**${who}** ${+d.zone === 2 ? `holds **${d.inner}** inner and **${d.outer}** Outer Reach systems` : `holds **${d.inner}** systems in the inner rings`}, so ${+d.zone === 2 ? 'ring 15 is' : 'rings 13 and 14 are'} open to them.\nEvery system there pays **×${z.m}**: up to **${(+d.max || 0).toLocaleString('en-US')} credits an hour** from one.`), color: z.c, image: { url: ART(z.img) } }; }
+    case 'zone_launch': return { ...base('🌌 TWO NEW ZONES ARE OPEN: THE OUTER REACH AND THE DEEP VOID', `The galaxy just grew by **252 systems**, and they are the richest on the map.\n\n🟠 **Outer Reach** · rings 13 and 14 · **×4 credits** · up to **17,664 an hour** from one system\nHold 20 systems in the inner rings to get in.\n\n🟣 **Deep Void** · ring 15 · **×12 credits** · up to **58,212 an hour** from one system\nHold 20 inner systems and 10 in the Outer Reach.\n\nYou can only attack a system there that touches one of yours. **[Open the galaxy](${PLAY}?tab=gal)**`), image: { url: ART('zone-deep.jpg') } };
     case 'steal': {
       const n = evs.length, from = [...new Set(evs.map(e => esc(e.data.prev_name)))];
       return base(`⚔ TURF WAR · ${who} takes ${n > 1 ? n + ' systems' : 'a system'}`,
@@ -62,6 +82,10 @@ function embedFor(k: string, who: string, d: any, evs: Ev[]): Embed | null {
     }
     case 'capture': {
       const n = evs.length;
+      // rich-zone claims are news: every one in the Deep Void, and the first few and then each tenth in the Outer Reach
+      const zs = evs.filter(e => +e.data?.zone > 0 && (+e.data.zone === 2 || [1, 2, 3, 5].includes(+e.data.zout) || +e.data.zout % 10 === 0));
+      if (zs.length) { const x = zs[zs.length - 1].data, z = ZONE[+x.zone === 2 ? 2 : 1]!;
+        return { ...base(`💎 ${who} takes ${zs.length > 1 ? `${zs.length} systems` : esc(x.sysn)} in the ${z.n}`, `**${esc(x.sysn)}** · ring ${x.ring} pays **${(+x.rate).toLocaleString('en-US')} credits an hour** now and **${(+x.max).toLocaleString('en-US')}** with a full citadel.\n**${who}** holds **${x.zout}** Outer Reach and **${x.zdeep}** Deep Void systems.\n\nThe shield drops <t:${Math.floor(Date.parse(evs[evs.length - 1].created_at) / 1000) + 21600}:R>. [📍 Show it on the map](${MAPURL(x.tile)})`, d.ship), url: MAPURL(x.tile), color: z.c, image: { url: ART(z.img) } }; }
       // routine single expansions stay out of the channel
       const first = evs.some(e => e.data.held === 1);
       const mile = [10, 25, 50, 70].find(m => evs.some(e => e.data.held === m));
@@ -103,7 +127,7 @@ function embedFor(k: string, who: string, d: any, evs: Ev[]): Embed | null {
     case 'cap_timer': return { ...base(`⏳ ${d.left} HOUR${d.left == 1 ? '' : 'S'} TO SAVE ${who.toUpperCase()}'S CAPITOL`, `**${esc(d.holder)}** still holds the city in ${capAt(d)}. It burns <t:${ts(d.deadline)}:R> unless **${who}** takes it back.`), image: { url: ART('cap-held.jpg') } };
     case 'cap_retaken': return { ...base(`⚔ THE CAPITOL IS FREE · ${who}`, `**${who}** broke **${esc(d.holder)}**'s occupation and won the city in ${capAt(d)} back. The dome is shielded for 24 hours.`), image: { url: ART('cap-city.jpg') } };
     case 'cap_destroyed': return { ...base(`💥 A CAPITOL IS DESTROYED · ${who}`, `Forty-eight hours, and no rescue. **${esc(d.holder)}** burned **${who}**'s Capitol City to the ground${+d.lost > 0 ? `, and **${+d.lost} super titan components** with it` : ''}. The system in ${capAt(d)} is theirs. **${who}** starts over.`), image: { url: ART('cap-held.jpg') } };
-    case 'cap_parts': return { ...base(`⚒ SUPER TITAN ${d.parts}/250 · ${who}`, `**${who}**'s forge has finished **${d.parts} of 250** components for an **Imperion**. The dry dock hangs over ${capAt(d)}.${+d.parts >= 175 ? ' If anyone wants to stop it, now is the time.' : ''}`), thumbnail: { url: ART('imperion.jpg') } };
+    case 'cap_parts': return { ...base(`⚒ SUPER TITAN ${d.parts}/250 · ${who}`, `**${who}** finished **${made(d.made) || 'more parts'}** for an **Imperion** in ${capAt(d)}.${d.open ? '\n**The city can be attacked right now.**' : ''}${+d.parts >= 175 ? ' If anyone wants to stop it, now is the time.' : ''}`), url: MAPURL(d.tile), ...(d.ring ? { fields: capFields() } : {}), thumbnail: { url: ART('imperion.jpg') } };
     case 'cap_launch': return { ...base(`👑 THE IMPERION HAS LAUNCHED · ${who.toUpperCase()}`, `Two hundred and fifty components. **Ten billion credits.** **${who}** commands ${+d.nth === 1 ? '**the first super titan in Loot Fleet history**' : `super titan number **${+d.nth || '?'}**`}: the **Imperion**, twice a Basilisk in size and in power.`), image: { url: ART('imperion.jpg') } };
     case 'ship': {
       const ships: string[] = evs.flatMap(e => e.data.ships || []).filter((s: string) => SHIPS.indexOf(s) >= 10);
@@ -151,7 +175,7 @@ async function battleMap(tileId: string, atk: string | null, def: string | null,
   for (let i = 0; i < 520; i++) { const x = rnd() * W, y = rnd() * H, b = rnd(); add(x, y, [255, 255, 255], .25 + b * .6); if (b > .93) { add(x + 1, y, [180, 220, 255], .3); add(x - 1, y, [180, 220, 255], .3); add(x, y + 1, [180, 220, 255], .3); add(x, y - 1, [180, 220, 255], .3); } }
   const own = new Map(rows.map(r => [r.tile_id, r.owner_id]));
   const T = hexOf(tileId);
-  const colorFor = (id: string) => { const o = own.get(id); if (id === tileId) return hexCol('#ffd23d'); if (!o) return hexCol('#2a2448'); if (o === atk) return hexCol('#3df0ff'); if (o === def) return hexCol('#ff2e63'); return hexCol('#b46bff'); };
+  const colorFor = (id: string) => { const o = own.get(id); if (id === tileId) return hexCol('#ffd23d'); if (!o) { const n = hexOf(id).ring; return hexCol(n > 14 ? '#a02a96' : n > 12 ? '#b8701c' : '#2a2448'); } if (o === atk) return hexCol('#3df0ff'); if (o === def) return hexCol('#ff2e63'); return hexCol('#b46bff'); };
   const inHex = (dx: number, dy: number, R: number) => { dx = Math.abs(dx); dy = Math.abs(dy); return dx <= R * SQ3 / 2 && dy <= R - dx / SQ3; };
   const hex = (cx: number, cy: number, R: number, c: number[], fillA: number, edge: number[], edgeA: number, ew: number, x0: number, x1: number) => {
     const bx = Math.ceil(R * SQ3 / 2) + 1, by = Math.ceil(R) + 1;
@@ -160,9 +184,9 @@ async function battleMap(tileId: string, atk: string | null, def: string | null,
   const glow = (cx: number, cy: number, rad: number, c: number[], a: number) => { for (let y = cy - rad; y <= cy + rad; y++) for (let x = cx - rad; x <= cx + rad; x++) { const d = Math.hypot(x - cx, y - cy) / rad; if (d < 1) add(x, y, c, a * (1 - d) * (1 - d)); } };
   const line = (x0: number, y0: number, x1: number, y1: number, w: number, c: number[], a: number) => { const L = Math.hypot(x1 - x0, y1 - y0) || 1; for (let t = 0; t <= L; t += .5) { const x = x0 + (x1 - x0) * t / L, y = y0 + (y1 - y0) * t / L; for (let oy = -w; oy <= w; oy++) for (let ox = -w; ox <= w; ox++) if (ox * ox + oy * oy <= w * w) put(x + ox, y + oy, c, a); } };
   const all: { id: string; q: number; r: number }[] = [];
-  for (let q = -12; q <= 12; q++) for (let r = -12; r <= 12; r++) if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= 12) all.push({ id: `${q},${r}`, q, r });
+  for (let q = -15; q <= 15; q++) for (let r = -15; r <= 15; r++) if (Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)) <= 15) all.push({ id: `${q},${r}`, q, r });
   // left: the whole galaxy, the battle marked
-  { const HS = 11.2, ox = 260, oy = 260;
+  { const HS = 9.1, ox = 260, oy = 260;
     for (const t of all) { const x = ox + HS * SQ3 * (t.q + t.r / 2), y = oy + HS * 1.5 * t.r, c = colorFor(t.id), owned = own.has(t.id) || t.id === tileId; hex(Math.round(x), Math.round(y), HS - .8, c, owned ? .85 : .35, c, owned ? 1 : .55, 1.2, 0, 519); }
     const x = ox + HS * SQ3 * (T.q + T.r / 2), y = oy + HS * 1.5 * T.r;
     glow(Math.round(x), Math.round(y), 70, [255, 210, 61], .55);
@@ -215,6 +239,7 @@ async function battlePost(e: Ev, rows: { tile_id: string; owner_id: string }[]):
       { name: '🟥 Defender', value: `**${df}**\n${SHIP_NAME(d.prev_ship)} · ⚡ ${fmt(+d.prev_power || 0)}\n${d.prev_lvl ? `Clone level ${d.prev_lvl}` : 'Clone flew'}${held(d.prev_since) ? `\n-# Held it ${held(d.prev_since)}` : ''}`, inline: true },
       { name: '⬡ The system', value: `**${d.tile}** · ring ${T.ring}${f.w ? `\n+${fmt(f.w)} credits/hour` : ''}\n6h shield up`, inline: true },
       { name: 'Battle', value: [f.t ? `⏱ ${dur(f.t)}` : null, f.k ? `💥 ${f.k} ships down` : null, f.cl ? `👾 clone Lv ${f.cl} destroyed` : null].filter(Boolean).join(' · ') || 'Siege won', inline: false },
+      ...(+d.zone > 0 ? [{ name: `💎 ${ZONE[+d.zone === 2 ? 2 : 1]!.n}`, value: `**${esc(d.sysn)}** pays up to **${(+d.max || 0).toLocaleString('en-US')} credits an hour** with a full citadel`, inline: false }] : []),
       { name: 'Score', value: `**${a}** now holds **${d.held}** system${d.held == 1 ? '' : 's'} · **${df}** has **${d.prev_held ?? '?'}** left`, inline: false },
     ],
     footer: { text: 'Loot Fleet galaxy · gold = contested · cyan = attacker · red = defender · purple = other pilots' },
@@ -294,9 +319,16 @@ Deno.serve(async (req) => {
     for (const e of battles) { if (await battlePost(e, terr ?? [])) { done.add(e.id); await db.from('feed_v2_events').update({ posted_at: new Date().toISOString() }).eq('id', e.id); } }
   }
   // Capitol City events are never folded together and each goes out as its own message, so the clock and the picture belong to one city
-  for (const e of fresh.filter(e => e.kind.startsWith('cap_')).slice(0, 6)) {
+  let capTerr: any[] | null = null;
+  for (const e of fresh.filter(e => e.kind.startsWith('cap_') || e.kind.startsWith('zone_')).slice(0, 6)) {
     const em = embedFor(e.kind, esc(e.name), e.data ?? {}, [e]);
-    if (em) { const { _p, ...x } = em; const ping = capPing(e); if (!await post({ ...(ping ? { content: '@here', allowed_mentions: { parse: ['everyone'] } } : {}), embeds: [x] })) continue; }
+    if (em) { const { _p, ...x } = em; const ping = capPing(e);
+      // forge and shield news carries a live map with the city marked: gold = the city, red = its owner's systems, purple = other pilots
+      if (['cap_forge', 'cap_open', 'cap_parts'].includes(e.kind) && /^-?\d+,-?\d+$/.test(String(e.data?.tile))) {
+        capTerr ??= (await db.from('territory_v2').select('tile_id,owner_id')).data ?? [];
+        const png = await battleMap(e.data.tile, null, e.user_id, capTerr).catch(err => { console.error('capmap', err); return null; });
+        if (png && await postFiles({ embeds: [{ ...x, image: { url: 'attachment://capitol.png' }, footer: { text: 'gold = the Capitol · red = its owner · purple = other pilots' } }] }, [{ name: 'capitol.png', data: png }])) { done.add(e.id); await db.from('feed_v2_events').update({ posted_at: new Date().toISOString() }).eq('id', e.id); continue; }
+      } if (!await post({ ...(ping ? { content: '@here', allowed_mentions: { parse: ['everyone'] } } : {}), embeds: [x] })) continue; }
     done.add(e.id); await db.from('feed_v2_events').update({ posted_at: new Date().toISOString() }).eq('id', e.id);
   }
   // group by pilot + kind (captures from another pilot are "steals")

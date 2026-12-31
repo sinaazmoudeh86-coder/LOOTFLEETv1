@@ -75,8 +75,8 @@
    "url": "https://www.facebook.com/reel/1935028987664644/",
    "youtube": "https://youtube.com/shorts/Q1dRnygJ1IY",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 119,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 121,
     "likes": 1,
     "comments": 0
    }
@@ -101,8 +101,8 @@
    "url": "https://www.facebook.com/reel/30519214621013527/",
    "youtube": "https://youtube.com/shorts/AzM4XxpxCC8",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 82,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 86,
     "likes": 1,
     "comments": 0
    }
@@ -151,8 +151,8 @@
    "url": "https://www.facebook.com/reel/1202933389346488/",
    "youtube": "https://youtube.com/shorts/yTZtadoW4_c",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 71,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 73,
     "likes": 1,
     "comments": 0
    }
@@ -184,8 +184,8 @@
    "url": "https://www.facebook.com/reel/2158536381483281/",
    "youtube": "https://youtube.com/shorts/Uqw8EVayyEI",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 186,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 191,
     "likes": 1,
     "comments": 0
    }
@@ -230,8 +230,8 @@
    "url": "https://www.facebook.com/reel/1403284728425084/",
    "youtube": "https://youtube.com/shorts/6Mbt-9MijTk",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 46,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 47,
     "likes": 2,
     "comments": 0
    }
@@ -276,8 +276,8 @@
    "url": "https://www.facebook.com/reel/1452288613350179/",
    "youtube": "https://youtube.com/shorts/xRQdmGbX6V8",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 362,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 365,
     "likes": 2,
     "comments": 0
    }
@@ -321,8 +321,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/30087564920878091/",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 83,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 87,
     "likes": 2,
     "comments": 0
    }
@@ -363,8 +363,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1509131671197615/",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 70,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 76,
     "likes": 2,
     "comments": 0
    }
@@ -404,8 +404,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1253462160679363/",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 57,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 59,
     "likes": 1,
     "comments": 0
    }
@@ -445,8 +445,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1729447415246115/",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 70,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 78,
     "likes": 1,
     "comments": 0
    }
@@ -486,8 +486,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/2330512554397917/",
    "stats": {
-    "read": "2026-12-30T20:10-06:00",
-    "views": 135,
+    "read": "2026-12-31T12:10-06:00",
+    "views": 234,
     "likes": 0,
     "comments": 0
    }
@@ -553,7 +553,76 @@
    "thumb": "img/fb/reel_17.webp",
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
-   "url": "https://www.facebook.com/reel/1184669447268933/"
+   "url": "https://www.facebook.com/reel/1184669447268933/",
+   "stats": {
+    "read": "2026-12-31T12:10-06:00",
+    "views": 221,
+    "likes": 0,
+    "comments": 0
+   }
+  },
+  {
+   "at": "2026-12-31T12:24-06:00",
+   "date": "2026-12-31",
+   "reel": "reel_18",
+   "format": "tile",
+   "scene": "boss (--endgame, bossat 6.4)",
+   "ship": "leviathan",
+   "tier": 3,
+   "feature": "19 weapons",
+   "hook": "Stack the guns. Then watch.",
+   "hook_style": "escalation",
+   "beats": [
+    {
+     "head": "STACK THE GUNS. / THEN *WATCH*.",
+     "sub": "Every weapon aims and fires on its own",
+     "screen": "live",
+     "secs": 3.4
+    },
+    {
+     "head": "19 WEAPONS TO / *UNLOCK*",
+     "sub": "Each level: a new gun or a stronger one",
+     "screen": "cards",
+     "secs": 2.8
+    },
+    {
+     "head": "FIVE GUNS AT / *MAX* LEVEL",
+     "sub": "Rail, arc, missiles, flak and prism",
+     "screen": "live",
+     "secs": 3.2
+    },
+    {
+     "head": "BOSS INBOUND. / WATCH IT *MELT*",
+     "sub": "Every sector ends with a boss",
+     "screen": "live",
+     "secs": 4.2
+    },
+    {
+     "head": "THEN GO FOR A / BIGGER *SHIP*",
+     "sub": "Carriers bring their own fighter wing",
+     "screen": "fleet",
+     "secs": 2.6
+    }
+   ],
+   "caption_angle": "weapon variety + auto-fire + boss payoff",
+   "tags": [
+    "#lootfleet",
+    "#survivorslike",
+    "#bullethell",
+    "#roguelite",
+    "#browsergame",
+    "#indiedev",
+    "#mobilegames"
+   ],
+   "experiment": "weapon-count feature told as an escalation hook (cards menu beat for the 19 weapons)",
+   "oneshot": 0.932,
+   "hugging_avg": 0.0,
+   "around_avg": 165.4,
+   "fighters": 19,
+   "thumb": "img/fb/reel_18.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/1761546285342335/"
   }
  ]
 }

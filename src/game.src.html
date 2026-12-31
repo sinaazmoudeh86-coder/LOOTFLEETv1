@@ -1358,7 +1358,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.22.0';
+const LF_BUILD='2.22.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3946,7 +3946,8 @@ const LIFE=[
  ...(NANO?[{k:'nano',n:'Nano crates opened',ic:'shield',t:[5,25,100,500,2000],v:()=>(S.nano&&S.nano.life&&S.nano.life.opened)||0}]:[]),
  {k:'upgr',n:'Ship upgrades bought',ic:'arrowUp',t:[10,50,150,400,1000],v:()=>S.life.upgr||0},
  {k:'titan',n:'Titans commissioned',ic:'star',t:[1,2,3],v:()=>TITANS.filter(k=>S.fleet[k]).length}];
-const LIFE_RW=[{cr:1e3,ing:4},{cr:1e4,ing:10},{cr:1e5,ing:24},{cr:1e6,ing:60},{cr:1e7,ing:140}];
+// (2.22.1) was 1e3 to 1e7, ten times more per step: about 130M a claim at level 100. The last step is now worth about a day of a big empire's income
+const LIFE_RW=[{cr:1e3,ing:4},{cr:4e3,ing:10},{cr:15e3,ing:24},{cr:4e4,ing:60},{cr:1e5,ing:140}];
 const lifeTier=L=>{const c=S.lifeC[L.k]||0;return c},lifeReady=L=>{const c=lifeTier(L);return c<L.t.length&&L.v()>=L.t[c]};
 function claimLife(L){if(!lifeReady(L))return;const c=lifeTier(L),rw=LIFE_RW[c];S.lifeC[L.k]=c+1;S.cr+=Math.round(rw.cr*lvMul()/4);if(NANO){nanoS();S.ing+=rw.ing}tdXP(TDX.w);if(c>=3){const it=genPart(null,Math.min(5,1+c),8+S.lvl*2);it.nw=1;S.inv.push(it)}toastMenu(`${L.n} · milestone ${c+1} claimed: +${num(Math.round(rw.cr*lvMul()/4))} credits${NANO?`, ◭ +${rw.ing}`:''}`)}
 const lifeN=()=>LIFE.filter(lifeReady).length;
@@ -4615,7 +4616,7 @@ const PATCH={id:'2.22',ver:'2.22',date:'December 30, 2026',go:['gal','Open the G
  {k:'Prices',ic:'cred',h:'Every jump multiplies the price',p:'The first jump costs what it always did. Each one after that is ×1.6.',
   g:()=>`<div class="pnY"><small>A RIVAL'S SYSTEM ON RING 8</small>${pnBar('1 jump',.6,6,'1,200','#4fe0b0')}${pnBar('4 jumps',1.5,6,'4,915','#ffd34d')}${pnBar('8 jumps',3,6,'32K','#ff9a3d')}${pnBar('12 jumps',4.5,6,'211K','#ff4d4d')}${pnBar('16 jumps',6,6,'1.4M','#c02bff')}</div>`},
  {k:'How to use it',ic:'hex',h:'Make your zone work for you',p:'',
-  g:()=>`<div class="pnL"><p>${I('check')}<span><b>Touching systems are free to cross.</b> Join your systems up and your fleet reaches everything around them at the lowest price.</span></p><p>${I('check')}<span><b>You can move your fleet</b> to another zone you own. It costs the same per jump.</span></p><p>${I('check')}<span><b>Lost a far siege?</b> Your fleet holds there, so the next try costs only the local price.</span></p><p>${I('check')}<span><b>Someone took your system?</b> Win it back at the local price for 24 hours, wherever your fleet is. Winning back your own Capitol is free.</span></p><p>${I('check')}<span><b>See it all at once:</b> switch the map colors to Warp prices.</span></p><h4>Also fixed</h4><p>${I('shield')}Sieges and Titan Breach runs you finish very fast now always count.</p></div>`}]};
+  g:()=>`<div class="pnL"><p>${I('check')}<span><b>Touching systems are free to cross.</b> Join your systems up and your fleet reaches everything around them at the lowest price.</span></p><p>${I('check')}<span><b>You can move your fleet</b> to another zone you own. It costs the same per jump.</span></p><p>${I('check')}<span><b>Lost a far siege?</b> Your fleet holds there, so the next try costs only the local price.</span></p><p>${I('check')}<span><b>Someone took your system?</b> Win it back at the local price for 24 hours, wherever your fleet is. Winning back your own Capitol is free.</span></p><p>${I('check')}<span><b>See it all at once:</b> switch the map colors to Warp prices.</span></p><h4>Also fixed</h4><p>${I('shield')}Sieges and Titan Breach runs you finish very fast now always count.</p><h4>Rewards</h4><p>${I('missions')}Lifetime mission payouts are much smaller from the second step up. Anything you already claimed stays yours.</p></div>`}]};
 const PN={i:0,on:0,x:null};
 function patchOpen(i){if(!PATCH||G)return;PN.on=1;PN.i=i||0;S.patch=PATCH.id;save();$('patchM').innerHTML=`<div class="pnC0"><div class="pnTop"><div><small>WHAT'S NEW · ${PATCH.date.toUpperCase()}</small><b>Update ${PATCH.ver}</b></div><button class="dayX" data-pn="x" aria-label="Close">✕</button></div><div class="pnTabs" role="tablist">${PATCH.slides.map((s,j)=>`<button role="tab" data-pn="${j}">${I(s.ic)}<span>${s.k}</span></button>`).join('')}</div><div class="pnS" id="pnS"></div><div class="pnNav"><button class="btn" data-pn="prev">Back</button><span id="pnN"></span><button class="big pri" data-pn="next" id="pnGo"></button></div></div>`;
  $('patchM').classList.remove('hide');pnGo(PN.i);track('patch_open',{v:PATCH.id})}

@@ -88,8 +88,8 @@ begin
   exception when others then null; end;
   return new;
 end $$;
-drop trigger if exists a_gx_enrich on public.feed_v2_events;
-create trigger a_gx_enrich before insert on public.feed_v2_events for each row execute function public.gx_enrich_v2();
+
+create or replace trigger a_gx_enrich before insert on public.feed_v2_events for each row execute function public.gx_enrich_v2();
 
 -- a pilot reaches a zone for the first time, or falls below what it asks for
 create or replace function public.gx_zone_tick_v2(u uuid,n text) returns void language plpgsql security definer set search_path='' as $$

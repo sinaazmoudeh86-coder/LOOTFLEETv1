@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-31",
-  "sha": "f5d261b8bc04ce3e80ddec54bc965761a6d3d4863a78e268a29fb89c32bc2209"
+  "sha": "3ca3b97501daa125e25f61fd1710cbb9a45bffae651470c9c7af675994900f32"
  },
  "auto-shooter-game": {
   "date": "2026-12-31",
@@ -9,7 +9,7 @@
  },
  "browser-games-no-download": {
   "date": "2026-12-31",
-  "sha": "1f5496278c2c753e247388856e92ec1deff02148193be0f4c73a202eb1b33b38"
+  "sha": "7896f6d14f5c77721cd2ea23a82ed95f621ab2664f626e036fdd749b6d30d595"
  },
  "bullet-heaven-games": {
   "date": "2026-12-31",
@@ -25,27 +25,27 @@
  },
  "free-space-games": {
   "date": "2026-12-31",
-  "sha": "39adc5e8b6352c52cb19a1dace3819decbc25659c969e9f02629147d018dde41"
+  "sha": "ca7b78b64f6580975f4747a33dce2493763d54ddc94d1c8ca6c2e02dfe27017d"
  },
  "galaxy-conquest-game": {
   "date": "2026-12-31",
-  "sha": "e965850df7ac7e975ddd7f87a7272c3d16dcc351530ebd7f363f03e534406339"
+  "sha": "440e32339cb68e9cd1fe5613e32f0506c0a6181b114e31b4931b1dcab81bea73"
  },
  "game": {
   "date": "2026-12-31",
-  "sha": "343b178a0622a4d3fbb6c8ade7d793038122d00ee3adfa2173a327b8b4a3c5b2"
+  "sha": "68dfc751fe25935daedd4552f44d6d163f1b853dafbe742f8f05be8200130815"
  },
  "games-like-vampire-survivors": {
   "date": "2026-12-31",
-  "sha": "0809016ead0d7722fdf0dad2a88c4bd9b1afa9bf903d0b35f6bacfa2a631a8cb"
+  "sha": "618c23457490e00e60980f4bc7d60b2f5d433047749654beb36ef333f4f303a9"
  },
  "guides": {
   "date": "2026-12-31",
-  "sha": "cfc978f39246efd3f1dea4f45c0df888e000e6068b728b06d221adf33fd9371e"
+  "sha": "79d91c3a815d6b73e7a8e2facbd8905ac8446a105172ec0fb5dc7511b0b832f6"
  },
  "idle-space-game": {
   "date": "2026-12-31",
-  "sha": "acf6c0c348d07f332151e9959bb07168eae321050ac29a9a34946d6b724304f7"
+  "sha": "5551a9e331b4228001a69eb3420da21b4165b0683673f4c3666ab96a23051b79"
  },
  "mobile-space-shooter": {
   "date": "2026-12-31",
@@ -53,7 +53,7 @@
  },
  "press": {
   "date": "2026-12-31",
-  "sha": "4d304f6cf11589207623f2455c2102fbcfe3b4155a356f9dea5724b97718c67e"
+  "sha": "44041b66f54a31d019fd83ffc87d020ad99d193786129386102e213f980976b4"
  },
  "privacy": {
   "date": "2026-12-31",

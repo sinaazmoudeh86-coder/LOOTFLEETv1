@@ -932,3 +932,37 @@ Check each subreddit's rules and its self-promotion ratio before posting; post o
 - AI Built Games (aibuiltgames.com): needs a badge on the game page that links back (a link-for-link swap) plus 80% AI-written code. Out.
 - GX.games, Discord Activities, YouTube Playables: these are distribution platforms that need their own SDK or export path, not backlink listings. Leave them to a separate decision.
 - PCGamingWiki: PC games only.
+
+## 2026-12-31 (live request from Sina: "more back links, more Reddit posts", 13:10 CST)
+Not done, on purpose: an automated account that keeps posting about Loot Fleet on Reddit. Reddit bans undisclosed self-promotion and bot posting, and a ban would hit the domain too (lootfleet.com links removed site-wide). Instead: one honest post from Sina's own account every few days, in a sub whose rules allow developers, as set out in the calendar below.
+
+### 53. r/survivorslikes: DRAFT for Sina (post + scorecard)
+- Why: a sub just for survivors-likes. Its pinned welcome post says devs may share updates and get feedback, the promo rule is "relatively relaxed", and devs can submit a feature scorecard to get their game listed in the sub's comparison ranking (source: stored copy of the pinned post, https://nyc1.lr.ggtyler.dev/r/survivorslikes/comments/17i5u74/welcome_to_rsurvivorslikes_please_read_the_rules; read the live sidebar first, the copy is from 2023).
+- Scorecard: ask the mods for the template and fill it with facts from lootfleet.com/space-survivors (19 weapons, 10 masteries, 21 ships, rerolls, damage meter, free, browser + iOS + Android).
+- Post title: "I made a free 3D survivors-like in space that runs in the browser: ships instead of characters, 19 weapons, masteries at level 5"
+- Body (Sina's voice): "Hi all, I'm the solo dev of Loot Fleet. It plays like the games here: you steer, the weapons fire on their own and each level-up offers three cards. The twist is that your 'character' is a ship. There are 21 hulls with 3 to 7 weapon slots each, so a carrier with a fighter wing plays nothing like the starter interceptor. Ten of the 19 weapons get a mastery card at level 5 (Rail Lance slugs that detonate, a vortex that opens twice). Between runs you equip loot and upgrade the hull. It's free in the browser at lootfleet.com, on iPhone and on Android, with no download needed on PC. What I'd love feedback on: does the first five minutes hook you, and is the level-up deck readable? Happy to answer anything about the build."
+- Flair: whatever the sidebar asks for devs. Reply to every comment the first day.
+
+### 54. AIGameShare: READY TO POST (free HTML5 game listing)
+- https://www.aigameshare.com/ lists AI-assisted browser games for free (per the summary table in https://saascity.io/best-game-directories, published 2026-12-02). Loot Fleet's itch.io page already carries an AI disclosure, so the listing is honest. Use the "Short" description and link https://lootfleet.com/. Skip it if it needs a badge or a re-upload of the game.
+
+### 55. awesome-ai-games (GitHub list): DRAFT for Sina (one pull request)
+- https://github.com/aviaryan/awesome-ai-games accepts pull requests adding AI-built browser games (same source). A cloud run can't open PRs outside Sina's repo, so Sina adds one line under the games section, following the list's own format: "[Loot Fleet](https://lootfleet.com/) - Free neon 3D space shooter in the browser: survivors-like runs, 21 ships, loot in ten tiers, a live galaxy territory war." Dofollow GitHub links are worth having.
+
+### 56. Backloggd: NOTHING TO SUBMIT
+- Backloggd builds its game pages from IGDB, and Loot Fleet was submitted to IGDB on 2026-12-30 (item 40). Once IGDB approves it, the Backloggd page appears by itself. Check in a week.
+
+### 57. Reddit posting calendar (Sina posts from his own account; one sub every 3-4 days)
+Read each sub's sidebar the day you post. Don't cross-post the same text, reply to comments for the first few hours, and never upvote with or ask for votes from other accounts.
+| When | Subreddit | Draft |
+|---|---|---|
+| Sat 2027-01-02 | r/iosgaming ([Dev] tag, Saturdays only) | item 19 |
+| Mon 2027-01-04 | r/WebGames | item 9 |
+| Thu 2027-01-07 | r/survivorslikes | item 53 |
+| Mon 2027-01-11 | r/playmygame | item 51 |
+| Thu 2027-01-14 | r/BulletHeaven | item 32 |
+| Mon 2027-01-18 | r/threejs (dev story, how the 3D runs on phones) | item 37 |
+| Thu 2027-01-21 | r/IndieDev | item 51 |
+| Mon 2027-01-25 | r/AndroidGaming (weekly dev thread if the sidebar requires it) | item 43 |
+| Thu 2027-01-28 | r/indiegames (30 s gameplay clip) | item 51 |
+After a month, post updates only when there is real news (a big patch, a new mode), in the subs where the first post did well.

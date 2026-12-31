@@ -2,7 +2,33 @@
 -- gx_tile_v2 is the map as the game draws it (same names, types and rates), so the server can say what a system is worth.
 create table if not exists public.gx_tile_v2(tile_id text primary key, ring int not null, zone int not null, name text not null, type text not null, rar int not null, rate int not null, max_rate int not null);
 alter table public.gx_tile_v2 enable row level security;
--- filled from supabase/gx-tiles.json ([id,ring,zone,name,type,rar,rate,max_rate]), which tools/gx-tiles.js writes from the game file
+-- the same formula the game uses to lay out the map (TILES in src/game.src.html); checked row by row against it
+do $gen$
+declare M constant numeric:=4294967296; q int; r int; n int; a bigint; v numeric[]; i int; t bigint; ty text; ra int; nm text; k int; rt numeric; ho bigint; best jsonb:='{}'; sd int;
+  s1 text[]:=array['Kor','Vex','Ul','Tor','Sel','Nyx','Ar','Zeph','Bal','Ism','Cal','Dra','Eos','Fen','Hal','Ith','Mor','Qua','Rho','Tal','Ves','Yr'];
+  s2 text[]:=array['ara','ion','is','ux','eth','orn','ia','os','une','ax','el','ar','oth']; ro text[]:=array['I','II','III','IV','V','VI','VII'];
+begin
+  for q in -15..15 loop for r in -15..15 loop
+    n:=greatest(abs(q),abs(r),abs(q+r)); if n<1 or n>15 then continue; end if;
+    v:='{}';
+    foreach sd in array array[1,77] loop
+      a:=mod((q+1000)*73856093::numeric,M)::bigint # mod((r+1000)*19349663::numeric,M)::bigint # mod((sd+7)*83492791::numeric,M)::bigint;
+      for i in 1..(case sd when 1 then 5 else 1 end) loop
+        a:=mod(a+1831565813,4294967296);
+        t:=mod((a#(a>>15))::numeric*(a|1),M)::bigint;
+        t:=mod(t+mod((t#(t>>7))::numeric*(t|61),M)::bigint,4294967296)#t;
+        v:=v||((t#(t>>14))/M);
+      end loop;
+    end loop;
+    ty:=case when v[1]<.45 then 'field' when v[1]<.86 then 'combat' else 'boss' end; ra:=case when v[2]<.69 then 0 when v[2]<.94 then 1 else 2 end;
+    nm:=s1[1+floor(v[3]*22)::int]||s2[1+floor(v[4]*13)::int]||' '||ro[1+floor(v[5]*7)::int];
+    insert into public.gx_tile_v2 values(q||','||r,n,case when n<=12 then 0 when n<=14 then 1 else 2 end,nm,ty,ra,0,0) on conflict(tile_id) do update set ring=excluded.ring,zone=excluded.zone,name=excluded.name,type=excluded.type,rar=excluded.rar;
+    if n>=2 and (not best?n::text or (best->n::text->>0)::numeric>v[6]) then best:=jsonb_set(best,array[n::text],jsonb_build_array(v[6],q||','||r)); end if;
+  end loop; end loop;
+  update public.gx_tile_v2 g set type='cit',name=split_part(name,' ',1)||' Citadel' where exists(select 1 from jsonb_each(best) b where b.value->>1=g.tile_id);
+  update public.gx_tile_v2 set rate=round((20+15*ring)*(array[1,4,12])[zone+1]*(array[1,1.6,2.2])[rar+1]*(case type when 'field' then 1 when 'combat' then .5 when 'boss' then 1.5 else 12 end));
+  update public.gx_tile_v2 set max_rate=rate*(case type when 'cit' then 1 else 6 end);
+end $gen$;
 -- when each pilot first qualified for a zone, and when they were last told that they no longer do
 create table if not exists public.gx_zone_v2(user_id uuid primary key references auth.users(id) on delete cascade, outer_at timestamptz, deep_at timestamptz, low_at timestamptz);
 alter table public.gx_zone_v2 enable row level security;

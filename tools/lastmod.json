@@ -1,7 +1,7 @@
 {
  "/": {
   "date": "2026-12-31",
-  "sha": "9ef82dcb777453d4c6fceba24955c5af1a5f13f8d906e44342d253f3918c48c3"
+  "sha": "f5d261b8bc04ce3e80ddec54bc965761a6d3d4863a78e268a29fb89c32bc2209"
  },
  "auto-shooter-game": {
   "date": "2026-12-31",
@@ -33,7 +33,7 @@
  },
  "game": {
   "date": "2026-12-31",
-  "sha": "6c5717654385b73c4861566310d6303c357d1852d0f935d2d8d9e55e09d93de8"
+  "sha": "08dda1e8459559d8643e2411be2ac9e66819e5ff08d99438136e10d418d803fe"
  },
  "games-like-vampire-survivors": {
   "date": "2026-12-31",
@@ -41,7 +41,7 @@
  },
  "guides": {
   "date": "2026-12-31",
-  "sha": "5d875cf891faa8b08988aa97dbb4e6dcf0e523fb76e1c4adbd6cc8005e0fd98d"
+  "sha": "cfc978f39246efd3f1dea4f45c0df888e000e6068b728b06d221adf33fd9371e"
  },
  "idle-space-game": {
   "date": "2026-12-31",

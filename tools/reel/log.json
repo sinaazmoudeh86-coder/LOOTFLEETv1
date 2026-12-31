@@ -75,7 +75,7 @@
    "url": "https://www.facebook.com/reel/1935028987664644/",
    "youtube": "https://youtube.com/shorts/Q1dRnygJ1IY",
    "stats": {
-    "read": "2026-12-30T17:08-06:00",
+    "read": "2026-12-30T20:10-06:00",
     "views": 119,
     "likes": 1,
     "comments": 0
@@ -101,7 +101,7 @@
    "url": "https://www.facebook.com/reel/30519214621013527/",
    "youtube": "https://youtube.com/shorts/AzM4XxpxCC8",
    "stats": {
-    "read": "2026-12-30T17:08-06:00",
+    "read": "2026-12-30T20:10-06:00",
     "views": 82,
     "likes": 1,
     "comments": 0
@@ -151,7 +151,7 @@
    "url": "https://www.facebook.com/reel/1202933389346488/",
    "youtube": "https://youtube.com/shorts/yTZtadoW4_c",
    "stats": {
-    "read": "2026-12-30T17:08-06:00",
+    "read": "2026-12-30T20:10-06:00",
     "views": 71,
     "likes": 1,
     "comments": 0
@@ -184,8 +184,8 @@
    "url": "https://www.facebook.com/reel/2158536381483281/",
    "youtube": "https://youtube.com/shorts/Uqw8EVayyEI",
    "stats": {
-    "read": "2026-12-30T17:08-06:00",
-    "views": 185,
+    "read": "2026-12-30T20:10-06:00",
+    "views": 186,
     "likes": 1,
     "comments": 0
    }
@@ -230,7 +230,7 @@
    "url": "https://www.facebook.com/reel/1403284728425084/",
    "youtube": "https://youtube.com/shorts/6Mbt-9MijTk",
    "stats": {
-    "read": "2026-12-30T17:08-06:00",
+    "read": "2026-12-30T20:10-06:00",
     "views": 46,
     "likes": 2,
     "comments": 0
@@ -276,7 +276,7 @@
    "url": "https://www.facebook.com/reel/1452288613350179/",
    "youtube": "https://youtube.com/shorts/xRQdmGbX6V8",
    "stats": {
-    "read": "2026-12-30T17:08-06:00",
+    "read": "2026-12-30T20:10-06:00",
     "views": 362,
     "likes": 2,
     "comments": 0
@@ -321,7 +321,7 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/30087564920878091/",
    "stats": {
-    "read": "2026-12-30T17:08-06:00",
+    "read": "2026-12-30T20:10-06:00",
     "views": 83,
     "likes": 2,
     "comments": 0
@@ -363,7 +363,7 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1509131671197615/",
    "stats": {
-    "read": "2026-12-30T17:08-06:00",
+    "read": "2026-12-30T20:10-06:00",
     "views": 70,
     "likes": 2,
     "comments": 0
@@ -404,8 +404,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1253462160679363/",
    "stats": {
-    "read": "2026-12-30T17:08-06:00",
-    "views": 56,
+    "read": "2026-12-30T20:10-06:00",
+    "views": 57,
     "likes": 1,
     "comments": 0
    }
@@ -445,8 +445,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1729447415246115/",
    "stats": {
-    "read": "2026-12-30T17:08-06:00",
-    "views": 63,
+    "read": "2026-12-30T20:10-06:00",
+    "views": 70,
     "likes": 1,
     "comments": 0
    }
@@ -484,7 +484,76 @@
    "thumb": "img/fb/reel_16.webp",
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
-   "url": "https://www.facebook.com/reel/2330512554397917/"
+   "url": "https://www.facebook.com/reel/2330512554397917/",
+   "stats": {
+    "read": "2026-12-30T20:10-06:00",
+    "views": 135,
+    "likes": 0,
+    "comments": 0
+   }
+  },
+  {
+   "at": "2026-12-30T20:16-06:00",
+   "date": "2026-12-30",
+   "reel": "reel_17",
+   "format": "tile",
+   "scene": "boss (--endgame, bossat 6.8)",
+   "ship": "sovereign",
+   "tier": 3,
+   "feature": "2.22 update: fleet has a place on the galaxy map, warp price x1.6 per jump",
+   "hook": "Fight here. Then hold it.",
+   "hook_style": "escalation",
+   "beats": [
+    {
+     "head": "FIGHT HERE. / THEN *HOLD* IT.",
+     "sub": "New in update 2.22: your fleet stays put",
+     "screen": "live",
+     "secs": 3.4
+    },
+    {
+     "head": "SUPERCARRIER, / *FULLY* UPGRADED",
+     "sub": "27 fighters. Most enemies die in one hit.",
+     "screen": "live",
+     "secs": 3.2
+    },
+    {
+     "head": "YOUR FLEET HAS A / *PLACE* ON THE MAP",
+     "sub": "It sits where it last fought",
+     "screen": "patch 2.22 slide",
+     "secs": 2.8
+    },
+    {
+     "head": "BOSS INBOUND. / *GONE* IN SECONDS",
+     "sub": "Every sector ends with a boss",
+     "screen": "live",
+     "secs": 4.0
+    },
+    {
+     "head": "HOLD ONE ZONE. / FAR JUMPS COST *MORE*",
+     "sub": "Every jump after the first: price x1.6",
+     "screen": "patch 2.22 slide",
+     "secs": 2.8
+    }
+   ],
+   "caption_angle": "new update (what's new) + escalation hook + supercarrier payoff",
+   "tags": [
+    "#lootfleet",
+    "#spaceshooter",
+    "#survivorslike",
+    "#bullethell",
+    "#webgame",
+    "#freegames",
+    "#gamedev"
+   ],
+   "experiment": "first 'what's new' reel: in-game 2.22 patch slides as menu beats (screenshotted from the real patch pop-up)",
+   "oneshot": 0.927,
+   "hugging_avg": 0.0,
+   "around_avg": 72.9,
+   "fighters": 27,
+   "thumb": "img/fb/reel_17.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/1184669447268933/"
   }
  ]
 }

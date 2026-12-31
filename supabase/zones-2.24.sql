@@ -233,3 +233,8 @@ end $do$;
 update public.cap_city_v2 set open_said=shield_until where state='standing' and shield_until<=now() and open_said is null;
 
 revoke all on function public.gx_count_v2(uuid),public.mail_pic_v2(uuid,text,text,text,text,text,boolean),public.gx_zone_tick_v2(uuid,text),public.cap_info_v2(uuid),public.cap_ping_v2(uuid,text,text),public.cap_watch_v2(),public.gx_enrich_v2(),public.mail_on_feed_v2() from public,anon,authenticated;
+
+-- 2.24.1: the rich zones have 30 slots per pilot, apart from the 70 of the inner rings
+do $do$ declare d text; begin d:=pg_get_functiondef('public.claim_tile_v2(text,text,integer,text,integer,integer)'::regprocedure);
+  if position('zc.c_out + zc.c_deep >= 30' in d)=0 then d:=replace(d,'  if held >= 70 then return','  select * into zc from public.gx_count_v2(uid);
+  if (ring <= 12 and zc.c_in >= 70) or (ring > 12 and zc.c_out + zc.c_deep >= 30) then return'); execute d; end if; end $do$;

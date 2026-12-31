@@ -1,3 +1,4 @@
+-- 2026-12-31: the balance review (econ_watch trigger, econ_flag_v2 block in cap_cr_v2) was REMOVED at Sina's request: it locked an honest player out of founding a Capitol. Do not re-apply that part.
 -- 2.20.3 hardening (applied as migration exploit_hardening_2_20_3; the live function bodies are the source of truth)
 -- mail_welcome_v2     one welcome mail per pilot, ever (deleting it used to bring a new one)
 -- srv_now_v2()        server clock; the game runs signed-in pilots on it, so a moved device clock pays nothing

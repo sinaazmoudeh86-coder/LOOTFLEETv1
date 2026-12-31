@@ -615,3 +615,8 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 
 ## 2026-12-31 (hourly run, 10:40 CST)
 - No change shipped. No Chrome (no new GSC/GA4 data; /press sitemap resubmit still pending a Chrome run); no commits since 09:40 besides its own work, main deploy 0d567cd healthy (Vercel success). Spot-checked remaining galaxy copy (sealed regions, blocks, citadels) against game 2.22.0: still accurate. Nothing honest left that is not filler. Next daily report due on first run after 13:00 CST.
+
+## 2026-12-31 (11:00 CST, live request from Sina: "do more", then "make a ton of back links")
+- Shipped 8 new vetted link targets to seo/OUTREACH-LOG.md (items 45-52) with ready copy: Foundplay and Vibe1Up (free, no password, listings send players to lootfleet.com), iDev.Games, the Indie Insights streamer form (site goes in the YouTube description), GameSkinny review form, MobyGames (iPhone entry), three Reddit drafts for Sina. Left out: paid showcases, badge-for-link directories, SDK-only portals.
+- Tried to set the public GitHub repo's website to https://lootfleet.com (it still says lootflee-tv1.vercel.app): refused by the cloud proxy. Sina to change it under "About".
+- Bottleneck: the daily outreach task has no "Require this computer", so its cloud runs can't use Chrome or Gmail and only queue drafts; real submissions happened only in Sina's live Chrome session (12-30 evening).

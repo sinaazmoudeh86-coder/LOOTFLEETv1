@@ -639,3 +639,14 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 - WebSearch brand check: "Loot Fleet space shooter lootfleet.com" still returns no lootfleet.com result. Biggest lever is still off-site mentions plus Bing Webmaster Tools (Sina adds the site once).
 - Watch: /space-rpg-game indexing (request indexing on the next Chrome run) and "space rpg game" / "free space rpg" impressions.
 - Daily report still due: the next scheduled run after 13:00 CST sends it.
+
+## 2026-12-31 (13:55 CST, live follow-up from Sina: "do better")
+- No Chrome (no new GSC/GA4 data).
+- Technical audit of every generated page (script): titles, metas, single H1, canonical in sitemap, JSON-LD parses, internal links resolve, images exist, alt text, og:image. All indexable pages clean; only gaps were missing width/height on the homepage reel cards and press-kit screenshots.
+- Lighthouse (mobile, local copy of the site): SEO 100 and accessibility 100 on every page tested (guides 96: one ship-colour label below contrast). Weak spot was LCP: homepage 3.3 s, landing pages 2.6 s (Google's "good" is ≤ 2.5 s).
+- Shipped (main 62be1a6, v2-launch cd550b2):
+  - Header/footer logo now img/logo-68.webp (3 KB) instead of logo.webp (82 KB, a 560 px image shown at 34 px) on every page. logo.webp stays for the game and reel tools.
+  - Hero poster re-encoded 1920 px/101 KB -> 1600 px/56 KB (visually identical behind the hero shade), cache-bust ?v=5, preloaded with fetchpriority=high on the homepage only.
+  - Explicit width/height on reel-card and press images (from the files at build time, _PILdim).
+  - Result: landing pages LCP 2.6 -> 2.3 s, homepage 3.3 -> 2.9 s, homepage performance 89 -> 95. Tried inlining site.css: only 0.2 s more and it loses caching, not shipped. Turning off the hero video autoplay changed nothing (LCP is the poster, not the video).
+- Next speed idea if CrUX shows a problem: a phone-sized poster (the <video> poster can't take srcset, so it needs a CSS/picture swap) and trimming the 64 KB homepage HTML.

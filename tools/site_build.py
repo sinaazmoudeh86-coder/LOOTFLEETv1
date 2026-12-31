@@ -91,6 +91,7 @@ def head(title, desc, path, extra=''):
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+{'<link rel="preload" href="img/hero-poster.webp?v=5" as="image" fetchpriority="high">' if path=='index.html' else ''}
 <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/chakra-petch-400.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website"><meta property="og:site_name" content="Loot Fleet">
@@ -115,7 +116,7 @@ if(/(^|\\.)lootfleet\\.com$/.test(location.hostname)){{var g=document.createElem
 def nav(active):
     links = ''.join(f'<a href="{h}"{" aria-current=\"page\"" if k==active else ""}>{n}</a>' for h,n,k in NAV)
     return f'''<header class="nav"><div class="wrap">
- <a class="logo" href="index.html" aria-label="Loot Fleet home"><img src="logo.webp" alt="" width="34" height="34">LOOT <b>FLEET</b></a>
+ <a class="logo" href="index.html" aria-label="Loot Fleet home"><img src="img/logo-68.webp" alt="" width="34" height="34">LOOT <b>FLEET</b></a>
  <nav class="links" id="links" aria-label="Main">{links}</nav>
  <div class="cta"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="nav">{I('play')}<span data-pt>Play free</span></a></div>
  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="links">{I('menu')}</button>
@@ -123,7 +124,7 @@ def nav(active):
 '''
 
 FOOT = f'''<footer><div class="wrap">
- <div><a class="logo" href="index.html"><img src="logo.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
+ <div><a class="logo" href="index.html"><img src="img/logo-68.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
  <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="space-rpg-game.html">Space RPG game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="mobile-space-shooter.html">Mobile space shooter</a><a href="top-down-space-shooter.html">Top-down space shooter</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="press.html">Press kit</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
@@ -167,6 +168,9 @@ def fig_srcset(h):
         img=m.group(1); out=_small(img)
         return m.group(0) if not out else f'<figure><img src="img/{img}" srcset="img/{out} 800w, img/{img} {_PILsize(img)}w" sizes="(max-width: 900px) 100vw, 760px"'
     return _re.sub(r'<figure><img src="img/(shot-[a-z0-9-]+\.webp)"(?![^>]*srcset)', f, h)
+def _PILdim(rel):
+    from PIL import Image as _Im
+    return _Im.open(os.path.join(OUT,rel)).size
 def _PILsize(img):
     from PIL import Image as _Im
     return _Im.open(os.path.join(OUT,'img',img)).size[0]
@@ -228,7 +232,7 @@ def fb_cards():
         img = th if th and os.path.exists(os.path.join(OUT, th)) else 'img/' + _FB_FALLBACK[i % len(_FB_FALLBACK)]
         sub = ' · '.join(x for x in [p.get('kicker'), (p.get('ship') or '').title()] if x)
         out.append(f'<li class="fbc"><a href="{html.escape(url)}" target="_blank" rel="noopener" data-cta="fb-card">'
-                   f'<img src="{img}" alt="" loading="lazy" decoding="async"><span class="fbt"><span class="fbk">{I("play")}Reel</span>'
+                   f'<img src="{img}" alt="" width="{_PILdim(img)[0]}" height="{_PILdim(img)[1]}" loading="lazy" decoding="async"><span class="fbt"><span class="fbk">{I("play")}Reel</span>'
                    f'<b>{html.escape(p["hook"])}</b>{f"<small>{html.escape(sub)}</small>" if sub else ""}<span class="fbw">Watch and like on Facebook →</span></span></a></li>')
     return ''.join(out)
 FB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H8v3h2.5V21h3z"/></svg>'
@@ -264,7 +268,7 @@ SOCIAL = f"""<section id="social" class="fbs"><div class="wrap">
 
 INDEX = f'''
 <section class="hero hv" data-hero>
- <video class="hvid" id="hvid" muted loop playsinline preload="none" poster="img/hero-poster.webp?v=4" aria-label="Loot Fleet gameplay: combat with the damage meter, an arena level-up, a boss fight and the galaxy map"><source src="media/gameplay-720.mp4?v=4" type="video/mp4" media="(max-width: 760px)"><source src="media/gameplay.mp4?v=4" type="video/mp4"></video>
+ <video class="hvid" id="hvid" muted loop playsinline preload="none" poster="img/hero-poster.webp?v=5" aria-label="Loot Fleet gameplay: combat with the damage meter, an arena level-up, a boss fight and the galaxy map"><source src="media/gameplay-720.mp4?v=4" type="video/mp4" media="(max-width: 760px)"><source src="media/gameplay.mp4?v=4" type="video/mp4"></video>
  <div class="hshade" aria-hidden="true"></div>
  <div class="wrap hcontent">
   <span class="kick"><i></i>Play online · No download · Also on iPhone and Android</span>
@@ -1206,9 +1210,9 @@ _PRESS_SHOTS=[('shot-combat.webp','Combat: the ship steers through a swarm while
 def _press_shots():
     out=''
     for f,alt in _PRESS_SHOTS:
-        sm=_small(f); W=_PILsize(f)
+        sm=_small(f); W=_PILsize(f); H=_PILdim(os.path.join('img',f))[1]
         ss=f' srcset="img/{sm} 800w, img/{f} {W}w" sizes="(max-width: 900px) 100vw, 380px"' if sm else ''
-        out+=f'<figure style="margin:0"><a href="img/{f}"><img src="img/{f}"{ss} alt="{alt}" loading="lazy" style="width:100%;height:auto;border-radius:10px"></a><figcaption style="font-size:.9em;color:var(--dim2)">{alt}</figcaption></figure>'
+        out+=f'<figure style="margin:0"><a href="img/{f}"><img src="img/{f}"{ss} alt="{alt}" width="{W}" height="{H}" loading="lazy" style="width:100%;height:auto;border-radius:10px"></a><figcaption style="font-size:.9em;color:var(--dim2)">{alt}</figcaption></figure>'
     return f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:16px 0">{out}</div>'
 _PRESS_SNIP=html.escape('<a href="https://lootfleet.com/">Loot Fleet</a>, a free 3D space shooter you can play in the browser')
 PRESS = f'''<div class="wrap doc">

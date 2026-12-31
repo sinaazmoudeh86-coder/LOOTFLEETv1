@@ -607,3 +607,8 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 
 ## 2026-12-31 (hourly run, 08:40 CST)
 - No change shipped. No Chrome (no new GSC/GA4 data; /press sitemap resubmit still pending a Chrome run); no commits since 07:40 besides its log, main deploy 84f4a1c healthy (Vercel success). Nothing honest left that is not filler. Next daily report due on first run after 13:00 CST.
+
+## 2026-12-31 (hourly run, 09:40 CST)
+- No Chrome (no new GSC/GA4 data; /press sitemap resubmit still pending a Chrome run).
+- Shipped: accuracy refresh for game 2.22.0 (fleet has a place on the galaxy map; warp fee ×1.6 per jump beyond reach; own touching systems free to cross). /galaxy-conquest-game "Take systems by force" section and the /free-space-games galaxy-war paragraph no longer say sieges must target a system next to your territory; they now describe the fleet-position pricing (body copy only, titles/meta untouched). Rebuild also picked up FB reel 17 on the homepage. Not cherry-picked to v2-launch: 2.8.x has no fleet position, so the claim doesn't hold there.
+- Watch: /galaxy-conquest-game impressions/position for "galaxy conquest game" cluster after recrawl (lastmod 2026-12-31).

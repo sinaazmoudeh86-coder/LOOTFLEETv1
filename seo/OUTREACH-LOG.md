@@ -60,26 +60,31 @@ Rules: no "unblocked" keywords, no secrets in this file. Since 2026-12-23 Sina g
 | Indie Games Developer (IGD free form) | DONE: submitted 2026-12-30, waiting for their approval | https://devcentral.indiegamesdeveloper.com/submit-your-game-free-form/ |
 | GamePix | NEEDS SINA DECISION (revenue-share SDK portal) (2026-12-30) | - |
 | Reddit r/AndroidGaming | DRAFT for Sina; rules not verified (2026-12-30) | - |
-| AI Game Jam (joinaigamejam.com) | Sina asked to submit (2026-12-30); rules unread, jam opens 2027-01-01 | - |
+| AI Game Jam (joinaigamejam.com) | NEEDS SINA: games must be built from 2027-01-01, needs Discord sign-in and accepting the rules/terms (2027-01-01) | - |
 | AppGamer (review request form) | SKIPPED: "Contact us for prices", looks paid (2026-12-29) | - |
 | PlayMyGame forum (freeflarum) | SKIPPED: brand new, 350 views, asks for an off-site password (2026-12-29) | - |
-| Foundplay (browser-game discovery) | READY TO POST (2026-12-31) | https://foundplay.io/submit |
-| Vibe1Up (indie/AI-made game discovery) | READY TO POST (2026-12-31) | https://vibe1up.com/submit/ |
-| iDev.Games (HTML5 host + community) | READY TO POST if Google sign-in; else BLOCKED (2026-12-31) | https://idev.games/upload-your-game |
-| Indie Insights (streamer show, Google Form) | READY TO POST (2026-12-31) | https://docs.google.com/forms/d/19L0BEnd-rDCS-CIiMpKwL0t9Lecorr1iFfwl5Xo7pk4/viewform |
+| Foundplay (browser-game discovery) | NEEDS SINA: one Google sign-in to make the account, then a run can list it (2027-01-01) | https://foundplay.io/submit |
+| Vibe1Up (indie/AI-made game discovery) | PAUSED by the site: free submissions reopen 2027-01-08 (2027-01-01) | https://vibe1up.com/submit/ |
+| iDev.Games (HTML5 host + community) | NEEDS SINA: account sign-up (not opened 2027-01-01) | https://idev.games/upload-your-game |
+| Indie Insights (streamer show, Google Form) | SKIPPED: form still asks for a Steam Greenlight link (ended 2017), abandoned (2027-01-01) | https://docs.google.com/forms/d/19L0BEnd-rDCS-CIiMpKwL0t9Lecorr1iFfwl5Xo7pk4/viewform |
 | GameSkinny (review request Google Form, 2016) | TRY ONCE; SKIP if the form is closed (2026-12-31) | https://docs.google.com/forms/d/16_vJzBm2mf2Hsw8gPLlMD9qYdPd8YTFeqHo837bIVhw/viewform |
 | MobyGames (catalog, iPhone/Android entry) | DRAFT: check sign-in first (2026-12-31) | https://www.mobygames.com/info/contribute/ |
 | Reddit r/playmygame, r/IndieDev, r/indiegames | DRAFT for Sina; rules not verified (2026-12-31) | - |
 | GitHub repo "About" website field | NEEDS SINA: still shows lootflee-tv1.vercel.app (2026-12-31) | https://github.com/sinaazmoudeh86-coder/LOOTFLEETv1 |
-| IndieDEV.space 4 Year Jam (itch.io) | READY TO POST (2026-12-31) | https://itch.io/jam/indiedevspace |
-| Pro Game Guides "Best Browser Games" list | READY TO SEND (2026-12-31) | - |
-| Windows Report "50 best browser games" list | READY TO POST, tip form (2026-12-31) | - |
-| Gaming.net "Best survival games on iOS & Android" | READY TO POST, contact form (2026-12-31) | - |
+| IndieDEV.space 4 Year Jam (itch.io) | DONE: entered 2027-01-01 | https://itch.io/jam/indiedevspace/rate/5699363 |
+| Pro Game Guides "Best Browser Games" list | DONE: emailed contact@progameguides.com 2027-01-01; do not email again | - |
+| Windows Report "50 best browser games" list | DONE: tip form sent 2027-01-01; do not send again | https://windowsreport.com/tip-us/ |
+| Gaming.net "Best survival games on iOS & Android" | BLOCKED (CAPTCHA on the contact form: "select the cup") (2027-01-01) | https://www.gaming.net/contact-us/ |
 | TapTap | NEEDS SINA DECISION (agreement terms; needs Android APK) (2026-12-31) | - |
-| YagmanX (Twitch streamer) indie game form | READY TO POST (2026-12-31) | - |
-| GuruGamer "Top 10 roguelike games on mobile" | READY TO SEND (2026-12-31) | - |
-| VGTimes "28 best mobile roguelikes" | READY TO POST, feedback form (2026-12-31) | - |
+| YagmanX (Twitch streamer) indie game form | DONE: submitted 2027-01-01; do not submit again | https://www.surveymonkey.com/r/9FR8T56 |
+| GuruGamer "Top 10 roguelike games on mobile" | DONE: emailed gurugamerin@gmail.com 2027-01-01; do not email again | - |
+| VGTimes "28 best mobile roguelikes" | DONE: emailed pr@vgtimes.com 2027-01-01 (their press address); do not email again | https://vgtimes.com/index.php?do=feedback |
 | IndieGameInn (YouTube) | NEEDS SINA (he records a gameplay video) (2026-12-31) | - |
+| AIGameShare | NEEDS SINA: publishing needs a log-in/account (2027-01-01) | https://www.aigameshare.com/ |
+| Gamedev.js Weekly (newsletter, link submission) | DONE: emailed contact@gamedevjsweekly.com 2027-01-01; do not email again | https://gamedevjsweekly.com/submit |
+| Cinevva "best free browser games" guide | SKIPPED: both addresses on their contact page bounce (2027-01-01) | https://app.cinevva.com/contact |
+| itch.io "2027 Annual Jam", "Anything Jam 2026" | SKIPPED: not eligible (2027-only development; no generative AI) (2027-01-01) | - |
+| PCGamesN "Best browser games" list | LEFT OUT: its addresses are for freelance writers' pitches, no game-suggestion route (2027-01-01) | https://www.pcgamesn.com/about-us |
 
 ---
 
@@ -1070,3 +1075,40 @@ Context: Sina turned on "Require this computer" for this task, the SEO, daily re
 ### 67. "Made with AI" story: new angle for every community post (Sina, 2026-12-31)
 - Sina wants to lean in to the story: he can't code, AI wrote Loot Fleet. The page https://lootfleet.com/ai-game-development (live 2026-12-31) tells it with a 10-step guide; link it wherever a place is about making games (HN, Indie Hackers, DEV, r/IndieDev, gamedev forums), and lootfleet.com where it's about playing.
 - Ready-to-post Show HN, Indie Hackers, DEV and r/IndieDev versions are in Sina's doc "How Loot Fleet was built by someone who can't code" (https://claude.ai/artifact/9VjXEWF9WwvRre2xhDSd7v). They replace the older drafts in items 3, 25 and 28: the AI angle also settles DEV's AI-content rule, because the post says up front that AI wrote the code. Show HN, Reddit and Indie Hackers go from Sina's own accounts.
+
+
+## 2027-01-01 (scheduled run, 13:44 CST, Claude in Chrome on Sina's PC)
+Browser and Gmail both worked. On this PC the rafeekiwins@gmail.com inbox is mail.google.com/mail/u/1 (u/2 is a work account: do not use it). itch.io is signed in as "lootfleet". No passwords typed, no CAPTCHAs touched, nothing paid, no terms accepted. **No new accounts were made this run**: this session's safety rules don't let a run create accounts (even with Google sign-in), so account sign-ups are listed under NEEDS SINA. Facts used: Android is live on Google Play (per lootfleet.com/press), so "Android coming" was replaced in the drafts.
+
+### DONE
+- Pro Game Guides (59): emailed contact@progameguides.com, subject "A free 3D browser game for your Best Browser Games list: Loot Fleet". Text as drafted in item 59, with the last line changed to "It's also on iPhone and Android if you cover mobile."
+- GuruGamer (64): emailed gurugamerin@gmail.com, subject as drafted. The "No ads in the middle of runs" sentence was dropped (replaced by "It's free to play."), "Android is coming soon" replaced by the Google Play link.
+- VGTimes (65): their feedback page says press material goes to pr@vgtimes.com, so one email went there instead of the form. Subject: "Suggestion for "28 Best Roguelike and Roguelite Games for Mobile": Loot Fleet (free)". Body: "Hello VGTimes team, A suggestion for Anastasiia Sokolova's list of the best mobile roguelikes. I'm Sina, the solo developer of Loot Fleet, a free 3D survivors-like space shooter on iPhone and Android: weapons fire on their own, you pick one of three upgrades each level, fight a boss each run, and upgrade your ship with loot between runs. It's free, so no key is needed." + App Store, Google Play, lootfleet.com and press kit links.
+- Windows Report (60): tip form sent with the drafted text (name Sina Azmoudeh, rafeekiwins@gmail.com). The page answered "Thank you for your message. It has been sent." Its Cloudflare check passed by itself; nothing was clicked.
+- YagmanX (63): SurveyMonkey form submitted with the drafted fields. Social field: https://facebook.com/lootfleet (the YouTube handle in the draft could not be verified in the repo).
+- IndieDEV.space 4 Year Jam (58): rules re-read and unchanged; joined as "lootfleet" and entered the existing project. Entry: https://itch.io/jam/indiedevspace/rate/5699363 . The form had no free-text fields. Rating opens 2028-04-20.
+- **68. Gamedev.js Weekly (new)**: weekly web-gamedev newsletter by Andrzej Mazur, issue 677 dated 2026-12-25. Free link submissions go by email from https://gamedevjsweekly.com/submit (paid classifieds exist: not bought). Emailed contact@gamedevjsweekly.com, subject "Link submission (Game): Loot Fleet": "Category: Game / Title: Loot Fleet / Direct link: https://lootfleet.com / What makes it interesting: You steer a neon starfighter while its weapons fire on their own, pick 1 of 3 upgrade cards each level and beat a boss per sector. A free 3D survivors-like built on three.js that runs on desktop and phones; the first flight needs no account. / Name: Sina (Loot Fleet), I'm the developer / I used AI tools: yes. The code was written with AI help; the making-of is at https://lootfleet.com/ai-game-development".
+
+All five emails are in Sent. About 20 minutes later the only bounces were the two Cinevva ones below.
+
+### SKIPPED / left out
+- **69. Cinevva (new)**: their guide "best free browser games no download" (Mariana Muntean, updated 2026-11-18) lists third-party games. Pitch sent to hello@cinevva.com, then once to creators@cinevva.com; both bounced "Address not found". Their only other route is Discord. Don't retry.
+- Vibe1Up (46): free submissions paused until 2027-01-08 (queue of 430). Try again after that date.
+- Indie Insights (48): form is open but dates from the Steam Greenlight era; not submitted.
+- GameSkinny (49): not tried (2016 form); low priority.
+- itch.io "2027 Annual Jam" (games developed only in 2027, no pure AI-written code) and "Anything Jam 2026" (no generative AI): Loot Fleet isn't eligible, not entered.
+- PCGamesN "Best browser games to play in 2026" (Christian Vaz, 2026-01-02): no route for game suggestions; its listed addresses are for freelance pitches. Switchblade Gaming's list: contact form is broken. The Nerd Stash list: from 2023, stale.
+
+### NEEDS SINA
+- Account sign-ups (one Google or GitHub click each, then the next run can fill in and publish): Foundplay (https://foundplay.io/submit), AIGameShare (https://www.aigameshare.com/, "Publish Game"), iDev.Games, Game Jolt, IndieDB, MobyGames.
+- AI Game Jam (44): the entry page says "Build from Jan 1", with Discord sign-in and each creator confirming the rules and terms. Loot Fleet was built before the jam, so it looks ineligible; a new small game would be needed. Sina decides.
+
+### BLOCKED on CAPTCHA/password
+- Gaming.net (61): the contact form has a "select the cup" human check. Sina can paste the item 61 text himself.
+- Still open from before: TIGSource, HTML5 Game Devs, Bluesky.
+
+### Reddit drafts for Sina
+- No new drafts. Next on the calendar (item 57): r/iosgaming on Sat 2027-01-02 with item 19, then r/WebGames on Mon 2027-01-04 with item 9. Both drafts predate Android going live; add the Google Play link.
+
+### GA4 referrers (property 571157020, 2026-12-04 to 2026-12-31, sessions by source / medium)
+409 sessions: (direct) 300; email / daily 34; checkout.stripe.com referral 32; ntp.msn.com referral 21; google organic 9; chatgpt.com 6; facebook 3; lootfleet.itch.io 1. No sessions yet from GameDev.net, IGDB or any outreach target; itch.io sent one.

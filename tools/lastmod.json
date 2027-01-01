@@ -12,7 +12,7 @@
   "sha": "ad3bf5c3d09f88f75728b02017a265cf4cc49e8f1b7e21577b317744dc2b55ca"
  },
  "browser-games-no-download": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "sha": "14d1c7e8e5e04c7b1ccfe6b726f801d91af81ee35867f8107e5e8ad3c4d1eae9"
  },
  "build-games-with-claude": {
@@ -24,8 +24,8 @@
   "sha": "f08c42d8e5ad8a5caa23a72ea0bec3a96b67c334a3441768ac52c48f129deb73"
  },
  "chromebook-games": {
-  "date": "2026-12-31",
-  "sha": "c5d698a767fec0c1ecbe4a27c54f85bdbb9cb6cd5787813dd95801c64a27e54d"
+  "date": "2027-01-01",
+  "sha": "13685fbbf19c802e86c8864ce6606e930619415cef352cc9a41fbfa01b4dd651"
  },
  "claude-game-backend-guide": {
   "date": "2026-12-31",
@@ -68,8 +68,8 @@
   "sha": "ecb083818c31c6d646fad52a45eb09ca0fae982193f107191fb07c300af7adc0"
  },
  "guides": {
-  "date": "2026-12-31",
-  "sha": "65136ea4722b3a373f4024a52e5a922ff1206c63752f46bd3edf02f37967eb26"
+  "date": "2027-01-01",
+  "sha": "3e034f3c2b4c925a33ebc14630885557cbebd0f068f68948fa17b75a84067fed"
  },
  "idle-space-game": {
   "date": "2026-12-31",
@@ -100,8 +100,8 @@
   "sha": "f87b753c848ab84178ef863ccc475461c4ebe237ef8292eeba98edc061f9150d"
  },
  "space-rpg-game": {
-  "date": "2026-12-31",
-  "sha": "e0d20b2074ad22af4764701d65f625c0a9a6f8899e7f56c170fce3fb97e26e54"
+  "date": "2027-01-01",
+  "sha": "551b713af276d042dba8c199dc514c53477291f3448897f42eee18ab2a9f34db"
  },
  "space-shooter-game": {
   "date": "2026-12-31",

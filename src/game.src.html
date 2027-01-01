@@ -1040,15 +1040,15 @@ SDEF('vesper','specter',{name:'Vesper',cls:'Hero',rank:15,cost:0,hero:'core',r:1
 // ---- TITAN CLASS (Pro only): gated by Pro history, ordered from the shipyard, built over real weeks ----
 const TITANS=['aurelion','nyxara','omnarch'];
 SDEF('aurelion','oblivion',{name:'Aurelion',cls:'Titan',titan:1,tier:1,proM:3,buildW:1,cost:1e8,rank:0,r:40,vs:1.6,col:'#ffd36a',aura:'#ffb02e',hp:1700,sh:1100,spd:232,dmg:2.6,rate:1.2,crit:.16,armor:.34,slots:6,bay:8,broad:1,payload:1,spec:'fighters',tsk:'solar',
- auraN:'Solar Corona',auraR:230,auraD:40,parts:['sovereign','eclipse'],sig:'Solar Corona aura · Solar Flare · 8 fighters',roles:['Titan','Burn','Sustain'],
+ auraN:'Solar Corona',auraR:230,auraD:40,parts:['x_aurelion'],sig:'Solar Corona aura · Solar Flare · 8 fighters',roles:['Titan','Burn','Sustain'],
  feats:['Solar Corona: everything inside the golden aura burns, and every kill in it restores shields','Solar Flare (titan skill): a 360° flare that scorches the screen and refills your shields','Sunforged hull: 1,700 hull, 1,100 shields, 34% armor','Titan bounty: +20% credits from every run'],
  desc:'A golden sun-ship forged around a living star. Three halo rings turn behind its crown while its corona burns the swarm to ash.'});
 SDEF('nyxara','oblivion',{name:'Nyxara',cls:'Titan',titan:1,tier:2,proM:6,buildW:3,cost:1.75e8,rank:0,r:42,vs:1.75,col:'#b46bff',aura:'#7a3dff',hp:2600,sh:1600,spd:226,dmg:3.4,rate:1.25,crit:.2,armor:.4,slots:6,bay:10,broad:1,payload:1,spec:'fighters',tsk:'horizon',
- auraN:'Event Shroud',auraR:260,auraD:55,parts:['leviathan','nemesis'],sig:'Event Shroud aura · Event Horizon · 10 fighters',roles:['Titan','Void','Control'],
+ auraN:'Event Shroud',auraR:260,auraD:55,parts:['x_nyxara'],sig:'Event Shroud aura · Event Horizon · 10 fighters',roles:['Titan','Void','Control'],
  feats:['Event Shroud: the void aura crushes enemies inside it and swallows enemy fire that crosses it','Event Horizon (titan skill): tear open a singularity that drags in and crushes the whole swarm','Obsidian hull: 2,600 hull, 1,600 shields, 40% armor','Titan bounty: +20% credits from every run'],
  desc:'An obsidian void leviathan carrying a captive singularity. Light bends around its hull and the swarm is pulled into the dark.'});
 SDEF('omnarch','oblivion',{name:'Omnarch',cls:'Titan',titan:1,tier:3,proM:9,buildW:6,cost:2.75e8,rank:0,r:44,vs:1.9,col:'#9ff3ff',aura:'#ff5ad8',hp:3800,sh:2400,spd:240,dmg:4.4,rate:1.35,crit:.25,armor:.45,slots:6,bay:12,broad:1,payload:1,spec:'fighters',tsk:'prism',
- auraN:'Prism Halo',auraR:300,auraD:75,parts:['leviathan','sovereign'],sig:'Prism Halo aura · Prismatic Cataclysm · 12 fighters',roles:['Titan','Prism','Annihilation'],
+ auraN:'Prism Halo',auraR:300,auraD:75,parts:['x_omnarch'],sig:'Prism Halo aura · Prismatic Cataclysm · 12 fighters',roles:['Titan','Prism','Annihilation'],
  feats:['Prism Halo: a rainbow halo that shreds anything inside it and fires seven prism lances every few seconds','Prismatic Cataclysm (titan skill): seven colours of light strike every enemy on screen while you go untouchable','Crystal throne hull: 3,800 hull, 2,400 shields, 45% armor','Titan bounty: +20% credits from every run'],
  desc:'The Prism Throne. A trident of living crystal ringed by orbiting shards, splitting starlight into seven colours of annihilation.'});
 // ---- BLACK MARKET (2.18.0): three ships sold for real money, never for credits. Black hulls, neon venom, a slow drip. ----
@@ -1059,15 +1059,15 @@ SDEF('omnarch','oblivion',{name:'Omnarch',cls:'Titan',titan:1,tier:3,proM:9,buil
 // fighters fire (a small wing that shoots as often as a big one). parts: the two authored hulls the model is assembled from.
 // Wing sizes are Sina's: 5, 10, 20.
 const BMK=['nightshade','hemlock','basilisk'],BMC='#39ff14';
-SDEF('nightshade','wraith',{name:'Nightshade',cls:'Carrier',bm:{usd:7,lv:'Carrier level',lad:'slipstream'},parts:['slipstream','mantis'],rank:0,cost:0,r:30,col:'#39ff14',hp:360,sh:250,spd:244,dmg:1.26,rate:.9,armor:.1,slots:5,bay:5,fdm:1,frt:1.4,spec:'fighters',vn:.25,vnx:1,
+SDEF('nightshade','wraith',{name:'Nightshade',cls:'Carrier',bm:{usd:7,lv:'Carrier level',lad:'slipstream'},parts:['x_nightshade'],rank:0,cost:0,r:30,col:'#39ff14',hp:360,sh:250,spd:244,dmg:1.26,rate:.9,armor:.1,slots:5,bay:5,fdm:1,frt:1.4,spec:'fighters',vn:.25,vnx:1,
  sig:'Venom · 5 rapid-fire venom drones',roles:['Black Market','Venom','Strike carrier'],
  feats:['Venom: every cannon and fighter hit leaves poison worth 25% of its damage. When a poisoned ship dies, what is left jumps to the ships around it','Five venom drones that fire 40% faster than a carrier\'s fighters','Carrier level: 360 hull, 250 shields, 5 weapon slots','Yours on every device, the moment you buy it'],
  desc:'A smuggler\'s strike carrier, black as a sealed vial. Its five drones never stop firing, and what they hit keeps dying after they leave.'});
-SDEF('hemlock','leviathan',{name:'Hemlock',cls:'Supercarrier',bm:{usd:40,lv:'Supercarrier level',lad:'leviathan'},parts:['sovereign','reaper'],rank:0,cost:0,r:38,col:'#5cff1f',hp:540,sh:290,spd:182,dmg:1.3,rate:.8,armor:.18,slots:6,bay:10,fdm:.95,frt:1.2,spec:'fighters',vn:.25,vnx:1,vnc:.12,
+SDEF('hemlock','leviathan',{name:'Hemlock',cls:'Supercarrier',bm:{usd:40,lv:'Supercarrier level',lad:'leviathan'},parts:['x_hemlock'],rank:0,cost:0,r:38,col:'#5cff1f',hp:540,sh:290,spd:182,dmg:1.3,rate:.8,armor:.18,slots:6,bay:10,fdm:.95,frt:1.2,spec:'fighters',vn:.25,vnx:1,vnc:.12,
  sig:'Venom · Corrosion · 10 venom drones',roles:['Black Market','Venom','Corrosion'],
  feats:['Venom: every cannon and fighter hit leaves poison worth 25% of its damage. When a poisoned ship dies, what is left jumps to the ships around it','Corrosion: poisoned ships take 12% more damage from everything you fire','Ten venom drones that fire 20% faster than a carrier\'s fighters, and six weapon slots','Supercarrier level: 540 hull, 290 shields, 18% armor'],
  desc:'A plague ship with a flight deck. Ten drones seed the swarm with venom, and whatever it touches comes apart faster under your guns.'});
-SDEF('basilisk','oblivion',{name:'Basilisk',cls:'Titan',titan:1,tier:1.5,amd:3,bm:{usd:189,lv:'Titan level',lad:'leviathan'},parts:['eclipse','nemesis'],rank:0,cost:0,r:41,vs:1.7,col:'#39ff14',aura:'#12c44a',hp:2100,sh:1350,spd:230,dmg:2.8,rate:1.22,crit:.18,armor:.37,slots:6,bay:20,fdm:.55,broad:1,payload:1,spec:'fighters',tsk:'venom',vn:.25,vnx:1,vnc:.12,
+SDEF('basilisk','oblivion',{name:'Basilisk',cls:'Titan',titan:1,tier:1.5,amd:3,bm:{usd:189,lv:'Titan level',lad:'leviathan'},parts:['x_basilisk'],rank:0,cost:0,r:41,vs:1.7,col:'#39ff14',aura:'#12c44a',hp:2100,sh:1350,spd:230,dmg:2.8,rate:1.22,crit:.18,armor:.37,slots:6,bay:20,fdm:.55,broad:1,payload:1,spec:'fighters',tsk:'venom',vn:.25,vnx:1,vnc:.12,
  auraN:'Toxic Miasma',auraR:245,auraD:30,sig:'Toxic Miasma aura · Plague Bloom · 20 venom drones',roles:['Titan','Venom','Swarm'],
  feats:['Toxic Miasma: everything inside the green haze is poisoned and slowed by a quarter','Plague Bloom (titan skill): a wave of venom poisons and slows every enemy on screen','A swarm of twenty venom drones, with Venom and Corrosion on every hit','Black hull: 2,100 hull, 1,350 shields, 37% armor','Titan bounty: +20% credits from every run. No Pro needed, no dry dock, no wait'],
  desc:'The king of poisons. A black Titan crowned with fangs, trailing a haze that rots the swarm while twenty drones carry its venom across the sector.'});
@@ -1365,7 +1365,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.24.2';
+const LF_BUILD='2.25.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1950,7 +1950,8 @@ for(const k in MAT)addRim(MAT[k],'#8fd8ff',.7,2.4);
 const GEO={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(1,1,1,14).rotateZ(Math.PI/2),cylY:new THREE.CylinderGeometry(1,1,1,16),sph:new THREE.SphereGeometry(1,16,12),tor:new THREE.TorusGeometry(1,.18,8,24).rotateY(Math.PI/2),
  noz:new THREE.LatheGeometry([[.08,0],[.1,.02],[.12,.1],[.15,.22],[.17,.3],[.16,.32]].map(([r,h])=>new THREE.Vector2(r,h)),20).rotateZ(Math.PI/2),
  disc:new THREE.CircleGeometry(.14,20).rotateY(-Math.PI/2),flame:new THREE.ConeGeometry(.13,.9,16,1,true).rotateZ(Math.PI/2),dish:new THREE.SphereGeometry(1,16,8,0,TAU,0,Math.PI*.32)};
-function buildShip(kind){if(THEME&&THEME.buildShip){const m=THEME.buildShip(kind,{THREE,SHIPS,GEO});if(m)return m}if(SHIPS[kind]&&SHIPS[kind].cap)return buildImperion();if(SHIPS[kind]&&SHIPS[kind].bm)return buildBM(kind);if(SHIPS[kind]&&SHIPS[kind].titan)return buildTitan(kind);if(GLB[kind])return glbShip(kind);return buildShipProc(SHIP_PROC[kind]||kind)}
+function buildShip(kind){if(THEME&&THEME.buildShip){const m=THEME.buildShip(kind,{THREE,SHIPS,GEO});if(m)return m}if(SHIPS[kind]&&SHIPS[kind].cap)return buildImperion();if(SHIPS[kind]&&SHIPS[kind].bm)return buildBM(kind);if(SHIPS[kind]&&SHIPS[kind].titan)return buildTitan(kind);if(GLB[kind])return glbShip(kind);return standIn(SHIP_PROC[kind]||kind)}
+function standIn(k){const g=buildShipProc(k),gm=new THREE.MeshBasicMaterial({color:0x4a7fb0,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false});g.traverse(o=>{if(o.isMesh||o.isLine||o.isLineSegments||o.isSprite){if(o.isMesh&&!g.userData.flames.includes(o))o.material=gm;else o.visible=false}});return g}
 function buildShipProc(kind){
  const g=new THREE.Group(),col=new THREE.Color((SHIPS_OLD[kind]||SHIPS_OLD.kestrel).col);
  const acc=new THREE.MeshStandardMaterial({color:col.clone().multiplyScalar(.12),metalness:.9,roughness:.22,emissive:col.clone().multiplyScalar(.07),envMapIntensity:1,flatShading:true});
@@ -2140,28 +2141,55 @@ function buildShipProc(kind){
  g.userData={lm,em,flames,spin,turrets,lights:[red,grn,wht],acc};return g;
 }
 /* ===== GLB ship models: authored hulls in /ships, forward +Z -> game forward +X ===== */
+// ---- ship finish (2.25). Hulls are metal now, not neon: plating, seams, grime and a few painted panels, worked out in the model's own space.
+// New hulls modelled in Blender bring their own baked skin (material "Skin"); the older ones get the same look from this shader.
+const PLATE=`float h31(vec3 p){p=fract(p*vec3(.1031,.11369,.13787));p+=dot(p,p.yzx+19.19);return fract((p.x+p.y)*p.z);}
+float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+vec3 plate(vec2 u,float s){u*=s;float r=floor(u.y);u.x+=h31(vec3(r,3.,7.))*3.;u.x*=.45+.5*h31(vec3(r,9.,1.));vec2 c=floor(u),f=fract(u);float d=min(min(f.x,1.-f.x)/.6,min(f.y,1.-f.y));return vec3(smoothstep(.0,.055,d),h31(vec3(c,s)),d);}`;
+function finMat(src,ctx,sc){const arm=src.name==='Armor',m=new THREE.MeshStandardMaterial({name:src.name,color:arm?0x7d838d:0x4b525c,metalness:arm?.6:.72,roughness:arm?.46:.42,envMapIntensity:.9});const S=sc.toFixed(3);
+ m.onBeforeCompile=sh=>{sh.uniforms.uA={value:ctx.em.color};
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vO;varying vec3 vON;').replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;vON=normal;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vO;varying vec3 vON;uniform vec3 uA;\n'+PLATE)
+   .replace('#include <color_fragment>',`#include <color_fragment>
+   vec3 an=abs(normalize(vON));vec2 pu=an.y>an.x&&an.y>an.z?vO.zx:vO.zy;vec3 P1=plate(pu,${S}),P2=plate(pu+7.3,${S}*2.7);
+   float gr=n3(vO*${S}*1.6)*.6+n3(vO*${S}*6.)*.4,st=n3(vec3(vO.x*${S}*9.,vO.y*${S}*9.,vO.z*${S}*.8));
+   float ln=mix(.34,1.,P1.x)*mix(.74,1.,P2.x);diffuseColor.rgb*=(.78+.34*P1.y+.12*(P2.y-.5))*ln*(.72+.5*gr);diffuseColor.rgb*=1.-.5*smoothstep(.62,.85,st);
+   vec3 ua=uA/max(.001,max(uA.r,max(uA.g,uA.b)));${arm?'diffuseColor.rgb=mix(diffuseColor.rgb,ua*.5*(.6+.5*gr)*ln,step(.88,P1.y));':''}`)
+   .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+(P1.y-.5)*.28+(gr-.5)*.35+(1.-P1.x)*.4,.16,1.);')
+   .replace('#include <opaque_fragment>','{float rf=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),4.);outgoingLight+=mix(vec3(.5,.62,.8),ua,.4)*rf*.2;}\n#include <opaque_fragment>')};
+ m.customProgramCacheKey=()=>'fin'+S+(arm?1:0);return m}
+// a baked skin: painted panels follow the pilot's chosen paint, and a thin cool rim keeps the silhouette readable against dark space
+function skinMat(src,ctx){const m=src.clone();m.color.setScalar(SKIN_L);m.envMapIntensity=1;if(m.map){m.map.anisotropy=4}
+ m.onBeforeCompile=sh=>{sh.uniforms.uA={value:ctx.em.color};sh.uniforms.uG=SK_G;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uA;uniform float uG;')
+  .replace('#include <map_fragment>',`#include <map_fragment>
+  {float mx=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mn=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)),sat=smoothstep(.45,.7,(mx-mn)/max(mx,.002))*step(.03,mx);vec3 ua=uA/max(.001,max(uA.r,max(uA.g,uA.b)));diffuseColor.rgb=mix(diffuseColor.rgb,ua*mx,sat);}`)
+  .replace('#include <opaque_fragment>','{float rf=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),3.5);outgoingLight=outgoingLight*uG+mix(vec3(.45,.6,.85),uA*.4,.35)*rf*.28*uG;}\n#include <opaque_fragment>')};
+ m.customProgramCacheKey=()=>'skin25';return m}
+const SK_G={value:1},SKIN_L=.42,EDGE_M=new THREE.MeshStandardMaterial({color:0x191d23,metalness:.8,roughness:.5});
 const GLB={},GLBL={},GLB_Q=[];let glbLoader=null,activeKey=null;
-function glbLoad(k){if(THEME&&THEME.buildShip)return Promise.resolve();if(SHIPS[k]&&SHIPS[k].parts){if(GLBL[k])return GLBL[k];return GLBL[k]=Promise.all(SHIPS[k].parts.map(glbLoad)).then(()=>glbSwap(k))}if(GLB[k]||GLBL[k]||!SHIPS[k])return GLBL[k];if(!glbLoader){glbLoader=new GLTFLoader();glbLoader.setMeshoptDecoder(MeshoptDecoder)}
+function glbLoad(k){if(THEME&&THEME.buildShip)return Promise.resolve();if(SHIPS[k]&&SHIPS[k].parts){if(GLBL[k])return GLBL[k];return GLBL[k]=Promise.all(SHIPS[k].parts.map(glbLoad)).then(()=>glbSwap(k))}if(GLB[k]||GLBL[k]||(!SHIPS[k]&&k.slice(0,2)!=='x_'))return GLBL[k];if(!glbLoader){glbLoader=new GLTFLoader();glbLoader.setMeshoptDecoder(MeshoptDecoder)}
  const ok=g=>{try{GLB[k]=glbPrep(g.scene);glbSwap(k)}catch(e){console.warn('ship',k,e)}};const ext=window.LF_SHIP_EXT||'glb';
- GLBL[k]=new Promise(res=>glbLoader.load('ships/'+k+'.'+ext,g=>{ok(g);res()},undefined,()=>{if(ext==='json'){res();return}glbLoader.load('ships/'+k+'.json',g=>{ok(g);res()},undefined,e=>{console.warn('ship load',k,e);res()})}));return GLBL[k]}
-function glbPreload(){const first=[S&&S.ship||'razor','razor','wisp','viper'];const rest=SHIPK.filter(k=>!first.includes(k));(async()=>{for(const k of first)await glbLoad(k);for(const k of rest)await glbLoad(k)})()}
+ GLBL[k]=new Promise(res=>glbLoader.load('ships/'+k+'.'+ext+(ext==='glb'?'?v=225':''),g=>{ok(g);res()},undefined,()=>{if(ext==='json'){res();return}glbLoader.load('ships/'+k+'.json',g=>{ok(g);res()},undefined,e=>{console.warn('ship load',k,e);res()})}));return GLBL[k]}
+function glbPreload(){const first=[S&&S.ship||'razor','razor','wisp','viper'];const rest=SHIPK.filter(k=>!first.includes(k)&&S&&S.fleet&&S.fleet[k]);(async()=>{for(const k of first)await glbLoad(k);for(const k of rest)await glbLoad(k)})()}
 function glbPrep(root){
- root.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m,i)=>{if(!m.isMeshStandardMaterial)return;const c=m.clone();const l=c.color.r*.3+c.color.g*.59+c.color.b*.11;if(l<.09)c.color.multiplyScalar(Math.min(3,.09/Math.max(l,.004)));c.envMapIntensity=Math.max(c.envMapIntensity||1,1.35);c.roughness=Math.min(c.roughness,.4);addRim(c,'#8fd8ff',.9,2.4);if(Array.isArray(o.material))o.material[i]=c;else o.material=c})});
+ root.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m,i)=>{if(!m.isMeshStandardMaterial||m.name==='Skin')return;const c=m.clone();const l=c.color.r*.3+c.color.g*.59+c.color.b*.11;if(l<.09)c.color.multiplyScalar(Math.min(3,.09/Math.max(l,.004)));c.envMapIntensity=Math.max(c.envMapIntensity||1,1.35);c.roughness=Math.min(c.roughness,.4);addRim(c,'#8fd8ff',.9,2.4);if(Array.isArray(o.material))o.material[i]=c;else o.material=c})});
+ let g0=0;root.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();const z=o.geometry.boundingBox.getSize(new THREE.Vector3());g0=Math.max(g0,z.x,z.y,z.z)}});
  const piv=new THREE.Group(),inner=root;inner.rotation.y=Math.PI/2;piv.add(inner);piv.updateMatrixWorld(true);
  const box=new THREE.Box3().setFromObject(piv),sz=box.getSize(new THREE.Vector3()),ctr=box.getCenter(new THREE.Vector3());
  const sc=3.4/Math.max(sz.x,sz.z*.8);inner.position.copy(ctr).multiplyScalar(-1);piv.scale.setScalar(sc);piv.position.x=.15;piv.updateMatrixWorld(true);
  const P=new THREE.Vector3(),eng=[];let tipR=null,tipL=null,top=-1e9,back=1e9;const v=new THREE.Vector3();
  root.traverse(o=>{if(/^Engine/i.test(o.name)){o.getWorldPosition(P);eng.push(P.clone())}
   if(o.isMesh){const pa=o.geometry.attributes.position;for(let i=0;i<pa.count;i+=3){v.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);if(!tipR||v.z>tipR.z)tipR=v.clone();if(!tipL||v.z<tipL.z)tipL=v.clone();if(v.y>top)top=v.y;if(v.x<back)back=v.x}}});
- const len=sz.x*sc;eng.sort((a,b)=>a.z-b.z);return{piv,eng,tipR,tipL,top,back,len};
+ const len=sz.x*sc;eng.sort((a,b)=>a.z-b.z);return{piv,eng,tipR,tipL,top,back,len,sc:13/Math.max(.001,g0)};
 }
 const glbMat=(m,ctx)=>{const n=(m.name||'');
+ if(ctx.fin){if(n==='Skin')return ctx.keep.Skin||(ctx.keep.Skin=skinMat(m,ctx));if(!ctx.neu){if(n==='Hull'||n==='Armor')return ctx.keep[n]||(ctx.keep[n]=finMat(m,ctx,ctx.fin));if(n==='Edge'||/circuit|flux/i.test(n))return EDGE_M}}
  if(/circuit|flux/i.test(n))return ctx.em;if(/core/i.test(n))return ctx.lm;
  if(m.emissive&&(m.emissiveIntensity||1)>1.5&&m.emissive.getHex()){const c=m.emissive.clone().multiplyScalar(Math.min(1.5,m.emissiveIntensity*.32));return ctx.keep[n]||(ctx.keep[n]=new THREE.MeshBasicMaterial({color:c,toneMapped:false}))}
  if(!ctx.keep[n]){const c=m.clone();c.envMapIntensity=1;const mx=Math.max(c.color.r,c.color.g,c.color.b);if(mx>.62)c.color.multiplyScalar(.62/mx);ctx.keep[n]=c}return ctx.keep[n]};
-function glbShip(kind){const T=GLB[kind],g=new THREE.Group(),body=T.piv.clone(true);g.add(body);
- const em=new THREE.MeshBasicMaterial({color:C(SHIPS[kind].col,1.5),toneMapped:false}),lm=new THREE.MeshBasicMaterial({color:C(SHIPS[kind].col,1),toneMapped:false});
- const ctx={em,lm,keep:{}};body.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(m=>glbMat(m,ctx)):glbMat(o.material,ctx);o.castShadow=false}});
+function glbShip(kind,raw){const T=GLB[kind],g=new THREE.Group(),body=T.piv.clone(true);g.add(body);
+ const em=new THREE.MeshBasicMaterial({color:C((SHIPS[kind]?SHIPS[kind].col:'#39ff14'),1.5),toneMapped:false}),lm=new THREE.MeshBasicMaterial({color:C((SHIPS[kind]?SHIPS[kind].col:'#39ff14'),1),toneMapped:false});
+ let neu=false;body.traverse(o=>{if(o.isMesh&&o.material&&o.material.name==='Skin')neu=true});const ctx={em,lm,keep:{},fin:raw?0:T.sc,neu};body.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(m=>glbMat(m,ctx)):glbMat(o.material,ctx);o.castShadow=false}});
  const fl=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.42,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
  const flames=[];const ne=T.eng.length||1,s=clamp(1.25/Math.sqrt(ne)*(T.len/3.4),.38,1.05);
  const pts=T.eng.length?T.eng:[new THREE.Vector3(T.back,0,0)];
@@ -2194,7 +2222,7 @@ function titanHull(k){let m;if(k==='aurelion')m=new THREE.MeshStandardMaterial({
 // ---- Black Market models: two authored hulls assembled into one, plated black, with venom that creeps and drips ----
 // The plating is one material per ship. Its shader works in the ship's own space (uBmI, set every frame from the model's matrix),
 // so the ooze stays put on the hull however the ship turns: streaks start along the spine, run outward and down, and end in a bead.
-function bmHull(col){const m=new THREE.MeshStandardMaterial({color:0x040506,metalness:.5,roughness:.42,envMapIntensity:.45});
+function bmHull(col,skn){const m=skn?new THREE.MeshStandardMaterial({color:new THREE.Color(.75,.75,.75),map:skn.map,metalness:.72,roughness:.3,envMapIntensity:.85}):new THREE.MeshStandardMaterial({color:0x040506,metalness:.5,roughness:.42,envMapIntensity:.45});
  const u={uT:TITAN_U.uT,uBmC:{value:C(col,1)},uBmI:{value:new THREE.Matrix4()}};
  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,u);
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform mat4 uBmI;varying vec3 vBmP;').replace('#include <begin_vertex>','#include <begin_vertex>\nvBmP=(uBmI*modelMatrix*vec4(transformed,1.)).xyz;');
@@ -2208,7 +2236,7 @@ float bmOoze(vec3 q,float fr,float sd){float cx=q.x*fr+sd,ci=floor(cx),r1=bmH(ci
    .replace('#include <opaque_fragment>',`{float rf=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),3.2);
  float oz=bmOoze(vBmP,4.6,0.)+bmOoze(vBmP,8.,4.3)*.6;outgoingLight+=uBmC*(rf*.3+oz*1.2);}
 #include <opaque_fragment>`)};
- m.customProgramCacheKey=()=>'bmhull';m.userData.bmU=u;return m}
+ m.customProgramCacheKey=()=>'bmhull'+(skn?1:0);m.userData.bmU=u;return m}
 // the finished hull in slices along its length: where its outer edge is on each side (drops hang there) and how high its spine is
 const BMA={};
 function bmProf(kind,g,meshes){if(BMA[kind])return BMA[kind];g.updateMatrixWorld(true);const N=10,L=Array(N).fill(null),Rr=Array(N).fill(null),top=Array(N).fill(-1e9),v=new THREE.Vector3();let x0=1e9,x1=-1e9;const pts=[];
@@ -2219,14 +2247,14 @@ function bmProf(kind,g,meshes){if(BMA[kind])return BMA[kind];g.updateMatrixWorld
  return BMA[kind]={edge,x0,x1,top:x=>{const t=top[bin(x)];return t>-1e8?t:.2}}}
 // what each ship is assembled with. side: the flank hulls [scale,x,y,z]. fang: bow fangs [length,x,y,z,droop]. spn: dorsal spines
 // [count,x of the first,spacing,height]. sac: the venom sac [radius,x,y]. drops: how many drops fall at once.
-const BML={nightshade:{side:[.52,-.38,-.04,.86],fang:[.62,1.18,.0,.2,.2],spn:[3,-.25,.3,.2],sac:[.11,-.72,.36],drops:12},
- hemlock:{side:[.6,-.5,-.1,1.12],fang:[.8,1.3,-.02,.3,.2],spn:[5,.25,.27,.26],sac:[.15,-.86,.56],drops:16},
- basilisk:{side:[.6,-.4,-.1,1.08],fang:[1.15,1.42,.02,.4,.22],spn:[7,.5,.24,.34],sac:[.24,-.2,.74],drops:22}};
+const BML={nightshade:{sac:[.05,-1.38,.17],drops:10},
+ hemlock:{sac:[.07,-.62,.25],drops:16},
+ basilisk:{sac:[.1,-.1,.36],drops:20}};
 function buildBM(kind){const T=SHIPS[kind],[a,b]=T.parts,D=BML[kind];
- if(!GLB[a]||!GLB[b]){glbLoad(kind);return buildShipProc(SHIP_PROC[a]||'leviathan')}
- const g=glbShip(a),u=g.userData,hull=bmHull(T.col),ctx={em:u.em,lm:u.lm,keep:{}},fix=m=>(m&&m.isMeshStandardMaterial&&!m.transparent)?hull:m,plated=[];
+ if(!GLB[a]||(b&&!GLB[b])){glbLoad(kind);return standIn(SHIP_PROC[a]||'leviathan')}
+ let skn=null;GLB[a].piv.traverse(o=>{if(o.isMesh&&o.material.name==='Skin')skn=o.material});const g=glbShip(a,1),u=g.userData,hull=bmHull(T.col,skn),ctx={em:u.em,lm:u.lm,keep:{}},fix=m=>(m&&m.isMeshStandardMaterial&&!m.transparent)?hull:m,plated=[];
  g.traverse(o=>{if(o.isMesh&&!u.flames.includes(o)){o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material);if(o.material===hull)plated.push(o)}});
- for(const sd of[-1,1]){const w=GLB[b].piv.clone(true);w.traverse(o=>{if(o.isMesh){const mm=x=>fix(glbMat(x,ctx));o.material=Array.isArray(o.material)?o.material.map(mm):mm(o.material);if(o.material===hull)plated.push(o)}});
+ if(b)for(const sd of[-1,1]){const w=GLB[b].piv.clone(true);w.traverse(o=>{if(o.isMesh){const mm=x=>fix(glbMat(x,ctx));o.material=Array.isArray(o.material)?o.material.map(mm):mm(o.material);if(o.material===hull)plated.push(o)}});
   w.scale.multiplyScalar(D.side[0]);w.position.set(D.side[1],D.side[2],sd*D.side[3]);if(sd<0)w.scale.z*=-1;g.add(w)}
  // The hull's own lights. Whoever shows the ship sets u.em and u.lm to its colour at full strength every frame; on black plate that much
  // light blooms over the whole hull and turns it green, so the meshes carry dimmer copies that follow those colours (see tick).
@@ -2235,16 +2263,16 @@ function buildBM(kind){const T=SHIPS[kind],[a,b]=T.parts,D=BML[kind];
  const glow=(i,op=1)=>new THREE.MeshBasicMaterial({color:C(T.col,i),transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});
  const lit=new THREE.MeshBasicMaterial({color:C(T.col,1.9),toneMapped:false}),tips=[];
  // fangs: two curved teeth under the bow, each ending in a lit point that drips
- {const[len,fx,fy,fz,dr]=D.fang,J=[[.42,.085,.058],[.34,.058,.034],[.3,.034,.004]];
+ if(D.fang){const[len,fx,fy,fz,dr]=D.fang,J=[[.42,.085,.058],[.34,.058,.034],[.3,.034,.004]];
   for(const sd of[-1,1]){let par=new THREE.Group();par.position.set(fx,fy,sd*fz);par.rotation.set(0,-sd*.42,-dr*.4);g.add(par);
    for(const[l,r0,r1]of J){const seg=new THREE.Mesh(new THREE.CylinderGeometry(r1*len,r0*len,l*len,10).rotateZ(-Math.PI/2).translate(l*len/2,0,0),hull);par.add(seg);const nx=new THREE.Group();nx.position.x=l*len;nx.rotation.set(0,sd*.36,-dr*.55);par.add(nx);par=nx}
    add(GEO.sph,lit,0,0,0,.03*len+.012,undefined,undefined,par);g.updateMatrixWorld(true);const tp=new THREE.Vector3().setFromMatrixPosition(par.matrixWorld);tips.push([tp.x,tp.y-.03,tp.z])}}
  // dorsal spines, tallest at the front
- {const[n,sx0,gap,h]=D.spn,sp=new THREE.ConeGeometry(.05,1,8).translate(0,.5,0);for(let i=0;i<n;i++){const k=1-i/(n+1.5),x=sx0-i*gap,y=P.top(x)-.03;const s=add(sp,hull,x,y,0,k*.9,h*k,k*.9);s.rotation.z=.38;add(GEO.sph,lit,x-Math.sin(.38)*h*k,y+Math.cos(.38)*h*k,0,.02)}}
+ if(D.spn){const[n,sx0,gap,h]=D.spn,sp=new THREE.ConeGeometry(.05,1,8).translate(0,.5,0);for(let i=0;i<n;i++){const k=1-i/(n+1.5),x=sx0-i*gap,y=P.top(x)-.03;const s=add(sp,hull,x,y,0,k*.9,h*k,k*.9);s.rotation.z=.38;add(GEO.sph,lit,x-Math.sin(.38)*h*k,y+Math.cos(.38)*h*k,0,.02)}}
  // the venom sac: a lit core in a soft shell that swells and settles
  const[sr,sx,sy]=D.sac,core=add(GEO.sph,lit,sx,sy,0,sr*.55),shell=add(GEO.sph,glow(.5,.55),sx,sy,0,sr);
  if(T.titan){const ring=(rad,tube,x,y,tz,tx)=>{const pv=new THREE.Group();pv.position.set(x,y,0);pv.rotation.set(tx,0,Math.PI/2+tz);const t=new THREE.Mesh(new THREE.TorusGeometry(rad,tube,10,96),glow(1.9));t.rotation.x=Math.PI/2;pv.add(t);g.add(pv);u.spin.push(t)};
-  ring(.5,.022,sx,sy,0,.5);ring(.66,.012,sx,sy,.4,-.45);ring(1.5,.008,-.1,.26,1.25,0);
+  ring(.17,.009,sx,sy,0,.5);ring(.23,.005,sx,sy,.4,-.45);
   const ar=T.auraR/(T.r*1.1*T.vs),disc=new THREE.Mesh(new THREE.PlaneGeometry(2,2),titanAuraMat(T.aura,T.col,T.amd??T.tier-1));disc.rotation.x=-Math.PI/2;disc.position.y=-.35;disc.scale.setScalar(ar);disc.renderOrder=-1;g.add(disc);u.aura=disc;u.titan=1}
  // drops: venom gathers on the mandible tips and along the outer edge, sags on a thread, lets go, and falls
  const anch=[...tips,...P.edge],drops=[];
@@ -2257,21 +2285,17 @@ function buildBM(kind){const T=SHIPS[kind],[a,b]=T.parts,D=BML[kind];
   const pu=1+.13*Math.sin(clock*2.1);shell.scale.setScalar(sr*pu);core.scale.setScalar(sr*.55*(1+.07*Math.sin(clock*4.3+1)))};
  u.bm=1;return g}
 function buildTitan(kind){const T=SHIPS[kind],[a,b]=T.parts;
- if(!GLB[a]){glbLoad(kind);const g=buildShipProc(SHIP_PROC.leviathan||'leviathan');g.scale.multiplyScalar(1);return g}
- const g=glbShip(a),u=g.userData,hull=titanHull(kind),ctx={em:u.em,lm:u.lm,keep:{}},fix=m=>(m&&m.isMeshStandardMaterial&&!m.transparent)?hull:m;
- g.traverse(o=>{if(o.isMesh&&!u.flames.includes(o))o.material=Array.isArray(o.material)?o.material.map(fix):fix(o.material)});
- if(GLB[b])for(const sd of[-1,1]){const w=GLB[b].piv.clone(true);w.traverse(o=>{if(o.isMesh){const mm=x=>fix(glbMat(x,ctx));o.material=Array.isArray(o.material)?o.material.map(mm):mm(o.material)}});
+ if(!GLB[a]){glbLoad(kind);const g=standIn(SHIP_PROC.leviathan||'leviathan');g.scale.multiplyScalar(1);return g}
+ const g=glbShip(a),u=g.userData,hull=null,ctx={em:u.em,lm:u.lm,keep:{}},fix=m=>m;
+ if(b&&GLB[b])for(const sd of[-1,1]){const w=GLB[b].piv.clone(true);w.traverse(o=>{if(o.isMesh){const mm=x=>fix(glbMat(x,ctx));o.material=Array.isArray(o.material)?o.material.map(mm):mm(o.material)}});
   const sc=kind==='omnarch'?.72:kind==='nyxara'?.58:.6;w.scale.multiplyScalar(sc);w.position.set(kind==='omnarch'?-.05:-.4,-.1,sd*(kind==='omnarch'?1.3:1.08));if(sd<0)w.scale.z*=-1;g.add(w)}
  const add=(geo,mat,x,y,z,sc=1)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.scale.setScalar(sc);g.add(m);return m};
  const glow=(c,i=2)=>new THREE.MeshBasicMaterial({color:C(c,i),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false});
  const ring=(rad,tube,mat,x,y,tz,tx=0)=>{const pv=new THREE.Group();pv.position.set(x,y,0);pv.rotation.set(tx,0,Math.PI/2+tz);const t=new THREE.Mesh(new THREE.TorusGeometry(rad,tube,10,96),mat);t.rotation.x=Math.PI/2;pv.add(t);g.add(pv);u.spin.push(t);return t};
- if(kind==='aurelion'){add(new THREE.SphereGeometry(.24,24,16),glow('#fff3b0',2.6),-.15,.62,0);add(new THREE.SphereGeometry(.42,24,16),glow('#ffb02e',.7),-.15,.62,0);
-  ring(.95,.022,glow('#ffd36a',2.2),-.85,.62,0);ring(1.15,.014,glow('#fff3b0',1.8),-.95,.62,.35);ring(1.32,.01,glow('#ffb02e',1.6),-1.05,.62,-.35)}
- else if(kind==='nyxara'){add(new THREE.SphereGeometry(.3,32,20),new THREE.MeshBasicMaterial({color:0x000000}),-.1,.82,0);
-  ring(.58,.03,glow('#b46bff',2.4),-.1,.82,0,.5);ring(.74,.012,glow('#3df0ff',1.8),-.1,.82,.3,-.4);ring(1.4,.008,glow('#7a3dff',1.4),-.1,.3,1.2,0)}
- else{const orb=new THREE.Group();orb.position.set(0,.35,0);g.add(orb);u.spin.push(orb);const PC=['#ff3d5e','#ff9a3d','#fff06a','#7dff6a','#3df0ff','#6a7bff','#ff5ad8','#ffffff'],og=new THREE.OctahedronGeometry(1,0);
-  PC.forEach((c,i)=>{const m=new THREE.Mesh(og,glow(c,2.2)),an=i/PC.length*Math.PI*2;m.position.set(Math.cos(an)*2.05,Math.sin(i*1.7)*.15,Math.sin(an)*2.05);m.scale.set(.09,.2,.09);orb.add(m)});
-  for(const [x,h] of [[-.2,.9],[.15,.6],[-.55,.6]])add(new THREE.ConeGeometry(.07,h,6),glow('#e6f8ff',1.6),x,.35+h/2,0);ring(1.0,.012,glow('#ff5ad8',1.8),-.9,.55,0);ring(1.18,.012,glow('#3df0ff',1.8),-.95,.55,.4)}
+ if(kind==='aurelion'){const x=-.13,y=.36;add(new THREE.SphereGeometry(.1,24,16),glow('#fff3b0',2.4),x,y,0);add(new THREE.SphereGeometry(.17,24,16),glow('#ffb02e',.45),x,y,0);ring(.27,.01,glow('#ffd36a',1.6),x,y,0,.35)}
+ else if(kind==='nyxara'){const x=-.05,y=.38;add(new THREE.SphereGeometry(.13,32,20),new THREE.MeshBasicMaterial({color:0x000000}),x,y,0);ring(.2,.014,glow('#b46bff',2),x,y,0,.5);ring(.27,.006,glow('#3df0ff',1.3),x,y,.3,-.4)}
+ else if(kind==='omnarch'){g.traverse(o=>{if(o.isMesh&&o.material.name==='Skin')o.material.color.setScalar(SKIN_L*.72)});const orb=new THREE.Group();orb.position.set(0,.16,0);g.add(orb);u.spin.push(orb);const PC=['#ff3d5e','#ff9a3d','#fff06a','#7dff6a','#3df0ff','#6a7bff','#ff5ad8','#ffffff'],og=new THREE.OctahedronGeometry(1,0);
+  PC.forEach((c,i)=>{const m=new THREE.Mesh(og,new THREE.MeshStandardMaterial({color:C(c,.8),emissive:C(c,.35),metalness:.3,roughness:.12,envMapIntensity:1.4})),an=i/PC.length*Math.PI*2;m.position.set(Math.cos(an)*1.75,Math.sin(i*1.7)*.12,Math.sin(an)*1.75);m.scale.set(.055,.13,.055);orb.add(m)})}
  const ar=T.auraR/(T.r*1.1*T.vs),disc=new THREE.Mesh(new THREE.PlaneGeometry(2,2),titanAuraMat(T.aura,T.col,T.amd??T.tier-1));disc.rotation.x=-Math.PI/2;disc.position.y=-.35;disc.scale.setScalar(ar);disc.renderOrder=-1;g.add(disc);u.aura=disc;
  u.titan=1;return g}
 function glbSwap(k){
@@ -4699,7 +4723,10 @@ const pnStage=k=>`<svg viewBox="0 0 64 54" aria-hidden="true">${k===1?Array.from
 function pnWarp(){const R=17,D=R*Math.sqrt(3)+1,own={'-2,0':1,'-2,1':1,'-3,1':1,'-3,2':1,'-2,-1':1,'-1,-1':1},zn=Object.keys(own).map(k=>k.split(',').map(Number)),COL=['','#4fe0b0','#4fe0b0','#ffd34d','#ff9a3d','#ff4d4d','#c02bff','#c02bff'];let h='';
  for(let r=-2;r<=2;r++)for(let q=-5;q<=5;q++){const x=190+(q+r/2)*D,y=80+r*D*.866;if(x<22||x>358)continue;const me=own[q+','+r],d=me?0:Math.min(...zn.map(([a,b])=>Math.max(Math.abs(a-q),Math.abs(b-r),Math.abs(a+b-q-r)))),c=me?'#3df0ff':COL[Math.min(7,d)];h+=`<polygon points="${pnHex(x,y,R-1)}" fill="${c}" fill-opacity="${me?.3:.2}" stroke="${c}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${me?'#e9fdff':c}">${me?(q===-2&&r===0?'▲':''):d}</text>`}
  return`<svg class="pnSvg" viewBox="0 0 380 160" role="img" aria-label="Your zone in blue with your fleet in it. Systems next to the zone are one jump away, and the number of jumps and the price rise the farther you go.">${h}</svg><div class="glg" style="justify-content:center"><span style="--c:#3df0ff">Your zone, ▲ fleet</span><span style="--c:#4fe0b0">Cheap</span><span style="--c:#c02bff">Very expensive</span></div>`}
-const PATCH={id:'2.24',ver:'2.24',date:'December 31, 2026',go:['gal','Open the Galaxy'],slides:[
+const PATCH={id:'2.25',ver:'2.25',date:'December 31, 2026',go:['fleet','See your fleet'],slides:[
+ {k:'New ships',ic:'star',img:'img/dc/ships-225.jpg',h:'Your fleet, rebuilt in metal',p:'All 21 shipyard ships and the three Black Market ships have new hulls, each with a shape of its own.',
+  g:()=>`<div class="pnL"><p>${I('check')}<span><b>Your ships, parts and stats are the same.</b> Only the looks changed.</span></p><p>${I('check')}<span><b>Your paint still counts.</b> It now colors the painted panels.</span></p></div>`},
+ {k:'Titans',ic:'crown',img:'img/dc/titans-225.jpg',h:'Titans finally look like Titans',p:'Aurelion, Nyxara and Omnarch each fly a hull built only for them.'},
  {k:'Outer Reach',ic:'hex',img:'img/dc/zone-outer.jpg',h:'Two richer rings just opened',p:`Rings 13 and 14 pay ×4. Hold ${ZIN} systems in the inner rings to get in.`,
   g:()=>`<div class="pnL"><p>${I('check')}<span><b>Attack from a system that touches it.</b> You can't jump in from across the map.</span></p><p>${I('check')}<span><b>You get ${ZCAP} extra system slots</b> just for the rich zones.</span></p><p>${I('check')}<span><b>The best system there pays ${num(zTop(1))} an hour</b> with a full citadel. The best inner one pays ${num(zTop(0))}.</span></p></div>`},
  {k:'Deep Void',ic:'star',img:'img/dc/zone-deep.jpg',h:'Past it, the richest ring of all',p:`Ring 15 pays ×12. Hold ${ZIN} inner systems and ${ZOUT} in the Outer Reach.`,
@@ -5657,7 +5684,7 @@ function clearWorld(){fx2Clear();cloneGone();capClear();if(impM)impM.visible=fal
  bossG.visible=false;for(const o of hzPool.c)o.visible=false;for(const o of hzPool.b)o.visible=false;for(const o of ringPool)o.visible=false;pGeo.setDrawRange(0,0);aGeo.setDrawRange(0,0);aegM.visible=false;wellG.visible=false}
 let hangT=0;
 function render(dt){
- clock+=dt;TITAN_U.uT.value=clock;ENM_U.uT.value=clock;gridMat.uniforms.uT.value=clock;bhMat.uniforms.uT.value=clock;if(bhG.visible)bhG.userData.ph.scale.setScalar(1+Math.sin(clock*3)*.03);
+ clock+=dt;TITAN_U.uT.value=clock;SK_G.value=G?1.75:1;ENM_U.uT.value=clock;gridMat.uniforms.uT.value=clock;bhMat.uniforms.uT.value=clock;if(bhG.visible)bhG.userData.ph.scale.setScalar(1+Math.sin(clock*3)*.03);
  if(!G){ // hangar view
   clearWorld();arenaRender();if(S.tab!=='map'||!$('login').classList.contains('hide'))for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(S.tab==='gal'&&S.gx&&$('login').classList.contains('hide')){renderGalaxy(dt);return}if(S.tab==='map'&&$('login').classList.contains('hide')){if(CH.f!==S.sel.map){CH.f=S.sel.map;chFocus(S.sel.map,false);CH.x=CH.tx;CH.z=CH.tz}renderChart(dt);return}
   const k=S.view,s=SHIPS[k],sm=useShip(k);

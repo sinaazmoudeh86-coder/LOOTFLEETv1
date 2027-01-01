@@ -724,3 +724,14 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 - Not ported to v2-launch: the offer needs the 2.29.4 game code, and several pages name features 2.8.x lacks.
 - Risks to watch: 20 broad pages about one game can read as doorway pages if they stay thin, and the head terms are owned by portals, so expect long-tail impressions first. Check in 2 weeks: indexed count for the group, impressions per page; merge or expand the ones with nothing. Watch sign_up and offer_ship vs offer_show in GA4 for the offer's conversion rate. Don't touch these titles/metas before 2027-01-08.
 - Owed to the next Chrome run: resubmit sitemap.xml (20 new URLs).
+
+## 2027-01-01 (hourly run, 13:40 CST, daily report)
+- Data: reused today's GSC/GA4 pull (10:40 entry). No Chrome work needed (no new or changed URLs).
+- Audit (script over all 34 sitemap pages: title and meta length, canonical, JSON-LD parses). Clean except /claude-game-backend-guide (meta 161 characters; title is 71). The homepage's new video carousel (shipped 13:28 by the site work) carries 10 VideoObject entries that parse and have name, description, thumbnailUrl, uploadDate and embedUrl.
+- Shipped (main 5244065, Vercel success; lootfleet.com is blocked from the run's network, so no live 200 check). Body copy only, no titles touched:
+  - Guide #pilots: new "crew bay" point for game 2.29.0 (Pilot tab opens on pilot, ship and copilot side by side, ships in live 3D that can be dragged, other players' crews on their profile from the rankings; checked against crewBay/myBay/rkProfile in src/game.src.html).
+  - /game noscript list (tools/build_game.py) now names the 31 pilots, the item the 12:40 run left for the next game build. game.html rebuilt at 2.29.3, no LF_BUILD bump, version.json unchanged.
+  - /claude-game-backend-guide meta description 161 -> 155 characters (length fix only, same meaning; title left alone until 2027-01-07).
+- v2-launch: nothing ported (2.8.x has no pilots, crew bay or guide series).
+- Daily report: push notification requested by this run at about 13:50 CST (numbers vs the 12-28 pull and the baseline, the last 24 hours of work, what is next). Later runs today should not send another.
+- Watch: same as the entries above. Fresh GSC/GA4 pull due on tomorrow's first Chrome run; check /3d-browser-game indexing then.

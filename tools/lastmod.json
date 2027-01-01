@@ -1,7 +1,7 @@
 {
  "/": {
-  "date": "2026-12-31",
-  "sha": "6ee273a483e83a9d9f122ec903dd6cf4c73414b387000bdd996a13b9350069c5"
+  "date": "2027-01-01",
+  "sha": "e97295b26f720be76d3ab11fd491d3c03b62e4993f8b9c1ca858f4b873f1f4aa"
  },
  "ai-game-development": {
   "date": "2026-12-31",
@@ -80,8 +80,8 @@
   "sha": "461d335918ed99938cd06ec3e8f2fdd0651fbf8ab8721db499d4b83652d9a387"
  },
  "press": {
-  "date": "2026-12-31",
-  "sha": "183fbb151962b50d3d16bf337dc9f499e79d52fcdb2510058098f70e5d9168fe"
+  "date": "2027-01-01",
+  "sha": "fc249f206d1f7ac047c3909cfa6f239d07adfe036e306b5aa81ee216ac92f1ff"
  },
  "privacy": {
   "date": "2027-01-01",

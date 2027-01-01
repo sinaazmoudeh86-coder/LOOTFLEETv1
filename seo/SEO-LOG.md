@@ -684,3 +684,13 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 
 ## 2027-01-01 (hourly run, 11:40 CST)
 - No change shipped. Reused today's GSC/GA4 pull (see the 10:40 entry). Only game 2.28.2 (no player-facing content) since the two 10:40/10:45 runs; checked the site's numbers against the source (19 weapons, 21 ships, 18 worlds, 720 systems, 15 rings) and the 2.25-2.26 ship rebuild: copy still accurate. The pages with page-2 positions were all edited in the last four days, so more edits before a recrawl would be churn. Main deploy bd35b9e healthy (Vercel success). Daily report due on the first run after 13:00 CST.
+
+## 2027-01-01 (hourly run, 11:50 CST; ran in parallel with the 11:40 entry above)
+- Data: reused today's GSC/GA4 pull (10:40 entry). No Chrome work needed (no new or changed URLs).
+- Shipped (main 7b05e63, Vercel success; lootfleet.com is blocked from the run's network, so no live 200 check). Body copy only, no titles/metas touched:
+  - Controller support was undocumented anywhere on the site, though the game has it (inputVecRaw in src/game.src.html: left stick steers, button 0 fires the ship skill, button 9 / Start pauses). Guide #controls gets a "Game controller" line; /space-shooter-game gets a sixth FAQ, "Can I play this space shooter with a controller?". Honest limit stated: upgrade cards and menus still need keyboard, mouse or touch. No dedicated "controller support" landing page: support is flight-only, so a page would overclaim.
+  - /spaceship-upgrade-game (position 7.2): new section "Put a pilot in the seat" (31 pilots, three kinds of bonus, ten rarities, +2% to +30% and +6% to +90%, Pilot Boxes, trade-ins, links to guides#pilots), a Pilots row in the "Every way to upgrade" table, and pilots in the "carry over" FAQ. Numbers checked against PLV/PLTR/PLO.
+- v2-launch 478ba78: controller copy only (2.8.x has the same gamepad code, no pilots).
+- Watch: /space-shooter-game position (28.9 last 7 days) and any "controller" / "gamepad" queries; /spaceship-upgrade-game vs 7.2. If the gamepad ever learns to pick upgrade cards, update both texts (and a controller page becomes honest).
+- Note: two scheduled runs overlapped again this hour (the 11:40 "no change" entry is the other one).
+- Daily report: due on the first run after 13:00 CST.

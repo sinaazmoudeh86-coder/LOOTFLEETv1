@@ -1365,7 +1365,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.25.1';
+const LF_BUILD='2.25.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1950,7 +1950,7 @@ for(const k in MAT)addRim(MAT[k],'#8fd8ff',.7,2.4);
 const GEO={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(1,1,1,14).rotateZ(Math.PI/2),cylY:new THREE.CylinderGeometry(1,1,1,16),sph:new THREE.SphereGeometry(1,16,12),tor:new THREE.TorusGeometry(1,.18,8,24).rotateY(Math.PI/2),
  noz:new THREE.LatheGeometry([[.08,0],[.1,.02],[.12,.1],[.15,.22],[.17,.3],[.16,.32]].map(([r,h])=>new THREE.Vector2(r,h)),20).rotateZ(Math.PI/2),
  disc:new THREE.CircleGeometry(.14,20).rotateY(-Math.PI/2),flame:new THREE.ConeGeometry(.13,.9,16,1,true).rotateZ(Math.PI/2),dish:new THREE.SphereGeometry(1,16,8,0,TAU,0,Math.PI*.32)};
-function buildShip(kind){if(THEME&&THEME.buildShip){const m=THEME.buildShip(kind,{THREE,SHIPS,GEO});if(m)return m}if(SHIPS[kind]&&SHIPS[kind].cap)return buildImperion();if(SHIPS[kind]&&SHIPS[kind].bm)return buildBM(kind);if(SHIPS[kind]&&SHIPS[kind].titan)return buildTitan(kind);if(GLB[kind])return glbShip(kind);return standIn(SHIP_PROC[kind]||kind)}
+function buildShip(kind){if(THEME&&THEME.buildShip){const m=THEME.buildShip(kind,{THREE,SHIPS,GEO});if(m)return m}if(SHIPS[kind]&&SHIPS[kind].cap)return buildImperion();if(SHIPS[kind]&&SHIPS[kind].bm)return buildBM(kind);if(SHIPS[kind]&&SHIPS[kind].titan)return buildTitan(kind);if(GLB[kind])return glbShip(kind);glbLoad(kind);return standIn(SHIP_PROC[kind]||kind)}
 function standIn(k){const g=buildShipProc(k),gm=new THREE.MeshBasicMaterial({color:0x4a7fb0,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false});g.traverse(o=>{if(o.isMesh||o.isLine||o.isLineSegments||o.isSprite){if(o.isMesh&&!g.userData.flames.includes(o))o.material=gm;else o.visible=false}});g.userData.flames=[];return g}
 function buildShipProc(kind){
  const g=new THREE.Group(),col=new THREE.Color((SHIPS_OLD[kind]||SHIPS_OLD.kestrel).col);
@@ -2170,9 +2170,11 @@ function neonMat(m){m.onBeforeCompile=sh=>{sh.uniforms.uG=SK_G;sh.fragmentShader
 const SK_G={value:1},SKIN_L=.42,EDGE_M=new THREE.MeshStandardMaterial({color:0x191d23,metalness:.8,roughness:.5});
 const GLB={},GLBL={},GLB_Q=[];let glbLoader=null,activeKey=null;
 function glbLoad(k){if(THEME&&THEME.buildShip)return Promise.resolve();if(SHIPS[k]&&SHIPS[k].parts){if(GLBL[k])return GLBL[k];return GLBL[k]=Promise.all(SHIPS[k].parts.map(glbLoad)).then(()=>glbSwap(k))}if(GLB[k]||GLBL[k]||(!SHIPS[k]&&k.slice(0,2)!=='x_'))return GLBL[k];if(!glbLoader){glbLoader=new GLTFLoader();glbLoader.setMeshoptDecoder(MeshoptDecoder)}
- const ok=g=>{try{GLB[k]=glbPrep(g.scene);glbSwap(k)}catch(e){console.warn('ship',k,e)}};const ext=window.LF_SHIP_EXT||'glb';
- GLBL[k]=new Promise(res=>glbLoader.load('ships/'+k+'.'+ext+(ext==='glb'?'?v=2251':''),g=>{ok(g);res()},undefined,()=>{if(ext==='json'){res();return}glbLoader.load('ships/'+k+'.json',g=>{ok(g);res()},undefined,e=>{console.warn('ship load',k,e);res()})}));return GLBL[k]}
-function glbPreload(){const first=[S&&S.ship||'razor','razor','wisp','viper'];const rest=SHIPK.filter(k=>!first.includes(k)&&S&&S.fleet&&S.fleet[k]);(async()=>{for(const k of first)await glbLoad(k);for(const k of rest)await glbLoad(k)})()}
+ const ok=g=>{try{GLB[k]=glbPrep(g.scene);glbSwap(k);for(const q in SHIPS)if(SHIPS[q].parts&&SHIPS[q].parts.includes(k))glbSwap(q)}catch(e){console.warn('ship',k,e)}};const ext=window.LF_SHIP_EXT||'glb';
+ GLBL[k]=new Promise(res=>{let n=0;const go=()=>glbLoader.load('ships/'+k+'.'+ext+(ext==='glb'?'?v=2251'+(n?'&r='+n:''):''),g=>{ok(g);res()},undefined,()=>{n++;if(n===3)res();if(n<40)setTimeout(go,Math.min(6000,500*n*n))});go()});return GLBL[k]}
+// The ship being flown first, then the ones owned, then all the rest. The save may still be on its way at boot, so the order is worked out again before each one.
+function glbPreload(){(async()=>{const all=[...SHIPK,...Object.keys(SHIPS).filter(k=>SHIPS[k].parts&&!SHIPS[k].cap)],done=new Set();
+ for(;;){const own=k=>S&&S.ship===k?0:S&&S.fleet&&S.fleet[k]?1:k==='razor'?1:2,left=all.filter(k=>!done.has(k)).sort((a,b)=>own(a)-own(b));if(!left.length)return;const k=left[0];done.add(k);try{await glbLoad(k)}catch(_){}}})()}
 function glbPrep(root){
  root.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m,i)=>{if(!m.isMeshStandardMaterial||m.name==='Skin')return;const c=m.clone();const l=c.color.r*.3+c.color.g*.59+c.color.b*.11;if(l<.09)c.color.multiplyScalar(Math.min(3,.09/Math.max(l,.004)));c.envMapIntensity=Math.max(c.envMapIntensity||1,1.35);c.roughness=Math.min(c.roughness,.4);addRim(c,'#8fd8ff',.9,2.4);if(Array.isArray(o.material))o.material[i]=c;else o.material=c})});
  let g0=0;root.traverse(o=>{if(o.isMesh){o.geometry.computeBoundingBox();const z=o.geometry.boundingBox.getSize(new THREE.Vector3());g0=Math.max(g0,z.x,z.y,z.z)}});

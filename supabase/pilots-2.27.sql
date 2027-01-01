@@ -111,3 +111,12 @@ do $do$ declare d text; a text:=$q$  elsif left(p_kind, 4) = 'cap_'$q$; begin
   if position('''pilot''' in d)=0 then if position(a in d)=0 then raise exception 'anchor'; end if;
     d:=replace(d,a,$q$  elsif p_kind = 'pilot' then return jsonb_build_object('id', d->>'id', 'r', d->'r', 'how', d->>'how');
 $q$||a);execute d;end if; end $do$;
+
+-- 2.28: who flies with whom, for the faces in chat, rankings, the galaxy and sieges
+create or replace function public.pl_faces_v2() returns jsonb
+language sql stable security definer set search_path = public as $$
+  select coalesce(jsonb_object_agg(user_id, active), '{}'::jsonb)
+  from (select user_id, active from public.pilots_v2 where active is not null order by user_id limit 5000) s
+$$;
+revoke all on function public.pl_faces_v2() from public;
+grant execute on function public.pl_faces_v2() to anon, authenticated, service_role;

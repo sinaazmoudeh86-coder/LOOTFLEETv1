@@ -50,6 +50,10 @@ const ZONE = [null, { n: 'Outer Reach', m: 4, c: 0xffb347, img: 'zone-outer.jpg'
 
 const capAt = (d: any) => `**${esc(d.sys) || 'the outer rings'}** (${tile(d.tile)})`;
 const ts = (x: unknown) => Math.floor((Date.parse(String(x)) || Date.now()) / 1000);
+// the active pilot of every player: their face sits at the top of each post about them
+let FACE: Record<string, string> = {};
+const author = (uid: string | null, name: unknown) => { const [id, r] = String((uid && FACE[uid]) || '').split(':');
+  return /^[a-z]{2,10}$/.test(id) && RAR[+r] ? { author: { name: `${esc(name)} · with ${RAR[+r]} ${id[0].toUpperCase()}${id.slice(1)}`, icon_url: `${SITE}/img/pilots/f/${id}.webp` } } : {}; };
 type Ev = { id: number; kind: string; user_id: string | null; name: string | null; data: any; created_at: string };
 type Embed = Record<string, unknown> & { _p: number };
 
@@ -57,7 +61,7 @@ function embedFor(k: string, who: string, d: any, evs: Ev[]): Embed | null {
   if (!NANO && (k === 'nano' || k === 'god_roll')) return null;
   const foot = { text: 'Loot Fleet · lootfleet.com' };
   const base = (title: string, desc: string, ship?: string, extra: Record<string, unknown> = {}) =>
-    ({ _p: PRIO[k] ?? 0, color: COLOR[k] ?? 0x3df0ff, title, description: desc, url: PLAY, footer: foot, timestamp: evs[evs.length - 1].created_at, ...(SHIP_IMG(ship) ? { thumbnail: { url: SHIP_IMG(ship) } } : {}), ...extra });
+    ({ _p: PRIO[k] ?? 0, color: COLOR[k] ?? 0x3df0ff, title, description: desc, url: PLAY, footer: foot, timestamp: evs[evs.length - 1].created_at, ...author(evs[0].user_id, evs[0].name), ...(SHIP_IMG(ship) ? { thumbnail: { url: SHIP_IMG(ship) } } : {}), ...extra });
   // everything a rival needs to know about a Capitol: parts, forge lines, what is at stake, who is next to it, and a link that opens the map on it
   const capFields = () => {
     const p = Math.max(0, Math.min(250, +d.parts || 0)), foe = (d.nb_foe ?? []) as string[], fil = p ? Math.max(1, Math.round(p / 12.5)) : 0;
@@ -308,6 +312,7 @@ Deno.serve(async (req) => {
   }
 
   // ---- drain the queue -----------------------------------------------------------------
+  try { FACE = (await db.rpc('pl_faces_v2')).data ?? {}; } catch { FACE = {}; }
   const { data: rows, error } = await db.from('feed_v2_events').select('id,kind,user_id,name,data,created_at').is('posted_at', null).order('id').limit(200);
   if (error) return json({ ok: false, ver: VER, error: error.message }, 500);
   const fresh: Ev[] = [], stale: number[] = [];
@@ -356,7 +361,7 @@ Deno.serve(async (req) => {
     if (!was) await setState('throne', { uid: top[0].user_id });
     else if (was.uid !== top[0].user_id && top[0].power > 0) {
       { const g = await gif('new king crown'); if (g) embeds.push({ _p: PRIO.throne - 1, color: COLOR.throne, image: { url: g }, footer: { text: 'Powered by GIPHY' } }); }
-      embeds.push({ _p: PRIO.throne, color: COLOR.throne, title: `♛ NEW #1 · ${esc(top[0].name)}`, url: PLAY, description: `**${esc(top[0].name)}** is now the most powerful pilot in Loot Fleet at **${fmt(top[0].power)}** fleet power${top[1] ? `, ahead of **${esc(top[1].name)}**` : ''}.`, footer: { text: 'Loot Fleet · lootfleet.com' }, ...(SHIP_IMG(top[0].ship) ? { thumbnail: { url: SHIP_IMG(top[0].ship)! } } : {}) });
+      embeds.push({ _p: PRIO.throne, color: COLOR.throne, title: `♛ NEW #1 · ${esc(top[0].name)}`, url: PLAY, ...author(top[0].user_id, top[0].name), description: `**${esc(top[0].name)}** is now the most powerful pilot in Loot Fleet at **${fmt(top[0].power)}** fleet power${top[1] ? `, ahead of **${esc(top[1].name)}**` : ''}.`, footer: { text: 'Loot Fleet · lootfleet.com' }, ...(SHIP_IMG(top[0].ship) ? { thumbnail: { url: SHIP_IMG(top[0].ship)! } } : {}) });
       await setState('throne', { uid: top[0].user_id });
     }
   }

@@ -186,3 +186,12 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - Facts come only from the `_AI_` blocks in tools/site_build.py, which are the text of https://lootfleet.com/ai-game-development. No invented numbers.
 - Same tile format and COMBAT LOOK for the live beats. Last beat: SEARCH "LOOT FLEET MADE WITH AI". Caption adds '🛠 The full story and a 10-step guide: search "Loot Fleet made with AI".' and maker hashtags (#aigamedev #madewithai #nocode #indiedev #gamedev #lootfleet).
 - Log `series` and `angle`. Report how the series does against feature reels in the daily summary; keep it at one in three until Sina says otherwise.
+
+## Daily read 2027-01-01 (12:06 CST run)
+- Facebook views (fb-stats, 12:10 CST): reel_11 sovereign "The swarm is just the warm-up" 370 (still best); reel_16 "Start small. End with a carrier." 241; reel_17 2.22 update 232; reel_9 196; reel_18 leviathan "Stack the guns. Then watch." 136 in 24 h; reel_19 "Survive the swarm. Then the boss." only 56 in 23 h. Likes 0-2, comments 0.
+- reel_19 went out 43 minutes after reel_18 and got well under half its views: two reels close together split the reach. Keep at least about 4 hours between reels. Its "no download" first sub line did not help either.
+- No reels were logged for the 17:06 and 20:06 runs on 2026-12-31, so there is no evening data point for that day.
+- YouTube: yt_views still empty in the log, no cross-platform read.
+- Accounts: 1 new in the last 24 h (165 total).
+- Changing: first "made with AI" reel (reel_20, angle a) goes out now; compare it with feature reels at 24 h. Game 2.23 to 2.28 shipped since the last reel (ships rebuilt in Blender with neon trim, bigger ships, whole fighter wing joins boss fights, pilots and Pilot Boxes): the next feature reel should be a "what's new" reel on the rebuilt ships and pilots, using the real What's new slides as in reel_17.
+- reel_20 (12:20 CST): hive, map 0, tier 3, wave 170/0.9 s, rail/arc/missile/flak, bossat 6.3, 11 s: oneshot 0.993, hugging 0, around 123.9, 21 fighters; Outpost Warden down about 0.8 s after arriving (the results screen shows at about 10.9 s, so keep live beats under 10 s with this setup). Series made-with-ai angle a, hook "I CAN'T CODE. AI BUILT THIS GAME" (claim/confession) + fleet and campaign menu beats; facts (21 ships, 19 weapons, 18 worlds, since June 2026) from the _AI_ blocks. The capture took about 6 min and shows the rebuilt 2.26 ships. Next carriers: slipstream, sovereign, leviathan.

@@ -132,9 +132,9 @@ def panels(o,cuts=1,inset=.008,d=.006,p=.8,amin=.004):
         if not f.is_valid:continue
         dd=R.choice([d,d,-d*.8,d*.4]);bmesh.ops.inset_individual(bm,faces=[f],thickness=min(inset,math.sqrt(f.calc_area())*.16),depth=dd,use_even_offset=True)
     bm.to_mesh(me);bm.free()
-def finish(name,col,skin,out,size=1024,samples=24,stripes=None,bev=.006):
+def finish(name,col,skin,out,size=1024,samples=10,stripes=None,bev=.006):
     """join, bevel, unwrap, bake one colour map (plating, paint, grime, bare-metal edges, ambient shadow), export"""
-    sc=bpy.context.scene;sk=['Hull','Armor','Dark','Paint']
+    sc=bpy.context.scene;sk=['Hull','Armor','Dark','Paint','Trim']
     parts=[o for o in sc.objects if o.type=='MESH'];solid=[o for o in parts if o.data.materials[0].name in sk];rest=[o for o in parts if o not in solid]
     # one id per material for the bake
     for o in parts:
@@ -151,7 +151,7 @@ def finish(name,col,skin,out,size=1024,samples=24,stripes=None,bev=.006):
     bpy.ops.object.shade_smooth_by_angle(angle=math.radians(32))
     bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=math.radians(62),island_margin=.0016,area_weight=.2);bpy.ops.object.mode_set(mode='OBJECT')
     img=bpy.data.images.new('skin',size,size);sc.render.engine='CYCLES';sc.cycles.samples=samples;sc.cycles.device='CPU';sc.render.bake.margin=3
-    base={'Hull':skin['hull'],'Armor':skin['armor'],'Dark':skin['dark'],'Paint':col}
+    base={'Hull':skin['hull'],'Armor':skin['armor'],'Dark':skin['dark'],'Paint':col,'Trim':(.84,.68,.475)}
     keep=os.environ.get('REUSE') and os.path.exists(out+'/'+name+'.png')
     for m in ([] if keep else S.data.materials):
         nt=m.node_tree;N=nt.nodes;N.clear();L=nt.links;ad=lambda t,**k:[N.new(t)][0]

@@ -1,5 +1,6 @@
 import sys;sys.path.insert(0,'/home/claude/gfx/ships')
 from kit import *
+import lux
 def skin(a=(.3,.325,.36),h=(.11,.12,.14),**k):
     d={'hull':h,'armor':a,'dark':(.025,.028,.035),'paint':.935,'plate':5.6};d.update(k);return d
 F={}
@@ -266,4 +267,4 @@ def x_basilisk():
 if __name__=='__main__':
     out=sys.argv[1]
     for k in sys.argv[2:]:
-        reset(sum(map(ord,k)));ENG.clear();f,c,s=F[k];f();finish(k,c,s,out)
+        reset(sum(map(ord,k)));ENG.clear();f,c,s=F[k];f();lux.LUX.get(k,lambda:0)();finish(k,c,s,out,size=1280 if k in lux.BIG else 1024)

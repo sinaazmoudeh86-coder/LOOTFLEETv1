@@ -30,4 +30,5 @@ for z in(.4,.62):
 gun(.3,-.07,.29,.75,.014);engine(-.98,-.0,.27,.1,.5);engine(-.78,.01,.46,.07,.36)
 loft([[-.1,.03,.27,.03,.03],[-.3,.02,.27,.1,.09],[-.55,.0,.27,.1,.1]],'Armor','dart',True)
 greeble(22,-.5,.5,.18,.3,lambda x,z:.1,.028)
+import lux;lux.LUX['nightshade']()
 finish('nightshade',(.06,.85,.02),{'hull':(.03,.034,.033),'armor':(.1,.11,.106),'dark':(.012,.014,.013),'paint':2,'plate':5.5,'edge':(.3,.36,.32),'wear':4.5,'rough':.3,'metal':.7},sys.argv[1])

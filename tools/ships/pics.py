@@ -40,8 +40,9 @@ if __name__=='__main__':
         for k,x,y,s in ks:
             a,L=lay(k);w,h=int(1200*s),int(828*s);a=a.resize((w,h),Image.LANCZOS);Lm=Image.fromarray((np.clip(L,0,1)*255).astype('uint8')).resize((w,h));p=(int(x-w/2),int(y-h/2));t=Image.new('RGB',size);t.paste(Lm,p);im=ImageChops.add(im,t);im.paste(a,p,a);im=ImageChops.add(im,t.point(lambda v:v//2))
         im.save(out,quality=87)
-    line([('eclipse',330,190,.42),('leviathan',960,170,.44),('sovereign',640,330,.62),('hive',240,470,.4),('bastion',1040,470,.4),('razor',520,600,.28),('vesper',800,610,.28)],R+'dc/ships-2251.jpg')
-    line([('x_aurelion',350,240,.56),('x_nyxara',930,230,.56),('x_omnarch',640,500,.66)],R+'dc/titans-2251.jpg')
+    line([('razor',110,640,.17),('mantis',265,560,.2),('tempest',190,400,.3),('bastion',420,250,.38),('hive',330,90,.3),('leviathan',960,160,.52),('eclipse',1060,520,.58),('sovereign',640,430,.74)],R+'dc/ships-226.jpg')
+    line([('x_aurelion',330,230,.58),('x_nyxara',950,220,.58),('x_omnarch',640,490,.74)],R+'dc/titans-226.jpg')
+
     from importlib.util import spec_from_file_location
     t=open('/home/claude/gfx/rel/mk_bm_img.py').read();i=t.index('def goo(');ns2={'Image':Image,'ImageDraw':ImageDraw};exec(t[i:t.index('with Game(')],ns2)
     for i,(k,n) in enumerate((('nightshade','nightshade'),('x_hemlock','hemlock'),('x_basilisk','basilisk'))):

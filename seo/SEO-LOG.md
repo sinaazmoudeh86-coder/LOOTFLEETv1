@@ -51,6 +51,7 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 | /mobile-space-shooter | mobile space shooter | play on phone, touch controls |
 | /top-down-space-shooter | top down space shooter | top-down shooter 3D, browser |
 | /space-rpg-game | space RPG game (since 12-31) | free space RPG, space action RPG browser |
+| /3d-browser-game | 3D browser game (since 2027-01-01) | WebGL game, three.js game, 3D game no download |
 
 ## Baseline (2026-12-21)
 - GA4 (property 571157020), last 28 days: 18 sessions, 100% Direct, 0 Organic.
@@ -700,4 +701,14 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 - Shipped (body copy only, no titles/metas touched): the fact lists still stopped at game 2.26. "31 pilots to collect" (PLP in src/game.src.html has 31) added to the Content row of the homepage "At a glance" table, the press-kit fact sheet and feature list, and so llms.txt (built from the table). Sitemap lastmod for / and /press moved to 2027-01-01.
 - v2-launch: nothing ported (2.8.x has no pilots).
 - Left alone: the page-2 pages (/free-space-games, /shoot-em-up-games, /space-shooter-game) were all edited in the last four days; wait for the recrawl. The /game noscript list (tools/build_game.py) does not name pilots yet; add it with the next game build rather than rebuilding game.html for copy alone.
+- Daily report: due on the first run after 13:00 CST.
+
+## 2027-01-01 (hourly run, 12:55 CST; ran in parallel with the 12:40 entry above)
+- Data: reused today's GSC/GA4 pull (10:40 entry). No Chrome in this run, so the sitemap resubmit for the new URL is owed to the next Chrome run (IndexNow pings it after the deploy).
+- Shipped (main 98cd160): new landing page /3d-browser-game, primary "3D browser game", secondary "WebGL game" / "three.js game". No page owned the technology angle: /browser-games-no-download owns "no download", / owns "3D space shooter". WebSearch: the "3D browser games" head SERP is portals and itch.io tag pages (long shot), but "three.js space shooter/game" results are single indie projects, which a one-game page can join.
+  - Seven sections, six FAQs, ~1,050 words, title 67 chars, meta 147; WebPage + BreadcrumbList + FAQPage JSON-LD parse; sitemap (34 URLs), llms.txt, footer and "More ways to play" on every page. In-copy links in: /browser-games-no-download ("Real 3D in a browser tab") and /space-shooter-game ("A real 3D space shooter"), body only.
+  - Every claim checked in src/game.src.html: three.js WebGLRenderer with a perspective follow camera (Close/Normal/Wide), fog, bloom (UnrealBloomPass); 21 hangar ships as glTF models, ships/lo.bin low-detail pack first and full models swapped in; Graphics Auto steps quality down from measured frame rate (GFX.tick), Low = lower resolution and fewer enemies (GFX.cap); WebGL context loss pauses, saves and resumes (GLX); galaxy map pans, zooms and turns; guest play. No frame-rate or device promises.
+- v2-launch (862e9b1): same page without the low-detail pack and context-recovery text (neither is in 2.8.1) and with "iPhone app" only.
+- Watch: indexing of /3d-browser-game; impressions for "3d browser game", "webgl game(s)", "three.js game". Don't touch its title/meta before 2027-01-08. Keep the Graphics text in step with GFX if the settings change.
+- Note: two scheduled runs overlapped for the third hour running (the 12:40 entry is the other one; it pushed while this run was building, and the rebase was clean after a rebuild). One of the two tasks should be switched off.
 - Daily report: due on the first run after 13:00 CST.

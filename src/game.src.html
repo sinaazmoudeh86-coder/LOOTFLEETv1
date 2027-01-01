@@ -353,7 +353,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
   <span id="proT"></span>
   <div class="cur"><button id="gSave" class="gsave hide" aria-label="Your progress is not saved. Create a free account"><i></i><span class="gs1">Not saved</span><b>Save</b></button><div class="syncS stop"></div><div><small>CREDITS</small><span id="crN">0</span></div><div><small>FLEET POWER</small><span id="pwN">0</span></div></div>
  </header>
- <div id="tag"><div class="cl" id="tgC"></div><h2 id="tgN"></h2><div class="roles" id="tgR"></div><p id="tgD"></p><div class="mini" id="tgS"></div><div id="tgCo"></div></div>
+ <div id="tag"><div class="cl" id="tgC"></div><h2 id="tgN"></h2><div class="roles" id="tgR"></div><p id="tgD"></p><div class="mini" id="tgS"></div><div id="tgCo"></div><div id="tgPl"></div></div>
  <aside id="side">
   <nav class="tabs" id="tabs" aria-label="Hangar sections"></nav>
   <section id="panel"></section>
@@ -361,7 +361,7 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
  </aside>
 </div>
 <div id="galH" class="hide"><div class="gctl"><button class="btn" data-gv="in" aria-label="Zoom in">+</button><button class="btn" data-gv="out" aria-label="Zoom out">−</button><button class="btn" data-gv="rot" aria-label="Rotate">⟳</button><button class="btn" data-gv="home" aria-label="Center on home">⌂</button></div></div>
-<div id="infM" class="hide"></div><div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><button id="chatB" class="hide" type="button" aria-label="Fleet chat"></button><section id="chatP" class="hide" aria-label="Fleet chat"></section><div id="mailM" class="hide" role="dialog" aria-modal="true" aria-label="Fleet Mail"></div><div id="dayM" class="hide" role="dialog" aria-modal="true" aria-label="Today in Loot Fleet"></div><div id="proM" class="hide"></div><div id="rankM" class="hide" role="dialog" aria-modal="true" aria-label="Pilot profile"></div><div id="patchM" class="hide" role="dialog" aria-modal="true" aria-label="What's new"></div><div id="capM" class="hide" role="dialog" aria-modal="true" aria-label="Titan Forge"></div><div id="alertM" class="hide" role="dialog" aria-modal="true" aria-label="Under attack"></div>
+<div id="infM" class="hide"></div><div id="mm" class="hide"></div><div id="warpFx" aria-hidden="true"></div><div id="coach" class="hide" role="status" aria-live="polite"></div><div id="nextS" class="hide"></div><button id="chatB" class="hide" type="button" aria-label="Fleet chat"></button><section id="chatP" class="hide" aria-label="Fleet chat"></section><div id="mailM" class="hide" role="dialog" aria-modal="true" aria-label="Fleet Mail"></div><div id="dayM" class="hide" role="dialog" aria-modal="true" aria-label="Today in Loot Fleet"></div><div id="proM" class="hide"></div><div id="rankM" class="hide" role="dialog" aria-modal="true" aria-label="Pilot profile"></div><div id="patchM" class="hide" role="dialog" aria-modal="true" aria-label="What's new"></div><div id="plM" class="hide" role="dialog" aria-modal="true" aria-label="Pilots"></div><div id="capM" class="hide" role="dialog" aria-modal="true" aria-label="Titan Forge"></div><div id="alertM" class="hide" role="dialog" aria-modal="true" aria-label="Under attack"></div>
 <div id="asb" class="hide"></div><div id="sesM" class="hide"></div>
 <style>
 .galv #tag{display:none}
@@ -454,6 +454,28 @@ details.rd[open]>summary .chev{transform:rotate(180deg)}
 </style>
 <style>
 #patchM{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:rgba(3,4,12,.84);backdrop-filter:blur(6px);padding:10px}#patchM.hide{display:none}#verP{cursor:pointer}
+/* pilots */
+#plM{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:10px;background:rgba(4,3,14,.86);backdrop-filter:blur(8px);overflow:auto}#plM.hide{display:none}
+.plV{position:relative;width:min(430px,100%);max-height:calc(100dvh - 20px);display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:20px 18px max(18px,env(safe-area-inset-bottom));border-radius:20px;background:radial-gradient(120% 70% at 50% 22%,rgba(61,160,255,.2),transparent 70%),linear-gradient(180deg,#0d1434,#070616 70%);border:1px solid rgba(143,176,255,.4);box-shadow:0 24px 90px rgba(0,0,0,.65);overflow:auto;text-align:center}
+.plV.op{background:none;border:0;box-shadow:none}.plV.many{width:min(720px,100%)}.plV .big{width:100%;min-height:52px;font-size:17px;justify-content:center;flex:none}.plV .dayX{z-index:3}
+.plH{margin:0;font-size:26px;line-height:1.15}.plH small{display:block;margin-top:4px;font-size:15px;font-weight:500;color:var(--dim)}.plK{letter-spacing:.14em;font-size:12px;color:#7fe9ff}.plSub{margin:0;color:#c9c3e6;font-size:15px;line-height:1.45}.plLk{background:none;border:0;color:#9fb6ff;font:inherit;font-size:15px;min-height:44px;cursor:pointer}
+.plPod{position:relative;display:flex;align-items:center;justify-content:center;height:min(330px,42dvh);flex:none}.plPod img{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:contain;z-index:1;animation:plFl 3.4s ease-in-out infinite}.plPod::before{content:'';position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle,var(--rc,#3dbcff),transparent 66%);opacity:.34;transition:opacity .2s}
+.plPod.shake img{animation:plSh .32s linear infinite}.plPod.go::before{animation:plBm .62s ease-out forwards}.plPod.go img{animation:plOut .5s ease-in forwards}.plWait{margin:0;color:#c9c3e6;font-size:16px}
+@keyframes plFl{50%{transform:translateY(-7px)}}@keyframes plSh{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(-4px,1px) rotate(-1.4deg)}75%{transform:translate(4px,-1px) rotate(1.4deg)}}@keyframes plBm{to{opacity:1;transform:scale(3.4)}}@keyframes plOut{to{opacity:0;transform:scale(1.25);filter:brightness(4)}}@keyframes plIn{from{opacity:0;transform:scale(.72) rotateY(70deg)}}
+.plC{position:relative;display:block;aspect-ratio:3/4.15;min-width:0;padding:0;border-radius:12px;overflow:hidden;cursor:pointer;font:inherit;color:#fff;text-align:left;border:1.5px solid var(--rc);background:radial-gradient(95% 70% at 50% 34%,color-mix(in srgb,var(--rc) 44%,transparent),transparent 78%),#0a0a1c}
+.plC>i,.plBig>i,.plA>i{position:absolute;inset:4px 0 0;background:center top/cover no-repeat}.plC>span{position:absolute;inset:auto 0 0;padding:22px 7px 7px;background:linear-gradient(transparent,rgba(6,5,18,.94) 42%)}.plC b{display:block;font-size:14px;line-height:1.1}.plC em{display:block;font-style:normal;font-size:11.5px;line-height:1.2;color:#cfc9ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plC u{display:block;margin-top:2px;text-decoration:none;font-size:11px;font-weight:700;color:var(--rc)}
+.plC s{position:absolute;top:5px;right:5px;z-index:1;padding:2px 6px;border-radius:8px;background:rgba(6,5,18,.84);text-decoration:none;font-size:11.5px;font-weight:700}.plC s.ac{right:auto;left:5px;padding:3px 5px;background:#7dff6a;color:#071006}.plC s.ac .ic{width:13px;height:13px;display:block}.plC.no>i{filter:brightness(.12) opacity(.8)}.plC.no b,.plC.no em{color:#8d87ab}.plC.on{box-shadow:0 0 0 2px #7dff6a}
+.plC.r6,.plC.r7,.plC.r8,.plC.r9{box-shadow:0 0 16px color-mix(in srgb,var(--rc) 65%,transparent)}
+.plG{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.plG.in{overflow:auto;align-content:start;grid-auto-rows:max-content;padding:2px;min-height:0;flex:1 1 auto}.plG.in .plC{animation:plIn .38s ease-out both;animation-delay:calc(var(--d,0)*45ms)}
+.plA{position:relative;display:block;width:100%;min-height:148px;padding:14px 14px 14px 142px;border-radius:16px;overflow:hidden;cursor:pointer;font:inherit;color:#fff;text-align:left;border:1.5px solid var(--rc);background:radial-gradient(60% 120% at 18% 40%,color-mix(in srgb,var(--rc) 42%,transparent),transparent 78%),#0a0a1c}.plA>i{inset:6px auto 0 6px;width:130px;-webkit-mask:linear-gradient(90deg,#000 70%,transparent);mask:linear-gradient(90deg,#000 70%,transparent)}.plA small{display:block;letter-spacing:.12em;font-size:11px;color:#b9b2da}.plA b{font-size:23px;line-height:1.15}.plA u{margin-left:8px;text-decoration:none;font-weight:700;font-size:14px;color:var(--rc)}.plA p{margin:6px 0 0;font-size:15px;line-height:1.35;color:#ded9f4}
+.nf{color:#ffb56b!important;font-size:13.5px!important}.nf .ic{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
+.plB{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:center;margin-top:10px}.plB img{width:92px}.plB h4{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}.plB p{margin:0 0 9px;font-size:14px}.plF{width:100%;justify-content:center;min-height:46px;margin-bottom:8px;font-size:15.5px}.plX{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.plX .btn{flex-direction:column;gap:2px;justify-content:center;min-height:52px;padding:5px 2px}.plX .btn b{font-size:16px}.plX .btn em{font-style:normal;font-size:12.5px;display:flex;align-items:center;gap:3px}.plB .plW{margin:9px 0 0;font-size:13px}
+.plTs{display:grid;gap:10px}.plT{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.plT>div b{color:var(--rc);font-size:15px}.plT>div span{margin-left:8px;font-size:13px;color:var(--dim)}.plT>div i{display:block;height:5px;margin-top:6px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.plT>div i u{display:block;height:100%;background:var(--rc)}.plT .btn{min-width:132px;justify-content:center;gap:5px;min-height:42px;font-size:14px}
+.plBig{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--rc);aspect-ratio:3/3.7;max-height:56dvh;flex:0 1 auto;min-height:250px;text-align:left;background:radial-gradient(80% 60% at 50% 36%,color-mix(in srgb,var(--rc) 55%,transparent),transparent 78%),#0a0a1c;box-shadow:0 0 44px color-mix(in srgb,var(--rc) 40%,transparent)}.plBig>div{position:absolute;inset:auto 0 0;padding:54px 16px 14px;background:linear-gradient(transparent,rgba(6,5,18,.95) 46%)}.plBig u{text-decoration:none;font-weight:800;font-size:14px;letter-spacing:.05em;color:var(--rc)}.plBig h2{margin:0;font-size:31px;line-height:1.05}.plBig small{font-size:14px;color:#b9b2da}.plBig p{margin:7px 0 0;font-size:16.5px;font-weight:600}.plBig.no>i{filter:brightness(.14) opacity(.85)}.plBig.in{animation:plIn .5s cubic-bezier(.2,1.3,.4,1) both}
+.plRs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;flex:none}.plRs span{padding:5px 10px;border-radius:9px;font-size:13.5px;border:1px solid color-mix(in srgb,var(--rc) 55%,transparent);color:var(--rc)}.plRs b{color:#fff}.plBt .big{white-space:nowrap;padding-inline:8px;gap:5px}.plBt{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;flex:none}
+.plOd{display:flex;justify-content:space-between;margin:4px 0!important}.plE{display:grid;justify-items:center;gap:8px;text-align:center;padding:20px}.plE img{height:150px}.plE p{margin:0}
+.plChp .pf{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.06) 50% 0/cover no-repeat;border:1px solid var(--c)}
+@media(prefers-reduced-motion:reduce){.plPod img,.plPod.shake img,.plBig.in,.plG.in .plC{animation:none}}
 .pnC0{width:min(620px,100%);height:min(760px,calc(100dvh - 20px));display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#0d1434,#070616 60%);border:1px solid rgba(143,176,255,.45);box-shadow:0 24px 90px rgba(0,0,0,.65),0 0 50px rgba(36,80,255,.28);animation:dayIn .35s ease-out}
 .pnTop{position:relative;padding:14px 56px 8px 18px}.pnTop small{display:block;font-size:11px;letter-spacing:.12em;color:#8fb0ff}.pnTop b{font-size:22px}
 .pnTabs{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none;flex:none;position:relative}.pnTabs::-webkit-scrollbar{display:none}.pnTabs button{display:flex;align-items:center;gap:6px;flex:none;padding:7px 11px;min-height:36px;border-radius:10px;border:1px solid rgba(143,176,255,.22);background:rgba(143,176,255,.06);color:var(--dim);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}.pnTabs .ic{width:15px;height:15px}.pnTabs .on{color:#fff;border-color:#8fb0ff;background:rgba(79,120,255,.32)}
@@ -1099,7 +1121,7 @@ function coKey(){return coOpen()&&coOK(S.copilot)?S.copilot:null}
 function coBonus(k){return CO.B0+CO.B1*Math.min(10,((S.fleet[k]||{}).up||{}).spec||0)}
 function coKit(k){const sh=SHIPS[k],w={};for(const x in sh.start||{})if(CO.KIT.includes(x))w[x]=1;if(CO.KIT.includes(sh.spec))w[sh.spec]=1;return w}
 function coGuns(k){const sh=SHIPS[k];return['cannon',...Object.keys(coKit(k)),...(sh.bay?['fighters']:[]),...(sh.payload?['payload']:[]),...(sh.broad?['broad']:[])]}
-function coPow(eq,k){k=k||coKey();if(!k)return 0;const s=shipStats(k,eq),sh=SHIPS[k];return Math.round(CO.DMG*(s.dmg*s.rate*120*(s.multi+.5*s.pierce)*(1+s.crit)+s.splA*200+s.bay*45*(sh.fdm||1)+(sh.broad?90:0)+(sh.payload?140:0)))}
+function coPow(eq,k){k=k||coKey();if(!k)return 0;const s=shipStats(k,eq,1),sh=SHIPS[k];return Math.round(CO.DMG*(s.dmg*s.rate*120*(s.multi+.5*s.pierce)*(1+s.crit)+s.splA*200+s.bay*45*(sh.fdm||1)+(sh.broad?90:0)+(sh.payload?140:0)))}
 // owned hulls that can fly escort: those whose bonus the pilot's ship can use first, then by what they bring
 function coList(){return[...SHIPK,...TITANS,...BMK,'imperion'].filter(k=>coOK(k)).sort((a,b)=>(coFits(b)-coFits(a))||coPow(null,b)-coPow(null,a))}
 function coSet(k){if(!coOpen()||(k&&!coOK(k)))return;const was=coKey();S.copilot=k||null;S.coSeen=1;save();try{pushSave();pushLB()}catch(_){}
@@ -1365,7 +1387,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.26.0';
+const LF_BUILD='2.27.0';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1503,9 +1525,10 @@ async function oauth(provider){if(!AUTH.cloud)return;msg('Opening '+(provider===
 const LINK_TABS=['gal','arena','rank','map','fleet','load','event','mis'];
 function linkGo(q){try{const tg=q&&q.get('tab');if(!tg||G||!$('login').classList.contains('hide')||$('menu').classList.contains('hide'))return false;
   if(tg==='market'){S.tab='fleet';FLV.seg='bm';if(!isBM(S.view))S.view=BMK.find(k=>!S.fleet[k])||BMK[0];FLV.for=S.view;FLV.yx=false;save();renderMenu();$('panel').scrollTop=0;return true}
+  if(tg==='pilots'){plGo();return true}
   if(LINK_TABS.includes(tg)){S.tab=tg;save();renderMenu();return true}}catch(_){}return false}
 // the game may still be starting or showing the sign-in screen when a link arrives, so try for a few seconds, then let it go
-function linkTry(q,wait){const tg=q&&q.get('tab');if(tg!=='market'&&!LINK_TABS.includes(tg))return;let n=0;const go=()=>{if(linkGo(q)||++n>=12)return;setTimeout(go,1000)};setTimeout(go,wait||0)}
+function linkTry(q,wait){const tg=q&&q.get('tab');if(tg!=='market'&&tg!=='pilots'&&!LINK_TABS.includes(tg))return;let n=0;const go=()=>{if(linkGo(q)||++n>=12)return;setTimeout(go,1000)};setTimeout(go,wait||0)}
 // a link opened by the phone: sign-in returns go to nativeAuthReturn as before, 'open' links to the page they name (the app may
 // still be starting, so try for a few seconds)
 function appLink(url){if(url&&url.indexOf('com.lootfleet.game://open')===0){let q;try{q=new URL(url.replace('com.lootfleet.game://','https://cb.local/')).searchParams}catch(_){return}
@@ -1544,7 +1567,7 @@ async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){se
 function toastMenu(t){let box=$('mts');if(!box){box=document.createElement('div');box.id='mts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
  for(const c of box.children)if(c.textContent===t)return;while(box.children.length>=3)box.firstChild.remove();const d=document.createElement('div');d.className='mtoast';d.textContent=t;box.appendChild(d);setTimeout(()=>d.remove(),4200)}
 // one overlay at a time: anything that would pop up waits while another sheet, modal or tour is open
-function overlayOpen(){if(G)return true;if(typeof HINTRO!=='undefined'&&HINTRO.on)return true;if(!$('login').classList.contains('hide'))return true;return!!document.querySelector('.modal:not(.hide),#pickS:not(.hide),#dayM:not(.hide),#mailM:not(.hide),#proM:not(.hide),#idleS:not(.hide),#coS:not(.hide),#mm:not(.hide),#alertM:not(.hide),#bmM:not(.hide),#capM:not(.hide),#patchM:not(.hide)')}
+function overlayOpen(){if(G)return true;if(typeof HINTRO!=='undefined'&&HINTRO.on)return true;if(!$('login').classList.contains('hide'))return true;return!!document.querySelector('.modal:not(.hide),#pickS:not(.hide),#dayM:not(.hide),#mailM:not(.hide),#proM:not(.hide),#idleS:not(.hide),#coS:not(.hide),#mm:not(.hide),#alertM:not(.hide),#bmM:not(.hide),#capM:not(.hide),#patchM:not(.hide),#plM:not(.hide)')}
 async function deleteAccount(){if(!AUTH.uid||!AUTH.client)return;
  // deleting the account does not stop a store or card subscription: say so before anything is erased
  if(proOn()&&!confirm('You have Loot Fleet Pro.\n\nDeleting your account does NOT cancel a paid subscription. You would keep being charged. Cancel it first:\n\n• iPhone: Settings > your name > Subscriptions\n• Android: Google Play > Payments and subscriptions\n• Website: Go Pro > Manage subscription\n\nPress Cancel to go back, or OK if it is already canceled.'))return;
@@ -1592,17 +1615,37 @@ ensureStarter();
 // Splash radius from parts adds up and then flattens out (x2.2 at the very most). It used to multiply, so four late-game parts made every blast 15 times
 // its size and one mortar shell hit the whole screen. Radius past the curve turns into splash damage, a quarter of a percent for each percent lost.
 const SPL={K:1.2,RUN:2.8,MAX:360},splR=a=>1+SPL.K*(1-Math.exp(-a/SPL.K)),splD=a=>1+.25*(a-(splR(a)-1));
-function shipStats(k,eq){
+// ---- Pilots (2.27). One active pilot strengthens the ship being flown, everywhere, the Arena included. The server owns the collection;
+// S.pl is the game's copy of it: own {"orik:3":2} = id:rarity -> copies, act = the active card.
+// [name, title, kind, what it boosts, label]. Kinds: g general, s ship class (damage and hull), w one weapon.
+const PLP={orik:['Orik','The Hammer','g','dmg','Damage'],karo:['Karo','Ironside','g','hull','Hull'],sable:['Sable','The Quiet Knife','g','crit','Crit chance'],juno:['Juno','Cadence','g','rate','Fire rate'],gaskin:['Gaskin','Deadweight','g','armor','Armor'],ovid:['Ovid','Ghostline','g','speed','Speed'],mira:['Mira','Field Surgeon','g','regen','Hull repair'],vex:['Vex','The Ledger','g','cred','Credits'],
+ crane:['Crane','Deadeye','w','rail'],roxa:['Roxa','The Corsair','w','broad','Broadside'],pip:['Pip','Wrenchrat','w','turret'],wren:['Wren','Splitfire','w','needle'],lyss:['Lyss','Scattergun','w','flak'],ashe:['Ashe','Cinderborn','w','napalm'],sylle:['Sylle','Starweaver','w','prism'],nyx:['Nyx','The Void Hand','w','vortex'],corvin:['Corvin','Long Sight','w','ion'],kolt:['Kolt','Horizon','w','arc'],sera:['Sera','Bloodwork','w','siphon'],brann:['Brann','Bulwark','w','orbs'],dax:['Dax','The Anvil','w','mortar'],iven:['Iven','Redline','w','cluster'],sy:['Sy','The Gambler','w','comet'],zaria:['Zaria','Last Word','w','blade'],
+ noor:['Noor','Slipstream','s',['Interceptor','Corvette','Frigate','Destroyer','Hero','Escort'],'Small ships'],vespa:['Vespa','The Vintage','s',['Cruiser','Battlecruiser'],'Cruisers'],thane:['Thane','The Wall','s',['Battleship'],'Battleships'],harrow:['Harrow','Blackfleet','s',['Dreadnought'],'Dreadnoughts'],xarn:['Xarn','The Chorus','s',['Supercarrier','Super carrier'],'Supercarriers'],rhen:['Rhen','Overkill','s',['Titan','Super Titan'],'Titans'],kessia:['Kessia','The Wingmother','w','fighters','Fighter wing']};
+const PLV=[2,3,4,5,7,9,12,16,22,30],PLTR=[10,10,10,10,15,25,50,100,250],PLK=Object.keys(PLP),PLO=['54.55%','27%','12.5%','4.5%','1.2%','0.22%','0.03%','1 in 250,000','1 in 5 million','1 in 100 million'];
+const plAct=()=>{const a=S.pl&&S.pl.act;if(!a||!S.pl.own[a])return null;const[id,r]=a.split(':');return PLP[id]?{id,r:+r,p:PLP[id],v:PLV[+r]/100}:null};
+const plLabel=id=>{const p=PLP[id];return p[4]||(WEAP[p[3]]&&WEAP[p[3]].name)||p[3]};
+const plFit=(id,k)=>{const p=PLP[id];return p[2]==='g'||(p[2]==='s'?p[3].includes(SHIPS[k].cls):p[3]==='fighters'?!!SHIPS[k].bay:p[3]==='broad'?!!SHIPS[k].broad:true)};
+// what the card says: "+15% Rail Lance damage"
+const plText=(id,r)=>{const p=PLP[id],v=PLV[r];return p[2]==='w'?`+${v*3}% ${plLabel(id)} damage`:p[2]==='s'?`+${v*2}% damage and hull on ${plLabel(id)}`:p[3]==='regen'?`Repairs ${(v*.05).toFixed(2).replace(/0$/,'')}% hull a second`:p[3]==='cred'?`+${v*2}% credits`:`+${v}% ${p[4].toLowerCase()}`};
+// the extra damage of one weapon or the fighter wing; asked for on every shot, so the answer is kept until the active card changes
+let plWk=null,plWc={};const plW=w=>{const a=(S.pl&&S.pl.act)||'';if(a!==plWk){plWk=a;plWc={};const b=plAct();if(b&&b.p[2]==='w')plWc[b.p[3]]=1+3*b.v}return plWc[w]||1};
+function plStats(st,k){const b=plAct();if(!b)return;const{p,v}=b;if(p[2]==='g'){if(p[3]==='dmg')st.dmg*=1+v;else if(p[3]==='hull')st.hp*=1+v;else if(p[3]==='crit')st.crit+=v;else if(p[3]==='rate')st.rate*=1+v;else if(p[3]==='armor')st.armor+=v;else if(p[3]==='speed')st.spd*=1+v;else if(p[3]==='regen')st.regen+=st.hp*v*.05;else st.cred+=v*2}
+ else if(p[2]==='s'&&p[3].includes(SHIPS[k].cls)){st.dmg*=1+2*v;st.hp*=1+2*v}}
+// solo: without the pilot, for a ship flying as copilot
+function shipStats(k,eq,solo){
  eq=eq||S.equip;const s=SHIPS[k],u=(S.fleet[k]&&S.fleet[k].up)||{};
  const st={hp:s.hp*(1+.08*(u.hull||0)),sh:s.sh*.8*(1+.08*(u.shd||0)),shreg:.08*(1+.05*(u.shd||0)),spd:s.spd*(1+.03*(u.eng||0)),dmg:s.dmg*(1+.07*(u.wpn||0)),rate:s.rate*(1+.05*(u.rate||0)),armor:s.armor,cdr:.04*(u.rea||0),regen:.15*(u.rea||0),mag:1,crit:.06+(s.crit||0),splash:1,splashD:1,splA:0,multi:s.multi||1,pierce:s.pierce||0,bay:s.bay?s.bay+Math.floor((u.bay||0)/2)+(s.spec==='fighters'?2*(((u.spec||0)>=5)+((u.spec||0)>=10)):0):0,xp:0,cred:0};
  for(const sl of SLOTS){const it=S.inv.find(i=>i.id===eq[sl]);if(!it)continue;for(const[a,v]of it.aff){
   if(a==='dmg')st.dmg*=1+v/100;else if(a==='rate')st.rate*=1+v/100;else if(a==='crit')st.crit+=v/100;else if(a==='hull')st.hp+=v;else if(a==='shield')st.sh+=v;else if(a==='shreg')st.shreg*=1+v/100;else if(a==='splash')st.splA+=v/100;else if(a==='armor')st.armor+=v/100;
   else if(a==='speed')st.spd*=1+v/100;else if(a==='mag')st.mag*=1+v/100;else if(a==='cdr')st.cdr+=v/100;else if(a==='regen')st.regen+=v;else if(a==='xp')st.xp+=v/100;else st.cred+=v/100}}
  {const nm=NANO?ncMods(k):null;if(nm){const g=x=>(nm[x]||0)/100;st.dmg*=1+g('dmg');st.hp*=1+g('hp');st.spd*=1+g('spd');st.sh*=1+g('sh');st.rate*=1+g('rate');st.crit+=g('crit');st.armor+=g('armor');st.regen+=nm.regen||0;st.cdr+=g('cdr');st.splA+=g('splash');st.xp+=g('xp');st.cred+=g('cred')}}
+ if(!solo)plStats(st,k);
  st.splash=splR(st.splA);st.splashD=splD(st.splA);st.armor=Math.min(.65,st.armor);st.cdr=Math.min(.5,st.cdr);st.hp=Math.round(st.hp);st.sh=Math.round(st.sh);
  return st}
 function power(k,eq){k=k||S.ship;const s=shipStats(k,eq),sh=SHIPS[k];
- return Math.round(s.hp*.6+s.sh*.55+s.shreg*400+s.dmg*s.rate*120*(s.multi+.5*s.pierce)*(1+s.crit)+s.splA*200+s.spd*.25+s.armor*500+s.cdr*300+s.regen*20+s.bay*45*(sh.fdm||1)+(sh.broad?90:0)+(sh.payload?140:0))+(k===S.ship?coPow(eq):0)}
+ return Math.round(s.hp*.6+s.sh*.55+s.shreg*400+s.dmg*s.rate*120*(s.multi+.5*s.pierce)*(1+s.crit)+s.splA*200+s.spd*.25+s.armor*500+s.cdr*300+s.regen*20+s.bay*45*(sh.fdm||1)+(sh.broad?90:0)+(sh.payload?140:0)+plPow(s,sh))+(k===S.ship?coPow(eq):0)}
+// a weapon pilot is worth a share of the ship's own guns, a wing pilot a share of its fighters
+function plPow(s,sh){const b=plAct();if(!b||b.p[2]!=='w')return 0;const w=b.p[3];return w==='fighters'?s.bay*45*(sh.fdm||1)*3*b.v:w==='broad'&&!sh.broad?0:s.dmg*s.rate*120*.25*3*b.v}
 
 /* ===================== AUDIO ===================== */
 let AC=null;const last={};
@@ -2592,7 +2635,7 @@ Object.assign(WMOD,{
  phoenix:{n:'Phoenix Protocol',ic:'phoenix',col:'#ff9438',m:[['dxC','Rekindle','Recharges 15% faster.'],['dxB','Burning wings','+40% firestorm damage and 15% more reach.']]}});
 const MODOF={};for(const w in WMOD)for(const[id,n,d]of WMOD[w].m)MODOF[id]={w,n,d};
 const mo=id=>(G&&G.mod[id])||0;
-const specMul=k=>G.spec===k?1+.08*G.specL:1, specX=k=>G.spec===k?(G.specL>=5?1:0)+(G.specL>=10?1:0):0;
+const specMul=k=>(G.spec===k?1+.08*G.specL:1)*plW(k), specX=k=>G.spec===k?(G.specL>=5?1:0)+(G.specL>=10?1:0):0;
 const prismBud=(nN,nS,x)=>12+4*nN+8*nS+6*(x||0);   // most shards one Prism bolt can ever make
 const MODMAX=3;
 function sysOwned(){const p=G.p,o=['cannon',...Object.keys(G.weap)];if(p.bay)o.push('fighters');if(p.payload)o.push('payload');if(p.broad)o.push('broad');return o}
@@ -3839,10 +3882,10 @@ let lastHitBy=null;
 // rival quality climbs with your arena rank: better ships, tougher hulls, harder hitting, sharper flying, extra weapons
 const arSkill=()=>{const r=S.ar?S.ar.rt:1000;return RTN.length-1-RTN.indexOf(rtName(r))};
 function arenaSetup(){const names=BOTN.slice().sort(()=>Math.random()-.5),cols=BOTC.slice().sort(()=>Math.random()-.5),pi=SHIPK.indexOf(S.ship),ri=arSkill(),SK=ri/11;
- const nh=SHIPK.filter(k=>!SHIPS[k].hero),lo=Math.min(nh.length-1,Math.max(0,pi-1+Math.floor(ri*.6))),hi=Math.min(nh.length-1,pi+1+Math.round(ri*1.3)),pool=nh.slice(Math.min(lo,hi),hi+1),st=shipStats(S.ship);
+ const nh=SHIPK.filter(k=>!SHIPS[k].hero),lo=Math.min(nh.length-1,Math.max(0,pi-1+Math.floor(ri*.6))),hi=Math.min(nh.length-1,pi+1+Math.round(ri*1.3)),pool=nh.slice(Math.min(lo,hi),hi+1),st=shipStats(S.ship,undefined,1);   // rivals are sized to the ship, not its pilot: a better pilot is a real edge here
  // DPS of the player's own ship as it launches: auto cannon (11 dmg / 0.3s) times its multi-barrel, plus its starting weapon if any
  // (a copilot's launch firepower counts too, so rivals keep pace with the pilot's whole wing)
- const ck=G.tutS==null?coKey():null,cst=ck&&shipStats(ck),pDps=36.7*st.dmg*st.rate*(st.multi||1)*(1+.6*Object.keys(SHIPS[S.ship].start||{}).length)+(ck?CO.DMG*36.7*cst.dmg*cst.rate*(cst.multi||1)*(1+.6*Object.keys(coKit(ck)).length):0);
+ const ck=G.tutS==null?coKey():null,cst=ck&&shipStats(ck,undefined,1),pDps=36.7*st.dmg*st.rate*(st.multi||1)*(1+.6*Object.keys(SHIPS[S.ship].start||{}).length)+(ck?CO.DMG*36.7*cst.dmg*cst.rate*(cst.multi||1)*(1+.6*Object.keys(coKit(ck)).length):0);
  G.arena={t:ARENA_T,me:{kills:0,deaths:0},bots:[],feed:[],st,pDps};
  const PL=ri>=3?1+.3*(ri-2)+.04*(ri-2)*(ri-2):1;for(let i=0;i<4;i++){const k=pick(pool),s=SHIPS[k],a=i/4*TAU+.4,v=rand(.95,1.1)*(1+.13*ri)*PL,diff=Math.pow(G.dm.hp,.15);
   const hp0=st.hp*v*diff,sh0=st.sh*v*diff;
@@ -4309,7 +4352,7 @@ function openSignup(why){if(!AUTH.cloud){AUTH.mode='login';showLogin();return}AU
   results:['Save this run',`This run's credits and XP are only on this device. A free account keeps them safe.`]};
  const c=C[why]||(typeof why==='number'&&why>4?C[3+(why%2)]:['Save your progress','Your fleet is only on this device. A free account keeps it safe and syncs it everywhere.']);
  AUTH.spCopy=c;$('lgH').textContent=c[0];$('lgSub').textContent=c[1];
- $('lgGu').textContent='Not now, keep playing →';$('lgFoot').textContent='Not now keeps your progress on this device. You can create an account any time from the Pilot tab.';if(gateOn()&&!G)$('lgFoot').textContent='Free, no card needed. Already have a pilot? Choose Log in.';return true}
+ $('lgGu').textContent='Not now, keep playing →';$('lgFoot').textContent='Not now keeps your progress on this device. You can create an account any time from the Profile tab.';if(gateOn()&&!G)$('lgFoot').textContent='Free, no card needed. Already have a pilot? Choose Log in.';return true}
 function saveLater(){AUTH.savePrompt=0;S.nagT=Date.now();save();hideLogin();$('lgGu').textContent='Continue as guest →';show('menu');renderMenu();if(S.st.runs<=2&&!S.hintro)setTimeout(hintroStart,400)}
 // nag ladder: first ship → first world conquered → 5 runs → pilot level 6, then every 6 runs; at most once per 15 minutes
 // once per session, a returning guest sees the save sheet shortly after reaching the hangar
@@ -4578,6 +4621,7 @@ function chatSys(m){const d=m.meta||{},who=`<b>${esc(m.name||'A pilot')}</b>`,sh
   case'breach_results':{const t=(d.top||[]).slice(0,3);return{i:'trophy',c:'#ff9a3d',big:1,h:`<em>TITAN BREACH</em>${t.length?t.map((r,i)=>`${i+1}. <b>${esc(r.name||'Pilot')}</b> ${cnum(+r.score||0)}`).join(' · '):'No one reached the titan'}`}}
   case'arena_rank':{const t=rtName(+d.rating||0);return{i:'arena',c:(t&&t[2])||'#ffc94a',h:`${who} was promoted to <b>${t?esc(t[1]):'a new rank'}</b> in the arena`}}
   case'wealth':return{i:'cred',c:'#ffc94a',h:`${who} banked ${cnum(+d.mark||0)} credits`};
+  case'pilot':{const p=PLP[d.id],r=Math.max(0,Math.min(9,+d.r||0));return p?{i:'pilot',c:RCOL[r],big:1,h:`${who} ${d.how==='trade'?'traded up to':'pulled'} <b>${RAR[r]} ${p[0]}</b><small>${p[1]}</small>`}:null}
   case'titan_order':return{i:'star',c:'#ffd36a',big:1,h:`${who} laid the keel of the Titan ${shN(d.ship)}`};
   case'titan_launch':{const k=(d.ships||[]).find(x=>sh(x)&&sh(x).titan)||d.ship;return{i:'star',c:'#ffd36a',big:1,h:`${who} launched the Titan ${shN(k)}`}}
   case'cap_found':return{i:'crown',c:'#ffb35c',big:1,h:`${who} is raising a <b>Capitol City</b> in ${esc(d.sys||'the outer rings')}<small>24 hours to build</small>`};
@@ -4722,7 +4766,7 @@ function dayPop(force){try{if(!force&&rwWait()){if(S.dayPop===today()||G||needsT
   <button class="btn" data-day="x" style="justify-content:center">${pro?'Back to the hangar':'Maybe later'}</button></div></div>`;
  $('dayM').classList.remove('hide');track('day_pop',{pro:pro?1:0})}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-day]');if(!b)return;const a=b.dataset.day;if(a==='dc'){S.dcClick=(S.dcClick||0)+1;save();track('discord_click',{src:'day_pop'})}if(a==='pro'){try{if(PXV.on)track('px_cta',{slide:PXS[PXV.i].k})}catch(_){}$('dayM').classList.add('hide');showPro();return}if(a==='spc'){spClaim();track('day_reward',{day:spS().c,act:'claimed'});rwPop(1);renderMenu()}if(a==='fly'){$('dayM').classList.add('hide');const n=campNext();if(n){track('day_reward',{day:spS().c,act:'fly'});S.sel.map=n.mi;S.sel.sec=n.sec;save();newGame('run',{mi:n.mi,tier:1,sec:n.sec})}}if(a==='x'||a==='dc')$('dayM').classList.add('hide')});
-function enterGame(){try{if(coFix())save();visitDay()}catch(_){}if(!AUTH.uid&&gateOn()){show('menu');gateShow();return}setTimeout(idleRecover,900);setTimeout(()=>dayPop(),2200);setTimeout(patchPop,3400);if(needsTraining()){$('menu').classList.add('hide');setTimeout(startTraining,250)}else show('menu')}
+function enterGame(){try{if(coFix())save();visitDay()}catch(_){}if(!AUTH.uid&&gateOn()){show('menu');gateShow();return}setTimeout(idleRecover,900);setTimeout(()=>dayPop(),2200);setTimeout(patchPop,3400);setTimeout(()=>{plSync();plPop()},1500);if(needsTraining()){$('menu').classList.add('hide');setTimeout(startTraining,250)}else show('menu')}
 /* ===================== PATCH NOTES POP-UP =====================
    Shows once per pilot for each PATCH.id, right after the daily (Pro) pop-up has been closed. For the next patch: change id, ver, date and
    slides. A slide is {k: tab name, ic: icon, img?: picture, h: headline, p: one or two sentences, g?: () => infographic HTML}.
@@ -4736,16 +4780,13 @@ const pnStage=k=>`<svg viewBox="0 0 64 54" aria-hidden="true">${k===1?Array.from
 function pnWarp(){const R=17,D=R*Math.sqrt(3)+1,own={'-2,0':1,'-2,1':1,'-3,1':1,'-3,2':1,'-2,-1':1,'-1,-1':1},zn=Object.keys(own).map(k=>k.split(',').map(Number)),COL=['','#4fe0b0','#4fe0b0','#ffd34d','#ff9a3d','#ff4d4d','#c02bff','#c02bff'];let h='';
  for(let r=-2;r<=2;r++)for(let q=-5;q<=5;q++){const x=190+(q+r/2)*D,y=80+r*D*.866;if(x<22||x>358)continue;const me=own[q+','+r],d=me?0:Math.min(...zn.map(([a,b])=>Math.max(Math.abs(a-q),Math.abs(b-r),Math.abs(a+b-q-r)))),c=me?'#3df0ff':COL[Math.min(7,d)];h+=`<polygon points="${pnHex(x,y,R-1)}" fill="${c}" fill-opacity="${me?.3:.2}" stroke="${c}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${me?'#e9fdff':c}">${me?(q===-2&&r===0?'▲':''):d}</text>`}
  return`<svg class="pnSvg" viewBox="0 0 380 160" role="img" aria-label="Your zone in blue with your fleet in it. Systems next to the zone are one jump away, and the number of jumps and the price rise the farther you go.">${h}</svg><div class="glg" style="justify-content:center"><span style="--c:#3df0ff">Your zone, ▲ fleet</span><span style="--c:#4fe0b0">Cheap</span><span style="--c:#c02bff">Very expensive</span></div>`}
-const PATCH={id:'2.26',ver:'2.26',date:'January 1, 2027',go:['fleet','See your fleet'],slides:[
- {k:'Bigger ships',ic:'star',img:'img/dc/ships-226.jpg',h:'The fleet just got bigger',p:'Every ship is larger, and the later ones are more than twice their old size, with gold trim, light arches and halo rings.',
-  g:()=>`<div class="pnL"><p>${I('check')}<span><b>You are not easier to hit.</b> Enemy shots still need to reach the center of your ship.</span></p><p>${I('check')}<span><b>Fighters attack the boss.</b> Your whole wing now joins boss fights.</span></p></div>`},
- {k:'Titans',ic:'crown',img:'img/dc/titans-226.jpg',h:'Titans tower over everything',p:'Aurelion, Nyxara and Omnarch are almost twice the size they were.'},
- {k:'Outer Reach',ic:'hex',img:'img/dc/zone-outer.jpg',h:'Two richer rings just opened',p:`Rings 13 and 14 pay ×4. Hold ${ZIN} systems in the inner rings to get in.`,
-  g:()=>`<div class="pnL"><p>${I('check')}<span><b>Attack from a system that touches it.</b> You can't jump in from across the map.</span></p><p>${I('check')}<span><b>You get ${ZCAP} extra system slots</b> just for the rich zones.</span></p><p>${I('check')}<span><b>The best system there pays ${num(zTop(1))} an hour</b> with a full citadel. The best inner one pays ${num(zTop(0))}.</span></p></div>`},
- {k:'Deep Void',ic:'star',img:'img/dc/zone-deep.jpg',h:'Past it, the richest ring of all',p:`Ring 15 pays ×12. Hold ${ZIN} inner systems and ${ZOUT} in the Outer Reach.`,
-  g:()=>`<div class="pnL"><p>${I('skull')}<span><b>The hardest fights in the galaxy.</b> Bring your best ship and parts.</span></p><p>${I('check')}<span><b>One system can pay up to ${num(zTop(2))} an hour.</b></span></p><p>${I('clock')}<span><b>Keep your inner systems.</b> Drop below the numbers and the zone stops paying after 24 hours. You keep the systems.</span></p></div>`},
- {k:'Capitols',ic:'crown',img:'img/dc/cap-city.jpg',h:'See what every Capitol is building',p:'Tap any Capitol to see its parts, what is in the forge and when it finishes.',
-  g:()=>`<div class="pnL"><p>${I('bell')}<span><b>Everyone hears about it.</b> New parts and dropped shields go to chat, Fleet Mail and Discord.</span></p><p>${I('dmg')}<span><b>One tap takes you there.</b> Look for the Attack button.</span></p></div>`}]};
+const PATCH={id:'2.27',ver:'2.27',date:'January 1, 2027',go:['fleet','Meet your pilots','pil'],slides:[
+ {k:'Pilots',ic:'pilot',img:'img/dc/pilots-227.jpg',h:'31 pilots are ready to fly with you',p:'Open a Pilot Box, pick one pilot, and your ship gets their bonus everywhere, the Arena included.',
+  g:()=>`<div class="pnL"><p>${I('check')}<span><b>One free box every day.</b> Another for finishing your weekly missions, and one at level 5.</span></p><p>${I('check')}<span><b>More boxes cost 1M credits.</b></span></p></div>`},
+ {k:'Rarities',ic:'star',img:'img/dc/pilots-rar.jpg',h:'Trade up to something rarer',p:'The same pilot gets stronger at every rarity. Trade spare pilots for a random one of the next rarity.',
+  g:()=>`<div class="pnL"><p>${I('crown')}<span><b>Cosmic is 1 in 100 million.</b> All the odds are on the Pilots page.</span></p><p>${I('check')}<span><b>Your active pilot is never traded.</b></span></p></div>`},
+ {k:'Bigger ships',ic:'fleet',img:'img/dc/ships-226.jpg',h:'The fleet just got bigger',p:'Every ship is larger, and the later ones are more than twice their old size. You are not easier to hit.'},
+ {k:'Titans',ic:'crown',img:'img/dc/titans-226.jpg',h:'Titans tower over everything',p:'Aurelion, Nyxara and Omnarch are almost twice the size they were.'}]};
 const PN={i:0,on:0,x:null};
 function patchOpen(i){if(!PATCH||G)return;PN.on=1;PN.i=i||0;S.patch=PATCH.id;save();$('patchM').innerHTML=`<div class="pnC0"><div class="pnTop"><div><small>WHAT'S NEW · ${PATCH.date.toUpperCase()}</small><b>Update ${PATCH.ver}</b></div><button class="dayX" data-pn="x" aria-label="Close">✕</button></div><div class="pnTabs" role="tablist">${PATCH.slides.map((s,j)=>`<button role="tab" data-pn="${j}">${I(s.ic)}<span>${s.k}</span></button>`).join('')}</div><div class="pnS" id="pnS"></div><div class="pnNav"><button class="btn" data-pn="prev">Back</button><span id="pnN"></span><button class="big pri" data-pn="next" id="pnGo"></button></div></div>`;
  $('patchM').classList.remove('hide');pnGo(PN.i);track('patch_open',{v:PATCH.id})}
@@ -4755,13 +4796,13 @@ function pnGo(i){const n=PATCH.slides.length;i=clamp(i,0,n-1);PN.i=i;const s=PAT
  $('pnN').textContent=`${i+1} of ${n}`;$('pnGo').textContent=i<n-1?'Next':PATCH.go[1];document.querySelector('.pnNav [data-pn="prev"]').style.visibility=i?'visible':'hidden'}
 function patchClose(){if(!PN.on)return;PN.on=0;$('patchM').classList.add('hide');track('patch_close',{v:PATCH.id,slide:PN.i+1})}
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('[data-patch]')){patchOpen();return}if(t.id==='patchM'){patchClose();return}const b=t.closest('[data-pn]');if(!b)return;const a=b.dataset.pn;
- if(a==='x')patchClose();else if(a==='prev')pnGo(PN.i-1);else if(a==='next'){if(PN.i<PATCH.slides.length-1)pnGo(PN.i+1);else{patchClose();S.tab=PATCH.go[0];save();renderMenu();track('patch_go',{v:PATCH.id})}}else pnGo(+a)});
+ if(a==='x')patchClose();else if(a==='prev')pnGo(PN.i-1);else if(a==='next'){if(PN.i<PATCH.slides.length-1)pnGo(PN.i+1);else{patchClose();S.tab=PATCH.go[0];if(PATCH.go[2]){FLV.seg=PATCH.go[2];FLV.for=S.view}save();renderMenu();track('patch_go',{v:PATCH.id})}}else pnGo(+a)});
 addEventListener('keydown',e=>{if(!PN.on)return;if(e.key==='Escape')patchClose();else if(e.key==='ArrowRight')pnGo(PN.i+1);else if(e.key==='ArrowLeft')pnGo(PN.i-1)});
 $('patchM').addEventListener('touchstart',e=>{PN.x=e.target.closest('.pnTabs')?null:[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
 $('patchM').addEventListener('touchend',e=>{if(!PN.x)return;const dx=e.changedTouches[0].clientX-PN.x[0],dy=e.changedTouches[0].clientY-PN.x[1];PN.x=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)pnGo(PN.i+(dx<0?1:-1))},{passive:true});
 // after the daily pop-up: wait until it has been shown today and everything else is closed. A brand-new pilot is not told what changed.
 let patchT=0;function patchPop(){clearTimeout(patchT);if(!PATCH||S.patch===PATCH.id)return;if((S.st.runs||0)<2){S.patch=PATCH.id;save();return}
- if(G||needsTraining()||S.dayPop!==today()||overlayOpen()||PN.on||document.hidden){patchT=setTimeout(patchPop,1200);return}patchOpen()}
+ if(G||needsTraining()||S.dayPop!==today()||overlayOpen()||PN.on||document.hidden||plDue()){patchT=setTimeout(patchPop,1200);return}patchOpen()}
 // ---- hangar intro (once, after the first flight) ----
 const HINTRO={on:false,i:0};
 const HSTEPS=[
@@ -4795,6 +4836,7 @@ function nextSteps(){const out=[],add=(ic,t,d,go,c)=>out.push({ic,t,d,go,c});
  const nx=SHIPK.find(s=>!S.fleet[s]&&!SHIPS[s].hero&&SHIPS[s].rank>S.lvl);if(nx)add('pilot',`Reach level ${SHIPS[nx].rank}`,`That unlocks the ${SHIPS[nx].cls.toLowerCase()} ${SHIPS[nx].name}. Every run earns pilot XP.`,'go','#a39bcc');
  if(!AUTH.uid&&S.st.runs>=3&&!SANDBOX)add('pilot','Save your progress','Create a free account to keep your fleet on every device.','account','#3df0ff');
  if(!out.length)add('map','Launch a sortie','Every run earns credits, XP and parts.','go','#3df0ff');
+ if(plFree())out.unshift({ic:'pilot',t:'Open your free Pilot Box',d:'One free box every day.',go:'pilots',c:'#3df0ff'});
  const dv=discover();if(dv)out.splice(Math.min(1,out.length),0,dv);
  return out.slice(0,3)}
 // one mode the pilot has not tried yet, so chores never crowd it out of the plan
@@ -4814,7 +4856,7 @@ function renderNext(){const el=$('nextS');if(!el)return;if(G||S.tab==='gal'||!co
  const L=nextSteps(),open=S.nsOpen!=null?S.nsOpen!==0:innerWidth>=900;el.classList.toggle('shut',!open);
  el.innerHTML=`<button class="nsH" data-ns="toggle"><b>${I('chev')}FLIGHT PLAN</b><span>${L.length}</span></button>${(open?L:innerWidth<900?L.slice(0,1):[]).map((s,i)=>`<button class="nsR" data-ns="${i}" style="--c:${s.c}" title="${esc(String(s.d).replace(/<[^>]*>/g,''))}"><span class="nsI">${I(s.ic)}</span><span><b>${s.t}</b></span>${I('chev','nsA')}</button>`).join('')}`;
  el._L=L}
-function nsGo(a){if(a==='go'){newGame('run');return}if(a==='galfirst'){galGoFirst();return}if(a==='idle'){showIdle();return}if(a==='account'){openSignup('menu');return}if(a==='tour'){S.tab='mis';S.msv='tour'}
+function nsGo(a){if(a==='pilots'){plPop(1);return}if(a==='go'){newGame('run');return}if(a==='galfirst'){galGoFirst();return}if(a==='idle'){showIdle();return}if(a==='account'){openSignup('menu');return}if(a==='tour'){S.tab='mis';S.msv='tour'}
  else{const[k,v,w]=a.split(':');if(k==='tab'){S.tab=v;if(v==='mis')S.msv='ops'}else if(k==='gal'){S.tab='gal';galFocus(v)}else if(k==='ship'){S.tab='fleet';S.view=v;FLV.seg=null}else if(k==='map'){S.tab='map';selectPlanet(+v)}else if(k==='camp'){S.tab='map';selectPlanet(+v);S.sel.sec=+w}else if(k==='ctier'){S.tab='map';S.ctSel=+v;const n=campNext(+v);if(n){selectPlanet(n.mi);S.sel.sec=n.sec}}else if(k==='tier'){S.tab='map';S.sel.map=+v;S.sel.tier=+w}}
  save();renderMenu();$('panel').scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ns]');if(!b)return;const a=b.dataset.ns,el=$('nextS');if(a==='toggle'){S.nsOpen=el.classList.contains('shut')?1:0;save();renderNext();return}const s=el._L&&el._L[+a];if(s){sfx('pick');nsGo(s.go)}});
@@ -4824,7 +4866,7 @@ const mapOpen=i=>i===0||campOf(MAPS[i].id)>=1;
 const recPow=(mi,t)=>Math.round(420*Math.pow(1.45,t-1)*(1+.3*mi)/10)*10;
 const RPE=d=>d<4?[.8,.86,.92,.96][d]:1;   // what the launch bar and recap recommend on the softened early planets
 const CMD=['map','gal','arena','event'].filter(t=>!(NOARENA&&t==='arena')),CMDN={map:['map','Campaign'],gal:['hex','Galaxy'],arena:['arena','Arena'],event:['boss','Event']};
-const TABS=[['cmd','map','Command'],['fleet','fleet','Fleet'],['load','gear','Loot'],['mis','missions','Missions'],['rank','trophy','Ranks'],['pilot','pilot','Pilot']].filter(t=>!(NOARENA&&t[0]==='arena'));
+const TABS=[['cmd','map','Command'],['fleet','fleet','Fleet'],['load','gear','Loot'],['mis','missions','Missions'],['rank','trophy','Ranks'],['pilot','pilot','Profile']].filter(t=>!(NOARENA&&t[0]==='arena'));
 const STN={hull:'Max hull',shield:'Shields',armor:'Armor',speed:'Speed',power:'Power'};
 function misCount(){ensureMis();return misAll().filter(misReady).length+(supReady()?1:0)}
 const newCount=()=>S.inv.filter(i=>i.nw).length;
@@ -4845,14 +4887,14 @@ function renderTop(){try{chatBtn()}catch(_){}
  {const mu=mailUnread();const h=`<button class="cogB ${S.tab==='set'?'on':''}" data-set aria-label="Settings">${I('cog')}</button>`+(AUTH.uid?`<button class="cogB mailB" data-mail aria-label="Fleet Mail${mu?', '+mu+' unread':''}">${I('mail')}${mu?`<span class="mailN">${mu>9?'9+':mu}</span>`:''}</button>`:'')+proPill();const pt=$('proT');if(pt.__h!==h){pt.__h=h;pt.innerHTML=h}}$('crN').innerHTML=I('cred')+cnum(S.cr)+(S.gx&&galIncome()?`<em class="inc">+${cnum(galIncome())}/h</em>`:'');$('crN').title=num(S.cr)+' credits';$('pwN').innerHTML=I('power')+cnum(power(S.ship));fitTopSoon();
  const k=S.view,s=SHIPS[k],st=shipStats(k);
  $('tgC').textContent=s.cls.toUpperCase()+(S.fleet[k]?(S.ship===k?' · ACTIVE':k===coKey()?' · COPILOT':' · OWNED'):' · NOT OWNED');
- {const el=$('tgCo'),ck=coKey(),on=k===S.ship&&coOpen()&&!G;let h='';if(on&&ck){const cs=SHIPS[ck];h=`<button class="cpChip" data-cp style="--c:${cs.col}" aria-label="Copilot ${cs.name}. Change copilot">${I('wing')}<span><i>COPILOT</i><b>${cs.name}</b></span><em>+${Math.round(coBonus(ck)*100)}% ${SPEC[cs.spec].sys}</em></button>`}else if(on&&coList().length)h=`<button class="cpChip add" data-cp>${I('wing')}<span><i>COPILOT</i><b>Add a copilot</b></span></button>`;if(el.__h!==h){el.__h=h;el.innerHTML=h}}
+ {const el=$('tgCo'),ck=coKey(),on=k===S.ship&&coOpen()&&!G;let h='';if(on&&ck){const cs=SHIPS[ck];h=`<button class="cpChip" data-cp style="--c:${cs.col}" aria-label="Copilot ${cs.name}. Change copilot">${I('wing')}<span><i>COPILOT</i><b>${cs.name}</b></span><em>+${Math.round(coBonus(ck)*100)}% ${SPEC[cs.spec].sys}</em></button>`}else if(on&&coList().length)h=`<button class="cpChip add" data-cp>${I('wing')}<span><i>COPILOT</i><b>Add a copilot</b></span></button>`;if(el.__h!==h){el.__h=h;el.innerHTML=h}}plChip(k);
  $('tgN').textContent=s.name;$('tgN').style.color=s.col;$('tgD').textContent=s.sig;$('tgR').style.color=s.col;
  $('tgR').innerHTML=s.roles.map(r=>`<span>${r}</span>`).join('');
  $('tgS').innerHTML=[['hull',st.hp],['shield',st.sh],['armor',Math.round(st.armor*100)+'%'],['speed',Math.round(st.spd)],['power',cnum(power(k))]].map(([i,v])=>`<span title="${STN[i]}">${I(i)}${v}</span>`).join('');
  const m=MAPS[S.sel.map],cq=progOf(m.id),gsec=Math.min(S.sel.sec||0,cq>=3?2:cq),gt=tierP(),rp=Math.round(recPow(S.sel.map,gt)*(.75+.125*gsec)*RPE(MD(S.sel.map))),pw=power(S.ship),cl=pw>=rp?'ok':pw>=rp*.75?'warn':'bad';
  $('goI').innerHTML=`<b>${I('map')} ${m.name} · ${SECT[gsec].n}${gt>1?' · Tier '+gt:''}</b><span class="${cl}" title="Your power vs recommended">${I('power')}${num(pw)} / ${num(rp)} ${cl==='ok'?'ready':cl==='warn'?'risky':'underpowered'}</span>`;
  $('goRun').innerHTML=`Launch<span class="gsn"> ${SHIPS[S.ship].name}</span>`;{const ge=$('goEnd');if(!ge.dataset.r){ge.dataset.r=1;ge.classList.add('idleBtn');ge.innerHTML=`<span class="ibI">${I('clock')}<i></i></span><span class="ibT"><b>Idle</b><small>Auto-farm</small></span>`}ge.classList.toggle('isNew',!S.idleUsed&&S.st.runs>=2);if(!S.idleUsed&&S.hintro&&S.st.runs>=2&&!HINTRO.on)tip('idle','Idle Endless','Stepping away? Tap Idle next to Launch. Your ship flies itself, fights waves and banks credits until you come back.',10)}
- const nw4=newP(4),dots={mis:misCount()+(seasonOn()?tdReady():0)+(spReady()?1:0),load:nw4?0:newCount(),gal:S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id]?'!':0,fleet:coOpen()&&!S.coSeen&&!coKey()&&coList().length?'!':0},ups={load:betterCount()>0,fleet:!!bestUp(S.ship)};
+ const nw4=newP(4),dots={mis:misCount()+(seasonOn()?tdReady():0)+(spReady()?1:0),load:nw4?0:newCount(),gal:S.gx&&S.gx.raid&&S.gx.own[S.gx.raid.id]?'!':0,fleet:plFree()||(coOpen()&&!S.coSeen&&!coKey()&&coList().length?'!':0)},ups={load:betterCount()>0,fleet:!!bestUp(S.ship)};
  dots.cmd=dots.gal||(nw4?0:(cmdNw('gal')?1:0)+(cmdNw('arena')?1:0)+(cmdNw('event')?1:0));brPeek();const isOn=id=>id==='cmd'?CMD.includes(S.tab):S.tab===id;$('tabs').innerHTML=TABS.map(([id,ic,n])=>`<button data-tab="${id}" class="${isOn(id)?'on':''} ${locked(id)?'lk':''}" ${isOn(id)?'aria-current="page"':''}>${I(ic)}${n}${locked(id)?I('lock','lki'):dots[id]?`<span class="dot">${dots[id]}</span>`:ups[id]?`<span class="dot up" aria-label="upgrade available">▲</span>`:''}</button>`).join('');
 }
 // ---- less text on screen (2.23): an explanation lives behind an "i", a long list shows its first rows, a side section folds away ----
@@ -4924,8 +4966,8 @@ function tabFleet(){
  if(!FLV.seg||FLV.for!==S.view){FLV.seg=flSegOf(S.view);FLV.for=S.view;FLV.yx=true}
  const nOwn=Object.keys(S.fleet).filter(k=>SHIPS[k]).length,buy=SHIPK.some(flCanBuy);
  if(FLV.seg==='bm'&&!bmShop())FLV.seg='own';if(FLV.seg==='bm'&&!S.bmSeen){S.bmSeen=1;save()}
- const tabs=[['own','fleet','My ships',`<em>${nOwn}</em>`],['yard','cred','Shipyard',buy?'<span class="dot nw" aria-label="a ship you can buy"></span>':''],...(titanTab()||FLV.seg==='titan'?[['titan','star','Titans','']]:[]),...(bmShop()&&(marketTab()||FLV.seg==='bm')?[['bm','venom','Market',S.bmSeen?'':'<span class="dot nw" aria-label="new"></span>']]:[])],seg=FLV.seg;
- return`<div class="cmdSub flSeg" role="tablist" aria-label="Fleet pages">${tabs.map(([id,ic,n,x])=>`<button role="tab" class="${seg===id?'on':''}" aria-selected="${seg===id}" data-fseg="${id}">${I(ic)}${n}${x}</button>`).join('')}</div>`+(seg==='yard'?flYard():seg==='titan'?`<div style="margin-top:4px">${capCard()}${titanCards()}</div>`:seg==='bm'?flBM():flMine())}
+ const tabs=[['own','fleet','My ships',`<em>${nOwn}</em>`],['pil','pilot','Pilots',plFree()?'<span class="dot nw" aria-label="a free box"></span>':''],['yard','cred','Shipyard',buy?'<span class="dot nw" aria-label="a ship you can buy"></span>':''],...(titanTab()||FLV.seg==='titan'?[['titan','star','Titans','']]:[]),...(bmShop()&&(marketTab()||FLV.seg==='bm')?[['bm','venom','Market',S.bmSeen?'':'<span class="dot nw" aria-label="new"></span>']]:[])],seg=FLV.seg;
+ return`<div class="cmdSub flSeg" role="tablist" aria-label="Fleet pages">${tabs.map(([id,ic,n,x])=>`<button role="tab" class="${seg===id?'on':''}" aria-selected="${seg===id}" data-fseg="${id}">${I(ic)}${n}${x}</button>`).join('')}</div>`+(seg==='pil'?flPilots():seg==='yard'?flYard():seg==='titan'?`<div style="margin-top:4px">${capCard()}${titanCards()}</div>`:seg==='bm'?flBM():flMine())}
 function flMine(){const ck=coKey(),k=S.fleet[S.view]?S.view:S.ship,own=S.fleet[k],list=coOpen()?coList():[];
  const order=[S.ship,...(ck?[ck]:[]),...Object.keys(S.fleet).filter(x=>SHIPS[x]&&x!==S.ship&&x!==ck).sort((a,b)=>power(b)-power(a))];
  const rail=order.map(x=>{const s=SHIPS[x],fly=x===S.ship,co=x===ck;return`<button class="flS${x===k?' on':''}${fly?' fly':co?' co':''}" data-view="${x}" aria-pressed="${x===k}" style="--sc:${s.col}"><canvas class="thumb" data-k="${x}" width="240" height="150" aria-hidden="true"></canvas><b>${s.name}</b><em>${fly?I('check')+'Flying':co?I('wing')+'Copilot':I('power')+cnum(power(x))}</em></button>`});
@@ -4962,6 +5004,75 @@ function flYard(){const rest=SHIPK.filter(k=>!S.fleet[k]),open=rest.filter(k=>!f
  const yM=(id,l,n)=>{if(l.indexOf(S.view)>=n)MORE[id]=1;return more(id,l.map(row),n)};
  if(!rest.length)return`<p class="mut flE">You own every ship in the shipyard. The Titan yard is the next step.</p><button class="btn" data-fseg="titan" style="margin-top:8px">${I('star')}See the Titans</button>`;
  return`<h3 class="sh">READY TO BUY<span class="mut">${I('cred')}${num(S.cr)}</span></h3>${yM('yd',open,5)||`<p class="mut flE">Nothing new at pilot level ${S.lvl}. The next ship opens at level ${Math.min(...lk.filter(k=>!SHIPS[k].hero&&!SHIPS[k].art).map(k=>SHIPS[k].rank),999)}.</p>`}${lk.length?`<h3 class="sh">UNLOCKS LATER<span class="mut">${nOwn}/${SHIPK.length} owned</span></h3>${yM('yl',lk,2)}`:''}`}
+
+// ---- Pilots: the page in the Fleet tab, box opening, trade-ins and the daily free box ----
+// Every roll happens on the server (supabase/pilots-2.27.sql); a box or a trade comes back as the list of cards it gave.
+const PLS={d:null,busy:0,t:0,m:null,pt:0,off:0};
+const plImg=id=>`img/pilots/${id}.webp`;
+const plOK=()=>!!(AUTH.cloud&&AUTH.uid);
+const plDay=()=>plOK()&&PLS.d&&(PLS.d.day||Date.parse(PLS.d.next)<=Date.now()+PLS.off);
+const plWeek=()=>plOK()&&PLS.d&&S.mis&&PLS.d.wk!==S.mis.wk&&(S.mis.weekly||[]).length>=3&&S.mis.weekly.every(m=>m.claimed);
+const plWel=()=>plOK()&&PLS.d&&!PLS.d.lv5&&S.lvl>=5;
+const plFree=()=>(plDay()?1:0)+(plWeek()?1:0)+(plWel()?1:0);
+const plN=r=>{let n=0;const o=(S.pl&&S.pl.own)||{};for(const k in o)if(+k.split(':')[1]===r)n+=o[k];return n-(S.pl&&S.pl.act&&S.pl.act.endsWith(':'+r)&&o[S.pl.act]?1:0)};   // spare cards of a rarity
+const plBest=()=>{const b={};for(const k in((S.pl&&S.pl.own)||{})){const[id,r]=k.split(':');if(PLP[id]&&!(b[id]>=+r))b[id]=+r}return b};
+// what the server has sold this pilot comes off the save here and only here, like the Capitol: a game closed at the wrong moment pays at the next start
+function plTake(d){if(!d)return;PLS.d=d;PLS.t=Date.now();PLS.off=Date.parse(d.now)-Date.now();S.pl={own:d.own||{},act:d.active||null};const due=(+d.spent||0)-(S.plSp||0);if(due>0){const p=Math.min(due,Math.max(0,Math.floor(S.cr)));S.cr-=p;S.plSp=(S.plSp||0)+p}save()}
+async function plSync(force){if(!plOK()||!AUTH.ready||PLS.busy||!force&&Date.now()-PLS.t<20000)return;PLS.t=Date.now();try{const{data,error}=await AUTH.client.rpc('pl_state_v2');if(error)throw error;const was=JSON.stringify(S.pl||0),f=plFree();plTake(data);if(!G&&(JSON.stringify(S.pl)!==was||f!==plFree()||S.tab==='fleet'&&FLV.seg==='pil'))renderMenu()}catch(_){}}
+// fresh: the server reads the save for this one (credits, missions, level), so send it first
+async function plCall(fn,args,fresh){if(PLS.busy)return null;PLS.busy=1;try{if(fresh){settle();save();for(let i=0;i<20&&AUTH.pushing;i++)await new Promise(r=>setTimeout(r,250));await pushSave();for(let i=0;i<20&&AUTH.pushing;i++)await new Promise(r=>setTimeout(r,250));if(AUTH.status==='error')throw new Error('Could not reach the server. Try again.')}
+  const{data,error}=await AUTH.client.rpc(fn,args);if(error)throw error;plTake(data);try{pushSave();pushLB()}catch(_){}return data}
+ catch(e){toastMenu(String((e&&e.message)||'That did not work. Try again.').slice(0,120));PLS.t=0;return null}finally{PLS.busy=0;if(!G)renderMenu()}}
+const plGo=()=>{S.tab='fleet';if(!S.fleet[S.view])S.view=S.ship;FLV.seg='pil';FLV.for=S.view;save();renderMenu();$('panel').scrollTop=0;plSync()};
+const plCard=(id,r,o={})=>{const p=PLP[id],own=r>=0;return`<button class="plC${own?' r'+r:' no'}${o.on?' on':''}" data-plc="${id}" style="--rc:${own?RCOL[r]:'#4a4668'}${o.d!=null?';--d:'+o.d:''}" aria-label="${p[0]}, ${own?RAR[r]:'not found yet'}"><i style="background-image:url(${plImg(id)})"></i>${o.n>1?`<s>×${num(o.n)}</s>`:''}${o.on?`<s class="ac">${I('check')}</s>`:''}<span><b>${p[0]}</b><em>${plLabel(id)}</em>${own?`<u>${RAR[r]}</u>`:''}</span></button>`};
+const plOdds=()=>inf('Pilot Box odds',`<p>Every box holds one pilot. These are the chances, the same for everyone:</p>${RAR.map((n,i)=>`<p class="plOd"><b style="color:${RCOL[i]}">${n}</b><span>${PLO[i]}</span></p>`).join('')}<p>All 31 pilots are equally likely at every rarity.</p>`);
+// the small line under the ship in the hangar: who is flying it
+function plChip(k){const el=$('tgPl');if(!el)return;const b=plAct(),on=b&&!G&&k===S.ship,h=on?`<button class="cpChip plChp" data-plgo style="--c:${RCOL[b.r]}" aria-label="Pilot ${b.p[0]}. Change pilot"><i class="pf" style="background-image:url(${plImg(b.id)})"></i><span><i>PILOT</i><b>${b.p[0]}</b></span></button>`:'';if(el.__h!==h){el.__h=h;el.innerHTML=h}}
+function flPilots(){if(!plOK())return`<div class="card2 plE"><img src="${plImg('_box')}" alt=""><b>Pilots need an account</b><p class="mut">Sign in and your collection follows you to every device.</p><button class="btn g" data-tabgo="set">Sign in</button></div>`;
+ if(!PLS.d&&!S.pl){plSync();return`<p class="mut flE">Loading your pilots…</p>`}
+ const a=plAct(),B=plBest(),n=Object.keys(B).length,day=plDay(),wk=plWeek(),wel=plWel(),fit=a&&plFit(a.id,S.ship),dis=PLS.busy?'disabled':'';
+ const top=a?`<button class="plA" data-plc="${a.id}" style="--rc:${RCOL[a.r]}"><i style="background-image:url(${plImg(a.id)})"></i><div><small>ACTIVE PILOT</small><b>${a.p[0]}</b><u>${RAR[a.r]}</u><p>${plText(a.id,a.r)}</p>${fit?'':`<p class="nf">${I('lock')}No effect on the ${SHIPS[S.ship].name}</p>`}</div></button>`:'';
+ const buy=[1,10,100].map(x=>`<button class="btn${S.cr>=x*1e6?' g':''}" data-plo="${x}" ${dis||S.cr<x*1e6?'disabled':''} aria-label="Open ${x} for ${x} million credits"><b>×${x}</b><em>${I('cred')}${x}M</em></button>`).join('');
+ const left=PLS.d?Math.max(0,Date.parse(PLS.d.next)-Date.now()-PLS.off):0;
+ const free=[day&&['day','Open today\'s free box'],wk&&['wk','Open your weekly box'],wel&&['lv5','Open your welcome box']].filter(Boolean).map(([k,t])=>`<button class="btn p plF" data-plf="${k}" ${dis}>${t}</button>`).join('');
+ const box=`<div class="card2 plB"><img src="${plImg('_box')}" alt=""><div><h4>Pilot Box ${plOdds()}</h4>${free||`<p class="mut">Next free box in <b>${dur2(left)}</b></p>`}${free&&S.cr<1e6?'':`<div class="plX">${buy}</div>`}${!wk&&PLS.d&&PLS.d.wk!==(S.mis&&S.mis.wk)?`<p class="mut plW">Claim all weekly missions for another free box.</p>`:''}</div></div>`;
+ const tr=PLTR.map((t,r)=>{const have=plN(r);if(!have)return'';const x=Math.floor(have/t);return`<div class="plT" style="--rc:${RCOL[r]};--rn:${RCOL[r+1]}"><div><b>${RAR[r]}</b><span>${num(have)} spare</span><i><u style="width:${Math.min(100,have/t*100)}%"></u></i></div><button class="btn${x?' g':''}" data-plt="${r}" data-x="${Math.min(x,1000)}" ${!x||dis?'disabled':''}>${x?`${num(x*t)} → <b>${num(x)} ${RAR[r+1]}</b>`:`${num(have)} / ${t}`}</button></div>`}).join('');
+ const ids=PLK.slice().sort((x,y)=>(a&&y===a.id)-(a&&x===a.id)||(B[y]??-1)-(B[x]??-1)||PLK.indexOf(x)-PLK.indexOf(y));
+ const cnt=id=>{let c=0;for(const k in S.pl.own)if(k.split(':')[0]===id)c+=S.pl.own[k];return c};
+ return`${top}${box}${tr?`<h3 class="sh"><span class="hdT">TRADE IN ${inf('Trading pilots','<p>Trade spare pilots of one rarity for one random pilot of the next.</p><p>Pilots you also own at a higher rarity go first, then duplicates, then single cards. Your active pilot is never traded.</p>')}</span></h3><div class="card2 plTs">${tr}</div>`:''}<h3 class="sh">COLLECTION<span class="mut">${n} / ${PLK.length}</span></h3><div class="plG">${ids.map(id=>plCard(id,B[id]??-1,{n:B[id]!=null?cnt(id):0,on:a&&a.id===id})).join('')}</div>`}
+// ---- full-screen: one pilot, a box being opened, or the daily free box ----
+function plShow(h,c){$('plM').innerHTML=`<div class="plV ${c||''}">${h}</div>`;$('plM').classList.remove('hide')}
+function plClose(){clearTimeout(PLS.pt);PLS.m=null;$('plM').classList.add('hide');$('plM').innerHTML=''}
+const plX='<button class="dayX" data-plx aria-label="Close">✕</button>';
+function plOne(id){const o=(S.pl&&S.pl.own)||{},rs=[];for(let r=9;r>=0;r--)if(o[id+':'+r])rs.push([r,o[id+':'+r]]);const p=PLP[id],r=rs.length?rs[0][0]:-1,key=id+':'+r,act=S.pl&&S.pl.act===key;PLS.m='one';
+ plShow(`${plX}<div class="plBig${r<0?' no':''}" style="--rc:${r<0?'#6b6690':RCOL[r]}"><i style="background-image:url(${plImg(id)})"></i><div><u>${r<0?'Not found yet':RAR[r]}</u><h2>${p[0]}</h2><small>${p[1]}</small><p>${plText(id,Math.max(0,r))}${r<0?' at Common':''}</p>${r>=0&&!plFit(id,S.ship)?`<p class="nf">No effect on the ${SHIPS[S.ship].name}</p>`:''}</div></div>${rs.length>1||rs[0]&&rs[0][1]>1?`<div class="plRs">${rs.map(([q,n])=>`<span style="--rc:${RCOL[q]}">${RAR[q]} <b>×${num(n)}</b></span>`).join('')}</div>`:''}${r>=0?act?`<button class="big" disabled>${I('check')} Active</button>`:`<button class="big pri" data-pls="${key}">Make active</button>`:''}`)}
+async function plOpen(src,n){if(PLS.busy)return;PLS.m='open';const t0=Date.now();plShow(`<div class="plPod shake"><img src="${plImg('_box')}" alt=""></div><p class="plWait">${n>1?`Opening ${n} boxes…`:'Opening…'}</p>`,'op');sfx('skill');
+ const d=await plCall('pl_open_v2',{p_src:src,p_n:n},src!=='day');if(!d||!d.got){plClose();return}track('pilot_box',{src,n});plReveal(d.got,t0,src==='paid'?n:0,n>1?`${n} boxes`:null)}
+async function plTrade(r,x){if(PLS.busy||!x)return;PLS.m='open';const t0=Date.now();plShow(`<div class="plPod shake"><img src="${plImg('_box')}" alt=""></div><p class="plWait">Trading…</p>`,'op');sfx('skill');const d=await plCall('pl_trade_v2',{p_r:r,p_times:x});if(!d||!d.got){plClose();return}track('pilot_trade',{r,n:x});plReveal(d.got,t0,0,x>1?`${num(x)} trades`:null)}
+// the light takes the colour of the best card before the cards show
+function plReveal(got,t0,again,ttl){const best=Math.max(...got.map(k=>+k.split(':')[1])),pod=document.querySelector('#plM .plPod'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ got.forEach(k=>{const im=new Image();im.src=plImg(k.split(':')[0])});
+ PLS.pt=setTimeout(()=>{if(pod){pod.style.setProperty('--rc',RCOL[best]);pod.classList.add('go')}sfx(best>=3?'level':'loot');
+  PLS.pt=setTimeout(()=>{const ag=again&&S.cr>=again*1e6?`<button class="big" data-plo="${again}">${again>1?again+' more':'Open another'} ${I('cred')}${again}M</button>`:'';
+   if(got.length===1){const[id,r]=got[0].split(':'),key=got[0],act=S.pl.act===key,p=PLP[id],nw=S.pl.own[key]===1;
+    plShow(`${plX}<div class="plBig in" style="--rc:${RCOL[r]}"><i style="background-image:url(${plImg(id)})"></i><div><u>${RAR[r]}${nw?' · New':''}</u><h2>${p[0]}</h2><small>${p[1]}</small><p>${plText(id,+r)}</p></div></div>${act?`<button class="big pri" data-plx>${I('check')} Flying with you</button>`:`<button class="big pri" data-pls="${key}">Make active</button>`}${ag||(act?'':`<button class="big" data-plx>Keep for later</button>`)}`);return}
+   const c={};for(const k of got)c[k]=(c[k]||0)+1;const L=Object.keys(c).sort((x,y)=>y.split(':')[1]-x.split(':')[1]||c[y]-c[x]),by=RAR.map((n,i)=>got.filter(k=>+k.split(':')[1]===i).length);
+   plShow(`${plX}<h2 class="plH">${ttl}<small>Best: <b style="color:${RCOL[best]}">${RAR[best]}</b></small></h2><div class="plRs">${by.map((n,i)=>n?`<span style="--rc:${RCOL[i]}">${RAR[i]} <b>×${n}</b></span>`:'').reverse().join('')}</div><div class="plG in">${L.slice(0,120).map((k,i)=>{const[id,r]=k.split(':');return plCard(id,+r,{n:c[k],d:Math.min(i,16)})}).join('')}</div><div class="plBt">${ag}<button class="big pri" data-plx>Done</button></div>`,'many')},calm?50:620)},Math.max(0,(calm?0:1100)-(Date.now()-t0)))}
+// once a day, after the daily pop-up and before "what's new"
+const plDue=()=>plDay()&&S.plPop!==today()&&(S.st.runs||0)>=1;
+let plPt=0;function plPop(force){clearTimeout(plPt);if(force){if(!plDay()){plGo();return}}else{if(!plOK()||S.plPop===today())return;
+  if(G||!PLS.d||needsTraining()||needPick()||overlayOpen()||PN.on||document.hidden||(S.st.runs||0)<1||(S.st.runs||0)>=2&&S.dayPop!==today()||!plDay()){plPt=setTimeout(()=>{if(!PLS.d)plSync();plPop()},PLS.d&&!plDay()?60000:1500);return}}
+ S.plPop=today();save();PLS.m='day';track('pilot_free',{act:'shown'});
+ plShow(`${plX}<small class="plK">FREE EVERY DAY</small><h2 class="plH">Your Pilot Box is here</h2><div class="plPod"><img src="${plImg('_box')}" alt="A pilot asleep in a glowing capsule"></div><p class="plSub">One of 31 pilots is inside. Pick one to fly with you and boost your ship.</p><button class="big pri" data-plf="day">Open free box</button><button class="plLk" data-plall>See all pilots</button>`,'dy')}
+setInterval(()=>{if(!G&&!document.hidden&&plOK()&&PLS.d&&plDay()&&S.plPop!==today())plPop()},60000);
+document.addEventListener('click',e=>{const t=e.target,q=x=>t.closest(x);let b;if(!q('#plM')&&!q('#panel')&&!q('#tgPl'))return;
+ if(t.id==='plM'&&PLS.m!=='open'||q('[data-plx]')){plClose();if(!G)renderMenu();return}
+ if(q('[data-plall]')){plClose();plGo();return}if(q('[data-plgo]')){plGo();return}
+ if(b=q('[data-plf]')){plOpen(b.dataset.plf,1);return}if(b=q('[data-plo]')){plOpen('paid',+b.dataset.plo);return}
+ if(b=q('[data-plt]')){const r=+b.dataset.plt;plTrade(r,+b.dataset.x);return}
+ if(b=q('[data-pls]')){const key=b.dataset.pls;b.disabled=true;plCall('pl_set_v2',{p_key:key}).then(d=>{if(!d)return;plClose();sfx('level');const[id]=key.split(':');toastMenu(`${PLP[id][0]} is your pilot now.`);track('pilot_set',{id});renderMenu()});return}
+ if(b=q('[data-plc]')){plOne(b.dataset.plc);return}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&PLS.m&&PLS.m!=='open')plClose()});
 
 // ---- Titan shipyard ----
 const TI={days:0,orders:{},off:0,ok:0,arm:null,busy:0};
@@ -5273,7 +5384,7 @@ $('panel').addEventListener('click',e=>{
  if(el=q('[data-tabgo]')){S.tab=el.dataset.tabgo;save();renderMenu();$('panel').scrollTop=0;return}
  if(el=q('[data-bmbuy]')){bmBuy(el.dataset.bmbuy);return}
  if(q('[data-bmrestore]')){bmRestore();return}
- if(el=q('[data-fseg]')){FLV.seg=el.dataset.fseg;if(FLV.seg==='own'&&!S.fleet[S.view])S.view=S.ship;if(FLV.seg==='bm'&&!isBM(S.view))S.view=BMK.find(k=>!S.fleet[k])||BMK[0];FLV.for=S.view;FLV.yx=false;renderMenu();$('panel').scrollTop=0;return}
+ if(el=q('[data-fseg]')){FLV.seg=el.dataset.fseg;if((FLV.seg==='own'||FLV.seg==='pil')&&!S.fleet[S.view])S.view=S.ship;if(FLV.seg==='pil')plSync();if(FLV.seg==='bm'&&!isBM(S.view))S.view=BMK.find(k=>!S.fleet[k])||BMK[0];FLV.for=S.view;FLV.yx=false;renderMenu();$('panel').scrollTop=0;return}
  if(el=q('[data-rkby]')){RK.by=el.dataset.rkby;RK.rows=null;renderMenu();return}
  if(el=q('[data-rkp]')){const v=el.dataset.rkp;rkProfile(v==='me'?rkMe():RK.rows[+v]);return}
  if(q('[data-setback]')){S.tab=S.setFrom||'pilot';save();renderMenu();$('panel').scrollTop=0;return}
@@ -5367,7 +5478,7 @@ function update(dt){
 // Drawn radius of hull k flying escort to hull pk: a little smaller than its own size, and always smaller than the primary.
 // Sizes are drawn sizes (radius x the hull's visual scale), so a Titan in the copilot seat is still the smaller ship.
 function coSize(k,pk,f='vs0'){const nv=SHIPS[k].r*(SHIPS[k][f]||1),pv=SHIPS[pk].r*(SHIPS[pk][f]||1);return Math.min(nv,clamp(nv*CO.SC,pv*.6,pv*.85))}
-function coSetup(){G.co=null;const k=coKey();if(!k||G.tutS!=null)return;const sh=SHIPS[k],st=shipStats(k),u=S.fleet[k].up||{},p=G.p;
+function coSetup(){G.co=null;const k=coKey();if(!k||G.tutS!=null)return;const sh=SHIPS[k],st=shipStats(k,undefined,1),u=S.fleet[k].up||{},p=G.p;
  const c={k,name:sh.name,col:sh.col,r:coSize(k,S.ship),vk:coSize(k,S.ship,'vs')/coSize(k,S.ship),x:p.x-70,y:p.y+50,vx:0,vy:0,ang:p.ang,bank:0,spd:p.spd,oa:rand(0,TAU),tT:0,tg:null,
   dmg:st.dmg*CO.DMG,rate:st.rate,multi:st.multi,pierce:st.pierce,cdr:st.cdr,splash:st.splash,broad:sh.broad,payload:sh.payload,fdm:sh.fdm||1,fireT:.5,
   spec:sh.spec,specL:u.spec||0,weap:coKit(k),T:{},mods:{},lv:1,np:0,seen:0,bonus:coBonus(k),bay:0,bay0:st.bay,fd:0,wake:{e:[],l:[],r:[],t:0},aR:0,aD:sh.auraD||0,aT:0,vn:sh.vn||0,vnx:sh.vnx||0,frt:sh.frt||1,tx:sh.tsk==='venom'};
@@ -5437,16 +5548,16 @@ function weapons(dt,cx){
  if(L.cluster){T.cl=(T.cl||0)-dt*rate;if(T.cl<=0){const e=nearest(p.x,p.y,720);if(e){T.cl=3;const a=Math.atan2(e.y-p.y,e.x-p.x);G.mis.push({x:p.x,y:p.y,h:18,vx:Math.cos(a)*420,vy:Math.sin(a)*420,life:2.5,t:e,dmg:22*lv(L.cluster)*p.dmg*sm('cluster')*(1+.3*m('clAoe')),rad:62,cl:3+L.cluster*2+3*m('clN'),bR:46*(1+.3*m('clAoe'))});snd('zap')}else T.cl=.3}}
  if(L.mortar){T.mo=(T.mo||0)-dt*rate;if(T.mo<=0){const c=G.en.filter(e=>!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<700*700);if(c.length){T.mo=2.6;const n=1+(L.mortar>>1)+m('moN')+sx('mortar');for(let i=0;i<n;i++){let best=null,bn=-1;for(let k=0;k<5;k++){const e=c[Math.floor(Math.random()*c.length)];let cnt=0;for(const o of c)if((o.x-e.x)**2+(o.y-e.y)**2<100*100)cnt++;if(cnt>bn){bn=cnt;best=e}}
   G.mort.push({sx:p.x,sy:p.y,x:best.x+rand(-20,20),y:best.y+rand(-20,20),t:-i*.18,dur:.95,dmg:30*lv(L.mortar)*p.dmg*(1+.2*m('moAoe'))*sm('mortar'),rad:(85+10*L.mortar)*(1+.3*m('moAoe'))})}snd('boom')}else T.mo=.3}}
- if(L.siphon){const R=(110+18*L.siphon)*p.splash*(1+.2*m('siR'));T.si=(T.si||0)-dt;if(T.si<=0){T.si=.3;let n=0;for(const e of G.en)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){SRC='siphon';hitE(e,5*lv(L.siphon)*p.dmg*(1+.3*m('siD')),false);n++;if(Math.random()<.5)G.fx.push({k:'p',x:e.x,y:e.y,h:14,vx:(p.x-e.x)*2.5,vy:(p.y-e.y)*2.5,vh:0,g:0,life:.4,max:.4,c:C('#ff4dd2',1.5)})}if(n)p.sh=Math.min(p.shMax,p.sh+Math.min(5,n*(.2+.08*L.siphon)))}}
+ if(L.siphon){const R=(110+18*L.siphon)*p.splash*(1+.2*m('siR'));T.si=(T.si||0)-dt;if(T.si<=0){T.si=.3;let n=0;for(const e of G.en)if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){SRC='siphon';hitE(e,5*lv(L.siphon)*p.dmg*(cx?1:plW('siphon'))*(1+.3*m('siD')),false);n++;if(Math.random()<.5)G.fx.push({k:'p',x:e.x,y:e.y,h:14,vx:(p.x-e.x)*2.5,vy:(p.y-e.y)*2.5,vh:0,g:0,life:.4,max:.4,c:C('#ff4dd2',1.5)})}if(n)p.sh=Math.min(p.shMax,p.sh+Math.min(5,n*(.2+.08*L.siphon)))}}
  if(L.missile){T.mis=(T.mis||0)-dt*rate;if(T.mis<=0){T.mis=Math.max(.7,1.9*(1-.2*m('mCd')));const n=1+(L.missile>>1)+m('mCount')+sx('missile');for(let i=0;i<n;i++){const a=rand(0,TAU);G.mis.push({x:p.x,y:p.y,h:16,vx:Math.cos(a)*280,vy:Math.sin(a)*280,life:3,t:null,dmg:16*lv(L.missile)*p.dmg*sm('missile'),rad:(55+L.missile*8)*(1+.3*m('mAoe'))})}}}
  if(L.arc){T.arc=(T.arc||0)-dt*rate;if(T.arc<=0){T.arc=1.5;let cur=nearest(p.x,p.y,440*(1+.2*m('aRange')));if(cur){const pts=[{x:p.x,y:p.y,h:16}],hit=new Set();let n=2+L.arc+2*m('aJump')+2*sx('arc');const dm=14*lv(L.arc)*p.dmg*(1+.3*m('aDmg'))*sm('arc'),jr=250*(1+.4*m('aRange'));
   while(cur&&n-->0){hit.add(cur);pts.push({x:cur.x,y:cur.y,h:cur.r+6});SRC='arc';hitE(cur,dm,true);zapFx(cur.x,cur.y,cur.r);cur=nearest(cur.x,cur.y,jr,hit)}G.fx.push({k:'a',pts,life:.2,max:.2});snd('zap')}else T.arc=.2}}
- if(L.orbs){G.orbA+=dt*3.3;const n=L.orbs+1+m('oN'),dm=9*lv(L.orbs)*p.dmg*(1+.15*m('oR')),R=(p.r+70)*(1+.3*m('oR'));G.orbR=R;for(let i=0;i<n;i++){const a=G.orbA+i*TAU/n,ox=p.x+Math.cos(a)*R,oy=p.y+Math.sin(a)*R;
+ if(L.orbs){G.orbA+=dt*3.3;const n=L.orbs+1+m('oN'),dm=9*lv(L.orbs)*p.dmg*(cx?1:plW('orbs'))*(1+.15*m('oR')),R=(p.r+70)*(1+.3*m('oR'));G.orbR=R;for(let i=0;i<n;i++){const a=G.orbA+i*TAU/n,ox=p.x+Math.cos(a)*R,oy=p.y+Math.sin(a)*R;
   for(const e of G.en){if(!e.dead&&e.oh<=0&&(e.x-ox)**2+(e.y-oy)**2<(e.r+11)**2){SRC='orbs';hitE(e,dm,true);e.oh=.3;knock(e,p.x,p.y,180);burst(ox,oy,'#7dff6a',3,140,140)}}}}
  if(L.turret){T.tur=(T.tur||0)-dt;if(T.tur<=0){T.tur=5.5;G.tur.push({x:p.x,y:p.y,life:(6+L.turret*2)*(1+.5*m('tL')),cd:0,a:0,born:G.t});ripple(p.x,p.y,.35);while(G.tur.length>L.turret+1+m('tN'))G.tur.shift()}
-  for(const t of G.tur){t.life-=dt;t.cd-=dt*rate;if(t.cd<=0){const e=nearest(t.x,t.y,450);if(e){t.cd=.42;t.a=Math.atan2(e.y-t.y,e.x-t.x);G.pb.push({x:t.x+Math.cos(t.a)*16,y:t.y+Math.sin(t.a)*16,vx:Math.cos(t.a)*760,vy:Math.sin(t.a)*760,life:.75,dmg:45*arK(.2)*lv(L.turret)*p.dmg,pierce:0,hit:new Set(),c:C('#ff7af5',2.2),w:2.4,src:'turret'})}}}
+  for(const t of G.tur){t.life-=dt;t.cd-=dt*rate;if(t.cd<=0){const e=nearest(t.x,t.y,450);if(e){t.cd=.42;t.a=Math.atan2(e.y-t.y,e.x-t.x);G.pb.push({x:t.x+Math.cos(t.a)*16,y:t.y+Math.sin(t.a)*16,vx:Math.cos(t.a)*760,vy:Math.sin(t.a)*760,life:.75,dmg:45*arK(.2)*lv(L.turret)*p.dmg*(cx?1:plW('turret')),pierce:0,hit:new Set(),c:C('#ff7af5',2.2),w:2.4,src:'turret'})}}}
   G.tur=G.tur.filter(t=>t.life>0)}
- if(L.comet){T.com=(T.com||0)-dt*rate;if(T.com<=0){const t=nearest(p.x,p.y,640);if(t){T.com=3.1;for(let j=0;j<=m('coN');j++){const d=Math.hypot(t.x-p.x,t.y-p.y)||1,sp=(j-m('coN')/2)*.35,ca=Math.atan2(t.y-p.y,t.x-p.x)+sp;G.com.push({x:p.x,y:p.y,vx:Math.cos(ca)*700,vy:Math.sin(ca)*700,b:2+L.comet*2+3*m('coB'),dmg:22*lv(L.comet)*p.dmg,last:null,life:4,rot:0})}}else T.com=.2}}
+ if(L.comet){T.com=(T.com||0)-dt*rate;if(T.com<=0){const t=nearest(p.x,p.y,640);if(t){T.com=3.1;for(let j=0;j<=m('coN');j++){const d=Math.hypot(t.x-p.x,t.y-p.y)||1,sp=(j-m('coN')/2)*.35,ca=Math.atan2(t.y-p.y,t.x-p.x)+sp;G.com.push({x:p.x,y:p.y,vx:Math.cos(ca)*700,vy:Math.sin(ca)*700,b:2+L.comet*2+3*m('coB'),dmg:22*lv(L.comet)*p.dmg*(cx?1:plW('comet')),last:null,life:4,rot:0})}}else T.com=.2}}
  if(L.ring){T.ring=(T.ring||0)-dt;if(T.ring<=0){T.ring=(3.4-.3*L.ring)*(1-.2*m('rCd'));const R=(110+20*L.ring+p.r)*(1+.25*m('rR')),dm=13*lv(L.ring)*p.dmg;for(const e of G.en){if(!e.dead&&(e.x-p.x)**2+(e.y-p.y)**2<(R+e.r)**2){SRC='ring';hitE(e,dm,true);knock(e,p.x,p.y,420)}}ringFx(p.x,p.y,R,C('#b88cff',2),.4,6);ripple(p.x,p.y,.7)}}
 }
 function weapons2(dt){
@@ -6078,10 +6189,10 @@ const WROW={
  cluster:(l,m,p,s)=>[['Shell damage',22*WLV(l)*p.dmg*s.sm*(1+.3*m('clAoe'))],['Bomblets',3+l*2+3*m('clN')],['Bomblet radius',46*(1+.3*m('clAoe'))*p.splash],['Reload',3/p.rate,'s']],
  mortar:(l,m,p,s)=>[['Damage',30*WLV(l)*p.dmg*(1+.2*m('moAoe'))*s.sm],['Shells',1+(l>>1)+m('moN')+s.sx],['Blast radius',(85+10*l)*(1+.3*m('moAoe'))*p.splash],['Reload',2.6/p.rate,'s']],
  arc:(l,m,p,s)=>[['Damage',14*WLV(l)*p.dmg*(1+.3*m('aDmg'))*s.sm],['Targets',2+l+2*m('aJump')+2*s.sx],['Range',440*(1+.2*m('aRange'))],['Reload',1.5/p.rate,'s']],
- siphon:(l,m,p)=>[['Damage per second',5*WLV(l)*p.dmg*(1+.3*m('siD'))/.3],['Radius',(110+18*l)*p.splash*(1+.2*m('siR'))],['Shields per enemy',(.2+.08*l)/.3,'/s']],
- orbs:(l,m,p)=>[['Damage',9*WLV(l)*p.dmg*(1+.15*m('oR'))],['Orbs',l+1+m('oN')],['Orbit radius',(p.r+70)*(1+.3*m('oR'))]],
- turret:(l,m,p)=>[['Shot damage',45*arK(.2)*WLV(l)*p.dmg],['Turrets at once',l+1+m('tN')],['Lifetime',(6+l*2)*(1+.5*m('tL')),'s']],
- comet:(l,m,p)=>[['Damage',22*WLV(l)*p.dmg],['Bounces',2+l*2+3*m('coB')],['Stars',1+m('coN')],['Reload',3.1/p.rate,'s']],
+ siphon:(l,m,p)=>[['Damage per second',5*WLV(l)*p.dmg*plW('siphon')*(1+.3*m('siD'))/.3],['Radius',(110+18*l)*p.splash*(1+.2*m('siR'))],['Shields per enemy',(.2+.08*l)/.3,'/s']],
+ orbs:(l,m,p)=>[['Damage',9*WLV(l)*p.dmg*plW('orbs')*(1+.15*m('oR'))],['Orbs',l+1+m('oN')],['Orbit radius',(p.r+70)*(1+.3*m('oR'))]],
+ turret:(l,m,p)=>[['Shot damage',45*arK(.2)*WLV(l)*p.dmg*plW('turret')],['Turrets at once',l+1+m('tN')],['Lifetime',(6+l*2)*(1+.5*m('tL')),'s']],
+ comet:(l,m,p)=>[['Damage',22*WLV(l)*p.dmg*plW('comet')],['Bounces',2+l*2+3*m('coB')],['Stars',1+m('coN')],['Reload',3.1/p.rate,'s']],
  ring:(l,m,p)=>[['Damage',13*WLV(l)*p.dmg],['Radius',(110+20*l+p.r)*(1+.25*m('rR'))],['Every',(3.4-.3*l)*(1-.2*m('rCd')),'s']],
  rail:(l,m,p,s)=>[['Damage',60*WLV(l)*p.dmg*(1+.35*m('rlD'))*s.sm],['Slugs',1+m('rlN')+s.sx],['Reload',2*(1-.2*m('rlCd'))/p.rate,'s']],
  flak:(l,m,p,s)=>[['Pellet damage',8*WLV(l)*p.dmg*s.sm],['Pellets',6+2*l+3*m('fkN')+2*s.sx],['Range',380*(1+.25*m('fkR'))],['Reload',1.25/p.rate,'s']],

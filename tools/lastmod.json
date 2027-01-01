@@ -61,7 +61,7 @@
  },
  "game": {
   "date": "2027-01-01",
-  "sha": "19b6c320a8eb85515ec5b1307d4fca791579e43665943b40c716923fc73f678d"
+  "sha": "a5153073a5a2de14526b6c1b396b9033f8b131084155ba70ea584cfdc5d33bb6"
  },
  "games-like-vampire-survivors": {
   "date": "2026-12-31",
@@ -84,8 +84,8 @@
   "sha": "183fbb151962b50d3d16bf337dc9f499e79d52fcdb2510058098f70e5d9168fe"
  },
  "privacy": {
-  "date": "2026-12-31",
-  "sha": "92a047d3b01fc2d987688b0a4befe1b7c824444ad5cfdafc0192bad84c69c38d"
+  "date": "2027-01-01",
+  "sha": "56a62837066074f3d87492742ac22969e2a7165ab65a253a00c6d5bf8fca15d7"
  },
  "roguelite-games": {
   "date": "2026-12-31",

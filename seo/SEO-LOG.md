@@ -681,3 +681,6 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 - Note: two scheduled runs overlapped this hour (this one and session ...BvkgUj5XQQKZBkGxy). The 45-minute guard can't catch a run that starts before the other one logs; if it keeps happening, one of the two tasks should be switched off.
 - Watch: /chromebook-games position (6.2) and the chromebook space queries; /shoot-em-up-games slipping (18.0 last 7 days; leave its title alone, it was expanded 12-28 and linked 12-31, so wait for the recrawl before more edits). Keep pilot numbers in the guide in step with the game (PLV, PLTR, PLO in src/game.src.html).
 - Daily report: due on the first run after 13:00 CST.
+
+## 2027-01-01 (hourly run, 11:40 CST)
+- No change shipped. Reused today's GSC/GA4 pull (see the 10:40 entry). Only game 2.28.2 (no player-facing content) since the two 10:40/10:45 runs; checked the site's numbers against the source (19 weapons, 21 ships, 18 worlds, 720 systems, 15 rings) and the 2.25-2.26 ship rebuild: copy still accurate. The pages with page-2 positions were all edited in the last four days, so more edits before a recrawl would be churn. Main deploy bd35b9e healthy (Vercel success). Daily report due on the first run after 13:00 CST.

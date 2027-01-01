@@ -33,7 +33,7 @@
  },
  "claude-game-backend-guide": {
   "date": "2027-01-01",
-  "sha": "708ee1135fbcef7410e26f93142e05d2d7d919477ca37c820eec2dd79d7d8a9f"
+  "sha": "96905ef8217a1b271f12e91ed4137cba01687fb0b49d47cb7aabc6221ca0e5de"
  },
  "claude-game-balance-guide": {
   "date": "2027-01-01",
@@ -65,7 +65,7 @@
  },
  "game": {
   "date": "2027-01-01",
-  "sha": "eac26afb3dab88d25c7ed927cd3fefa0ec11462a4877e529b34cd7294e76f14f"
+  "sha": "90bdf568048cb90b9c33172811758c8daee84da520c9af70198885fd515aef4a"
  },
  "games-like-vampire-survivors": {
   "date": "2027-01-01",
@@ -73,7 +73,7 @@
  },
  "guides": {
   "date": "2027-01-01",
-  "sha": "d354cd25c16ce0e37a1638eb7a2b78dd60dd48fed858c80388a0a3907bf959b5"
+  "sha": "b405b00c8f8f4a01d51a6c7d46c1f03a540dbb5b680bde3dab4b4eb72ceff065"
  },
  "idle-space-game": {
   "date": "2027-01-01",

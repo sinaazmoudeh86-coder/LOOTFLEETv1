@@ -90,7 +90,7 @@ dict(
 dict(
  slug='claude-game-backend-guide', name='Accounts and online features', short='Add accounts, saves and online play',
  title='Add Accounts, Saves and Leaderboards to a Game With Claude · Loot Fleet',
- desc='How to add sign-in, cloud saves, leaderboards, chat and push alerts to a web game with Claude and Supabase, with real examples and the bugs we hit in Loot Fleet.',
+ desc='How to add sign-in, cloud saves, leaderboards, chat and push alerts to a web game with Claude and Supabase, with real examples and the bugs Loot Fleet hit.',
  h1='Accounts, saves and <em>online play</em> with Claude',
  lead='A single-player game can live in one file. Accounts, cloud saves, a shared galaxy map, ranked matches and chat need a server. Loot Fleet uses Supabase, a managed backend, so nobody runs a server by hand. Here is how Claude built the online side, and what went wrong.',
  secs=[

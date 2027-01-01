@@ -1066,3 +1066,7 @@ Context: Sina turned on "Require this computer" for this task, the SEO, daily re
 - "Global Indie Game (p)review questionnaire" and the marketingforgames.com Tally form: creator directories, not game submissions.
 - LoreMistress spotlight form: tabletop games only.
 
+
+### 67. "Made with AI" story: new angle for every community post (Sina, 2026-12-31)
+- Sina wants to lean in to the story: he can't code, AI wrote Loot Fleet. The page https://lootfleet.com/ai-game-development (live 2026-12-31) tells it with a 10-step guide; link it wherever a place is about making games (HN, Indie Hackers, DEV, r/IndieDev, gamedev forums), and lootfleet.com where it's about playing.
+- Ready-to-post Show HN, Indie Hackers, DEV and r/IndieDev versions are in Sina's doc "How Loot Fleet was built by someone who can't code" (https://claude.ai/artifact/9VjXEWF9WwvRre2xhDSd7v). They replace the older drafts in items 3, 25 and 28: the AI angle also settles DEV's AI-content rule, because the post says up front that AI wrote the code. Show HN, Reddit and Indie Hackers go from Sina's own accounts.

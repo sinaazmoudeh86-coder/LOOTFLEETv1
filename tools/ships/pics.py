@@ -12,7 +12,11 @@ def lay(k):
         t=(xx-x0)*ux+(yy-y0)*uy;d=abs((xx-x0)*uy-(yy-y0)*ux);ln=n*1.0;r=n*.16*np.clip(1-t/ln,0.02,1)
         core=np.exp(-(d/(r*.5))**2)*np.clip(t/8,0,1)*np.clip(1-t/ln,0,1)**1.2;hal=np.exp(-((xx-x0-ux*n*.2)**2+(yy-y0-uy*n*.2)**2)/(n*.34)**2)
         L+=core[...,None]*(c*1.5+.35)+hal[...,None]*c*.5
-    return a,L
+    # the neon itself, and its bloom
+    g=Image.open(H+k+'_n.png').convert('L');M=np.asarray(g).astype(np.float32)/255;b=lambda r:np.asarray(g.filter(ImageFilter.GaussianBlur(r))).astype(np.float32)/255
+    cc=c/c.max();A=np.asarray(a).astype(np.float32)/255;A[...,:3]=A[...,:3]*(1-M[...,None])+M[...,None]*(cc*.72+.28);a=Image.fromarray((np.clip(A,0,1)*255).astype('uint8'),'RGBA')
+    N=(b(4)*.75+b(14)*1.5+b(40)*1.1)[...,None]*cc
+    return a,L+N*2
 def scene(k,size,glow=1,zoom=1,stars=1,bg=None):
     W,Hh=size;yy,xx=np.mgrid[0:Hh,0:W].astype(np.float32);c=np.array(COL[k]);rr=np.hypot((xx-W*.5)/(W*.6),(yy-Hh*.55)/(Hh*.62));v=np.clip(1-rr,0,1)**1.6
     B=np.array([.022,.027,.055])[None,None]+v[...,None]*(c*.17+.035)*glow
@@ -22,7 +26,7 @@ def scene(k,size,glow=1,zoom=1,stars=1,bg=None):
     a,L=lay(k);s=min(W/1200,Hh/828)*zoom;w,h=int(1200*s),int(828*s);a=a.resize((w,h),Image.LANCZOS);Lm=Image.fromarray((np.clip(L/2.2,0,1)*255).astype('uint8')).resize((w,h),Image.LANCZOS);L=np.asarray(Lm).astype(np.float32)/255*2.2
     im=Image.new('RGBA',(W,Hh));ox,oy=(W-w)//2,(Hh-h)//2;im.paste(a,(ox,oy));A=np.asarray(im).astype(np.float32)/255;LL=np.zeros((Hh,W,3),np.float32)
     y0,x0=max(0,oy),max(0,ox);y1,x1=min(Hh,oy+h),min(W,ox+w);LL[y0:y1,x0:x1]=L[y0-oy:y1-oy,x0-ox:x1-ox]
-    al=A[...,3:];O=(B+LL)*(1-al)+A[...,:3]*al*1.06+LL*.35*al
+    al=A[...,3:];O=(B+LL)*(1-al)+A[...,:3]*al*1.06+LL*.5*al
     return Image.fromarray((np.clip(O,0,1)*255).astype('uint8'))
 if __name__=='__main__':
     for k in COL:
@@ -34,10 +38,10 @@ if __name__=='__main__':
         W,Hh=size;B=np.asarray(scene('sovereign',size,zoom=.01)).astype(np.float32)/255
         im=Image.fromarray((B*255).astype('uint8'))
         for k,x,y,s in ks:
-            a,L=lay(k);w,h=int(1200*s),int(828*s);a=a.resize((w,h),Image.LANCZOS);Lm=Image.fromarray((np.clip(L,0,1)*255).astype('uint8')).resize((w,h));p=(int(x-w/2),int(y-h/2));t=Image.new('RGB',size);t.paste(Lm,p);im=ImageChops.add(im,t);im.paste(a,p,a)
+            a,L=lay(k);w,h=int(1200*s),int(828*s);a=a.resize((w,h),Image.LANCZOS);Lm=Image.fromarray((np.clip(L,0,1)*255).astype('uint8')).resize((w,h));p=(int(x-w/2),int(y-h/2));t=Image.new('RGB',size);t.paste(Lm,p);im=ImageChops.add(im,t);im.paste(a,p,a);im=ImageChops.add(im,t.point(lambda v:v//2))
         im.save(out,quality=87)
-    line([('eclipse',330,190,.42),('leviathan',960,170,.44),('sovereign',640,330,.62),('hive',240,470,.4),('bastion',1040,470,.4),('razor',520,600,.28),('vesper',800,610,.28)],R+'dc/ships-225.jpg')
-    line([('x_aurelion',350,240,.56),('x_nyxara',930,230,.56),('x_omnarch',640,500,.66)],R+'dc/titans-225.jpg')
+    line([('eclipse',330,190,.42),('leviathan',960,170,.44),('sovereign',640,330,.62),('hive',240,470,.4),('bastion',1040,470,.4),('razor',520,600,.28),('vesper',800,610,.28)],R+'dc/ships-2251.jpg')
+    line([('x_aurelion',350,240,.56),('x_nyxara',930,230,.56),('x_omnarch',640,500,.66)],R+'dc/titans-2251.jpg')
     from importlib.util import spec_from_file_location
     t=open('/home/claude/gfx/rel/mk_bm_img.py').read();i=t.index('def goo(');ns2={'Image':Image,'ImageDraw':ImageDraw};exec(t[i:t.index('with Game(')],ns2)
     for i,(k,n) in enumerate((('nightshade','nightshade'),('x_hemlock','hemlock'),('x_basilisk','basilisk'))):

@@ -4,7 +4,7 @@ from mathutils import Vector
 R=random.Random(1)
 MATS={}
 def reset(seed=1):
-    bpy.ops.wm.read_factory_settings(use_empty=True);R.seed(seed);MATS.clear()
+    bpy.ops.wm.read_factory_settings(use_empty=True);R.seed(seed);MATS.clear();NEON['hull']=False
 V=lambda x,y,z:Vector((-z,-x,y))           # ship space -> Blender (exports as glTF +Z forward)
 def mat(n):
     if n not in MATS:
@@ -24,6 +24,23 @@ PROF={'fuse':[(0,1),(.42,.9),(.8,.5),(1,.02),(.82,-.5),(.4,-.9),(0,-1)],
  'slab':[(0,1),(.62,1),(.86,.66),(1,.1),(.9,-.5),(.55,-1),(0,-1)],
  'deck':[(0,.72),(.56,.72),(.66,1),(.9,.8),(1,.05),(.72,-.8),(0,-1)],
  'round':[(math.sin(a),math.cos(a)) for a in [i*math.pi/7 for i in range(8)]]}
+# ---- neon trim: thin light lines on the metal. One down each shoulder of the main hull, one behind every painted stripe, one round every engine
+NEON={'hull':False}
+SHO={'slab':(.87,.68),'dart':(.63,.38),'fuse':(.81,.52)}
+def tube(pts,r,mirror=True):
+    vs=[];fs=[];n=4
+    for x,y,z in pts:
+        for a in range(n):q=a*math.pi/2+math.pi/4;vs.append((x,y+math.sin(q)*r,z+math.cos(q)*r))
+    for i in range(len(pts)-1):
+        for j in range(n):k=(j+1)%n;fs.append((i*n+j,i*n+k,(i+1)*n+k,(i+1)*n+j))
+    fs+=[tuple(range(n)),tuple(reversed(range(len(vs)-n,len(vs))))];obj(vs,fs,'Circuit','neon',mirror)
+def hullneon(sec,prof,mirror):
+    a,b=SHO[prof];L=sec[-1][0]-sec[0][0];x0,x1=sec[0][0]+L*.1,sec[0][0]+L*.86;q=[s for s in sec];P=[]
+    def at(x):
+        for s,t in zip(q,q[1:]):
+            if min(s[0],t[0])<=x<=max(s[0],t[0]):k=(x-s[0])/((t[0]-s[0]) or 1);return [u+(v-u)*k for u,v in zip(s,t)]
+    xs=[x0]+[s[0] for s in q if x1<s[0]<x0]+[x1]
+    for sd in((1,-1) if mirror else (1,)):tube([(x,at(x)[1]+b*at(x)[4]+.004,at(x)[2]+sd*(a*at(x)[3]+.004)) for x in xs],.0145)
 def loft(sec,m='Armor',prof='fuse',mirror=False,cap=True,name='hull'):
     """sec: [x, y centre, z centre, half width, half height]"""
     h=PROF[prof];ring=h+[(-a,b) for a,b in reversed(h[1:-1])];n=len(ring);vs=[];fs=[]
@@ -32,6 +49,7 @@ def loft(sec,m='Armor',prof='fuse',mirror=False,cap=True,name='hull'):
     for i in range(len(sec)-1):
         for j in range(n):k=(j+1)%n;fs.append((i*n+j,i*n+k,(i+1)*n+k,(i+1)*n+j))
     if cap:fs.append(tuple(range(n)));fs.append(tuple(reversed(range((len(sec)-1)*n,len(sec)*n))))
+    if m=='Armor' and not NEON['hull'] and prof in SHO:NEON['hull']=True;hullneon(sec,prof,mirror)
     return obj(vs,fs,m,name,mirror)
 AF=[(0,0),(.1,.62),(.38,1),(.72,.62),(1,.06),(.72,-.5),(.38,-.72),(.1,-.5)]   # leading edge -> trailing edge
 def wing(st,m='Armor',mirror=True,name='wing'):
@@ -43,6 +61,7 @@ def wing(st,m='Armor',mirror=True,name='wing'):
     for i in range(len(st)-1):
         for j in range(n):k=(j+1)%n;fs.append((i*n+j,i*n+k,(i+1)*n+k,(i+1)*n+j))
     fs.append(tuple(range(n)));fs.append(tuple(reversed(range((len(st)-1)*n,len(st)*n))))
+    if m=='Paint' and not name=='neon':wing([[q[1]+.006,q[1]-.034]+list(q[2:4])+[q[4]*1.12]+list(q[5:]) for q in st],'Circuit',mirror,'neon')
     return obj(vs,fs,m,name,mirror)
 def curve(st,k=3):
     """smooth a list of wing or hull stations (Catmull-Rom)"""
@@ -76,6 +95,7 @@ def engine(x,y,z,r,l=.5,mirror=True,n=20):
         lathe([(x+l,r*.72),(x+l*.8,r*.98),(x+l*.3,r*1.04),(x+.1*l,r*.98),(x,r*.92),(x-.12*r,r*.8)],y,zz,'Hull',n)
         lathe([(x+.02,r*.84),(x-.5*r,r*.88),(x-.95*r,r*.74),(x-.97*r,r*.68),(x-.5*r,r*.74),(x-.05,r*.5)],y,zz,'Dark',n,cap=False)
         lathe([(x-.1*r,r*.6),(x-.16*r,r*.58),(x-.2*r,.001)],y,zz,'Circuit',n,cap=False)
+        lathe([(x+.04,r*.96),(x+.035,r*1.05),(x+.016,r*1.05),(x+.01,r*.92)],y,zz,'Circuit',n,cap=False)
         for k in range(8):
             a=k/8*math.tau+.2;box(x+l*.16,y+math.cos(a)*r*1.0,zz+math.sin(a)*r*1.0,l*.3,r*.1,r*.1,'Dark')
         e=bpy.data.objects.new('Engine_%d'%len(ENG),None);e.location=V(x-.3*r,y,zz);bpy.context.collection.objects.link(e);ENG.append(e)
@@ -132,7 +152,8 @@ def finish(name,col,skin,out,size=1024,samples=24,stripes=None,bev=.006):
     bpy.ops.object.mode_set(mode='EDIT');bpy.ops.mesh.select_all(action='SELECT');bpy.ops.uv.smart_project(angle_limit=math.radians(62),island_margin=.0016,area_weight=.2);bpy.ops.object.mode_set(mode='OBJECT')
     img=bpy.data.images.new('skin',size,size);sc.render.engine='CYCLES';sc.cycles.samples=samples;sc.cycles.device='CPU';sc.render.bake.margin=3
     base={'Hull':skin['hull'],'Armor':skin['armor'],'Dark':skin['dark'],'Paint':col}
-    for m in S.data.materials:
+    keep=os.environ.get('REUSE') and os.path.exists(out+'/'+name+'.png')
+    for m in ([] if keep else S.data.materials):
         nt=m.node_tree;N=nt.nodes;N.clear();L=nt.links;ad=lambda t,**k:[N.new(t)][0]
         def math_(op,a,b=None,cl=False):
             q=N.new('ShaderNodeMath');q.operation=op;q.use_clamp=cl
@@ -178,8 +199,10 @@ def finish(name,col,skin,out,size=1024,samples=24,stripes=None,bev=.006):
         em=N.new('ShaderNodeEmission');L.new(c,em.inputs[0]);ou=N.new('ShaderNodeOutputMaterial');L.new(em.outputs[0],ou.inputs[0])
         ti=N.new('ShaderNodeTexImage');ti.image=img;N.active=ti
     bpy.ops.object.select_all(action='DESELECT');S.select_set(True);bpy.context.view_layer.objects.active=S
-    bpy.ops.object.bake(type='EMIT')
-    d=out+'/'+name;img.filepath_raw=d+'.png';img.file_format='PNG';img.save()
+    if keep:img=bpy.data.images.load(out+'/'+name+'.png')
+    else:bpy.ops.object.bake(type='EMIT')
+    d=out+'/'+name;
+    if not keep:img.filepath_raw=d+'.png';img.file_format='PNG';img.save()
     km=bpy.data.materials.new('Skin');km.use_nodes=True;bs=km.node_tree.nodes['Principled BSDF'];bs.inputs['Metallic'].default_value=skin.get('metal',.55);bs.inputs['Roughness'].default_value=skin.get('rough',.42)
     ti=km.node_tree.nodes.new('ShaderNodeTexImage');ti.image=img;km.node_tree.links.new(ti.outputs[0],bs.inputs['Base Color'])
     S.data.materials.clear();S.data.materials.append(km)

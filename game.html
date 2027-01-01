@@ -1382,7 +1382,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.25.0';
+const LF_BUILD='2.25.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1968,7 +1968,7 @@ const GEO={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(1,1,1
  noz:new THREE.LatheGeometry([[.08,0],[.1,.02],[.12,.1],[.15,.22],[.17,.3],[.16,.32]].map(([r,h])=>new THREE.Vector2(r,h)),20).rotateZ(Math.PI/2),
  disc:new THREE.CircleGeometry(.14,20).rotateY(-Math.PI/2),flame:new THREE.ConeGeometry(.13,.9,16,1,true).rotateZ(Math.PI/2),dish:new THREE.SphereGeometry(1,16,8,0,TAU,0,Math.PI*.32)};
 function buildShip(kind){if(THEME&&THEME.buildShip){const m=THEME.buildShip(kind,{THREE,SHIPS,GEO});if(m)return m}if(SHIPS[kind]&&SHIPS[kind].cap)return buildImperion();if(SHIPS[kind]&&SHIPS[kind].bm)return buildBM(kind);if(SHIPS[kind]&&SHIPS[kind].titan)return buildTitan(kind);if(GLB[kind])return glbShip(kind);return standIn(SHIP_PROC[kind]||kind)}
-function standIn(k){const g=buildShipProc(k),gm=new THREE.MeshBasicMaterial({color:0x4a7fb0,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false});g.traverse(o=>{if(o.isMesh||o.isLine||o.isLineSegments||o.isSprite){if(o.isMesh&&!g.userData.flames.includes(o))o.material=gm;else o.visible=false}});return g}
+function standIn(k){const g=buildShipProc(k),gm=new THREE.MeshBasicMaterial({color:0x4a7fb0,transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false});g.traverse(o=>{if(o.isMesh||o.isLine||o.isLineSegments||o.isSprite){if(o.isMesh&&!g.userData.flames.includes(o))o.material=gm;else o.visible=false}});g.userData.flames=[];return g}
 function buildShipProc(kind){
  const g=new THREE.Group(),col=new THREE.Color((SHIPS_OLD[kind]||SHIPS_OLD.kestrel).col);
  const acc=new THREE.MeshStandardMaterial({color:col.clone().multiplyScalar(.12),metalness:.9,roughness:.22,emissive:col.clone().multiplyScalar(.07),envMapIntensity:1,flatShading:true});
@@ -2182,11 +2182,13 @@ function skinMat(src,ctx){const m=src.clone();m.color.setScalar(SKIN_L);m.envMap
   {float mx=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b)),mn=min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b)),sat=smoothstep(.45,.7,(mx-mn)/max(mx,.002))*step(.03,mx);vec3 ua=uA/max(.001,max(uA.r,max(uA.g,uA.b)));diffuseColor.rgb=mix(diffuseColor.rgb,ua*mx,sat);}`)
   .replace('#include <opaque_fragment>','{float rf=pow(1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.),3.5);outgoingLight=outgoingLight*uG+mix(vec3(.45,.6,.85),uA*.4,.35)*rf*.28*uG;}\n#include <opaque_fragment>')};
  m.customProgramCacheKey=()=>'skin25';return m}
+// the neon trim burns brighter in a fight, where the ship is small
+function neonMat(m){m.onBeforeCompile=sh=>{sh.uniforms.uG=SK_G;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float uG;').replace('#include <opaque_fragment>','outgoingLight*=mix(1.25,2.6,step(1.2,uG));\n#include <opaque_fragment>')};m.customProgramCacheKey=()=>'neon25'}
 const SK_G={value:1},SKIN_L=.42,EDGE_M=new THREE.MeshStandardMaterial({color:0x191d23,metalness:.8,roughness:.5});
 const GLB={},GLBL={},GLB_Q=[];let glbLoader=null,activeKey=null;
 function glbLoad(k){if(THEME&&THEME.buildShip)return Promise.resolve();if(SHIPS[k]&&SHIPS[k].parts){if(GLBL[k])return GLBL[k];return GLBL[k]=Promise.all(SHIPS[k].parts.map(glbLoad)).then(()=>glbSwap(k))}if(GLB[k]||GLBL[k]||(!SHIPS[k]&&k.slice(0,2)!=='x_'))return GLBL[k];if(!glbLoader){glbLoader=new GLTFLoader();glbLoader.setMeshoptDecoder(MeshoptDecoder)}
  const ok=g=>{try{GLB[k]=glbPrep(g.scene);glbSwap(k)}catch(e){console.warn('ship',k,e)}};const ext=window.LF_SHIP_EXT||'glb';
- GLBL[k]=new Promise(res=>glbLoader.load('ships/'+k+'.'+ext+(ext==='glb'?'?v=225':''),g=>{ok(g);res()},undefined,()=>{if(ext==='json'){res();return}glbLoader.load('ships/'+k+'.json',g=>{ok(g);res()},undefined,e=>{console.warn('ship load',k,e);res()})}));return GLBL[k]}
+ GLBL[k]=new Promise(res=>glbLoader.load('ships/'+k+'.'+ext+(ext==='glb'?'?v=2251':''),g=>{ok(g);res()},undefined,()=>{if(ext==='json'){res();return}glbLoader.load('ships/'+k+'.json',g=>{ok(g);res()},undefined,e=>{console.warn('ship load',k,e);res()})}));return GLBL[k]}
 function glbPreload(){const first=[S&&S.ship||'razor','razor','wisp','viper'];const rest=SHIPK.filter(k=>!first.includes(k)&&S&&S.fleet&&S.fleet[k]);(async()=>{for(const k of first)await glbLoad(k);for(const k of rest)await glbLoad(k)})()}
 function glbPrep(root){
  root.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach((m,i)=>{if(!m.isMeshStandardMaterial||m.name==='Skin')return;const c=m.clone();const l=c.color.r*.3+c.color.g*.59+c.color.b*.11;if(l<.09)c.color.multiplyScalar(Math.min(3,.09/Math.max(l,.004)));c.envMapIntensity=Math.max(c.envMapIntensity||1,1.35);c.roughness=Math.min(c.roughness,.4);addRim(c,'#8fd8ff',.9,2.4);if(Array.isArray(o.material))o.material[i]=c;else o.material=c})});
@@ -2206,7 +2208,7 @@ const glbMat=(m,ctx)=>{const n=(m.name||'');
  if(!ctx.keep[n]){const c=m.clone();c.envMapIntensity=1;const mx=Math.max(c.color.r,c.color.g,c.color.b);if(mx>.62)c.color.multiplyScalar(.62/mx);ctx.keep[n]=c}return ctx.keep[n]};
 function glbShip(kind,raw){const T=GLB[kind],g=new THREE.Group(),body=T.piv.clone(true);g.add(body);
  const em=new THREE.MeshBasicMaterial({color:C((SHIPS[kind]?SHIPS[kind].col:'#39ff14'),1.5),toneMapped:false}),lm=new THREE.MeshBasicMaterial({color:C((SHIPS[kind]?SHIPS[kind].col:'#39ff14'),1),toneMapped:false});
- let neu=false;body.traverse(o=>{if(o.isMesh&&o.material&&o.material.name==='Skin')neu=true});const ctx={em,lm,keep:{},fin:raw?0:T.sc,neu};body.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(m=>glbMat(m,ctx)):glbMat(o.material,ctx);o.castShadow=false}});
+ neonMat(em);let neu=false;body.traverse(o=>{if(o.isMesh&&o.material&&o.material.name==='Skin')neu=true});const ctx={em,lm,keep:{},fin:raw?0:T.sc,neu};body.traverse(o=>{if(o.isMesh){o.material=Array.isArray(o.material)?o.material.map(m=>glbMat(m,ctx)):glbMat(o.material,ctx);o.castShadow=false}});
  const fl=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.42,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
  const flames=[];const ne=T.eng.length||1,s=clamp(1.25/Math.sqrt(ne)*(T.len/3.4),.38,1.05);
  const pts=T.eng.length?T.eng:[new THREE.Vector3(T.back,0,0)];
@@ -4741,9 +4743,9 @@ function pnWarp(){const R=17,D=R*Math.sqrt(3)+1,own={'-2,0':1,'-2,1':1,'-3,1':1,
  for(let r=-2;r<=2;r++)for(let q=-5;q<=5;q++){const x=190+(q+r/2)*D,y=80+r*D*.866;if(x<22||x>358)continue;const me=own[q+','+r],d=me?0:Math.min(...zn.map(([a,b])=>Math.max(Math.abs(a-q),Math.abs(b-r),Math.abs(a+b-q-r)))),c=me?'#3df0ff':COL[Math.min(7,d)];h+=`<polygon points="${pnHex(x,y,R-1)}" fill="${c}" fill-opacity="${me?.3:.2}" stroke="${c}" stroke-width="2"/><text x="${x.toFixed(1)}" y="${(y+4.5).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${me?'#e9fdff':c}">${me?(q===-2&&r===0?'▲':''):d}</text>`}
  return`<svg class="pnSvg" viewBox="0 0 380 160" role="img" aria-label="Your zone in blue with your fleet in it. Systems next to the zone are one jump away, and the number of jumps and the price rise the farther you go.">${h}</svg><div class="glg" style="justify-content:center"><span style="--c:#3df0ff">Your zone, ▲ fleet</span><span style="--c:#4fe0b0">Cheap</span><span style="--c:#c02bff">Very expensive</span></div>`}
 const PATCH={id:'2.25',ver:'2.25',date:'December 31, 2026',go:['fleet','See your fleet'],slides:[
- {k:'New ships',ic:'star',img:'img/dc/ships-225.jpg',h:'Your fleet, rebuilt in metal',p:'All 21 shipyard ships and the three Black Market ships have new hulls, each with a shape of its own.',
-  g:()=>`<div class="pnL"><p>${I('check')}<span><b>Your ships, parts and stats are the same.</b> Only the looks changed.</span></p><p>${I('check')}<span><b>Your paint still counts.</b> It now colors the painted panels.</span></p></div>`},
- {k:'Titans',ic:'crown',img:'img/dc/titans-225.jpg',h:'Titans finally look like Titans',p:'Aurelion, Nyxara and Omnarch each fly a hull built only for them.'},
+ {k:'New ships',ic:'star',img:'img/dc/ships-2251.jpg',h:'Your fleet, rebuilt in metal and neon',p:'All 21 shipyard ships and the three Black Market ships have new hulls, each with a shape of its own.',
+  g:()=>`<div class="pnL"><p>${I('check')}<span><b>Your ships, parts and stats are the same.</b> Only the looks changed.</span></p><p>${I('check')}<span><b>Your paint still counts.</b> It now colors the painted panels and the neon.</span></p></div>`},
+ {k:'Titans',ic:'crown',img:'img/dc/titans-2251.jpg',h:'Titans finally look like Titans',p:'Aurelion, Nyxara and Omnarch each fly a hull built only for them.'},
  {k:'Outer Reach',ic:'hex',img:'img/dc/zone-outer.jpg',h:'Two richer rings just opened',p:`Rings 13 and 14 pay ×4. Hold ${ZIN} systems in the inner rings to get in.`,
   g:()=>`<div class="pnL"><p>${I('check')}<span><b>Attack from a system that touches it.</b> You can't jump in from across the map.</span></p><p>${I('check')}<span><b>You get ${ZCAP} extra system slots</b> just for the rich zones.</span></p><p>${I('check')}<span><b>The best system there pays ${num(zTop(1))} an hour</b> with a full citadel. The best inner one pays ${num(zTop(0))}.</span></p></div>`},
  {k:'Deep Void',ic:'star',img:'img/dc/zone-deep.jpg',h:'Past it, the richest ring of all',p:`Ring 15 pays ×12. Hold ${ZIN} inner systems and ${ZOUT} in the Outer Reach.`,
@@ -5701,7 +5703,7 @@ function clearWorld(){fx2Clear();cloneGone();capClear();if(impM)impM.visible=fal
  bossG.visible=false;for(const o of hzPool.c)o.visible=false;for(const o of hzPool.b)o.visible=false;for(const o of ringPool)o.visible=false;pGeo.setDrawRange(0,0);aGeo.setDrawRange(0,0);aegM.visible=false;wellG.visible=false}
 let hangT=0;
 function render(dt){
- clock+=dt;TITAN_U.uT.value=clock;SK_G.value=G?1.75:1;ENM_U.uT.value=clock;gridMat.uniforms.uT.value=clock;bhMat.uniforms.uT.value=clock;if(bhG.visible)bhG.userData.ph.scale.setScalar(1+Math.sin(clock*3)*.03);
+ clock+=dt;TITAN_U.uT.value=clock;SK_G.value=G?1.5:1;ENM_U.uT.value=clock;gridMat.uniforms.uT.value=clock;bhMat.uniforms.uT.value=clock;if(bhG.visible)bhG.userData.ph.scale.setScalar(1+Math.sin(clock*3)*.03);
  if(!G){ // hangar view
   clearWorld();arenaRender();if(S.tab!=='map'||!$('login').classList.contains('hide'))for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(S.tab==='gal'&&S.gx&&$('login').classList.contains('hide')){renderGalaxy(dt);return}if(S.tab==='map'&&$('login').classList.contains('hide')){if(CH.f!==S.sel.map){CH.f=S.sel.map;chFocus(S.sel.map,false);CH.x=CH.tx;CH.z=CH.tz}renderChart(dt);return}
   const k=S.view,s=SHIPS[k],sm=useShip(k);

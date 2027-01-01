@@ -8,7 +8,7 @@ for m in re.finditer(r"@ship\(\(([^)]*)\)[^\n]*\ndef (\w+)",open('/home/claude/g
 os.makedirs('/home/claude/gfx/ships/hero',exist_ok=True)
 for name in sys.argv[1:]:
     bpy.ops.wm.read_factory_settings(use_empty=True);bpy.ops.import_scene.gltf(filepath=f'/home/claude/gfx/ships/out/{name}.raw.glb')
-    sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=28;sc.cycles.use_denoising=True;sc.render.resolution_x=1200;sc.render.resolution_y=828;sc.render.film_transparent=True;sc.render.image_settings.color_mode='RGBA'
+    sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.samples=20;sc.cycles.use_denoising=True;sc.render.resolution_x=1200;sc.render.resolution_y=828;sc.render.film_transparent=True;sc.render.image_settings.color_mode='RGBA'
     c=COL[name]
     w=bpy.data.worlds.new('w');sc.world=w;w.use_nodes=True;nt=w.node_tree;bg=nt.nodes['Background'];g=nt.nodes.new('ShaderNodeTexGradient');tc=nt.nodes.new('ShaderNodeTexCoord');m=nt.nodes.new('ShaderNodeMapping');m.inputs['Rotation'].default_value=(0,math.radians(90),0);nt.links.new(tc.outputs['Generated'],m.inputs[0]);nt.links.new(m.outputs[0],g.inputs[0]);r=nt.nodes.new('ShaderNodeValToRGB');r.color_ramp.elements[0].color=(.01,.014,.03,1);r.color_ramp.elements[1].color=(.32,.4,.55,1);nt.links.new(g.outputs[0],r.inputs[0]);nt.links.new(r.outputs[0],bg.inputs[0])
     def sun(rot,e,cl):
@@ -16,7 +16,7 @@ for name in sys.argv[1:]:
     sun((40,-12,-38),5,(1,.95,.88));sun((66,0,120),2.6,tuple(.35+.65*x for x in c))
     for x in bpy.data.materials:
         if x.name.startswith('Circuit'):
-            b=x.node_tree.nodes['Principled BSDF'];b.inputs['Emission Color'].default_value=(*c,1);b.inputs['Emission Strength'].default_value=6
+            b=x.node_tree.nodes['Principled BSDF'];b.inputs['Emission Color'].default_value=(*c,1);b.inputs['Emission Strength'].default_value=2.2;b.inputs['Base Color'].default_value=(0,0,0,1)
     ob=[o for o in sc.objects if o.type=='MESH'];pts=[o.matrix_world@Vector(q) for o in ob for q in o.bound_box]
     mn=Vector([min(p[i] for p in pts) for i in range(3)]);mx=Vector([max(p[i] for p in pts) for i in range(3)]);ct=(mn+mx)/2;ct.y+=.1
     cd=bpy.data.cameras.new('c');cam=bpy.data.objects.new('c',cd);sc.collection.objects.link(cam);sc.camera=cam;cd.lens=70
@@ -28,3 +28,11 @@ for name in sys.argv[1:]:
         q=[W(sc,cam,p) for p in vs];x0,x1=min(a.x for a in q),max(a.x for a in q);y0,y1=min(a.y for a in q),max(a.y for a in q);cd.shift_x+=(x0+x1)/2-.5;cd.shift_y+=((y0+y1)/2-.5)*828/1200;cd.lens*=.88/max(x1-x0,y1-y0);bpy.context.view_layer.update()
     import json;json.dump([[list(W(sc,cam,e.matrix_world.translation)),list(W(sc,cam,e.matrix_world.translation+Vector((0,.45,0))))] for e in sc.objects if e.name.startswith('Engine')],open(f'/home/claude/gfx/ships/hero/{name}.json','w'))
     sc.render.filepath=f'/home/claude/gfx/ships/hero/{name}.png';bpy.ops.render.render(write_still=True)
+
+    # second picture: only the neon, white on black
+    for l in [o for o in sc.objects if o.type=='LIGHT']:bpy.data.objects.remove(l)
+    bg.inputs[1].default_value=0
+    for x in bpy.data.materials:
+        if not x.use_nodes:continue
+        nt=x.node_tree;nt.nodes.clear();e=nt.nodes.new('ShaderNodeEmission');e.inputs[0].default_value=(1,1,1,1);e.inputs[1].default_value=1 if x.name.startswith('Circuit') else 0;o=nt.nodes.new('ShaderNodeOutputMaterial');nt.links.new(e.outputs[0],o.inputs[0])
+    sc.view_settings.view_transform='Standard';sc.cycles.samples=12;sc.cycles.use_denoising=False;sc.render.film_transparent=False;sc.render.filepath=f'/home/claude/gfx/ships/hero/{name}_n.png';bpy.ops.render.render(write_still=True)

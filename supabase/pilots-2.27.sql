@@ -120,3 +120,5 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke all on function public.pl_faces_v2() from public;
 grant execute on function public.pl_faces_v2() to anon, authenticated, service_role;
+
+-- 2.29: pl_crews_v2() -> {user id: [active pilot, ship, copilot]}, players seen in the last 30 days (applied as pilots_229_crews)

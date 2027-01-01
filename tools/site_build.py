@@ -218,53 +218,76 @@ ship_cards = ''.join(f'<article class="ship" style="--c:{c}"><img src="img/ship-
 # over a game screenshot. On load, the page also asks the fb-feed edge function for the Page's live posts and, if it
 # has any, puts them in front (dedupe by URL). With no token set it returns nothing and these cards stay.
 FB_PAGE = 'https://www.facebook.com/lootfleet'
-FB_FEED = 'https://emldvvlaanyivpmxyylr.supabase.co/functions/v1/fb-feed'
+VID_FEED = 'https://emldvvlaanyivpmxyylr.supabase.co/functions/v1/videos-v2'
 _FB_FALLBACK = ['shot-combat.webp','shot-boss.webp','shot-arena.webp','shot-galaxy.webp','shot-dps.webp','shot-hangar.webp']
-def fb_cards():
+# The homepage video carousel. Cards are built here from tools/reel/log.json (so the page works without JavaScript and search engines
+# see the videos); the page then asks videos-v2 for the newest list, so a video posted on Facebook or YouTube shows within minutes.
+# A label is the first rule that matches the title, or the log's own "label".
+VID_RULES = [('AI built|can.t code','Made with AI'),('wingman|copilot|two ships','Copilots'),('pilot box|new pilot','Pilots'),('fighters?\\b','Fighter wing'),('offline|idle|asleep','Idle farming'),('claim|hold it|galaxy|territor','Galaxy conquest'),('carrier|ships?\\b.*(unlock|class)|titan','21 ships'),
+ ('boss|shows up|end of every|warm-up','Boss fights'),('tier|one shot','Loot tiers'),('lightning|arc','Chain lightning'),('freeze|cryo','Cryo build'),('feeds|siphon','Siphon build'),('splash|build|upgrade','Build crafting'),('guns|weapon|stack','19 weapons'),('fire button|you only steer|you steer|autopilot','Auto-aim'),('browser|free','Free in browser'),('orbit|dogfight|swarm|sky','Swarm combat')]
+def vid_label(t, own=None):
+    if own: return own
+    import re as _r
+    for rx,l in VID_RULES:
+        if _r.search(rx, t, _r.I): return l
+    return 'Gameplay'
+def vid_list():
     try: posts = _json.load(open(os.path.join(TOOLS,'reel','log.json'))).get('posts', [])
     except Exception: posts = []
-    # a reel that is only scheduled gets its card once it is posted and has its url
-    posts = [p for p in posts if p.get('hook') and not (p.get('scheduled_for') and not p.get('url'))][::-1][:12]  # newest first
     out = []
-    for i,p in enumerate(posts):
-        url = p.get('url') or FB_PAGE + '/reels/'
-        th = p.get('thumb')
-        img = th if th and os.path.exists(os.path.join(OUT, th)) else 'img/' + _FB_FALLBACK[i % len(_FB_FALLBACK)]
-        sub = ' · '.join(x for x in [p.get('kicker'), (p.get('ship') or '').title()] if x)
-        out.append(f'<li class="fbc"><a href="{html.escape(url)}" target="_blank" rel="noopener" data-cta="fb-card">'
-                   f'<img src="{img}" alt="" width="{_PILdim(img)[0]}" height="{_PILdim(img)[1]}" loading="lazy" decoding="async"><span class="fbt"><span class="fbk">{I("play")}Reel</span>'
-                   f'<b>{html.escape(p["hook"])}</b>{f"<small>{html.escape(sub)}</small>" if sub else ""}<span class="fbw">Watch and like on Facebook →</span></span></a></li>')
-    return ''.join(out)
+    for p in posts[::-1]:
+        th, yt = p.get('thumb'), (p.get('youtube') or '').rstrip('/').split('/')[-1]
+        if not p.get('hook') or not (p.get('url') or yt) or not (th and os.path.exists(os.path.join(OUT, th))): continue
+        out.append({'t':p['hook'],'l':vid_label(p['hook'],p.get('label')),'img':th,'fb':p.get('url') or '','yt':yt,'at':p.get('at') or p.get('date')})
+    return out[:16]
+def vid_cards():
+    return ''.join(f'<li class="vc" data-fb="{html.escape(v["fb"])}" data-yt="{v["yt"]}" data-at="{v["at"]}"><a href="{html.escape("https://www.youtube.com/shorts/"+v["yt"] if v["yt"] else v["fb"])}" target="_blank" rel="noopener" data-cta="vid-card"><img src="{v["img"]}" alt="" width="540" height="960" loading="lazy" decoding="async" draggable="false"><span class="vl">{html.escape(v["l"])}</span><span class="vp">{I("play")}</span><b>{html.escape(v["t"])}</b></a></li>' for v in vid_list())
+def vid_ld():
+    return [{"@type":"VideoObject","name":v['t'],"description":f"{v['t']} {v['l']} in Loot Fleet, a free 3D space shooter that runs in the browser.","thumbnailUrl":"https://lootfleet.com/"+v['img'],"uploadDate":v['at'],"embedUrl":"https://www.youtube.com/embed/"+v['yt'],"url":"https://www.youtube.com/shorts/"+v['yt']} for v in vid_list() if v['yt'] and 'T' in (v['at'] or '')][:10]
 FB_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V10.5H8v3h2.5V21h3z"/></svg>'
-FB_JS = """<script>
-(()=>{const t=document.getElementById('fbtrack');if(!t)return;const pv=document.getElementById('fbprev'),nx=document.getElementById('fbnext');
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,step=()=>{const c=t.querySelector('.fbc');return c?(c.getBoundingClientRect().width+20)*Math.max(1,Math.floor(t.clientWidth/((c.getBoundingClientRect().width+20)*1.15))):300};
-const upd=()=>{pv.disabled=t.scrollLeft<4;nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;pv.parentElement.style.visibility=pv.disabled&&nx.disabled?'hidden':''};
-pv.onclick=()=>t.scrollBy({left:-step(),behavior:rm?'auto':'smooth'});nx.onclick=()=>t.scrollBy({left:step(),behavior:rm?'auto':'smooth'});
-t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
-t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nx.click()}else if(e.key==='ArrowLeft'){e.preventDefault();pv.click()}});
-let x0=0,s0=0,down=false,moved=false;t.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;x0=e.clientX;s0=t.scrollLeft});
-addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>6){moved=true;t.classList.add('drag')}if(moved)t.scrollLeft=s0-dx});
-addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){const c=t.querySelector('.fbc'),w=c?c.getBoundingClientRect().width+20:300;t.classList.remove('drag');t.scrollTo({left:Math.round(t.scrollLeft/w)*w,behavior:rm?'auto':'smooth'})}});
-const feed=t.parentElement.dataset.feed;let done=false;const load=()=>{if(done||!feed)return;done=true;
-fetch(feed).then(r=>r.ok?r.json():null).then(d=>{const ps=d&&Array.isArray(d.posts)?d.posts.filter(p=>p&&/^https:\\/\\/(www\\.)?facebook\\.com\\//.test(p.url)&&/^https:\\/\\//.test(p.img)):[];if(!ps.length)return;
-const have=new Set(ps.map(p=>p.url));t.querySelectorAll('.fbc:not(.fbend) a').forEach(a=>{const h=a.getAttribute('href');if(/\\/reels\\/$/.test(h)||have.has(h))a.parentElement.remove()});
-const first=t.firstElementChild;ps.forEach(p=>{const li=document.createElement('li');li.className='fbc';const a=document.createElement('a');a.href=p.url;a.target='_blank';a.rel='noopener';a.dataset.cta='fb-card-live';
-const im=document.createElement('img');im.src=p.img;im.alt='';im.loading='lazy';im.decoding='async';im.referrerPolicy='no-referrer';im.onerror=()=>im.remove();const sp=document.createElement('span');sp.className='fbt';
-const k=document.createElement('span');k.className='fbk';k.textContent=p.kind==='reel'?'Reel':'Post';const b=document.createElement('b');b.textContent=p.text||'New on Loot Fleet';const w=document.createElement('span');w.className='fbw';w.textContent='Watch and like on Facebook →';
-sp.append(k,b,w);a.append(im,sp);li.append(a);t.insertBefore(li,first)});t.scrollLeft=0;upd()}).catch(()=>{})};
-if('IntersectionObserver'in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();load()}},{rootMargin:'600px 0px'});io.observe(t)}else load();})();
-</script>"""
-SOCIAL = f"""<section id="social" class="fbs"><div class="wrap">
- <div class="fbh rv"><div><span class="kick">On Facebook</span>
- <h2>Watch the fleet <em>in action</em></h2>
- <p class="lead">Short gameplay reels straight from the game: new builds, boss fights and big swarms. Follow the page to see each one first.</p></div>
- <div class="fbacts"><a class="btn fbb lg" href="{FB_PAGE}" target="_blank" rel="noopener" data-cta="fb-follow">{FB_ICON}Follow on Facebook</a><a class="btn ghost lg" href="{FB_PAGE}/reels/" target="_blank" rel="noopener" data-cta="fb-reels">All reels</a></div></div>
-</div>
-<div class="fbr" data-feed="{FB_FEED}"><ul class="fbtrack" id="fbtrack" tabindex="0" aria-label="Loot Fleet reels and posts on Facebook">{fb_cards()}<li class="fbc fbend"><a href="{FB_PAGE}" target="_blank" rel="noopener" data-cta="fb-follow-card"><span class="fbt"><span class="fbi">{FB_ICON}</span><b>New reels every week</b><small>Follow Loot Fleet on Facebook so the next one lands in your feed.</small><span class="btn fbb">Follow the page</span></span></a></li></ul></div>
-<div class="wrap fbnav"><button class="fbbtn" id="fbprev" aria-label="Previous" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="fbbtn" id="fbnext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-</section>
-""" + FB_JS
+YT_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22.5 7.2a2.8 2.8 0 0 0-2-2C18.8 4.8 12 4.8 12 4.8s-6.800 0-8.500.4a2.800 2.800 0 0 0-2 2C1 8.900 1 12 1 12s0 3.100.5 4.800a2.800 2.800 0 0 0 2 2c1.700.4 8.500.4 8.500.4s6.800 0 8.500-.4a2.800 2.800 0 0 0 2-2C23 15.100 23 12 23 12s0-3.100-.5-4.800zM9.800 15.300V8.700l5.700 3.300z"/></svg>'
+SOCIAL = f"""<section id="social" class="vids" aria-label="Loot Fleet videos"><div class="wrap vh"><h2>See it <em>in action</em></h2><div class="va"><a class="vs f" href="{FB_PAGE}" target="_blank" rel="noopener" data-cta="fb-follow" aria-label="Loot Fleet on Facebook">{FB_ICON}<span>Facebook</span></a><a class="vs y" href="https://www.youtube.com/channel/UCIgPL813PPPPZBeBJgFLAXg/shorts" target="_blank" rel="noopener" data-cta="yt-follow" aria-label="Loot Fleet on YouTube">{YT_ICON}<span>YouTube</span></a><button class="vs" id="vPause" aria-label="Pause the video strip">❚❚</button></div></div>
+<div class="vw" id="vw" data-feed="{VID_FEED}"><ul class="vt" id="vt">{vid_cards()}</ul></div>
+<dialog class="vd" id="vd" aria-label="Video"><button class="vx" id="vx" aria-label="Close">✕</button><div class="vf" id="vf"></div><div class="vb"><b id="vn"></b><a class="btn pri lg" href="game.html" data-cta="vid-play">{I('play')}Play free now</a><div class="vo" id="vo"></div></div></dialog></section>
+""" + r"""<script>
+(()=>{const w=document.getElementById('vw'),t=document.getElementById('vt');if(!w||!t)return;const RULES="""+_json.dumps(VID_RULES)+r""",rm=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches,Q=(s,e=document)=>e.querySelector(s);
+const lab=x=>{for(const[r,l]of RULES)if(new RegExp(r,'i').test(x))return l;return'Gameplay'},safe=u=>/^https:\/\//.test(u||'')?u:'';
+let set=[...t.children],W=0,x=0,v=0,hover=false,off=rm,vis=false,last=0,down=null,moved=false,play=null,tm=0;
+const fresh=()=>{const now=Date.now();for(const c of set)c.classList.toggle('new',now-Date.parse(c.dataset.at)<36e5*26)};
+// one set of cards, repeated until it covers the screen twice over, slides to the right and wraps
+function lay(){stop();t.replaceChildren(...set);fresh();W=t.scrollWidth;if(!W||!set.length)return;const n=Math.ceil(innerWidth/W)+1;for(let i=0;i<n;i++)for(const c of set){const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');Q('a',k).tabIndex=-1;t.append(k)}draw()}
+const draw=()=>{x=((x%W)+W)%W;t.style.transform='translate3d('+(x-W)+'px,0,0)'};
+function tick(n){if(!vis)return;const d=Math.min(.05,(n-last)/1000||0);last=n;const go=!off&&!hover&&!down&&!document.hidden&&!Q('#vd').open?38:0;v+=(go-v)*Math.min(1,d*5);if(Math.abs(v)>.2&&W){x+=v*d;draw()}requestAnimationFrame(tick)}
+// rest on a card: the strip stops and that video plays, muted
+function stop(){clearTimeout(tm);if(play){play.card.classList.remove('on');play.el.remove();play=null}}
+const ytEl=(id,snd)=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&loop=1&playlist='+id+(snd?'&controls=1':'&mute=1&controls=0&disablekb=1');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Loot Fleet video';return f};
+function start(c){if(play&&play.card===c)return;stop();tm=setTimeout(()=>{const y=c.dataset.yt,m=safe(c.dataset.mp4),a=Q('a',c);const use=el=>{play={card:c,el};a.insertBefore(el,Q('.vl',a));const on=()=>c.classList.add('on');el.addEventListener(el.tagName==='VIDEO'?'playing':'load',on,{once:true})};
+ if(m){const e=document.createElement('video');e.muted=true;e.loop=true;e.playsInline=true;e.autoplay=true;e.src=m;e.onerror=()=>{if(play&&play.el===e){e.remove();play=null;if(y)use(ytEl(y))}};use(e);e.play().catch(()=>{})}else if(y)use(ytEl(y))},160)}
+t.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||down)return;const c=e.target.closest('.vc');if(c)start(c)});
+w.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});w.addEventListener('pointerleave',()=>{hover=false;stop()});
+t.addEventListener('focusin',e=>{const c=e.target.closest('.vc');if(!c||!e.target.matches(':focus-visible'))return;hover=true;w.scrollLeft=0;x=W-(c.offsetLeft-(innerWidth-c.offsetWidth)/2);draw();start(c)});t.addEventListener('focusout',()=>{hover=false;stop()});
+// drag or swipe
+w.addEventListener('pointerdown',e=>{if(e.button)return;down={x:e.clientX,o:x,l:e.clientX,t:performance.now()};moved=false});
+addEventListener('pointermove',e=>{if(!down)return;const d=e.clientX-down.x;if(!moved&&Math.abs(d)>7){moved=true;stop()}if(moved){const n=performance.now();v=(e.clientX-down.l)/Math.max(8,n-down.t)*1000;down.l=e.clientX;down.t=n;x=down.o+d;draw()}});
+for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{if(!down)return;down=null;v=Math.max(-1800,Math.min(1800,v))});
+// a tap opens the video with sound
+const D=Q('#vd'),F=Q('#vf');function open(c){stop();const y=c.dataset.yt,m=safe(c.dataset.mp4),fb=safe(c.dataset.fb);F.replaceChildren();if(y)F.append(ytEl(y,1));else if(m){const e=document.createElement('video');e.controls=true;e.autoplay=true;e.playsInline=true;e.loop=true;e.src=m;F.append(e)}else return false;
+ Q('#vn').textContent=Q('b',c).textContent;const o=Q('#vo');o.replaceChildren();for(const[u,n,k]of[[fb,'Facebook','f'],[y&&'https://www.youtube.com/shorts/'+y,'YouTube','y']])if(u){const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.className='vs '+k;a.textContent='Like it on '+n;a.dataset.cta='vid-'+n.toLowerCase();o.append(a)}
+ D.showModal();try{(window.gtag||function(){})('event','video_open',{title:Q('#vn').textContent})}catch(_){}return true}
+const shut=()=>{D.close()};D.addEventListener('close',()=>F.replaceChildren());Q('#vx').onclick=shut;D.addEventListener('click',e=>{if(e.target===D)shut()});
+t.addEventListener('click',e=>{const c=e.target.closest('.vc');if(!c)return;if(moved||e.ctrlKey||e.metaKey||e.shiftKey){if(moved)e.preventDefault();return}if(D.showModal&&open(c))e.preventDefault()});
+const pb=Q('#vPause'),pl=()=>{pb.textContent=off?'▶':'❚❚';pb.setAttribute('aria-label',off?'Play the video strip':'Pause the video strip')};pb.onclick=()=>{off=!off;pl()};pl();
+// the newest videos, straight from both channels
+const ytId=u=>u||'';let at=0;function pull(){if(Date.now()-at<3e5)return;at=Date.now();fetch(w.dataset.feed).then(r=>r.ok?r.json():null).then(d=>{const L=d&&Array.isArray(d.videos)?d.videos:[];if(!L.length)return;let ch=false;
+ for(const p of L){const fb=safe(p.fb),y=/^[\w-]{11}$/.test(p.yt||'')?p.yt:'',id=(fb.match(/reel\/(\d+)/)||[])[1];let c=set.find(k=>y&&k.dataset.yt===y||id&&k.dataset.fb.includes(id));
+  if(c){if(p.mp4)c.dataset.mp4=p.mp4;if(!c.dataset.yt&&y)c.dataset.yt=y;if(!c.dataset.fb&&fb)c.dataset.fb=fb;ch=true;continue}
+  if(!safe(p.img)||!p.title||!y&&!p.mp4)continue;c=document.createElement('li');c.className='vc';Object.assign(c.dataset,{fb,yt:y,at:p.at,mp4:p.mp4||''});const a=document.createElement('a');a.href=y?'https://www.youtube.com/shorts/'+y:fb;a.target='_blank';a.rel='noopener';a.dataset.cta='vid-card-live';const im=new Image();im.src=p.img;im.alt='';im.draggable=false;im.referrerPolicy='no-referrer';const l=document.createElement('span');l.className='vl';l.textContent=lab(p.title);const g=Q('.vp').cloneNode(true),b=document.createElement('b');b.textContent=p.title;a.append(im,l,g,b);c.append(a);set.push(c);ch=true}
+ if(ch){set.sort((a,b)=>Date.parse(b.dataset.at)-Date.parse(a.dataset.at));set=set.slice(0,22);if(!play)lay()}}).catch(()=>{})}
+// sliding right brings cards in from the left, so the newest start in view
+addEventListener('resize',()=>{clearTimeout(w._r);w._r=setTimeout(lay,150)});lay();new IntersectionObserver(es=>{const o=es[es.length-1].isIntersecting;if(o&&!vis){vis=true;last=performance.now();requestAnimationFrame(tick);pull()}else if(!o){vis=false;stop()}},{rootMargin:'200px 0px'}).observe(w);
+setInterval(()=>{if(vis&&!document.hidden)pull()},3e5)})();
+</script>
+"""
 
 INDEX = f'''
 <section class="hero hv" data-hero>
@@ -282,7 +305,7 @@ INDEX = f'''
  <button class="vtog" id="vtog" aria-label="Pause background video">❚❚</button>
 </section>
 <script>{wb_js()}</script>
-<div class="wrap" style="margin-top:28px"><div class="ret rv"><p><b>Played the original Loot Fleet?</b> Your Google, Apple or email login still works. The new game starts a fresh fleet, and your original save stays untouched.</p><a class="btn gold" href="game.html#login">Log in</a></div></div>
+{SOCIAL}<div class="wrap" style="margin-top:28px"><div class="ret rv"><p><b>Played the original Loot Fleet?</b> Your Google, Apple or email login still works. The new game starts a fresh fleet, and your original save stays untouched.</p><a class="btn gold" href="game.html#login">Log in</a></div></div>
 
 <section id="features"><div class="wrap center">
  <span class="kick">What's inside</span>
@@ -297,7 +320,6 @@ INDEX = f'''
   <article class="card rv" style="--c:#b46bff"><span class="ic">{I('crate')}</span><h3>Loot</h3><p>Parts drop in ten tiers, from Common to Cosmic, and the best only drop deep in the galaxy on high Campaign Tiers. Equip the best ones, salvage the rest, and claim daily missions and supply drops.</p></article>
  </div>
 </div></section>
-{SOCIAL}
 <section id="how"><div class="wrap">
  <div class="feat">
   <div class="txt rv">
@@ -470,7 +492,7 @@ INDEX = f'''
 LD = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Loot Fleet","url":"https://lootfleet.com/"},{"@type":"Organization","name":"Loot Fleet","url":"https://lootfleet.com/","logo":"https://lootfleet.com/icon-512.png","email":"support@lootfleet.com","sameAs":["https://www.facebook.com/lootfleet","https://lootfleet.itch.io/"]},{"@type":["VideoGame","WebApplication"],"name":"Loot Fleet","url":"https://lootfleet.com/","image":"https://lootfleet.com/img/og.jpg","description":"Free neon 3D space shooter game in the browser. Level up mid-fight, loot rare parts in ten tiers, fly 21 spaceships, conquer a live 720-system galaxy and battle in a five-pilot arena.","genre":["Space shooter","Action RPG","Action roguelite","Survivors-like","Idle"],"gamePlatform":["Web browser","PC","Mac","Chromebook","iOS","Android"],"operatingSystem":"Any (web browser)","applicationCategory":"GameApplication","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473","https://play.google.com/store/apps/details?id=com.lootfleet.app","https://lootfleet.itch.io/loot-fleet","https://www.facebook.com/lootfleet"]},{"@type":"VideoObject","name":"Loot Fleet gameplay","description":"Gameplay of the free 3D space shooter Loot Fleet: combat with the damage meter, a level-up, a boss fight and the galaxy map.","thumbnailUrl":"https://lootfleet.com/img/hero-poster.jpg","contentUrl":"https://lootfleet.com/media/gameplay.mp4","uploadDate":"2026-12-15","duration":"PT30S"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Loot Fleet free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every sector, all 21 hangar ships, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even."}},{"@type":"Question","name":"Do I need to download anything?","acceptedAnswer":{"@type":"Answer","text":"No. Loot Fleet runs in any modern browser on desktop, tablet or phone."}},{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom."}},{"@type":"Question","name":"Is there an iPhone or Android app?","acceptedAnswer":{"@type":"Answer","text":"Yes, both: Loot Fleet is on the App Store for iPhone and iPad, and on Google Play for Android. Your account and progress carry over between the apps and the browser."}},{"@type":"Question","name":"Does it work on a Chromebook or school laptop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Loot Fleet runs in Chrome on any Chromebook, with no download or install."}},{"@type":"Question","name":"What kind of game is Loot Fleet?","acceptedAnswer":{"@type":"Answer","text":"A top-down 3D space shooter in the survivors-like (bullet heaven) style: you steer, your weapons fire on their own, and every level-up offers upgrade cards. It adds an 18-world campaign, ten loot tiers, 21 ships, an idle auto-farm and a galaxy conquest map."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Not for your first flight: tap Play and you are in the air. To keep playing in the browser after that, create a free account with Google, Apple or email. It takes a few seconds and everything you earned comes with you. In the iPhone and Android apps the account is optional."}}]}]}</script>'''
 page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Download)',
  'Play Loot Fleet free: a neon 3D space shooter in your browser. Level up mid-fight, loot rare parts and fly 21 ships. No download; also on iPhone and Android.',
- '', INDEX, LD)
+ '', INDEX, LD.replace('"@graph":[','"@graph":['+''.join(_json.dumps(x)+',' for x in vid_ld()),1))
 
 # ------------------------------------------------------------------ guide
 ship_rows = ''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td class="m">{cl}</td><td class="m">{r}</td><td class="m">{credits(cost)}</td><td class="m">{sig}</td></tr>' for k,n,cl,r,cost,c,sig in SHIPS)

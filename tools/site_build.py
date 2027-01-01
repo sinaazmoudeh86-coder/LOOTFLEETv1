@@ -252,12 +252,12 @@ SOCIAL = f"""<section id="social" class="vids" aria-label="Loot Fleet videos"><d
 """ + r"""<script>
 (()=>{const w=document.getElementById('vw'),t=document.getElementById('vt');if(!w||!t)return;const RULES="""+_json.dumps(VID_RULES)+r""",rm=matchMedia('(prefers-reduced-motion: reduce)').matches,touch=matchMedia('(hover: none)').matches,Q=(s,e=document)=>e.querySelector(s);
 const lab=x=>{for(const[r,l]of RULES)if(new RegExp(r,'i').test(x))return l;return'Gameplay'},safe=u=>/^https:\/\//.test(u||'')?u:'';
-let set=[...t.children],W=0,x=0,v=0,hover=false,off=rm,vis=false,last=0,down=null,moved=false,play=null,tm=0;
+let set=[...t.children],W=0,x=0,v=0,hover=false,off=false,vis=false,last=0,down=null,moved=false,play=null,tm=0;
 const fresh=()=>{const now=Date.now();for(const c of set)c.classList.toggle('new',now-Date.parse(c.dataset.at)<36e5*26)};
 // one set of cards, repeated until it covers the screen twice over, slides to the right and wraps
 function lay(){stop();t.replaceChildren(...set);fresh();W=t.scrollWidth;if(!W||!set.length)return;const n=Math.ceil(innerWidth/W)+1;for(let i=0;i<n;i++)for(const c of set){const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');Q('a',k).tabIndex=-1;t.append(k)}draw()}
 const draw=()=>{x=((x%W)+W)%W;t.style.transform='translate3d('+(x-W)+'px,0,0)'};
-function tick(n){if(!vis)return;const d=Math.min(.05,(n-last)/1000||0);last=n;const go=!off&&!hover&&!down&&!document.hidden&&!Q('#vd').open?38:0;v+=(go-v)*Math.min(1,d*5);if(Math.abs(v)>.2&&W){x+=v*d;draw()}requestAnimationFrame(tick)}
+function tick(n){if(!vis)return;const d=Math.min(.05,(n-last)/1000||0);last=n;const go=!off&&!hover&&!down&&!document.hidden&&!Q('#vd').open?(rm?15:38):0;v+=(go-v)*Math.min(1,d*5);if(Math.abs(v)>.2&&W){x+=v*d;draw()}requestAnimationFrame(tick)}
 // rest on a card: the strip stops and that video plays, muted
 function stop(){clearTimeout(tm);if(play){play.card.classList.remove('on');play.el.remove();play=null}}
 const ytEl=(id,snd)=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&loop=1&playlist='+id+(snd?'&controls=1':'&mute=1&controls=0&disablekb=1');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title='Loot Fleet video';return f};

@@ -1155,7 +1155,8 @@ const upCost=(k,l)=>{const v=500*Math.pow(1.6,l)*(SHIPS[k].titan?Math.pow(SHIPK.
    guns, at CO.DMG of the damage it would deal as the primary. It gains an upgrade every CO.PACE run levels (coPlan, coLevel). It also
    lifts its specialty weapon for both ships (coBonus: 10%, +1% per Specialty upgrade level on the copilot hull).
    It cannot be shot down and enemies ignore it. Any owned hull can fly escort, Titans included (while Pro is active). */
-const CO={LV:50,DMG:.2,B0:.1,B1:.01,SC:.8,PACE:2,TEASE:25,KIT:['arc','missile','cluster','comet','siphon','mortar','ring']};
+// LOOK: how big the copilot is drawn next to your ship (looks only: its reach, guns and toughness do not change)
+const CO={LV:50,DMG:.2,B0:.1,B1:.01,SC:.8,LOOK:.5,PACE:2,TEASE:25,KIT:['arc','missile','cluster','comet','siphon','mortar','ring']};
 function coOpen(){return S.lvl>=CO.LV}
 const titanOK=k=>!SHIPS[k].titan||!!SHIPS[k].bm||!!SHIPS[k].cap||proOn(); // Pro Titans need Pro; the Black Market Titan is bought and needs nothing
 function coOK(k){return!!(k&&k!==S.ship&&S.fleet[k]&&SHIPS[k]&&titanOK(k))}
@@ -1431,7 +1432,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.29.0';
+const LF_BUILD='2.29.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -2415,7 +2416,7 @@ let activeShip=null;
 function animShip(sm,thrust,dt){const u=sm.userData;if(u.tick)u.tick(dt,thrust,sm);for(const f of u.flames){const k=.2+thrust*.75+Math.random()*.12;f.scale.set(f.userData.s*k,f.userData.s*(.9+Math.random()*.2),f.userData.s*(.9+Math.random()*.2));f.position.x=f.userData.x-.45*f.userData.s*k}
  for(const r of u.spin)r.rotation.y+=dt*1.6;u.turrets.forEach((t,i)=>{t.rotation.y=(t.userData.b??(t.userData.b=t.rotation.y))+Math.sin(clock*.7+i*1.7)*.5});
  const bl=(Math.sin(clock*4)>.6)?1:.08;u.lights[0].color.setRGB(3*bl,.15*bl,.3*bl);u.lights[1].color.setRGB(.2*bl,3*bl,.7*bl);const b2=(Math.sin(clock*2.3+1)>.85)?3:.1;u.lights[2].color.setRGB(b2,b2,b2)}
-function useShip(k){activeKey=k;for(const key in shipModels)shipModels[key].visible=false;activeShip=shipModel(k);activeShip.visible=true;const c=SHIPS[k].col;activeShip.userData.lm.color.copy(C(c,1));activeShip.userData.em.color.copy(C(S.paint?paintCol(S.paint):c,1.5));for(const f of activeShip.userData.flames)f.material.color.copy(C(c,1));shipLight.color.set(SHIPS[k].bm?'#b8d4bc':c);return activeShip}
+function useShip(k){activeKey=k;for(const key in shipModels)shipModels[key].visible=false;activeShip=shipModel(k);activeShip.visible=true;{const a=activeShip.userData;if(a.aura&&a.aura0)a.aura.scale.setScalar(a.aura0)}const c=SHIPS[k].col;activeShip.userData.lm.color.copy(C(c,1));activeShip.userData.em.color.copy(C(S.paint?paintCol(S.paint):c,1.5));for(const f of activeShip.userData.flames)f.material.color.copy(C(c,1));shipLight.color.set(SHIPS[k].bm?'#b8d4bc':c);return activeShip}
 let thumbR=null,thumbS,thumbCam,thumbT=0;const thumbM={};
 function initThumbs(){if(thumbR)return;thumbR=new THREE.WebGLRenderer({antialias:true,alpha:true});thumbR.setPixelRatio(1);thumbR.setSize(240,150,false);thumbS=new THREE.Scene();
  const pm=new THREE.PMREMGenerator(thumbR);thumbS.environment=pm.fromScene(new RoomEnvironment(),.04).texture;pm.dispose();
@@ -5204,8 +5205,8 @@ function crewDraw(dt){CREW.t+=dt;if(CREW.t<1/31)return CREW.on;const st=CREW.t;C
  if(CREW.drag==null){CREW.ry+=(CREW.calm?0:.5*st)+CREW.vy*st;CREW.vy*=.94}
  for(const c of cs){const r=c.getBoundingClientRect();if(r.width<10||r.bottom<0||r.top>innerHeight)continue;const pr=Math.min(2,devicePixelRatio||1),W=Math.min(960,Math.round(r.width*pr)),H=Math.round(W*r.height/r.width);if(c.width!==W||c.height!==H){c.width=W;c.height=H}
   if(el.width<W||el.height<H)thumbR.setSize(Math.max(W,el.width),Math.max(H,el.height),false);
-  stageHide();const k=c.dataset.k,co=c.dataset.co,A=W/H,hw=1.82*A,bob=CREW.calm?0:Math.sin(clock*1.3)*.05,L=[],fit=Math.min(1,A/(co?1.3:1));
-  L.push(stageShip(k,co?-hw*.2:0,(co?-.12:.02)+bob,0,1.12*fit,CREW.ry+.6));if(co)L.push(stageShip(co,hw*.5,.5-bob*1.4,-1.1,.66*fit,CREW.ry*.9+.9));
+  stageHide();const k=c.dataset.k,co=c.dataset.co,A=W/H,hw=1.82*A,bob=CREW.calm?0:Math.sin(clock*1.3)*.05,L=[],fit=Math.min(1,A/(co?1.15:1));
+  L.push(stageShip(k,co?-hw*.2:0,(co?-.12:.02)+bob,0,1.12*fit,CREW.ry+.6));if(co)L.push(stageShip(co,hw*.5,.72-bob*1.4,-.4,.42*fit,CREW.ry*.9+.9));
   thumbS.userData.k2.color.setHex(SHIPS[k].bm?0x39ff14:0x6fa8ff);const a0=thumbCam.aspect;thumbCam.aspect=A;thumbCam.updateProjectionMatrix();thumbR.setViewport(0,0,W,H);thumbR.render(thumbS,thumbCam);
   const g=c.getContext('2d');g.clearRect(0,0,W,H);g.drawImage(el,0,el.height-H,W,H,0,0,W,H);thumbCam.aspect=a0;thumbCam.updateProjectionMatrix();thumbR.setViewport(0,0,el.width,el.height);for(const m of L)m.position.set(0,0,0);CREW.on=true}
  return CREW.on}
@@ -5615,10 +5616,10 @@ function update(dt){
 // Sizes are drawn sizes (radius x the hull's visual scale), so a Titan in the copilot seat is still the smaller ship.
 function coSize(k,pk,f='vs0'){const nv=SHIPS[k].r*(SHIPS[k][f]||1),pv=SHIPS[pk].r*(SHIPS[pk][f]||1);return Math.min(nv,clamp(nv*CO.SC,pv*.6,pv*.85))}
 function coSetup(){G.co=null;const k=coKey();if(!k||G.tutS!=null)return;const sh=SHIPS[k],st=shipStats(k,undefined,1),u=S.fleet[k].up||{},p=G.p;
- const c={k,name:sh.name,col:sh.col,r:coSize(k,S.ship),vk:coSize(k,S.ship,'vs')/coSize(k,S.ship),x:p.x-70,y:p.y+50,vx:0,vy:0,ang:p.ang,bank:0,spd:p.spd,oa:rand(0,TAU),tT:0,tg:null,
+ const c={k,name:sh.name,col:sh.col,r:coSize(k,S.ship),vk:CO.LOOK*coSize(k,S.ship,'vs')/coSize(k,S.ship),x:p.x-70,y:p.y+50,vx:0,vy:0,ang:p.ang,bank:0,spd:p.spd,oa:rand(0,TAU),tT:0,tg:null,
   dmg:st.dmg*CO.DMG,rate:st.rate,multi:st.multi,pierce:st.pierce,cdr:st.cdr,splash:st.splash,broad:sh.broad,payload:sh.payload,fdm:sh.fdm||1,fireT:.5,
   spec:sh.spec,specL:u.spec||0,weap:coKit(k),T:{},mods:{},lv:1,np:0,seen:0,bonus:coBonus(k),bay:0,bay0:st.bay,fd:0,wake:{e:[],l:[],r:[],t:0},aR:0,aD:sh.auraD||0,aT:0,vn:sh.vn||0,vnx:sh.vnx||0,frt:sh.frt||1,tx:sh.tsk==='venom'};
- if(sh.titan)c.aR=sh.auraR*c.r*c.vk/(sh.r*(sh.vs||1)); // the aura disc is part of the model, so it shrinks with it
+ if(sh.titan)c.aR=sh.auraR*c.r*c.vk/CO.LOOK/(sh.r*(sh.vs||1)); // the aura disc is part of the model, so it shrinks with it
  // a siphon field on the copilot feeds the pilot's shield, at the copilot's share
  Object.defineProperty(c,'sh',{get:()=>G.p.sh,set:v=>{const q=G.p;if(v>q.sh)q.sh=Math.min(q.shMax,q.sh+(v-q.sh)*CO.DMG)}});Object.defineProperty(c,'shMax',{get:()=>G.p.shMax});
  c.m=id=>c.mods[id]||0;c.sm=x=>c.spec===x?1+.08*c.specL:1;c.sx=x=>c.spec===x?(c.specL>=5?1:0)+(c.specL>=10?1:0):0;
@@ -5660,7 +5661,7 @@ function coTick(dt){const c=G.co;if(!c)return;const p=G.p;if(!c.seen){c.seen=1;c
  for(let i=n0[4];i<G.com.length;i++){const m=G.com[i];m.dmg*=pm.comet||1;m.co=1}
  if(c.aR){c.aT+=dt;if(c.aT>=.25){const st=c.aT;c.aT=0;SRC='co';for(const e of G.en){if(!e.dead&&(e.x-c.x)**2+(e.y-c.y)**2<(c.aR+e.r)**2){hitE(e,c.aD*c.dmg*st*(e.type==='boss'?.6:1),false);if(c.tx&&!e.dead){venomE(e,c.aD*c.dmg*st*.5,1);slowE(e,.25,.6)}}}}}}
 function coDraw(p,dt){const c=G.co;if(!c){coTag(null);return}const cm=shipModel(c.k),on=p.hp>0&&G.state!=='revive';cm.visible=on;if(!on){coTag(null);return}
- const thr=Math.min(1,Math.hypot(c.vx,c.vy)/Math.max(1,p.spd)),u=cm.userData,cc=C(c.col,1);
+ const thr=Math.min(1,Math.hypot(c.vx,c.vy)/Math.max(1,p.spd)),u=cm.userData,cc=C(c.col,1);if(u.aura){u.aura0=u.aura0||u.aura.scale.x;u.aura.scale.setScalar(u.aura0/CO.LOOK)}
  cm.scale.setScalar(c.r*c.vk*1.1*VZ(.32));cm.position.set(c.x,12+c.r*.35+Math.sin(clock*3+1.9)*2,c.y);cm.rotation.set(c.bank,-c.ang,Math.sin(clock*1.7+1.2)*.025,'YXZ');
  u.lm.color.copy(cc);u.em.color.copy(C(c.col,1.5));for(const f of u.flames)f.material.color.copy(cc);animShip(cm,thr,dt);fx2Ship(cm,c,thr);
  {const f=C('#e6f6ff',1),zk=VZ(.4),k=(.5+.08*Math.sin(clock*2.4))*zk,s=c.r*c.vk*4.5*VZ(.4);fxA(c.x,2,c.y,clock*.4,s*1.2,s*1.2,FXF.RET,1,f.r*.3*zk,f.g*.3*zk,f.b*.3*zk,1,0);fxA(c.x,1.8,c.y,0,s,s,FXF.RING,1,f.r*k,f.g*k,f.b*k,1,0)}coTag(c)}
@@ -5668,7 +5669,7 @@ function coDraw(p,dt){const c=G.co;if(!c){coTag(null);return}const cm=shipModel(
 function coTag(c){let el=coTag.el;if(!c||!G||G.state!=='play'||G.t>9){if(el)el.style.display='none';return}if(!el){el=coTag.el=document.createElement('div');el.className='blbl cot';document.body.appendChild(el)}
  const s=project(c.x,c.r*2+34,c.y);if(!s.in){el.style.display='none';return}el.style.display='block';el.style.opacity=Math.min(1,(9-G.t)/1.5);el.style.transform=`translate(${s.x}px,${s.y}px) translate(-50%,-100%)`;if(el.dataset.k!==c.name){el.dataset.k=c.name;el.innerHTML=`<b>COPILOT</b> <span>${esc(c.name||'')}</span>`}}
 // hangar: the copilot holds a slot off the primary's wing and turns with it on the deck
-function coHangar(k,sc,dt){const ck=k===S.ship?coKey():null;if(!ck)return null;const cs=SHIPS[ck],cm=shipModel(ck),u=cm.userData,cc=C(cs.col,1),csc=clamp((22+cs.r*1.5)*CO.SC,sc*.6,sc*(cs.titan?.62:.85)),th=clock*.35,ro=sc*1.35+csc*(cs.titan?2.1:1.05),lx=-.42*ro,lz=.9*ro;
+function coHangar(k,sc,dt){const ck=k===S.ship?coKey():null;if(!ck)return null;const cs=SHIPS[ck],cm=shipModel(ck),u=cm.userData,cc=C(cs.col,1),csc=clamp((22+cs.r*1.5)*CO.SC,sc*.6,sc*(cs.titan?.62:.85))*CO.LOOK,th=clock*.35,ro=sc*1.35+csc*(cs.titan?2.1:1.05),lx=-.42*ro,lz=.9*ro;
  cm.visible=true;cm.scale.setScalar(csc);cm.position.set(lx*Math.cos(th)+lz*Math.sin(th),csc*.55+sc*.12+Math.sin(clock*1.6+1.3)*3,-lx*Math.sin(th)+lz*Math.cos(th));cm.rotation.set(Math.sin(clock*.8+.7)*.06,th,0,'YXZ');
  u.lm.color.copy(cc);u.em.color.copy(C(cs.col,1.5));for(const f of u.flames)f.material.color.copy(cc);animShip(cm,.45,dt);return{cm,csc,col:cs.col}}
 function weapons(dt,cx){

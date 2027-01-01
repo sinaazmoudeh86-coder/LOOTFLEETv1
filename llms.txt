@@ -40,6 +40,7 @@
 - [Mobile Space Shooter: Play Free on Your Phone](https://lootfleet.com/mobile-space-shooter): A free mobile space shooter that runs in your phone browser: drag to steer, your guns fire on their own. No download, or get the iPhone and Android apps.
 - [Top-Down Space Shooter: Free 3D Game in Your Browser](https://lootfleet.com/top-down-space-shooter): A free top-down space shooter in 3D. Steer from above, dodge swarms and telegraphed boss beams while your guns auto-fire. Browser or phone, no download.
 - [Space RPG Game: Free 3D Action RPG in Your Browser](https://lootfleet.com/space-rpg-game): A free space RPG you play in your browser. Level up your pilot, loot parts in ten rarity tiers, upgrade 21 ships and push harder Campaign Tiers. No download.
+- [3D Browser Game: Free WebGL Space Shooter, No Download](https://lootfleet.com/3d-browser-game): A free 3D browser game: a WebGL space shooter built with three.js. Real 3D ship models, bloom and a follow camera in a tab. No download, no plugin.
 
 ## Optional
 

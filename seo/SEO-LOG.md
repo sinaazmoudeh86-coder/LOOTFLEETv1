@@ -650,3 +650,9 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
   - Explicit width/height on reel-card and press images (from the files at build time, _PILdim).
   - Result: landing pages LCP 2.6 -> 2.3 s, homepage 3.3 -> 2.9 s, homepage performance 89 -> 95. Tried inlining site.css: only 0.2 s more and it loses caching, not shipped. Turning off the hero video autoplay changed nothing (LCP is the poster, not the video).
 - Next speed idea if CrUX shows a problem: a phone-sized poster (the <video> poster can't take srcset, so it needs a CSS/picture swap) and trimming the 64 KB homepage HTML.
+
+## 2026-12-31 (15:30 CST, live request from Sina: "make seo content on ai game dev on the site")
+- Shipped /ai-game-development ("How a developer who can't code made a 3D game with AI"): Sina's story from the repo history (first upload 2026-06-08, 600+ commits, 100+ numbered releases in December), the build loop and stack (single-file three.js game, Supabase, Vercel, Capacitor, GitHub Actions), the AI agents that run SEO/videos/outreach/releases, what went wrong, a 10-step "make your own game with AI" guide, Discord CTA, FAQ. Article + BreadcrumbList + FAQPage JSON-LD, sitemap (0.6), llms.txt line, footer link "Made with AI" on every page.
+- Targets the "AI game development" / "make a game with AI without coding" cluster; it's also the link target for the Show HN / Indie Hackers / DEV drafts, so it should earn backlinks.
+- Not cherry-picked to v2-launch (older 2.8.x line; the story's numbers are about the current game). Next Chrome run: resubmit sitemap.xml in Search Console and request indexing for /ai-game-development.
+- Watch: impressions for "ai game development", "make a game with ai", "ai made game" after recrawl. Keep the numbers on the page current (commits, releases) when they change a lot.

@@ -125,7 +125,7 @@ def nav(active):
 
 FOOT = f'''<footer><div class="wrap">
  <div><a class="logo" href="index.html"><img src="img/logo-68.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
- <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="space-rpg-game.html">Space RPG game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="mobile-space-shooter.html">Mobile space shooter</a><a href="top-down-space-shooter.html">Top-down space shooter</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="press.html">Press kit</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="space-rpg-game.html">Space RPG game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="mobile-space-shooter.html">Mobile space shooter</a><a href="top-down-space-shooter.html">Top-down space shooter</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="press.html">Press kit</a><a href="ai-game-development.html">Made with AI</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}<span data-pt>Play free</span></a></div>
@@ -1279,10 +1279,85 @@ page('press.html','Loot Fleet Press Kit: Fact Sheet, Screenshots and Video',
  'Loot Fleet press kit: fact sheet, ready-to-use descriptions, screenshots, the gameplay video, logo and official links for the free 3D browser space shooter.',
  '', PRESS,'<script type="application/ld+json">'+_json.dumps(_PRESS_LD)+'</script>')
 
+# ------------------------------------------------------------------ AI game development story (/ai-game-development)
+# Sina's story: Loot Fleet was made by a developer who can't code, with AI writing the code. Facts come from the
+# repo history (first upload 2026-06-08, 600+ commits, 100+ numbered releases in December 2026) and the press kit.
+# Keep it true: update the numbers when they change, and never claim more than the repo shows.
+_AI_FAQ=[('Can you make a game with AI if you can\'t code?','Yes. Loot Fleet\'s developer has no programming background, and AI wrote all of its code. What you still need is a clear idea, the patience to test every change by playing it, and the judgement to say exactly what feels wrong.'),
+ ('Which AI wrote Loot Fleet?','Mostly Claude, first in a chat window with the code pasted into GitHub by hand, and since December 2026 as Claude Code agents that work in the repository directly: they read the project, make the change, test it and push it.'),
+ ('What is Loot Fleet built with?','three.js for the 3D graphics, a single HTML source file for the game, Supabase for accounts, saves, the galaxy map and payments, Vercel for hosting, Capacitor to wrap the same web game as iPhone and Android apps, and GitHub Actions to build those apps.'),
+ ('How long did it take?','The first files went up on June 8, 2026. By the end of December the game had 18 campaign worlds, 21 ships, 19 weapons, a shared 720-system galaxy map, accounts and apps on the App Store and Google Play.'),
+ ('Is the game itself free?','Yes. Loot Fleet is free to play in the browser with no download, and free on iPhone and Android. An optional Pro subscription speeds up progress but never changes ship stats.')]
+_AI_AGENTS=[('SEO','Every hour','Reads Search Console and analytics, improves one page at a time and logs what changed'),
+ ('Gameplay videos','3 times a day','Records real gameplay, builds a captioned vertical video and posts it to Facebook'),
+ ('YouTube Shorts','3 times a day','Puts each new video on the YouTube channel'),
+ ('Outreach','Daily','Finds game portals, lists and reviewers and writes one honest pitch to each'),
+ ('App release','Every morning','Builds the iPhone and Android apps from the latest web game and sends them to the stores'),
+ ('Daily report','Every morning','New players, traffic, the sign-up funnel and revenue, in under 300 words')]
+_AI_STEPS=[('Start with one sentence.','"A space shooter where you steer and the guns fire themselves" is enough. Pick a genre you already love playing, so you can judge it.'),
+ ('Get a playable version in one sitting.','Ask the AI for a single-file browser game you can open by double-clicking, and play it within the first hour.'),
+ ('Change one thing at a time.','"Enemies should come in waves that get bigger every 30 seconds." Play it, then describe the next change. Small requests fail less and are easy to undo.'),
+ ('Put it in GitHub early.','Upload the files, even by dragging them into the web page. Every version is saved, so a bad change can be rolled back.'),
+ ('Put it online for free.','Connect the repository to a host such as Vercel, and every change becomes a live link you can send to friends.'),
+ ('Let the AI work in the repository.','Once the game grows, use a coding agent that reads the whole project, makes the change, tests it and pushes it, instead of copying code out of a chat.'),
+ ('Add accounts and saves last.','A managed backend such as Supabase gives sign-in and cloud saves without running a server.'),
+ ('Go to phones when the web version is fun.','Wrap the same web game as an app with Capacitor rather than building a second game.'),
+ ('Write down the rules.','Keep a short file that says what the game is, what must never change and how to build it. The AI reads it at the start of every task.'),
+ ('Judge by playing, not by reading code.','Your job is taste: is it fun, is it clear, is it fair? Say exactly what felt wrong.')]
+def _ai_html():
+    sm=_small('shot-combat.webp'); W=_PILsize('shot-combat.webp')
+    ss=f' srcset="img/{sm} 800w, img/shot-combat.webp {W}w" sizes="(max-width: 900px) 100vw, 760px"' if sm else ''
+    agents=''.join(f'<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td></tr>' for a,b,c in _AI_AGENTS)
+    steps=''.join(f'<li><b>{a}</b> {b}</li>' for a,b in _AI_STEPS)
+    fq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in _AI_FAQ)
+    cta=f'<div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0"><a class="btn pri lg" href="game.html" data-cta="ai-story">{I("play")}Play what AI built</a><a class="btn ghost lg" href="https://discord.gg/jWDJxVsRrk" target="_blank" rel="noopener" data-cta="ai-discord">Ask on Discord</a></div>'
+    return f"""<div class="wrap doc">
+<nav class="toc" aria-label="On this page"><a href="#story">The story</a><a href="#loop">How it was built</a><a href="#agents">AI agents</a><a href="#wrong">What went wrong</a><a href="#steps">Make your own</a><a href="#learn">Come learn</a><a href="#faq">Questions</a></nav>
+<article class="prose">
+{crumbs('Made with AI')}<span class="kick">AI game development · A true story</span><h1>How a developer who can't code made a 3D game with AI</h1>
+<p class="lead">Loot Fleet is a free 3D space shooter on the web, iPhone and Android, and its developer has never written a line of code. AI wrote all of it. Here is how it was built, what went wrong, and how you can make your own game the same way.</p>{cta}
+<div class="shot"><img src="img/shot-combat.webp"{ss} alt="Loot Fleet combat, built entirely with AI: a ship firing into an enemy swarm" width="{W}" height="{round(W*9/16)}" loading="eager" fetchpriority="high"></div>
+<h2 id="story">The story</h2>
+<p>Sina works in marketing, not software. In June 2026 he started describing a space shooter to an AI and pasting the code it wrote into GitHub by hand. The first files went up on June 8, with the commit message "Add files via upload". Through the summer his commit messages read "ddds" and "gfg": someone who didn't yet know what a commit message was for.</p>
+<p>In December the approach changed. Instead of copying code out of a chat window, AI coding agents started working in the project directly: reading the code, making each change, testing it and putting it live. December alone brought more than 100 numbered releases, from version 1.5 to 2.24, and the project passed 600 commits.</p>
+<p>The result is a real game: 18 campaign worlds with bosses, 21 ships from interceptors to supercarriers, 19 weapons, loot in ten tiers, a shared 720-system galaxy map, a five-pilot Arena, accounts, and apps on the App Store and Google Play. See the <a href="press.html">press kit</a> for the full fact sheet.</p>
+<h2 id="loop">How it was built: the loop</h2>
+<p>Every feature goes around the same loop:</p>
+<ol><li><b>Describe it</b> in plain English: what should happen and why it would be fun.</li><li><b>AI writes the code.</b> A coding agent reads the project and makes the change.</li><li><b>Build and check.</b> The agent builds the game, runs it and looks at the result.</li><li><b>Push to GitHub.</b> The website updates within minutes; the phone apps are rebuilt once each morning.</li><li><b>Play it and read the numbers.</b> Playing it, analytics and player reports decide the next change.</li></ol>
+<p>Five choices made this work for a non-coder:</p>
+<ul><li><b>One file for the game.</b> The whole game lives in a single source file of about 7,400 lines that an AI can read end to end, so there are fewer hidden parts to break.</li>
+<li><b>Web first.</b> A browser game needs no app review, so an idea can be tried the same day. The phone apps wrap the same web game with Capacitor: one game to maintain, not three.</li>
+<li><b>Managed services, no servers.</b> three.js draws the 3D, Supabase holds accounts, saves, the galaxy and payments, Vercel hosts the site and GitHub Actions builds the apps.</li>
+<li><b>Small changes, shipped often.</b> Each request is one change with a version number and a plain-English note, so when something breaks it is clear which change did it.</li>
+<li><b>The AI checks its own work.</b> Before shipping, the agent runs the game and looks at screenshots, the way a tester would.</li></ul>
+<h2 id="agents">AI agents run the studio too</h2>
+<p>The same approach runs the business side. Scheduled AI agents do the jobs a small studio would hire for, each with written instructions, limits and a log.</p>
+<div class="tblw"><table class="tbl"><thead><tr><th>Agent</th><th>When</th><th>What it does</th></tr></thead><tbody>{agents}</tbody></table></div>
+<p>The rules matter as much as the tasks: the agents never type passwords, pay for anything, accept contracts or spam, and every claim in a video or listing has to be true in the game.</p>
+<h2 id="wrong">What went wrong</h2>
+<p>AI did not make this effortless. It moved the work from typing code to judging results.</p>
+<ul><li><b>Balance bugs only a player notices.</b> One weapon's split bolts multiplied without limit, so fully upgraded it did about 40 times the damage of any other. The code ran fine; playing it showed the problem, and release 2.10.1 capped it.</li>
+<li><b>Agents need the right access.</b> For a week the marketing agents ran without a signed-in browser and could only write drafts, until they were moved to the developer's own computer.</li>
+<li><b>Platforms have their own rules.</b> One large game portal asked for seven years of web exclusivity, so Loot Fleet isn't there.</li></ul>
+<p>The limit that stays: AI can build what you describe, but it can't tell you what is fun. That part is still yours.</p>
+<h2 id="steps">Make your own game with AI: 10 steps</h2>
+<p>You need a clear idea, a free GitHub account and an AI coding assistant. No programming background.</p>
+<ol>{steps}</ol>
+<h2 id="learn">Come learn</h2>
+<p>Play the result at <a href="game.html">lootfleet.com</a>, watch new features in the gameplay videos on <a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener">Facebook</a>, and bring your questions about building with AI to the <a href="https://discord.gg/jWDJxVsRrk" target="_blank" rel="noopener">Loot Fleet Discord</a>.</p>{cta}
+<h2 id="faq">Questions</h2><div class="faq" style="margin:14px 0 0">{fq}</div></article></div>"""
+_AI_T='AI Game Development: How a Non-Coder Built a 3D Game · Loot Fleet'
+_AI_D='Loot Fleet was made by a developer who can\'t code: AI wrote every line. The workflow, the stack, the mistakes and 10 steps to make your own game with AI.'
+_AI_LD={'@context':'https://schema.org','@graph':[
+ {'@type':'Article','headline':"How a developer who can't code made a 3D game with AI",'description':_AI_D,'url':SITE+'/ai-game-development','datePublished':'2026-12-31','image':SITE+'/img/shot-combat.webp','author':{'@type':'Person','name':'Sina'},'publisher':{'@type':'Organization','name':'Loot Fleet','url':SITE+'/'},'about':{'@type':'VideoGame','name':'Loot Fleet','url':SITE+'/'}},
+ {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'},{'@type':'ListItem','position':2,'name':'Made with AI','item':SITE+'/ai-game-development'}]},
+ {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in _AI_FAQ]}]}
+page('ai-game-development.html',_AI_T,_AI_D,'',_ai_html(),'<script type="application/ld+json">'+_json.dumps(_AI_LD)+'</script>')
+
 # sitemap + robots
 from datetime import date as _d
 _today=_d.today().isoformat()
-_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('press',0.4,'monthly'),('delete-account',0.3,'yearly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
+_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('press',0.4,'monthly'),('ai-game-development',0.6,'monthly'),('delete-account',0.3,'yearly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
 # lastmod moves only when a page's HTML changes (hashes kept in tools/lastmod.json)
 import hashlib as _h
 _lmf=os.path.join(os.path.dirname(os.path.abspath(__file__)),'lastmod.json')
@@ -1317,7 +1392,8 @@ _llms=('# Loot Fleet\n\n> Loot Fleet is a free 3D space shooter you play in the 
   f'\n## Play\n\n- [Play Loot Fleet]({SITE}/game): starts in the browser, first flight needs no account\n'
   f'- [Player guide]({SITE}/guides): controls, weapons, builds, ships, loot, galaxy, Arena\n'
   f'- [Support]({SITE}/support): saves, sign-in, Pro and billing help\n'
-  f'- [Press kit]({SITE}/press): fact sheet, descriptions, screenshots, video and official links\n\n## What kind of game it is\n\n'
+  f'- [Press kit]({SITE}/press): fact sheet, descriptions, screenshots, video and official links\n'
+  f'- [Made with AI]({SITE}/ai-game-development): how a developer who can\'t code built Loot Fleet with AI, and 10 steps to make your own game\n\n## What kind of game it is\n\n'
   + ''.join(f'- [{_txt(_ld[k][0]).split(" · ")[0]}]({SITE}/{k}): {_txt(_ld[k][1])}\n' for k,_ in LAND_LINKS) +
   f'\n## Optional\n\n- [Privacy policy]({SITE}/privacy)\n- [Terms]({SITE}/terms)\n- Contact: support@lootfleet.com\n')
 open(os.path.join(OUT,'llms.txt'),'w',encoding='utf-8').write(_llms)

@@ -506,6 +506,7 @@ body:has(#over:not(.hide)) #asb{display:none}
 @media(min-width:761px) and (min-height:621px){#tag.hasP{padding-left:164px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;width:min(620px,calc(100% - 540px))}#tag.hasP #tgPl{position:absolute;left:0;bottom:0;margin:0}#tag.hasP #tgPl .plBst{width:146px;height:190px;margin:0}#tag.hasP #tgCo{align-self:flex-start}#tag.hasP h2{font-size:clamp(30px,3.6vw,50px)}}
 @media(min-width:761px) and (max-width:1100px) and (orientation:portrait){#tag.hasP{width:calc(100% - 110px)}#tag.hasP #tgCo{display:block}}
 @media(max-height:480px){#tgPl{display:none}}
+#glM{position:fixed;inset:0;z-index:400;display:grid;align-content:center;justify-items:center;gap:12px;padding:24px;text-align:center;background:#05030d;color:#e8e6ff}#glM b{font-size:24px}#glM span{color:#b9b2dc;font-size:16px}#glM .big{min-width:200px;justify-content:center}
 .pnC0{width:min(620px,100%);height:min(760px,calc(100dvh - 20px));display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#0d1434,#070616 60%);border:1px solid rgba(143,176,255,.45);box-shadow:0 24px 90px rgba(0,0,0,.65),0 0 50px rgba(36,80,255,.28);animation:dayIn .35s ease-out}
 .pnTop{position:relative;padding:14px 56px 8px 18px}.pnTop small{display:block;font-size:11px;letter-spacing:.12em;color:#8fb0ff}.pnTop b{font-size:22px}
 .pnTabs{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none;flex:none;position:relative}.pnTabs::-webkit-scrollbar{display:none}.pnTabs button{display:flex;align-items:center;gap:6px;flex:none;padding:7px 11px;min-height:36px;border-radius:10px;border:1px solid rgba(143,176,255,.22);background:rgba(143,176,255,.06);color:var(--dim);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}.pnTabs .ic{width:15px;height:15px}.pnTabs .on{color:#fff;border-color:#8fb0ff;background:rgba(79,120,255,.32)}
@@ -1417,7 +1418,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.28.1';
+const LF_BUILD='2.28.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1457,7 +1458,7 @@ async function sesClaim(){if(!AUTH.uid||!AUTH.client||SES.lost)return;
  try{ // a reloaded or background page never takes a session that is live somewhere else (seen in the last two minutes)
   if(!SES.fresh||document.hidden){const{data}=await AUTH.client.rpc('session2_ping',{p_sid:SES.id});if(data&&data.ok===false&&data.ago!=null&&data.ago<120){sesLost(data.dev||'another device');return}}
   const{data,error}=await AUTH.client.rpc('session2_claim',{p_sid:SES.id,p_dev:sesDev()});if(error)throw error;if(data&&data.took)SES.note=`You are now playing here. Loot Fleet was paused on ${data.dev||'your other device'}.`}catch(_){}
- SES.fresh=false;clearInterval(SES.pt);SES.pt=setInterval(()=>{if(document.hidden&&SES.hid++%3)return;sesPing()},20000)}
+ SES.fresh=false;clearInterval(SES.pt);SES.pt=setInterval(()=>{if(document.hidden&&SES.hid++%3)return;sesPing()},40000)}
 async function sesPing(){if(!AUTH.uid||!AUTH.client||SES.lost||SES.pinging)return;SES.pinging=1;
  try{const{data,error}=await AUTH.client.rpc('session2_ping',{p_sid:SES.id});if(error)throw error;if(data&&data.ok===false)sesLost(data.dev||'another device');else if(data&&data.none)sesClaim()}catch(_){}finally{SES.pinging=0}}
 function sesLost(dev){if(SES.lost)return;SES.lost=true;clearInterval(SES.pt);clearTimeout(AUTH.pushT);
@@ -1470,18 +1471,20 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)sesPing()}
 // persistent save: local first, then debounced cloud push
 function persist(){if(SES.lost)return; // a paused copy writes nothing: the active copy owns the save
  if(AUTH.uid&&!AUTH.ready)return; // signed in, but this pilot's save is not loaded yet: S is still the blank starter save, and must never land in the pilot's slot
- try{localStorage.setItem(storeKey(),JSON.stringify(zWire(bmWire(S))))}catch(e){}if(AUTH.uid){AUTH.dirty=true;clearTimeout(AUTH.pushT);AUTH.pushT=setTimeout(pushSave,2500)}}
+ try{localStorage.setItem(storeKey(),JSON.stringify(zWire(bmWire(S))))}catch(e){}if(AUTH.uid){AUTH.dirty=true;pushSoon()}}
+// one upload is booked at a time and never pushed back, so constant saving cannot starve it
+const pushSoon=()=>{if(AUTH.soon)return;const w=Math.max(2500,Math.min(20000,20000-(Date.now()-(AUTH.last||0))));AUTH.soon=1;clearTimeout(AUTH.pushT);AUTH.pushT=setTimeout(pushSave,w)};
 async function tSync(force){if(!AUTH.client||!AUTH.uid||TS.busy||!force&&performance.now()-TS.at<6e5)return TS.ok;TS.busy=1;
  try{const a=performance.now(),{data,error}=await AUTH.client.rpc('srv_now_v2'),b=performance.now(),t=Date.parse(data);if(error||!t)throw error||0;if(b-a<8000){TS.b=t+(b-a)/2;TS.p=b;TS.at=b;TS.ok=true;const g=S&&S.gx;if(g&&g.last>Date.now()+3e5)g.last=Date.now();if(g&&g.capL>Date.now()+3e5)g.capL=Date.now()}}catch(_){}finally{TS.busy=0}return TS.ok}
 setInterval(()=>{if(AUTH.uid&&!document.hidden)tSync(!TS.ok)},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AUTH.uid)tSync(true)});
-async function pushSave(){if(!AUTH.uid||!AUTH.ready||AUTH.pushing||SES.lost)return;AUTH.pushing=true;AUTH.dirty=false;setStatus('saving');
+async function pushSave(){AUTH.soon=0;if(!AUTH.uid||!AUTH.ready||AUTH.pushing||SES.lost)return;clearTimeout(AUTH.pushT);AUTH.pushing=true;AUTH.dirty=false;setStatus('saving');
  try{const{data,error}=await AUTH.client.rpc('save2_push',{p_rev:AUTH.rev,p_data:zWire(bmWire(S)),p_sid:SES.id});if(error)throw error;
   if(data&&data.ok){AUTH.rev=data.rev;AUTH.last=Date.now();setStatus('saved');syncMark()}
   else if(data&&data.session){sesLost(data.dev||'another device');return}
   else if(data&&data.conflict){AUTH.rev=data.rev;if(weight(data.data)>weight(S)){S=normalize(data.data);try{localStorage.setItem(storeKey(),JSON.stringify(zWire(bmWire(S))))}catch(_){}syncMark();setStatus('conflict');if(!G)renderMenu()}else{AUTH.dirty=true}}
   else throw new Error((data&&data.error)||'save failed')}
  catch(e){setStatus('error');AUTH.dirty=true;clearTimeout(AUTH.pushT);AUTH.pushT=setTimeout(pushSave,15000)}
- finally{AUTH.pushing=false;if(AUTH.dirty&&AUTH.status!=='error'&&!SES.lost){clearTimeout(AUTH.pushT);AUTH.pushT=setTimeout(pushSave,1500)}}}
+ finally{AUTH.pushing=false;if(AUTH.dirty&&AUTH.status!=='error'&&!SES.lost)pushSoon()}}
 // which cloud revision this device last saw: at sign-in it tells a local copy that is ahead from one that is behind
 function syncMark(){try{localStorage.setItem('lf2-sync::'+AUTH.uid,JSON.stringify({rev:AUTH.rev,t:Date.now()}));localStorage.removeItem('lf2-stale::'+AUTH.uid)}catch(_){}}
 addEventListener('pagehide',()=>{try{if(G&&G.idle)idlePay()}catch(_){}if(AUTH.uid&&AUTH.dirty)pushSave()});
@@ -1581,7 +1584,7 @@ function enterGuest(){try{if(!sessionStorage.getItem('lf2-ga-g')){sessionStorage
 function suSrc(nw,pv){try{const[w,t]=(localStorage.getItem('lf2-su-src')||'').split('|');localStorage.removeItem('lf2-su-src');if(nw&&/^[a-z0-9-]{1,40}$/.test(w||'')&&Date.now()-(+t||0)<18e5)track('signup_from_site',{where:w,method:pv})}catch(_){}}
 async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){sessionStorage.setItem('lf2-ga-auth','1');const pv=(user.app_metadata||{}).provider||'email',nw=Date.now()-new Date(user.created_at).getTime()<300000;track(nw?'sign_up':'login',{method:pv});suSrc(nw,pv)}}catch(_){}
  if(AUTH.savePrompt){track('signup_from_prompt',{stage:AUTH.savePrompt});AUTH.savePrompt=0;$('lgGu').textContent='Continue as guest →'}if(G){G.state='over';G=null;show('menu')}$('trLog').classList.add('hide');AUTH.pz=0;
- AUTH.ready=false;clearTimeout(AUTH.pushT);AUTH.uid=user.id;AUTH.email=user.email||'';AUTH.provider=(user.app_metadata&&user.app_metadata.provider)||'email';AUTH.guest=false;try{localStorage.removeItem('lf2-guest')}catch(_){}
+ AUTH.ready=false;AUTH.soon=0;clearTimeout(AUTH.pushT);AUTH.uid=user.id;AUTH.email=user.email||'';AUTH.provider=(user.app_metadata&&user.app_metadata.provider)||'email';AUTH.guest=false;try{localStorage.removeItem('lf2-guest')}catch(_){}
  sesHello();await sesClaim(); // take the session before reading the save, so a copy still open elsewhere cannot write after this
  const meta=user.user_metadata||{};let local=null,cloud=null,note='';
  try{const r=localStorage.getItem(storeKey());local=r?JSON.parse(r):null}catch(_){}
@@ -1698,7 +1701,10 @@ if(THEME&&THEME.data)THEME.data({SHIPS,SKILLS,MAPS,WEAP,XM,STATS,UPG,RANKS,EDEF,
 /* ===================== 3D SETUP ===================== */
 const cv=$('cv');
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
-cv.addEventListener('webglcontextlost',()=>errRep('WebGL context lost','canvas',0,0,''));
+// a phone or a busy graphics card can take the 3D picture away: pause, save, and come back by itself. If it does not return, offer a reload.
+const GLX={t:0,was:0};cv.addEventListener('webglcontextlost',e=>{e.preventDefault();errRep('WebGL context lost','canvas',0,0,'');GLX.was=0;try{if(G&&G.state==='play'&&!G.arena){G.state='pause';GLX.was=1}if(G&&G.idle)idlePay();save();pushSave()}catch(_){}
+ clearTimeout(GLX.t);GLX.t=setTimeout(()=>{const d=document.createElement('div');d.id='glM';d.setAttribute('role','alert');d.innerHTML='<b>The graphics stopped</b><span>Your progress is saved. Reload to keep flying.</span><button class="big pri" onclick="location.reload()">Reload</button>';document.body.appendChild(d)},4000)});
+cv.addEventListener('webglcontextrestored',()=>{clearTimeout(GLX.t);const d=$('glM');if(d)d.remove();try{if(GLX.was&&G&&G.state==='pause')G.state='play'}catch(_){}});
 renderer.toneMapping=THREE.NoToneMapping;
 const scene=new THREE.Scene();scene.background=new THREE.Color('#05030d');scene.fog=new THREE.Fog(0x05030d,1900,5200);
 const camera=new THREE.PerspectiveCamera(48,1,10,24000);
@@ -3139,6 +3145,7 @@ async function liveSync(force){if(!liveReady()){LIVE.on=false;return}if(LIVE.bus
   g.v++;save();if(!G&&S.tab==='gal')renderMenu()}
  catch(e){LIVE.ok=false;LIVE.why='err'}finally{LIVE.busy=false}}
 async function liveClaim(id,shieldMin,quiet){if(!liveReady()||!LIVE.on&&!quiet)return;const g=S.gx,t=TBY[id];LIVE.pend[id]=1;
+ if(AUTH.dirty&&citRank(id)>0){try{await pushSave()}catch(_){}} // the server reads the citadel's rank from the save
  try{const{data,error}=await AUTH.client.rpc('claim_tile_v2',{p_tile:id,p_name:(S.callsign||'Pilot').slice(0,24),p_power:power(S.ship),p_ship:S.ship,p_cit:citRank(id),p_shield_min:shieldMin||GX.SHIELD_H*60,...(LIVE.build?{p_build:LIVE.build}:{})});LIVE.build=null;
   if(error)throw error;delete LIVE.pend[id];
   if(data&&data.ok===false){if(data.why==='auth')return;settle();delete g.own[id];g.v++;

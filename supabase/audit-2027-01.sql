@@ -1,0 +1,7 @@
+-- 2027-01-01 audit (applied as migrations audit_2027_close_v1_functions and audit_2027_hardening)
+-- 1. about 130 functions of the first game, ten of them admin tools behind a fixed code, closed to anon and authenticated. Only service_role can call them.
+--    Reopen one: grant execute on function public.<name>(<args>) to authenticated;   admin_ok() now always answers false.
+-- 2. live updates (supabase_realtime) only for territory_v2 and cap_city_v2.
+-- 3. players have no write rights on pro_v2, bm_own_v2, mail_v2, territory_v2; nobody signed out can write saves_v2 or lb_v2.
+-- 4. row rules on saves_v2, mail_v2, pro_v2, push_subs_v2 use (select auth.uid()).
+-- 5. pl_faces_v2: only players seen in the last 30 days, at most 3,000.

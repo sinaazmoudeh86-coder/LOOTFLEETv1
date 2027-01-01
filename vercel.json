@@ -111,6 +111,16 @@
       "source": "/guides/:slug+",
       "destination": "/guides",
       "permanent": true
+    },
+    {
+      "source": "/yt",
+      "destination": "/game?utm_source=youtube&utm_medium=social&utm_campaign=shorts",
+      "permanent": false
+    },
+    {
+      "source": "/fb",
+      "destination": "/game?utm_source=facebook&utm_medium=social&utm_campaign=reels",
+      "permanent": false
     }
   ],
   "headers": [

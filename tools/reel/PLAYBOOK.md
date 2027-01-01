@@ -198,3 +198,9 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 
 ## Homepage video carousel (Jan 2027)
 The strip under the homepage hero is built from `tools/reel/log.json` (hook, thumb, url, youtube) and then refreshed in the browser from the `videos-v2` function, which merges the Page's reels and the YouTube channel's feed. A new video shows within about 10 minutes of being posted, with no rebuild. Its feature label comes from VID_RULES in `tools/site_build.py`; set `"label"` on a log entry to choose one by hand.
+
+## Turning views into visits (Jan 2027, replaces the older caption rule where they differ)
+- Every new video ends on a last beat that SHOWS the address, large: PLAY FREE · LOOTFLEET.COM. Addresses inside Shorts and Reels cannot be tapped, so people have to be able to read and remember it. The made-with-AI variant shows its search line and the address.
+- YouTube: the first line of the description is `Play free: https://lootfleet.com/yt` (a tracked short link to the game).
+- Facebook: keep `Search "Loot Fleet" to play` in the caption while the Page's link allowance reads 0. If the composer shows links available, use `https://lootfleet.com/fb` instead. Never risk a failed post for a link.
+- lootfleet.com/yt and lootfleet.com/fb show up in GA4 as youtube / social and facebook / social.

@@ -656,3 +656,9 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 - Targets the "AI game development" / "make a game with AI without coding" cluster; it's also the link target for the Show HN / Indie Hackers / DEV drafts, so it should earn backlinks.
 - Not cherry-picked to v2-launch (older 2.8.x line; the story's numbers are about the current game). Next Chrome run: resubmit sitemap.xml in Search Console and request indexing for /ai-game-development.
 - Watch: impressions for "ai game development", "make a game with ai", "ai made game" after recrawl. Keep the numbers on the page current (commits, releases) when they change a lot.
+
+## 2026-12-31 (16:30 CST, live request from Sina: "lean heavily into video game guides and how to build games with Claude, with examples of what we did")
+- Shipped a guide series, data in tools/claude_guides.py, rendered by site_build.py: hub /build-games-with-claude plus 5 guides: /claude-survivors-like-guide (core loop), /claude-game-balance-guide, /claude-mobile-game-guide (phones, Capacitor, app stores), /claude-game-backend-guide (accounts, saves, anti-cheat, online features), /claude-game-prompts (real requests and results, six rules).
+- Each guide has 4 sections, a table of 6-8 real Loot Fleet releases (version, date, the request in plain words, what shipped), next-guide link, FAQ, Article + Breadcrumb + FAQPage JSON-LD, and a not-affiliated-with-Anthropic note. Sitemap, llms.txt, footer link "Build games with Claude"; /ai-game-development links to the hub.
+- Targets: "build a game with Claude", "Claude game development", "Claude prompts for game dev", "make a survivors-like", "game balance", "browser game to app store". Watch impressions after recrawl; resubmit sitemap in Search Console on the next Chrome run.
+- Keep examples true: only shipped releases, never concept features. Add a new row when a release makes a good example.

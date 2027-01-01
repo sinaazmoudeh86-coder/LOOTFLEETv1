@@ -125,7 +125,7 @@ def nav(active):
 
 FOOT = f'''<footer><div class="wrap">
  <div><a class="logo" href="index.html"><img src="img/logo-68.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
- <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="space-rpg-game.html">Space RPG game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="mobile-space-shooter.html">Mobile space shooter</a><a href="top-down-space-shooter.html">Top-down space shooter</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="press.html">Press kit</a><a href="ai-game-development.html">Made with AI</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="space-rpg-game.html">Space RPG game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="mobile-space-shooter.html">Mobile space shooter</a><a href="top-down-space-shooter.html">Top-down space shooter</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="press.html">Press kit</a><a href="ai-game-development.html">Made with AI</a><a href="build-games-with-claude.html">Build games with Claude</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}<span data-pt>Play free</span></a></div>
@@ -1344,7 +1344,7 @@ def _ai_html():
 <p>You need a clear idea, a free GitHub account and an AI coding assistant. No programming background.</p>
 <ol>{steps}</ol>
 <h2 id="learn">Come learn</h2>
-<p>Play the result at <a href="game.html">lootfleet.com</a>, watch new features in the gameplay videos on <a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener">Facebook</a>, and bring your questions about building with AI to the <a href="https://discord.gg/jWDJxVsRrk" target="_blank" rel="noopener">Loot Fleet Discord</a>.</p>{cta}
+<p>Step-by-step guides with real examples: <a href="build-games-with-claude.html">how to build a game with Claude</a>. Play the result at <a href="game.html">lootfleet.com</a>, watch new features in the gameplay videos on <a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener">Facebook</a>, and bring your questions about building with AI to the <a href="https://discord.gg/jWDJxVsRrk" target="_blank" rel="noopener">Loot Fleet Discord</a>.</p>{cta}
 <h2 id="faq">Questions</h2><div class="faq" style="margin:14px 0 0">{fq}</div></article></div>"""
 _AI_T='AI Game Development: How a Non-Coder Built a 3D Game · Loot Fleet'
 _AI_D='Loot Fleet was made by a developer who can\'t code: AI wrote every line. The workflow, the stack, the mistakes and 10 steps to make your own game with AI.'
@@ -1354,10 +1354,53 @@ _AI_LD={'@context':'https://schema.org','@graph':[
  {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in _AI_FAQ]}]}
 page('ai-game-development.html',_AI_T,_AI_D,'',_ai_html(),'<script type="application/ld+json">'+_json.dumps(_AI_LD)+'</script>')
 
+# ------------------------------------------------------------------ "Build games with Claude" guide series
+# Hub + guides; data (real releases as examples) lives in tools/claude_guides.py.
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from claude_guides import HUB as _CG_HUB, GUIDES as _CG
+_CG_NOTE='<p style="font-size:.9em;color:var(--dim2)">Loot Fleet is an independent game and is not affiliated with Anthropic, the maker of Claude. Examples are real Loot Fleet releases; each request is written in plain words from that release\'s note.</p>'
+def _cg_toc(active):
+    links=f'<a href="{_CG_HUB["slug"]}.html"{" aria-current=\"page\"" if active==_CG_HUB["slug"] else ""}>All guides</a>'
+    links+=''.join(f'<a href="{g["slug"]}.html"{" aria-current=\"page\"" if active==g["slug"] else ""}>{g["name"]}</a>' for g in _CG)
+    return f'<nav class="toc" aria-label="Build games with Claude"><b style="display:block;margin-bottom:8px;color:var(--dim2)">Build games with Claude</b>{links}<a href="ai-game-development.html">The Loot Fleet story</a></nav>'
+def _cg_cta(k):
+    return f'<div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0"><a class="btn pri lg" href="game.html" data-cta="cg-{k}">{I("play")}Play the game Claude built</a><a class="btn ghost lg" href="https://discord.gg/jWDJxVsRrk" target="_blank" rel="noopener" data-cta="cg-discord-{k}">Ask on Discord</a></div>'
+def _cg_ld(slug,title,desc,name,faqs,h1):
+    import re as _r
+    g=[{'@type':'Article','headline':_r.sub(r'<[^>]+>','',h1),'description':desc,'url':f'{SITE}/{slug}','datePublished':'2026-12-31','author':{'@type':'Person','name':'Sina'},'publisher':{'@type':'Organization','name':'Loot Fleet','url':SITE+'/'},'about':{'@type':'VideoGame','name':'Loot Fleet','url':SITE+'/'}},
+       {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'}]+([{'@type':'ListItem','position':2,'name':_CG_HUB['name'],'item':f'{SITE}/{_CG_HUB["slug"]}'}] if slug!=_CG_HUB['slug'] else [])+[{'@type':'ListItem','position':(3 if slug!=_CG_HUB['slug'] else 2),'name':name,'item':f'{SITE}/{slug}'}]}]
+    if faqs: g.append({'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faqs]})
+    return '<script type="application/ld+json">'+_json.dumps({'@context':'https://schema.org','@graph':g})+'</script>'
+def _cg_crumbs(name):
+    return f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Loot Fleet</a><span aria-hidden="true">/</span><a href="{_CG_HUB["slug"]}.html">{_CG_HUB["name"]}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>'
+for g in _CG:
+    body=''.join(f'<h2>{t}</h2>'+(p if p.startswith('<') else f'<p>{p}</p>') for t,p in g['secs'])
+    rows=''.join(f'<tr><td><b>{v}</b><br><small>{d}</small></td><td>{a}</td><td>{r}</td></tr>' for v,d,a,r in g['examples'])
+    ex=f'<h2>Real examples from Loot Fleet</h2><div class="tblw"><table class="tbl"><thead><tr><th>Release</th><th>The request</th><th>What shipped</th></tr></thead><tbody>{rows}</tbody></table></div>'
+    i=_CG.index(g); nxt=_CG[(i+1)%len(_CG)]
+    more=f'<h2>Next guide</h2><p><a href="{nxt["slug"]}.html">{nxt["short"]}</a>, or read <a href="ai-game-development.html">how a developer who can\'t code built Loot Fleet with AI</a>.</p>'
+    fq=''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in g['faqs'])
+    _cgh=f"""<div class="wrap doc">{_cg_toc(g['slug'])}<article class="prose">
+{_cg_crumbs(g['name'])}<span class="kick">Build games with Claude · Guide {i+1} of {len(_CG)}</span><h1>{g['h1']}</h1><p class="lead">{g['lead']}</p>
+{body}{ex}{more}{_cg_cta(g['slug'])}<h2>Questions</h2><div class="faq" style="margin:14px 0 0">{fq}</div>{_CG_NOTE}</article></div>"""
+    page(g['slug']+'.html', g['title'], g['desc'], '', _cgh, _cg_ld(g['slug'],g['title'],g['desc'],g['name'],g['faqs'],g['h1']))
+_cg_cards=''.join(f'<li><a href="{g["slug"]}.html"><b>{g["short"]}</b></a><br>{g["lead"].split(". ")[0]}.</li>' for g in _CG)
+_cg_hub_faq=[('Can I build a game with Claude if I can\'t code?','Yes. Loot Fleet\'s developer has no programming background; Claude wrote the game, the website, the server functions and the app builds. You describe what you want, play the result and say what to change.'),
+ ('What kind of game can Claude build?','Loot Fleet is a real-time 3D shooter with a campaign, 21 ships, 19 weapons, accounts, a shared galaxy map, ranked matches and iPhone and Android apps. Browser games are the easiest place to start, because you can test every change the same day.'),
+ ('What do I need to start?','An idea you can say in one sentence, a free GitHub account, and Claude. Later a host such as Vercel puts the game online, and a backend such as Supabase adds accounts and saves.')]
+_cg_hub=f"""<div class="wrap doc">{_cg_toc(_CG_HUB['slug'])}<article class="prose">
+{crumbs(_CG_HUB['name'])}<span class="kick">Guides · Made with Claude</span><h1>{_CG_HUB['h1']}</h1><p class="lead">{_CG_HUB['lead']}</p>{_cg_cta('hub')}
+<h2>The guides</h2><ol>{_cg_cards}</ol>
+<h2>What these guides are based on</h2><p>Loot Fleet went from its first hand-uploaded files in June 2026 to more than 100 numbered releases in December 2026. Every release has a version number and a note that says what changed. The guides take real releases from that history and show the request behind each one, so you see what actually worked, including the bugs.</p>
+<h2>The short version</h2><ol><li><b>Describe the whole game in one sentence</b> and ask for a single-file browser version.</li><li><b>Play it</b>, then ask for one change at a time.</li><li><b>Watch the numbers:</b> balance bugs hide where bonuses multiply.</li><li><b>Test on a real phone</b> and fix what you see before you go to the app stores.</li><li><b>Protect saves first</b> when you add accounts and online play.</li></ol>
+<p>The full story, including the AI agents that now run Loot Fleet\'s videos, SEO and app releases, is in <a href="ai-game-development.html">how a developer who can\'t code made a 3D game with AI</a>.</p>
+<h2>Questions</h2><div class="faq" style="margin:14px 0 0">{''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in _cg_hub_faq)}</div>{_CG_NOTE}</article></div>"""
+page(_CG_HUB['slug']+'.html', _CG_HUB['title'], _CG_HUB['desc'], '', _cg_hub, _cg_ld(_CG_HUB['slug'],_CG_HUB['title'],_CG_HUB['desc'],_CG_HUB['name'],_cg_hub_faq,_CG_HUB['h1']))
+
 # sitemap + robots
 from datetime import date as _d
 _today=_d.today().isoformat()
-_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('press',0.4,'monthly'),('ai-game-development',0.6,'monthly'),('delete-account',0.3,'yearly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
+_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('press',0.4,'monthly'),('ai-game-development',0.6,'monthly'),('build-games-with-claude',0.6,'monthly')]+[(g['slug'],0.5,'monthly') for g in _CG]+[('delete-account',0.3,'yearly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
 # lastmod moves only when a page's HTML changes (hashes kept in tools/lastmod.json)
 import hashlib as _h
 _lmf=os.path.join(os.path.dirname(os.path.abspath(__file__)),'lastmod.json')
@@ -1393,7 +1436,8 @@ _llms=('# Loot Fleet\n\n> Loot Fleet is a free 3D space shooter you play in the 
   f'- [Player guide]({SITE}/guides): controls, weapons, builds, ships, loot, galaxy, Arena\n'
   f'- [Support]({SITE}/support): saves, sign-in, Pro and billing help\n'
   f'- [Press kit]({SITE}/press): fact sheet, descriptions, screenshots, video and official links\n'
-  f'- [Made with AI]({SITE}/ai-game-development): how a developer who can\'t code built Loot Fleet with AI, and 10 steps to make your own game\n\n## What kind of game it is\n\n'
+  f'- [Made with AI]({SITE}/ai-game-development): how a developer who can\'t code built Loot Fleet with AI, and 10 steps to make your own game\n'
+  f'- [Build games with Claude]({SITE}/build-games-with-claude): guides with real Loot Fleet releases: core loop, balance, phones and app stores, accounts and saves, prompts that worked\n\n## What kind of game it is\n\n'
   + ''.join(f'- [{_txt(_ld[k][0]).split(" · ")[0]}]({SITE}/{k}): {_txt(_ld[k][1])}\n' for k,_ in LAND_LINKS) +
   f'\n## Optional\n\n- [Privacy policy]({SITE}/privacy)\n- [Terms]({SITE}/terms)\n- Contact: support@lootfleet.com\n')
 open(os.path.join(OUT,'llms.txt'),'w',encoding='utf-8').write(_llms)

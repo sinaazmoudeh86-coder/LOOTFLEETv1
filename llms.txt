@@ -18,6 +18,7 @@
 - [Support](https://lootfleet.com/support): saves, sign-in, Pro and billing help
 - [Press kit](https://lootfleet.com/press): fact sheet, descriptions, screenshots, video and official links
 - [Made with AI](https://lootfleet.com/ai-game-development): how a developer who can't code built Loot Fleet with AI, and 10 steps to make your own game
+- [Build games with Claude](https://lootfleet.com/build-games-with-claude): guides with real Loot Fleet releases: core loop, balance, phones and app stores, accounts and saves, prompts that worked
 
 ## What kind of game it is
 

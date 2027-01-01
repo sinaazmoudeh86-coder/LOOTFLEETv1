@@ -11,7 +11,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
 gtag('consent','default',{analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});
-gtag('js',new Date());gtag('config','G-BJTTZJJNN4',Object.assign({page_title:'Game'},/^https:.{2}[a-z.]*stripe\.com/.test(document.referrer)?{ignore_referrer:'true'}:{}));
+gtag('js',new Date());gtag('config','G-BJTTZJJNN4',Object.assign({page_title:'Game'},/^https:.{2}[a-z.]*stripe[.]com/.test(document.referrer)?{ignore_referrer:'true'}:{}));
 if(/(^|\.)lootfleet\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id=G-BJTTZJJNN4';document.head.appendChild(g)}</script>
 
 <meta name="claude:search" content="Loot Fleet is a 3D neon space roguelite shooter with a persistent hangar. You fly ships from a light frigate up to carriers and super carriers over a rippling neon grid, auto-firing into swarms, drafting upgrade cards, and beating bosses across eight sectors with ten difficulty tiers. Between runs you buy and upgrade ships, equip rare parts from an inventory, unlock skills, climb pilot ranks, complete daily contracts and compare fleet power on a leaderboard, like a survivors-like crossed with an online space game.">
@@ -1449,7 +1449,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.29.2';
+const LF_BUILD='2.29.3';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');

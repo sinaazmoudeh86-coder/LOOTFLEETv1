@@ -11,7 +11,7 @@ rep=[('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js','./vend
 GA="""<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
 gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});
 gtag('consent','default',{analytics_storage:'denied',region:['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IS','IE','IT','LV','LI','LT','LU','MT','NL','NO','PL','PT','RO','SK','SI','ES','SE','GB','CH']});
-gtag('js',new Date());gtag('config','G-BJTTZJJNN4',Object.assign({page_title:'Game'},/^https:.{2}[a-z.]*stripe\.com/.test(document.referrer)?{ignore_referrer:'true'}:{}));
+gtag('js',new Date());gtag('config','G-BJTTZJJNN4',Object.assign({page_title:'Game'},/^https:.{2}[a-z.]*stripe[.]com/.test(document.referrer)?{ignore_referrer:'true'}:{}));
 if(/(^|\\.)lootfleet\\.com$/.test(location.hostname)){var g=document.createElement('script');g.async=1;g.src='https://www.googletagmanager.com/gtag/js?id=G-BJTTZJJNN4';document.head.appendChild(g)}</script>
 """
 # Raw HTML for crawlers that don't run JavaScript (most AI search bots): a short, true description of the game and

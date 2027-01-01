@@ -528,6 +528,7 @@ GUIDE = f'''<div class="wrap doc">
 <tr><td>Damage meter</td><td class="m"><span class="kbd">T</span></td><td class="m">Meter button</td></tr>
 <tr><td>Pause / menu</td><td class="m"><span class="kbd">Esc</span> or <span class="kbd">P</span></td><td class="m">Pause button (the Arena never pauses)</td></tr>
 </tbody></table></div>
+<p><b>Game controller:</b> a gamepad connected to your computer works in flight. The left stick steers, the bottom face button (A on an Xbox pad, Cross on a PlayStation pad) fires your ship skill and Start pauses. Upgrade cards and the menus still need the keyboard, mouse or touchscreen.</p>
 <div class="final" style="margin-top:46px;padding:40px 22px"><h2 style="margin-top:0">Ready to fly?</h2><div class="acts" style="margin-top:16px"><a class="btn pri lg" href="game.html">{I('play')}Play free</a></div></div>
 </article></div>'''
 _GUIDE_TITLE='How to Play Loot Fleet: Builds, Ships, Weapons and Arena Guide'
@@ -671,6 +672,7 @@ LANDS = [
   [('Is this space shooter really free?','Yes. Every world, every mode and all 21 hangar ships are free. Loot Fleet Pro is optional and speeds up progress; it never changes ship stats, so Arena fights stay even.'),
    ('Do I need to download anything?','No. Loot Fleet runs in your browser. You can add it to your home screen if you want it to feel like an app.'),
    ('What are the controls?','On a computer, steer with WASD or the arrow keys and press Space for your ship skill. On a touchscreen, drag anywhere to steer and tap the round button for the skill. Your weapons aim and fire on their own, so there is no fire button.'),
+   ('Can I play this space shooter with a controller?','In flight, yes. With a gamepad connected to your computer, the left stick steers, the bottom face button (A on an Xbox pad, Cross on a PlayStation pad) fires your ship skill and Start pauses. Upgrade cards and the menus still need the keyboard, mouse or touchscreen: press 1, 2 or 3 to pick a card.'),
    ('How many levels are there?','The campaign has 18 worlds, each with three sectors that end in a boss fight, finishing at the Singularity black hole. After that, Campaign Tiers replay the galaxy harder with rarer loot, and Endless mode has no end at all.'),
    ('Can I play this space shooter on my phone?','Yes. Drag anywhere to steer and tap the round button for your skill. Menus and upgrade cards are built for touch.')]),
  ('spaceship-games','Spaceship game','Spaceship Game Online: Fly and Upgrade 21 Ships · Loot Fleet',

@@ -180,3 +180,9 @@ What we've tried, what's winning, what we're testing next. Updated by the hourly
 - Last beat is the conversion beat: free in the browser and on iPhone and Android, no download, search Loot Fleet. Views are not turning into sign-ups yet (0 new accounts on 2026-12-30/31).
 - Check one still per beat before posting, not just the action frame.
 - reel_19 (13:05 CST, extra reel on Sina's "do more and better"): sovereign, map 3, tier 3, wave 150/0.9 s, rail/arc/missile/flak/prism/comet, bossat 5.8, 11.4 s: oneshot 0.931, hugging 0, around 96.7, 27 fighters; boss killed on screen about 1.8 s after arriving ("Target destroyed" at clip 7.6 s). Hook "SURVIVE THE SWARM. THEN THE BOSS." (escalation) + campaign (18 worlds, 18 bosses, counted in MAPS) and a conversion end beat "PLAY FREE IN YOUR BROWSER". Experiment: conversion line in the first sub and last beat.
+
+## Made with AI series (standing request from Sina, 2026-12-31)
+- Sina: "lean in to the story of how a developer with no coding skills made the game … incorporate that into the videos." One reel in three now tells that story: plan.json has a `series: "made-with-ai"` entry in every third slot (angles a-f: can't code, the build loop, 'ddds' to 100+ releases, AI agents run the studio, what AI can't do, anyone can do it).
+- Facts come only from the `_AI_` blocks in tools/site_build.py, which are the text of https://lootfleet.com/ai-game-development. No invented numbers.
+- Same tile format and COMBAT LOOK for the live beats. Last beat: SEARCH "LOOT FLEET MADE WITH AI". Caption adds '🛠 The full story and a 10-step guide: search "Loot Fleet made with AI".' and maker hashtags (#aigamedev #madewithai #nocode #indiedev #gamedev #lootfleet).
+- Log `series` and `angle`. Report how the series does against feature reels in the daily summary; keep it at one in three until Sina says otherwise.

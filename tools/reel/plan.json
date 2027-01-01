@@ -29,6 +29,25 @@
    "kicker": "18 worlds, a boss at the end of each"
   },
   {
+   "series": "made-with-ai",
+   "angle": "a",
+   "feature": "made with AI: a developer who can't code",
+   "hook": "I can't code. AI built this game.",
+   "kicker": "Every line of Loot Fleet was written by AI",
+   "beat_ideas": [
+    "I CAN'T *CODE* (live clip)",
+    "AI WROTE EVERY *LINE*",
+    "21 SHIPS. 19 *WEAPONS* (fleet screen)",
+    "18 WORLDS, A *BOSS* EACH (campaign screen)",
+    "SEARCH LOOT FLEET *MADE WITH AI*"
+   ],
+   "facts": "Facts only from the _AI_ blocks of tools/site_build.py (= lootfleet.com/ai-game-development). Never invent numbers.",
+   "caption_line": "🛠 The full story and a 10-step guide: search \"Loot Fleet made with AI\".",
+   "tags": "#aigamedev #madewithai #nocode #indiedev #gamedev #indiegame #lootfleet",
+   "last_beat": "SEARCH \"LOOT FLEET MADE WITH AI\"",
+   "combat": "live beats follow combat_look (carrier, --endgame)"
+  },
+  {
    "ship": "specter",
    "tier": 3,
    "scene": "horde",
@@ -45,6 +64,25 @@
    "feature": "upgrade cards / build crafting",
    "hook": "I picked every splash upgrade. Oops.",
    "kicker": "Each level-up: pick a card, stack your build"
+  },
+  {
+   "series": "made-with-ai",
+   "angle": "b",
+   "feature": "made with AI: the build loop",
+   "hook": "I type a sentence. AI ships it.",
+   "kicker": "Describe it, AI codes it, live in minutes",
+   "beat_ideas": [
+    "STEP 1: *DESCRIBE* IT",
+    "STEP 2: AI WRITES THE *CODE*",
+    "STEP 3: LIVE IN *MINUTES*",
+    "THEN YOU *PLAY* IT (live clip)",
+    "SEARCH LOOT FLEET *MADE WITH AI*"
+   ],
+   "facts": "Facts only from the _AI_ blocks of tools/site_build.py (= lootfleet.com/ai-game-development). Never invent numbers.",
+   "caption_line": "🛠 The full story and a 10-step guide: search \"Loot Fleet made with AI\".",
+   "tags": "#aigamedev #madewithai #nocode #indiedev #gamedev #indiegame #lootfleet",
+   "last_beat": "SEARCH \"LOOT FLEET MADE WITH AI\"",
+   "combat": "live beats follow combat_look (carrier, --endgame)"
   },
   {
    "ship": "reaper",
@@ -65,6 +103,25 @@
    "kicker": "Take star systems from rival pilots and AI factions"
   },
   {
+   "series": "made-with-ai",
+   "angle": "c",
+   "feature": "made with AI: from 'ddds' to 100+ releases",
+   "hook": "June: 'ddds'. December: 100+ releases.",
+   "kicker": "My first commit messages were gibberish",
+   "beat_ideas": [
+    "JUNE: COMMITS LIKE *DDDS*",
+    "I DIDN'T KNOW WHAT A *COMMIT* WAS",
+    "DECEMBER: *100+* RELEASES",
+    "THIS IS THE *RESULT* (live clip)",
+    "SEARCH LOOT FLEET *MADE WITH AI*"
+   ],
+   "facts": "Facts only from the _AI_ blocks of tools/site_build.py (= lootfleet.com/ai-game-development). Never invent numbers.",
+   "caption_line": "🛠 The full story and a 10-step guide: search \"Loot Fleet made with AI\".",
+   "tags": "#aigamedev #madewithai #nocode #indiedev #gamedev #indiegame #lootfleet",
+   "last_beat": "SEARCH \"LOOT FLEET MADE WITH AI\"",
+   "combat": "live beats follow combat_look (carrier, --endgame)"
+  },
+  {
    "ship": "mantis",
    "tier": 3,
    "scene": "swarm",
@@ -81,6 +138,25 @@
    "feature": "19 weapons",
    "hook": "19 weapons. This combo is illegal.",
    "kicker": "Railgun + mortar + arc chain"
+  },
+  {
+   "series": "made-with-ai",
+   "angle": "d",
+   "feature": "made with AI: AI agents run the studio",
+   "hook": "An AI made this video. And the game.",
+   "kicker": "AI agents post these videos, fix the SEO and ship the apps",
+   "beat_ideas": [
+    "AN AI MADE THIS *VIDEO*",
+    "AI WROTE THE *GAME* TOO",
+    "AI SHIPS THE *APPS* EVERY MORNING",
+    "I JUST *PLAY* IT (live clip)",
+    "SEARCH LOOT FLEET *MADE WITH AI*"
+   ],
+   "facts": "Facts only from the _AI_ blocks of tools/site_build.py (= lootfleet.com/ai-game-development). Never invent numbers.",
+   "caption_line": "🛠 The full story and a 10-step guide: search \"Loot Fleet made with AI\".",
+   "tags": "#aigamedev #madewithai #nocode #indiedev #gamedev #indiegame #lootfleet",
+   "last_beat": "SEARCH \"LOOT FLEET MADE WITH AI\"",
+   "combat": "live beats follow combat_look (carrier, --endgame)"
   },
   {
    "ship": "sabre",
@@ -101,6 +177,25 @@
    "kicker": "Free account saves your fleet everywhere"
   },
   {
+   "series": "made-with-ai",
+   "angle": "e",
+   "feature": "made with AI: what AI can't do",
+   "hook": "AI wrote the code. It can't judge fun.",
+   "kicker": "You still play every change",
+   "beat_ideas": [
+    "AI WRITES THE *CODE*",
+    "BUT IT CAN'T TELL WHAT'S *FUN*",
+    "ONE WEAPON DID *40X* DAMAGE (live clip)",
+    "SO I *PLAY* EVERY CHANGE",
+    "SEARCH LOOT FLEET *MADE WITH AI*"
+   ],
+   "facts": "Facts only from the _AI_ blocks of tools/site_build.py (= lootfleet.com/ai-game-development). Never invent numbers.",
+   "caption_line": "🛠 The full story and a 10-step guide: search \"Loot Fleet made with AI\".",
+   "tags": "#aigamedev #madewithai #nocode #indiedev #gamedev #indiegame #lootfleet",
+   "last_beat": "SEARCH \"LOOT FLEET MADE WITH AI\"",
+   "combat": "live beats follow combat_look (carrier, --endgame)"
+  },
+  {
    "ship": "razor",
    "tier": 3,
    "scene": "horde",
@@ -119,6 +214,25 @@
    "kicker": "Cryo + prism + blade build"
   },
   {
+   "series": "made-with-ai",
+   "angle": "f",
+   "feature": "made with AI: anyone can do it",
+   "hook": "No coding skills? You can make this.",
+   "kicker": "One sentence, a free GitHub account, an AI assistant",
+   "beat_ideas": [
+    "NO CODING *SKILLS*?",
+    "START WITH ONE *SENTENCE*",
+    "CHANGE ONE THING AT A *TIME*",
+    "THIS IS WHERE IT *LEADS* (live clip)",
+    "SEARCH LOOT FLEET *MADE WITH AI*"
+   ],
+   "facts": "Facts only from the _AI_ blocks of tools/site_build.py (= lootfleet.com/ai-game-development). Never invent numbers.",
+   "caption_line": "🛠 The full story and a 10-step guide: search \"Loot Fleet made with AI\".",
+   "tags": "#aigamedev #madewithai #nocode #indiedev #gamedev #indiegame #lootfleet",
+   "last_beat": "SEARCH \"LOOT FLEET MADE WITH AI\"",
+   "combat": "live beats follow combat_look (carrier, --endgame)"
+  },
+  {
    "ship": "specter",
    "tier": 4,
    "scene": "boss",
@@ -128,5 +242,6 @@
    "kicker": "Siphon Field drains, Needle Swarm bleeds, vs boss"
   }
  ],
- "combat_look": "Since 2026-12-28 (Sina): every live-combat reel uses capture.py --endgame with a carrier (rotate sovereign, hive, slipstream, leviathan; eclipse/nemesis at most 1 in 4). Ship/weap/tier in the scene entries below are only feature ideas now. Accept only oneshot>=0.85, hugging_avg<=1, around_avg>=60. Map 5 at tier 3 fell short (oneshot 0.848 with slipstream); maps 0-3 pass. 2026-12-30: escalation hooks ('X. Then Y.', boss payoff) lead claim hooks 2-5x in views; prefer them for ~70% of reels."
+ "combat_look": "Since 2026-12-28 (Sina): every live-combat reel uses capture.py --endgame with a carrier (rotate sovereign, hive, slipstream, leviathan; eclipse/nemesis at most 1 in 4). Ship/weap/tier in the scene entries below are only feature ideas now. Accept only oneshot>=0.85, hugging_avg<=1, around_avg>=60. Map 5 at tier 3 fell short (oneshot 0.848 with slipstream); maps 0-3 pass. 2026-12-30: escalation hooks ('X. Then Y.', boss payoff) lead claim hooks 2-5x in views; prefer them for ~70% of reels.",
+ "made_with_ai": "Standing series from Sina (2026-12-31: 'lean in to the story of how a developer with no coding skills made the game; incorporate that into the videos'). Entries with series 'made-with-ai' sit every third slot in scenes, so one reel in three tells the story. Same tile format; live beats still follow combat_look. Caption: hook line, 1-2 lines of the story, the caption_line, the usual 'Search \"Loot Fleet\" to play' line and free-account line, then 5-8 of the tags. Log with series and angle. Compare with feature reels in the daily analysis, but don't drop or reorder the series out of every-third slots until Sina says so. Fact check source: _AI_ blocks of tools/site_build.py (the /ai-game-development page), not src/game.src.html."
 }

@@ -500,6 +500,12 @@ body:has(#over:not(.hide)) #asb{display:none}
 #lvR.pf{width:54px;height:54px}#lvR.pf::before{inset:3px;background:var(--pf) center/cover no-repeat,radial-gradient(circle at 50% 35%,var(--rc),#0a0918 85%)}#lvR.pf::after{display:none}#lvR.pf #lv{position:absolute;right:-3px;bottom:-4px;min-width:20px;padding:0 4px;border-radius:7px;background:#0a0918;border:1px solid #8dff6a;font-size:12px;line-height:17px;text-align:center}
 #tpF{display:none;padding:0;border:0;background:none;cursor:pointer}.pil.hasF #tpF{display:block;margin-right:4px}.pil.hasF #rkL{display:none}#tpF .fc{display:grid;width:40px;height:40px}
 .chM>span[data-chu]:first-child{position:absolute;left:6px;top:5px;cursor:pointer}.chM>span[data-chu] .fc{width:34px;height:34px}
+/* five Fleet tabs share the row; dots sit on the corner so they take no width */
+.flSeg{overflow:hidden}.flSeg button{position:relative;flex:1 1 auto;min-width:0;padding-left:3px!important;padding-right:3px!important;white-space:nowrap;letter-spacing:0}.flSeg .dot.nw{position:absolute;top:5px;right:4px;left:auto;margin:0}
+/* the pilot stands beside the ship's name, never on top of it */
+@media(min-width:761px) and (min-height:621px){#tag.hasP{padding-left:164px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;width:min(620px,calc(100% - 540px))}#tag.hasP #tgPl{position:absolute;left:0;bottom:0;margin:0}#tag.hasP #tgPl .plBst{width:146px;height:190px;margin:0}#tag.hasP #tgCo{align-self:flex-start}#tag.hasP h2{font-size:clamp(30px,3.6vw,50px)}}
+@media(min-width:761px) and (max-width:1100px) and (orientation:portrait){#tag.hasP{width:calc(100% - 110px)}#tag.hasP #tgCo{display:block}}
+@media(max-height:480px){#tgPl{display:none}}
 .pnC0{width:min(620px,100%);height:min(760px,calc(100dvh - 20px));display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#0d1434,#070616 60%);border:1px solid rgba(143,176,255,.45);box-shadow:0 24px 90px rgba(0,0,0,.65),0 0 50px rgba(36,80,255,.28);animation:dayIn .35s ease-out}
 .pnTop{position:relative;padding:14px 56px 8px 18px}.pnTop small{display:block;font-size:11px;letter-spacing:.12em;color:#8fb0ff}.pnTop b{font-size:22px}
 .pnTabs{display:flex;gap:6px;overflow-x:auto;padding:4px 14px 10px;scrollbar-width:none;flex:none;position:relative}.pnTabs::-webkit-scrollbar{display:none}.pnTabs button{display:flex;align-items:center;gap:6px;flex:none;padding:7px 11px;min-height:36px;border-radius:10px;border:1px solid rgba(143,176,255,.22);background:rgba(143,176,255,.06);color:var(--dim);font:600 13px/1 inherit;font-family:inherit;cursor:pointer}.pnTabs .ic{width:15px;height:15px}.pnTabs .on{color:#fff;border-color:#8fb0ff;background:rgba(79,120,255,.32)}
@@ -1411,7 +1417,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.28.0';
+const LF_BUILD='2.28.1';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -4994,7 +5000,7 @@ function tabFleet(){
  if(!FLV.seg||FLV.for!==S.view){FLV.seg=flSegOf(S.view);FLV.for=S.view;FLV.yx=true}
  const nOwn=Object.keys(S.fleet).filter(k=>SHIPS[k]).length,buy=SHIPK.some(flCanBuy);
  if(FLV.seg==='bm'&&!bmShop())FLV.seg='own';if(FLV.seg==='bm'&&!S.bmSeen){S.bmSeen=1;save()}
- const tabs=[['own','fleet','My ships',`<em>${nOwn}</em>`],['pil','pilot','Pilots',plFree()?'<span class="dot nw" aria-label="a free box"></span>':''],['yard','cred','Shipyard',buy?'<span class="dot nw" aria-label="a ship you can buy"></span>':''],...(titanTab()||FLV.seg==='titan'?[['titan','star','Titans','']]:[]),...(bmShop()&&(marketTab()||FLV.seg==='bm')?[['bm','venom','Market',S.bmSeen?'':'<span class="dot nw" aria-label="new"></span>']]:[])],seg=FLV.seg;
+ const tabs=[['own','fleet','Ships',''],['pil','pilot','Pilots',plFree()?'<span class="dot nw" aria-label="a free box"></span>':''],['yard','cred','Shipyard',buy?'<span class="dot nw" aria-label="a ship you can buy"></span>':''],...(titanTab()||FLV.seg==='titan'?[['titan','star','Titans','']]:[]),...(bmShop()&&(marketTab()||FLV.seg==='bm')?[['bm','venom','Market',S.bmSeen?'':'<span class="dot nw" aria-label="new"></span>']]:[])],seg=FLV.seg;
  return`<div class="cmdSub flSeg" role="tablist" aria-label="Fleet pages">${tabs.map(([id,ic,n,x])=>`<button role="tab" class="${seg===id?'on':''}" aria-selected="${seg===id}" data-fseg="${id}">${I(ic)}${n}${x}</button>`).join('')}</div>`+(seg==='pil'?flPilots():seg==='yard'?flYard():seg==='titan'?`<div style="margin-top:4px">${capCard()}${titanCards()}</div>`:seg==='bm'?flBM():flMine())}
 function flMine(){const ck=coKey(),k=S.fleet[S.view]?S.view:S.ship,own=S.fleet[k],list=coOpen()?coList():[];
  const order=[S.ship,...(ck?[ck]:[]),...Object.keys(S.fleet).filter(x=>SHIPS[x]&&x!==S.ship&&x!==ck).sort((a,b)=>power(b)-power(a))];
@@ -5055,7 +5061,7 @@ const plGo=()=>{S.tab='fleet';if(!S.fleet[S.view])S.view=S.ship;FLV.seg='pil';FL
 const plCard=(id,r,o={})=>{const p=PLP[id],own=r>=0;return`<button class="plC${own?' r'+r:' no'}${o.on?' on':''}" data-plc="${id}" style="--rc:${own?RCOL[r]:'#4a4668'}${o.d!=null?';--d:'+o.d:''}" aria-label="${p[0]}, ${own?RAR[r]:'not found yet'}"><i style="background-image:url(${plImg(id)})"></i>${o.n>1?`<s>×${num(o.n)}</s>`:''}${o.on?`<s class="ac">${I('check')}</s>`:''}<span><b>${p[0]}</b><em>${plLabel(id)}</em>${own?`<u>${RAR[r]}</u>`:''}</span></button>`};
 const plOdds=()=>inf('Pilot Box odds',`<p>Every box holds one pilot. These are the chances, the same for everyone:</p>${RAR.map((n,i)=>`<p class="plOd"><b style="color:${RCOL[i]}">${n}</b><span>${PLO[i]}</span></p>`).join('')}<p>All 31 pilots are equally likely at every rarity.</p>`);
 // the small line under the ship in the hangar: who is flying it
-function plChip(k){const el=$('tgPl');if(!el)return;const b=plAct(),on=b&&!G&&k===S.ship,h=on?`<button class="cpChip plChp" data-plgo style="--c:${RCOL[b.r]}" aria-label="Pilot ${b.p[0]}. Change pilot"><i class="pf" style="background-image:url(${plImg(b.id)})"></i><span><i>PILOT</i><b>${b.p[0]}</b></span></button><button class="plBst" data-plgo style="--c:${RCOL[b.r]}" aria-label="Pilot ${b.p[0]}. Change pilot"><i style="background-image:url(${plImg(b.id)})"></i><span><u>${RAR[b.r]}</u><b>${b.p[0]}</b><em>${plText(b.id,b.r)}</em></span></button>`:'';if(el.__h!==h){el.__h=h;el.innerHTML=h}}
+function plChip(k){const el=$('tgPl');if(!el)return;const b=plAct(),on=b&&!G&&k===S.ship,h=on?`<button class="cpChip plChp" data-plgo style="--c:${RCOL[b.r]}" aria-label="Pilot ${b.p[0]}. Change pilot"><i class="pf" style="background-image:url(${plImg(b.id)})"></i><span><i>PILOT</i><b>${b.p[0]}</b></span></button><button class="plBst" data-plgo style="--c:${RCOL[b.r]}" aria-label="Pilot ${b.p[0]}. Change pilot"><i style="background-image:url(${plImg(b.id)})"></i><span><u>${RAR[b.r]}</u><b>${b.p[0]}</b><em>${plText(b.id,b.r)}</em></span></button>`:'';if(el.__h!==h){el.__h=h;el.innerHTML=h;$('tag').classList.toggle('hasP',!!on)}}
 function flPilots(){if(!plOK())return`<div class="card2 plE"><img src="${plImg('_box')}" alt=""><b>Pilots need an account</b><p class="mut">Sign in and your collection follows you to every device.</p><button class="btn g" data-tabgo="set">Sign in</button></div>`;
  if(!PLS.d&&!S.pl){plSync();return`<p class="mut flE">Loading your pilots…</p>`}
  const a=plAct(),B=plBest(),n=Object.keys(B).length,day=plDay(),wk=plWeek(),wel=plWel(),fit=a&&plFit(a.id,S.ship),dis=PLS.busy?'disabled':'';

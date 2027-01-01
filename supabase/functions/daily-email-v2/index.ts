@@ -96,6 +96,16 @@ async function gather() {
 }
 
 const SHOTS = [['em-hero', 'Lance beams through a hive swarm'], ['em-act1', 'Dreadnought tank on a lava moon'], ['em-act2', 'Outpost Warden boss fight'], ['em-act3', 'Mortar storm in the gas giant']];
+// The hero: the five newest features, a different one in the big slot each day. To feature something new, swap a row
+// and put img/em-f-<pic>.jpg (1040x585) and img/em-f-<pic>-s.jpg (520x292) on the site.
+// [picture, label, headline, one or two sentences, button, where it opens, colour, text on the button]
+const FEATS: [string, string, string, string, string, string, string, string][] = [
+  ['pilots', 'Pilots', '31 pilots want to fly with you', 'Open a free Pilot Box every day, pick one pilot and your ship gets their bonus everywhere. Cosmic is 1 in 100 million.', 'Open my free box →', 'tab=pilots', '#3df0ff', '#04121a'],
+  ['ships', 'New ships', 'Bigger ships, all rebuilt', 'New hulls, neon trim and a fighter wing that goes after the boss. The Titans tower over everything.', 'See the fleet →', 'tab=fleet', '#c77dff', '#14041f'],
+  ['zones', 'Deep Void', 'The richest systems on the map', 'The Deep Void pays ×12 and the Outer Reach pays ×4. The fights are the hardest in the galaxy.', 'Open the galaxy →', 'tab=gal', '#ff9a3d', '#1a0d00'],
+  ['capitol', 'Capitol Cities', 'Build a city. Or take one.', 'A Capitol pays 100× and forges the Imperion super titan. Rivals can lay siege to it.', 'Find a Capitol →', 'tab=gal', '#8fb0ff', '#050a1f'],
+  ['arena', 'Arena', 'Five pilots. One podium.', 'Four minutes, one sector, everyone for themselves. Win it and your pilot stands in the middle.', 'Find a match →', 'tab=arena', '#ffd34a', '#1a1000'],
+];
 const utm = (c: string) => `utm_source=email&utm_medium=daily&utm_campaign=${c}`;
 function html(g: any, me: any, unsubUrl: string, pro = false) {
   const s = g.stats, gold = '#ffc94a', cy = '#3df0ff', pk = '#ff5ad8', F = 'Arial,Helvetica,sans-serif';
@@ -105,8 +115,13 @@ function html(g: any, me: any, unsubUrl: string, pro = false) {
   const pill = (r: number) => { const t = rank(r); return `<span style="display:inline-block;padding:2px 8px;border-radius:99px;border:1px solid ${t[2]};color:${t[2]};font:800 11px/1.4 ${F}">${t[1]} ${r}</span>`; };
   const mv = (m: number) => m > 0 ? `<span style="color:#7dff6a">▲${m}</span>` : m < 0 ? `<span style="color:#ff6a8a">▼${-m}</span>` : '<span style="color:#5d5880">•</span>';
   const btn = (t: string, href: string, bg = cy, fg = '#04121a') => `<a href="${href}" style="display:inline-block;padding:15px 32px;border-radius:14px;background:${bg};color:${fg};font:800 16px/1 ${F};text-decoration:none">${t}</a>`;
-  const img = (f: string, alt: string, href: string) => `<a href="${href}"><img src="${SITE}/img/${f}.jpg" width="512" alt="${esc(alt)}" style="display:block;width:100%;max-width:512px;height:auto;border:0;border-radius:14px"></a>`;
   const T = g.terr, mine = me ? T.T.filter((r: any) => r.owner_id === me.id).length : 0, held = T.T.length, free = T.total - held;
+  const fi = ((day - 20455) % 5 + 5) % 5, lead = FEATS[fi], rest = [1, 2, 3, 4].map(i => FEATS[(fi + i) % 5]);
+  const fUrl = (f: typeof lead) => `${SITE}/game?${f[5]}&${utm('feat_' + f[0])}`;
+  const tile = (f: typeof lead, l: boolean) => `<td width="50%" style="width:50%;vertical-align:top;padding:0 ${l ? '5px 10px 0' : '0 10px 5px'}"><a href="${fUrl(f)}" style="display:block;text-decoration:none;background:#15102e;border:1px solid #2c2556;border-radius:14px"><img src="${SITE}/img/em-f-${f[0]}-s.jpg" width="246" alt="${esc(f[2])}" style="display:block;width:100%;height:auto;border:0;border-radius:13px 13px 0 0"><span style="display:block;padding:10px 12px 13px"><span style="display:block;font:800 11px/1.3 ${F};letter-spacing:1px;color:${f[6]};text-transform:uppercase">${f[1]}</span><span style="display:block;font:800 15px/1.3 ${F};color:#fff;margin-top:3px">${f[2]}</span></span></a></td>`;
+  const hero = `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#15102e;background-image:linear-gradient(180deg,#1d1446,#100b26);border:1px solid ${lead[6]};border-radius:18px"><tr><td style="padding:0"><a href="${fUrl(lead)}"><img src="${SITE}/img/em-f-${lead[0]}.jpg" width="510" alt="${esc(lead[2])}" style="display:block;width:100%;height:auto;border:0;border-radius:17px 17px 0 0"></a></td></tr>
+<tr><td style="padding:18px 20px 22px"><div style="font:800 12px/1 ${F};letter-spacing:2.5px;color:${lead[6]};text-transform:uppercase">New · ${lead[1]}</div><div style="font:800 27px/1.15 ${F};color:#fff;margin-top:8px">${lead[2]}</div><div style="font:15px/1.5 ${F};color:#c9c2ea;margin-top:8px">${lead[3]}</div><div style="margin-top:16px">${btn(lead[4], fUrl(lead), lead[6], lead[7])}</div></td></tr></table>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:10px"><tr>${tile(rest[0], true)}${tile(rest[1], false)}</tr><tr>${tile(rest[2], true)}${tile(rest[3], false)}</tr></table>`;
   const headline = g.stories[0] || `${num(s.caps)} systems changed hands in the last 24 hours.`;
   const you = me ? (() => { const i = g.L.findIndex((r: any) => r.user_id === me.id), r = g.L[i]; if (!r) return `<div style="margin-top:16px;padding:14px 16px;border-radius:14px;background:#15102e;border:1px solid #2c2556;font:14px/1.5 ${F};color:#d8d3f0">You're not on the board yet. One run puts your fleet power in the rankings.</div>`; return `<div style="margin-top:16px;padding:14px 16px;border-radius:14px;background:#15102e;border:1px solid #2c2556;font:14px/1.55 ${F};color:#d8d3f0">You're <b style="color:${gold}">#${i + 1}</b> with <b>${num(r.power)}</b> fleet power${r.arena != null ? ` · ${pill(r.arena)}` : ''}. ${i > 0 ? `<b>${esc(g.L[i - 1].name)}</b> is only <b style="color:${gold}">${num(g.L[i - 1].power - r.power)}</b> ahead. One good run could flip it.` : 'You hold the top spot. Everyone is coming for it.'}</div>`; })() : '';
   const legend = T.owners.slice(0, 6).map((o: any) => `<tr><td style="padding:5px 0;width:18px"><div style="width:12px;height:12px;border-radius:3px;background:${me && o.id === me.id ? gold : o.col}"></div></td><td style="padding:5px 6px;font:700 13.5px/1.3 ${F};color:#e8e4ff">${esc(o.name)}${me && o.id === me.id ? ' <span style="color:' + gold + '">(you)</span>' : ''}</td><td align="right" style="padding:5px 0;font:800 13.5px/1.3 ${F};color:#fff">${o.n}</td></tr>`).join('');
@@ -123,14 +138,15 @@ function html(g: any, me: any, unsubUrl: string, pro = false) {
 <div style="font:11.5px/1.5 ${F};color:#7d77a3;margin-top:8px">Cancel any time. Also available in the iPhone and Android apps.</div>
 </td></tr></table>`;
   return `<!doctype html><html><head><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"><title>Loot Fleet daily report</title></head>
-<body style="margin:0;padding:0;background:#07050f"><div style="display:none;max-height:0;overflow:hidden">Live galaxy map, today's battles and what's new in the game inside.</div>
+<body style="margin:0;padding:0;background:#07050f"><div style="display:none;max-height:0;overflow:hidden">Five new things to fly today, the live galaxy map and last night's battles.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#07050f"><tr><td align="center" style="padding:22px 10px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#0e0a22;background-image:linear-gradient(180deg,#140d30,#0b0819);border:1px solid #2a2350;border-radius:20px">
 <tr><td align="center" style="padding:22px 24px 4px"><a href="${SITE}/?${utm('report')}"><img src="${SITE}/img/logo-email.png" width="104" height="104" alt="Loot Fleet" style="display:block;border:0"></a>
 <div style="font:800 11.5px/1 ${F};letter-spacing:3px;color:${gold};margin-top:6px">DAILY REPORT · ${new Date(g.d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }).toUpperCase()}</div></td></tr>
 <tr><td style="padding:16px 24px 28px">
-${img(SHOTS[hi][0], SHOTS[hi][1], `${SITE}/game?${utm('hero')}`)}
-<div style="font:800 24px/1.2 ${F};color:#fff;margin-top:16px">${headline}</div>
+${hero}
+${sec('While you were away')}
+<div style="font:800 24px/1.2 ${F};color:#fff">${headline}</div>
 <div style="font:14.5px/1.55 ${F};color:#b9b2dc;margin-top:8px">The galaxy moved while you were away. Your daily supply drop has reset and your idle income is waiting in the hangar.</div>
 <div style="margin-top:16px">${btn('Fly now →', `${SITE}/game?${utm('hero')}`)}</div>
 ${sec('Today in space')}

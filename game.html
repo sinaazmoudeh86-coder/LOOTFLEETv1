@@ -1116,7 +1116,7 @@ function coKey(){return coOpen()&&coOK(S.copilot)?S.copilot:null}
 function coBonus(k){return CO.B0+CO.B1*Math.min(10,((S.fleet[k]||{}).up||{}).spec||0)}
 function coKit(k){const sh=SHIPS[k],w={};for(const x in sh.start||{})if(CO.KIT.includes(x))w[x]=1;if(CO.KIT.includes(sh.spec))w[sh.spec]=1;return w}
 function coGuns(k){const sh=SHIPS[k];return['cannon',...Object.keys(coKit(k)),...(sh.bay?['fighters']:[]),...(sh.payload?['payload']:[]),...(sh.broad?['broad']:[])]}
-function coPow(eq,k){k=k||coKey();if(!k)return 0;const s=shipStats(k,eq),sh=SHIPS[k];return Math.round(CO.DMG*(s.dmg*s.rate*120*(s.multi+.5*s.pierce)*(1+s.crit)+(s.splash-1)*200+s.bay*45*(sh.fdm||1)+(sh.broad?90:0)+(sh.payload?140:0)))}
+function coPow(eq,k){k=k||coKey();if(!k)return 0;const s=shipStats(k,eq),sh=SHIPS[k];return Math.round(CO.DMG*(s.dmg*s.rate*120*(s.multi+.5*s.pierce)*(1+s.crit)+s.splA*200+s.bay*45*(sh.fdm||1)+(sh.broad?90:0)+(sh.payload?140:0)))}
 // owned hulls that can fly escort: those whose bonus the pilot's ship can use first, then by what they bring
 function coList(){return[...SHIPK,...TITANS,...BMK,'imperion'].filter(k=>coOK(k)).sort((a,b)=>(coFits(b)-coFits(a))||coPow(null,b)-coPow(null,a))}
 function coSet(k){if(!coOpen()||(k&&!coOK(k)))return;const was=coKey();S.copilot=k||null;S.coSeen=1;save();try{pushSave();pushLB()}catch(_){}
@@ -1243,7 +1243,7 @@ const STATS={
  recharge:{name:'Rapid recharge',ic:'shreg',d:'Shields recharge 25% faster and start 0.4s sooner.',max:3,f:p=>{p.shReg*=1.25;p.shDelay=Math.max(1.5,p.shDelay-.4)}},
  leech:{name:'Vampiric matrix',ic:'siphon',d:'0.8% of damage you deal refills shields (up to 5% of max per second).',max:3,f:p=>p.leech+=.008},
  feedback:{name:'Feedback loop',ic:'ring',d:'When your shields break, they detonate in a shockwave.',max:1,f:p=>p.shNova=1},
- demo:{name:'Demolition charges',ic:'splash',d:'+25% splash radius and +15% splash damage.',max:4,f:p=>{p.splash*=1.25;p.splashD*=1.15}},
+ demo:{name:'Demolition charges',ic:'splash',d:'+25% splash radius and +15% splash damage.',max:4,f:p=>{p.splash=Math.min(SPL.RUN,p.splash*1.25);p.splashD*=1.15}},
  tractor:{name:'Tractor beam',ic:'mag',d:'+35% crystal pickup range.',max:4,f:p=>p.mag*=1.35},
  nano:{name:'Nanofoam',ic:'regen',d:'Repair 1% hull every second.',max:4,f:p=>p.regen+=p.maxHp*.01},
  split:{name:'Split barrel',ic:'cannon',d:'Main guns fire one more shot.',max:3,f:p=>p.multi++},
@@ -1382,7 +1382,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.24.1';
+const LF_BUILD='2.24.2';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1606,17 +1606,20 @@ function ensureStarter(){if(!S.inv.length&&!S.equip.cannon){const p=genPart('can
 ensureStarter();
 
 /* ===================== DERIVED STATS ===================== */
+// Splash radius from parts adds up and then flattens out (x2.2 at the very most). It used to multiply, so four late-game parts made every blast 15 times
+// its size and one mortar shell hit the whole screen. Radius past the curve turns into splash damage, a quarter of a percent for each percent lost.
+const SPL={K:1.2,RUN:2.8,MAX:360},splR=a=>1+SPL.K*(1-Math.exp(-a/SPL.K)),splD=a=>1+.25*(a-(splR(a)-1));
 function shipStats(k,eq){
  eq=eq||S.equip;const s=SHIPS[k],u=(S.fleet[k]&&S.fleet[k].up)||{};
- const st={hp:s.hp*(1+.08*(u.hull||0)),sh:s.sh*.8*(1+.08*(u.shd||0)),shreg:.08*(1+.05*(u.shd||0)),spd:s.spd*(1+.03*(u.eng||0)),dmg:s.dmg*(1+.07*(u.wpn||0)),rate:s.rate*(1+.05*(u.rate||0)),armor:s.armor,cdr:.04*(u.rea||0),regen:.15*(u.rea||0),mag:1,crit:.06+(s.crit||0),splash:1,multi:s.multi||1,pierce:s.pierce||0,bay:s.bay?s.bay+Math.floor((u.bay||0)/2)+(s.spec==='fighters'?2*(((u.spec||0)>=5)+((u.spec||0)>=10)):0):0,xp:0,cred:0};
+ const st={hp:s.hp*(1+.08*(u.hull||0)),sh:s.sh*.8*(1+.08*(u.shd||0)),shreg:.08*(1+.05*(u.shd||0)),spd:s.spd*(1+.03*(u.eng||0)),dmg:s.dmg*(1+.07*(u.wpn||0)),rate:s.rate*(1+.05*(u.rate||0)),armor:s.armor,cdr:.04*(u.rea||0),regen:.15*(u.rea||0),mag:1,crit:.06+(s.crit||0),splash:1,splashD:1,splA:0,multi:s.multi||1,pierce:s.pierce||0,bay:s.bay?s.bay+Math.floor((u.bay||0)/2)+(s.spec==='fighters'?2*(((u.spec||0)>=5)+((u.spec||0)>=10)):0):0,xp:0,cred:0};
  for(const sl of SLOTS){const it=S.inv.find(i=>i.id===eq[sl]);if(!it)continue;for(const[a,v]of it.aff){
-  if(a==='dmg')st.dmg*=1+v/100;else if(a==='rate')st.rate*=1+v/100;else if(a==='crit')st.crit+=v/100;else if(a==='hull')st.hp+=v;else if(a==='shield')st.sh+=v;else if(a==='shreg')st.shreg*=1+v/100;else if(a==='splash')st.splash*=1+v/100;else if(a==='armor')st.armor+=v/100;
+  if(a==='dmg')st.dmg*=1+v/100;else if(a==='rate')st.rate*=1+v/100;else if(a==='crit')st.crit+=v/100;else if(a==='hull')st.hp+=v;else if(a==='shield')st.sh+=v;else if(a==='shreg')st.shreg*=1+v/100;else if(a==='splash')st.splA+=v/100;else if(a==='armor')st.armor+=v/100;
   else if(a==='speed')st.spd*=1+v/100;else if(a==='mag')st.mag*=1+v/100;else if(a==='cdr')st.cdr+=v/100;else if(a==='regen')st.regen+=v;else if(a==='xp')st.xp+=v/100;else st.cred+=v/100}}
- {const nm=NANO?ncMods(k):null;if(nm){const g=x=>(nm[x]||0)/100;st.dmg*=1+g('dmg');st.hp*=1+g('hp');st.spd*=1+g('spd');st.sh*=1+g('sh');st.rate*=1+g('rate');st.crit+=g('crit');st.armor+=g('armor');st.regen+=nm.regen||0;st.cdr+=g('cdr');st.splash*=1+g('splash');st.xp+=g('xp');st.cred+=g('cred')}}
- st.armor=Math.min(.65,st.armor);st.cdr=Math.min(.5,st.cdr);st.hp=Math.round(st.hp);st.sh=Math.round(st.sh);
+ {const nm=NANO?ncMods(k):null;if(nm){const g=x=>(nm[x]||0)/100;st.dmg*=1+g('dmg');st.hp*=1+g('hp');st.spd*=1+g('spd');st.sh*=1+g('sh');st.rate*=1+g('rate');st.crit+=g('crit');st.armor+=g('armor');st.regen+=nm.regen||0;st.cdr+=g('cdr');st.splA+=g('splash');st.xp+=g('xp');st.cred+=g('cred')}}
+ st.splash=splR(st.splA);st.splashD=splD(st.splA);st.armor=Math.min(.65,st.armor);st.cdr=Math.min(.5,st.cdr);st.hp=Math.round(st.hp);st.sh=Math.round(st.sh);
  return st}
 function power(k,eq){k=k||S.ship;const s=shipStats(k,eq),sh=SHIPS[k];
- return Math.round(s.hp*.6+s.sh*.55+s.shreg*400+s.dmg*s.rate*120*(s.multi+.5*s.pierce)*(1+s.crit)+(s.splash-1)*200+s.spd*.25+s.armor*500+s.cdr*300+s.regen*20+s.bay*45*(sh.fdm||1)+(sh.broad?90:0)+(sh.payload?140:0))+(k===S.ship?coPow(eq):0)}
+ return Math.round(s.hp*.6+s.sh*.55+s.shreg*400+s.dmg*s.rate*120*(s.multi+.5*s.pierce)*(1+s.crit)+s.splA*200+s.spd*.25+s.armor*500+s.cdr*300+s.regen*20+s.bay*45*(sh.fdm||1)+(sh.broad?90:0)+(sh.payload?140:0))+(k===S.ship?coPow(eq):0)}
 
 /* ===================== AUDIO ===================== */
 let AC=null;const last={};
@@ -2408,7 +2411,7 @@ function newGame(mode,opt){
  if(SHIPS[S.ship]&&!titanOK(S.ship)){const alt=Object.keys(S.fleet).filter(k=>SHIPS[k]&&!SHIPS[k].titan).sort((x,y)=>power(y)-power(x))[0]||'razor';const was=S.ship;S.ship=alt;S.view=alt;coFix(was);save();setTimeout(()=>toast('Titans need an active Pro subscription. Flying your '+SHIPS[alt].name+'.','#ffd36a'),600)}
  arenaTeardown();const sh=SHIPS[S.ship],st=shipStats(S.ship),mi=opt?opt.mi:S.sel.map,tier=opt?opt.tier:mode==='endless'?1:mode==='run'?tierP():S.sel.tier,m=MAPS[mi];
  applyMap(mi);useShip(S.ship);camera.clearViewOffset();
- const p={x:0,y:0,vx:0,vy:0,r:sh.r,ang:-Math.PI/2,bank:0,maxHp:st.hp,spd:st.spd,dmg:st.dmg,rate:st.rate,armor:st.armor,mag:st.mag,regen:st.regen,multi:st.multi,pierce:st.pierce,crit:st.crit,cdr:st.cdr,xpb:st.xp,crb:st.cred,bay:st.bay,fdm:sh.fdm||1,broad:sh.broad,payload:sh.payload,inv:1,fireT:0,skillT:0,surge:0,aegis:0,col:sh.col,hurtT:0,shMax:st.sh,sh:st.sh,shReg:st.shreg,shDelay:3.5,shT:9,shHit:0,leech:0,splash:st.splash,splashD:1,shNova:0};if(sh.titan){p.crb+=.2;p.titan=sh}if(sh.vn){p.vn=sh.vn;p.vnx=sh.vnx||0;p.vnc=sh.vnc||0}if(sh.frt)p.frt=sh.frt;
+ const p={x:0,y:0,vx:0,vy:0,r:sh.r,ang:-Math.PI/2,bank:0,maxHp:st.hp,spd:st.spd,dmg:st.dmg,rate:st.rate,armor:st.armor,mag:st.mag,regen:st.regen,multi:st.multi,pierce:st.pierce,crit:st.crit,cdr:st.cdr,xpb:st.xp,crb:st.cred,bay:st.bay,fdm:sh.fdm||1,broad:sh.broad,payload:sh.payload,inv:1,fireT:0,skillT:0,surge:0,aegis:0,col:sh.col,hurtT:0,shMax:st.sh,sh:st.sh,shReg:st.shreg,shDelay:3.5,shT:9,shHit:0,leech:0,splash:st.splash,splashD:st.splashD,shNova:0};if(sh.titan){p.crb+=.2;p.titan=sh}if(sh.vn){p.vn=sh.vn;p.vnx=sh.vnx||0;p.vnc=sh.vnc||0}if(sh.frt)p.frt=sh.frt;
  p.hp=p.maxHp;
  const md=MD(mi),ex=mode==='run'||mode==='idle',ease=ex?EASE(md):1,dm={hp:(ex?tierMul(tier,'hp')*(1+.22*md)*HPE(md):(1+.35*(tier-1))*(1+.3*md)),dmg:(ex?tierMul(tier,'dmg'):mode==='siege'?SGD(tier):1+.12*(tier-1))*(1+.1*md)*ease,spawn:ex||mode==='siege'?Math.min(8,tier):Math.min(1.8,1+.06*(tier-1)),elite:m.elite||1,swarm:(m.swarm||1)*(ex||mode==='siege'?Math.min(4,1+.5*(tier-1)):1),spd:(m.spd||1)*(ex?TSPD(tier):mode==='siege'?SGS(tier):1+.015*(tier-1)),mix:m.mix};{const h=mode==='siege'&&opt&&opt.siege&&opt.siege.hd;if(h){dm.hp*=h.mob;dm.dmg*=h.dmg;dm.elite*=h.el}}
  G={mode,mi,d:md,bh:!!m.bh&&mode!=='arena',tier,dm,t:0,p,en:[],pb:[],eb:[],gems:[],loot:[],fx:[],hz:[],tur:[],mis:[],tor:[],com:[],fgt:[],mort:[],bomb:[],strikes:[],wells:[],nums:[],mines:[],vtx:[],fire:[],mast:{},blA:0,ioT:null,ioR:0,weap:{},stat:{},lvl:1,xp:0,next:7,pend:0,kills:0,elites:0,got:[],spawnAcc:0,boss:null,shake:0,flash:0,slow:0,rerolls:1+((S.fleet[S.ship].up||{}).rea>=5?1:0)+(proOn()?PX.reroll:0)+(perkOn('spire')?1:0),swarmT:45,state:'play',T:{},orbA:0,winT:0,cards:[],mod:{},spec:sh.spec,specL:(S.fleet[S.ship].up||{}).spec||0,cap:sh.slots||3,lb:0,dt:{},db:{},hist:[],spark:[],bt:0,peak:0,tut:S.st.runs<2?0:9,sg:opt&&opt.siege||null,opt:opt||null,bb:[],arena:null,tutS:(coachScope(1),opt&&opt.tut?0:null),sec:mode==='run'?(opt&&opt.sec!=null?opt.sec:opt&&opt.tut?0:(S.sel.sec||0)):null,tutD:0,picks:0,skU:0,bossT:opt&&opt.tut?80:null};if(G.sec!=null){const sc=SECT[G.sec];if(!G.bossT)G.bossT=sc.bt;G.bossHp=sc.hp;G.bossR=sc.r;G.bossNm=sc.boss;G.dm.hp*=1+(md<5?.1:.15)*G.sec;G.dm.dmg*=1+(md<5?.03:.08)*G.sec;G.dm.elite*=1+.1*md}if(perkOn('core'))G.cap++;for(const el of[...CH.lbl,...CH.slbl])el.style.display='none';if(tier<=1&&md===0&&G.tutS==null){G.dm.dmg*=.8;if(G.bossHp)G.bossHp*=.8}if(G.tutS!=null){G.dm.hp*=.6;G.dm.dmg*=.5;G.bossHp=(G.bossHp||1)*.6}lastHitBy=null;if(mode==='arena')arenaSetup();if(mode==='breach'){G.br={ph:'waves',wave:0,gap:0,next:1,waveT:0,last:0,dmg:0,tT:BR.TT,hp0:G.dm.hp,dmg0:G.dm.dmg};G.bossT=1e9}
@@ -2475,7 +2478,7 @@ function knock(e,fx,fy,s){if(e.type==='boss')return;const d=Math.hypot(e.x-fx,e.
 function burst(x,y,c,n,sp=240,up=220,h=12){const cc=C(c,1.3);for(let i=0;i<n&&G.fx.length<PMAX;i++){const a=rand(0,TAU),s=rand(40,sp);G.fx.push({k:'p',x,y,h:h+rand(0,6),vx:Math.cos(a)*s,vy:Math.sin(a)*s,vh:rand(up*.2,up),g:1,life:rand(.35,.8),max:.8,c:cc})}}
 function ringFx(x,y,r1,c,life=.35,h=3){G.fx.push({k:'r',x,y,h,r1,life,max:life,c})}
 function explode(x,y,rad,dmg,c,rip=.45){for(const e of G.en){if(!e.dead&&(e.x-x)**2+(e.y-y)**2<(rad+e.r)**2)hitE(e,dmg,true)}boomFx(x,y,rad,c,rip);sfx('boom')}
-function pex(x,y,rad,dmg,c,rip){const p=G.p;explode(x,y,rad*p.splash,dmg*p.splashD,c,rip)}
+function pex(x,y,rad,dmg,c,rip){const p=G.p;explode(x,y,Math.min(SPL.MAX,rad*p.splash),dmg*p.splashD,c,rip)}
 function dropPart(x,y,minR=0,bonus=1){tip('part','Part dropped','Fly over loot to grab it. Parts are gear you equip in the Loot tab after the run.');const r=rollRar(G.mode==='run'||G.mode==='idle'?G.tier:Math.min(G.tier,S.ctMax||1),G.d,minR,bonus);S.lseen=S.lseen||{};S.lseen[r]=(S.lseen[r]||0)+1;G.loot.push({x:x+rand(-20,20),y:y+rand(-20,20),rar:r,t:0});if(r>=2)sfx('loot')}
 function kill(e){
  if(e.dead)return;if(e.type==='pilot'){pilotDown(e,'me');return}e.dead=1;G.kills++;if(e.vnP>0)venomDeath(e);
@@ -5733,7 +5736,7 @@ const c={drone:0,spitter:0,brute:0,lancer:0,tank:0,gunship:0};let hc=0,ac=0,b=nu
  n=0;for(const l of G.loot){if(n>=40)break;const rc=RCOL[l.rar];setI(lootM,n,l.x,14+Math.sin(clock*3)*4,l.y,clock,clock*2,0,9,13,9,C(rc,2));setI(beamM,n++,l.x,90,l.y,0,0,0,2+l.rar,180,2+l.rar,C(rc,.35+l.rar*.12))}fin(lootM,n);fin(beamM,n);
  n=0;for(const q of G.tur){const pop=Math.min(1,(t-q.born)*5);setI(turM,n,q.x,8*pop,q.y,0,clock,0,14*pop,14*pop,14*pop,C('#ff7af5',1.7));setI(turB,n++,q.x+Math.cos(q.a)*10,16*pop,q.y+Math.sin(q.a)*10,0,-q.a,0,20*pop,4,4,C('#ff7af5',2))}fin(turM,n);fin(turB,n);
  n=0;for(const q of G.bomb)setI(bombM,n++,q.x,10,q.y,0,0,0,5,5,5,C('#ff9a3d',2.2));for(const q of G.mines){if(n>=80)break;const pu=q.arm>0?.6:1.2+.8*Math.sin(clock*9+q.x);setI(bombM,n++,q.x,9,q.y,0,0,0,8,4,8,C('#ff3dac',pu))}fin(bombM,n);
- n=0;for(const q of G.mort){if(q.t<0)continue;const f=clamp(q.t/q.dur,0,1),rr=q.rad*p.splash;setI(mortM,n,q.px,q.ph,q.py,clock*5,clock*3,0,8,8,8,C('#c8ff5a',2));setI(markM,n++,q.x,3,q.y,0,0,0,rr,1,rr,C('#c8ff5a',.2+f*.6))}fin(mortM,n);fin(markM,0);
+ n=0;for(const q of G.mort){if(q.t<0)continue;const f=clamp(q.t/q.dur,0,1),rr=Math.min(SPL.MAX,q.rad*p.splash);setI(mortM,n,q.px,q.ph,q.py,clock*5,clock*3,0,8,8,8,C('#c8ff5a',2));setI(markM,n++,q.x,3,q.y,0,0,0,rr,1,rr,C('#c8ff5a',.2+f*.6))}fin(mortM,n);fin(markM,0);
  shM.visible=p.sh>0&&activeShip.visible;if(shM.visible){shM.position.copy(activeShip.position);shM.material.uniforms.uT.value=clock;shM.scale.setScalar(p.r*1.75+12);shM.rotation.y=clock*.3;shM.material.color.copy(C('#3df0ff',.006+Math.max(0,p.shHit)*1.6+(p.sh/p.shMax)*.01))}
  siM.visible=false;if(siM.visible){const R=(110+18*G.weap.siphon)*p.splash*(1+.2*mo('siR'));siM.position.set(p.x,4,p.y);siM.scale.setScalar(R);siM.material.color.copy(C('#ff4dd2',.5+Math.sin(clock*6)*.2))}
  n=0;{let nv=0;for(const f of G.fgt){if(n+nv>=64)break;const a=f.pa??Math.atan2(f.vy,f.vx),h=26+Math.sin(clock*2.3+n+nv)*3,sc=FWG.SZ,o=f.co&&G.co?G.co:p;fgtTrail(f,h,a,o,sc*(o.vn?1.12:1),G.fgt.length);
@@ -5970,7 +5973,7 @@ function fx2Shots(){const T=clock;
  for(const q of G.bomb)fxA(q.x,10,q.y,0,20,20,FXF.GLOW,0,2,1.2,.5,1,.7);
  for(const q of G.mines){const on=q.arm<=0,pu=on?.75+.25*Math.sin(T*9+q.x):.35;fxA(q.x,9,q.y,T*1.5,44,44,FXF.RET,1,2,.5,1.4,pu,0);fxA(q.x,10,q.y,0,22,22,FXF.GLOW,0,2,.5,1.3,pu,on?.6:0)}
  if(G.weap.orbs){const m=G.weap.orbs+1+mo('oN'),R=G.orbR||G.p.r+70;for(let i=0;i<m;i++){const a=G.orbA+i*TAU/m,ox=G.p.x+Math.cos(a)*R,oy=G.p.y+Math.sin(a)*R;fxA(ox,16,oy,0,27,27,FXF.EBUL,0,.26,.92,.22,1,.32);fxA(ox-Math.cos(a+Math.PI/2)*16,16,oy-Math.sin(a+Math.PI/2)*16,a+Math.PI/2,44,12,FXF.SPARK,1,.25,.9,.22,.8,.15)}}
- for(const q of G.mort){if(q.t<0)continue;const f=clamp(q.t/q.dur,0,1),rr=q.rad*G.p.splash;fxA(q.x,3,q.y,T*.8,rr*2.2,rr*2.2,FXF.RET,1,.5,.64,.22,.3+f*.6,0)}
+ for(const q of G.mort){if(q.t<0)continue;const f=clamp(q.t/q.dur,0,1),rr=Math.min(SPL.MAX,q.rad*G.p.splash);fxA(q.x,3,q.y,T*.8,rr*2.2,rr*2.2,FXF.RET,1,.5,.64,.22,.3+f*.6,0)}
  if(G.weap.siphon){const p=G.p,R=(110+18*G.weap.siphon)*p.splash*(1+.2*mo('siR')),k=.34+.12*Math.sin(T*6);fxA(p.x,4,p.y,0,R*2.12,R*2.12,FXF.RING,1,1*k,.3*k,.82*k,.8,0);fxA(p.x,3.5,p.y,T*.25,R*2.1,R*2.1,FXF.HEX,1,1,.3,.82,.04,0)}
  for(const f of G.fire){const k=Math.min(1,f.t*1.5)*(f.t0?1-.3*clamp((1-f.t/f.t0-.25)/.75,0,1):1),fl=.85+.15*Math.sin(T*9+f.x*.3);fxU(f.x,3,f.y,f.x*.7+T*.5,f.r*2.5,f.r*2.5,FXF.FIRE,1,1*fl,.3*fl,.05,.34*k,1);if(FXQ()>=1&&(f.x*7.3%1+1)%1<.5)fxA(f.x,4,f.y,-f.y*.5-T*.9,f.r*1.4,f.r*1.4,FXF.FIRE,1,.5*k,.2*k,.03*k,.5,.12*k)}
  for(const v of G.vtx){const k=clamp(v.t/2.2,0,1),R=v.R;fxU(v.x,3,v.y,0,R*.8,R*.8,FXF.DISC,1,0,0,.02,.7*(1-k*.3));fxA(v.x,4,v.y,-T*4,R*1.9,R*1.9,FXF.SWIRL,1,.22,.15,.6,.7,.04);fxA(v.x,5,v.y,-T*7,R*1,R*1,FXF.SWIRL,1,.5,.38,.95,.8,.2)}}
@@ -6209,7 +6212,7 @@ function defDraw(p,dt){if(!G||!G.dfOn||p.hp<=0||G.state==='revive')return;const 
   else{const f=1-D.phx/(D.phxMax||1),n=12,lit=Math.floor(f*n);for(let i=0;i<n;i++){const a=-Math.PI/2+i*TAU/n,k=i<lit?.55:.09;fxA(p.x+Math.cos(a)*(p.r*1.5+14),2.5,p.y+Math.sin(a)*(p.r*1.5+14),0,5,5,FXF.DISC,1,c.r*k,c.g*k,c.b*k,1,0)}}}}
 const STROW={power:p=>[['All damage','×'+(p.dmg).toFixed(2),'×'+(p.dmg*1.15).toFixed(2)]],rate:p=>[['Fire rate','×'+p.rate.toFixed(2),'×'+(p.rate*1.14).toFixed(2)]],thrust:p=>[['Speed',Math.round(p.spd),Math.round(p.spd*1.09)]],
  afterburn:p=>[['Speed',Math.round(p.spd),Math.round(p.spd*1.12)],['Fire rate','×'+p.rate.toFixed(2),'×'+(p.rate*1.08).toFixed(2)]],plate:p=>[['Max hull',Math.round(p.maxHp),Math.round(p.maxHp*1.2)]],cap:p=>[['Max shields',Math.round(p.shMax),Math.round(p.shMax*1.2)]],
- demo:p=>[['Splash radius','×'+p.splash.toFixed(2),'×'+(p.splash*1.25).toFixed(2)]],split:p=>[['Gun shots',p.multi,p.multi+1]],core:p=>[['Gun pierce',p.pierce,p.pierce+1]],tractor:p=>[['Pickup range','×'+p.mag.toFixed(2),'×'+(p.mag*1.35).toFixed(2)]],
+ demo:p=>[['Splash radius','×'+p.splash.toFixed(2),'×'+Math.min(SPL.RUN,p.splash*1.25).toFixed(2)]],split:p=>[['Gun shots',p.multi,p.multi+1]],core:p=>[['Gun pierce',p.pierce,p.pierce+1]],tractor:p=>[['Pickup range','×'+p.mag.toFixed(2),'×'+(p.mag*1.35).toFixed(2)]],
  nano:p=>[['Hull repair',cvF(p.regen)+'/s',cvF(p.regen+p.maxHp*.01)+'/s']],
  recharge:p=>[['Shield recharge',cvF(p.shMax*p.shReg)+'/s',cvF(p.shMax*p.shReg*1.25)+'/s'],['Starts after',p.shDelay.toFixed(1)+'s',Math.max(1.5,p.shDelay-.4).toFixed(1)+'s']],
  leech:p=>[['Damage to shields',(p.leech*100).toFixed(1)+'%',((p.leech+.008)*100).toFixed(1)+'%']],

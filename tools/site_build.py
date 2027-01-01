@@ -123,9 +123,37 @@ def nav(active):
 </div></header>
 '''
 
+
+# ---- "Register now" ship offer (2027-01-01). A real, per-visitor deadline: the card appears once, counts down two minutes, and a sign-up
+# started before it ends is marked in localStorage (lf2-offer) so the game adds the ship to the new account (see enterUser in game.src.html).
+# When the time runs out the offer is gone on that device for 30 days. It is a corner card, never a full-screen pop-up. Signed-in pilots never see it.
+OFFER_SHIP = 'viper'
+OFFER_JS = r"""
+(()=>{try{if(!document.querySelector('[data-offer]')||document.documentElement.classList.contains('is-user'))return;
+const L=localStorage,K='lf2-offer-end',D=120000,now=()=>Date.now();let end=+L.getItem(K)||0,box=null,tm=0,on=0;
+if(L.getItem('lf2-offer'))return;if(end&&now()>=end){if(now()-end<2592e6)return;end=0}
+const ev=n=>{try{gtag('event',n,{ship:'__SHIP__'})}catch(_){}};
+const fmt=ms=>{const t=Math.max(0,Math.ceil(ms/1000));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-su]');if(a&&on&&now()<end)try{L.setItem('lf2-offer','__SHIP__|'+now())}catch(_){}},true);
+const tick=()=>{const left=end-now(),c=box&&box.querySelector('[data-oc]');if(left<=0){clearInterval(tm);on=0;if(box){box.querySelector('[data-ob]').innerHTML='<b style="display:block">The offer has ended.</b><span>You can still play free and buy the __NAME__ with credits you earn.</span>';const oa=box.querySelector('a');if(oa)oa.remove();setTimeout(()=>{box&&box.remove();box=null},6000)}ev('offer_expired');return}if(c)c.textContent=fmt(left)};
+const show=()=>{if(on||box)return;if(!end){end=now()+D;try{L.setItem(K,String(end))}catch(_){return}}if(now()>=end)return;on=1;
+box=document.createElement('aside');box.setAttribute('aria-label','Sign-up offer');box.id='offer';
+box.style.cssText='position:fixed;z-index:70;right:16px;bottom:16px;width:min(360px,calc(100vw - 24px));background:#120c28;border:1px solid rgba(255,201,74,.55);border-radius:16px;box-shadow:0 14px 40px rgba(0,0,0,.65);padding:14px;color:#e8e6ff;font-size:14.5px;line-height:1.45';
+if(matchMedia('(max-width:760px)').matches){box.style.right='12px';box.style.bottom='calc(max(12px,env(safe-area-inset-bottom)) + 74px)'}
+box.innerHTML='<button type="button" data-ox aria-label="Close offer" style="position:absolute;top:6px;right:8px;background:none;border:0;color:#a39bcc;font-size:22px;line-height:1;cursor:pointer;padding:6px">×</button>'
++'<div style="display:flex;gap:12px;align-items:center"><img src="/img/ship-__SHIP__.webp" alt="The __NAME__, a Loot Fleet __CLS__" width="96" height="66" style="width:96px;height:auto;flex:none">'
++'<div data-ob><b style="display:block;font-size:16px;color:#ffc94a">Free ship: the __NAME__</b><span>Create your free account in the next <b data-oc style="color:#fff;font-variant-numeric:tabular-nums">2:00</b> and the __NAME__ __CLS__ is added to your hangar. It normally costs __COST__ credits at pilot level __RANK__.</span></div></div>'
++'<a class="btn gold" href="/game#signup" data-su="offer" data-cta="offer-claim" style="display:flex;justify-content:center;margin-top:12px">Create account and claim</a>';
+document.body.appendChild(box);box.querySelector('[data-ox]').onclick=()=>{box.remove();box=null;ev('offer_close')};tick();tm=setInterval(tick,250);ev('offer_show')};
+setTimeout(show,7000);addEventListener('scroll',function f(){if(scrollY>innerHeight*.5){removeEventListener('scroll',f);show()}},{passive:true});
+}catch(_){}})();
+"""
+_OFFER_V = {'__SHIP__':OFFER_SHIP,'__NAME__':'Viper','__CLS__':'corvette','__COST__':'79,500','__RANK__':'3'}  # checked against SHIPS below
+OFFER_JS_FILLED = OFFER_JS
+for _k,_v in _OFFER_V.items(): OFFER_JS_FILLED = OFFER_JS_FILLED.replace(_k,_v)
 FOOT = f'''<footer><div class="wrap">
  <div><a class="logo" href="index.html"><img src="img/logo-68.webp" alt="" width="34" height="34" loading="lazy">LOOT <b>FLEET</b></a><p style="margin-top:10px;max-width:320px">A free neon space shooter you play in your browser. Build a fleet and take the galaxy.</p></div>
- <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="space-rpg-game.html">Space RPG game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="mobile-space-shooter.html">Mobile space shooter</a><a href="top-down-space-shooter.html">Top-down space shooter</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="3d-browser-game.html">3D browser game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="press.html">Press kit</a><a href="ai-game-development.html">Made with AI</a><a href="build-games-with-claude.html">Build games with Claude</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
+ <nav aria-label="Footer"><a href="game.html">Play free</a><a href="game.html#signup">Create account</a><a href="guides.html">Player guide</a><a href="space-shooter-game.html">Space shooter game</a><a href="spaceship-games.html">Spaceship game</a><a href="spaceship-upgrade-game.html">Spaceship upgrade game</a><a href="space-rpg-game.html">Space RPG game</a><a href="auto-shooter-game.html">Auto shooter game</a><a href="mobile-space-shooter.html">Mobile space shooter</a><a href="top-down-space-shooter.html">Top-down space shooter</a><a href="space-survivors.html">Survivors-like</a><a href="idle-space-game.html">Idle space game</a><a href="galaxy-conquest-game.html">Galaxy conquest</a><a href="games-like-vampire-survivors.html">Games like Vampire Survivors</a><a href="bullet-heaven-games.html">Bullet heaven</a><a href="roguelite-games.html">Roguelite</a><a href="shoot-em-up-games.html">Shoot 'em up</a><a href="space-battle-game.html">Space battle game</a><a href="free-space-games.html">Free space games</a><a href="browser-games-no-download.html">No-download browser game</a><a href="chromebook-games.html">Chromebook game</a><a href="3d-browser-game.html">3D browser game</a><a href="pc-games.html">PC game</a><a href="https://www.facebook.com/lootfleet" target="_blank" rel="noopener" data-cta="fb-footer">Facebook</a><a href="support.html">Support</a><a href="press.html">Press kit</a><a href="ai-game-development.html">Made with AI</a><a href="build-games-with-claude.html">Build games with Claude</a><a href="index.html#pro">Loot Fleet Pro</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@lootfleet.com">support@lootfleet.com</a></nav>
  <p style="width:100%;color:var(--dim2)">© 2026 Loot Fleet · lootfleet.com</p>
 </div></footer>
 <div class="sticky" id="sticky"><a class="btn ghost" href="game.html#login">Log in</a><a class="btn pri" href="game.html" data-cta="sticky">{I('play')}<span data-pt>Play free</span></a></div>
@@ -134,6 +162,7 @@ document.documentElement.classList.remove('no-js');
 document.addEventListener('click',e=>{{const a=e.target.closest('[data-cta]');if(a)try{{va('event',{{name:'cta_click',where:a.dataset.cta}});gtag('event','cta_click',{{where:a.dataset.cta,link_url:(a.getAttribute('href')||'').split('?')[0]}})}}catch(_){{}}
 const su=e.target.closest('a[data-su]');if(su)try{{localStorage.setItem('lf2-su-src',su.dataset.su+'|'+Date.now())}}catch(_){{}}}});
 {FOOT_WHO_JS}
+{OFFER_JS_FILLED}
 (()=>{{try{{const r=new URLSearchParams(location.search).get('ref');if(r&&/^[0-9a-f-]{{36}}$/i.test(r))localStorage.setItem('lfRef',r)}}catch(_){{}}}})();
 (()=>{{const b=document.getElementById('burger'),l=document.getElementById('links');if(b)b.onclick=()=>{{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',o)}};
 l&&l.addEventListener('click',e=>{{if(e.target.closest('a')){{l.classList.remove('open');b&&b.setAttribute('aria-expanded',false)}}}});
@@ -175,9 +204,9 @@ def _PILsize(img):
     from PIL import Image as _Im
     return _Im.open(os.path.join(OUT,'img',img)).size[0]
 
-def page(path, title, desc, active, body, extra=''):
+def page(path, title, desc, active, body, extra='', offer=False):
     with open(os.path.join(OUT, path), 'w') as f:
-        f.write(clean_links(head(title, desc, path, extra) + nav(active) + '<main id="main">' + fig_srcset(body) + '</main>' + FOOT))
+        f.write(clean_links(head(title, desc, path, extra) + nav(active) + '<main id="main"' + (' data-offer' if offer else '') + '>' + fig_srcset(body) + '</main>' + FOOT))
 
 def crumbs(name):
     """Visible breadcrumb trail; matches the BreadcrumbList JSON-LD on the same page."""
@@ -207,6 +236,8 @@ SHIPS = [  # key, name, class, rank, cost, color, signature
  ('leviathan','Leviathan','Supercarrier',30,7421300,'#c46bff','Torpedoes · fighters · broadsides'),
  ('vesper','Vesper','Hero ship',0,0,'#c9a6ff','Unlocked by conquering the Singularity'),
 ]
+_os=[x for x in SHIPS if x[0]==OFFER_SHIP][0]
+assert (_os[1],_os[2].lower(),f'{_os[4]:,}',str(_os[3]))==(_OFFER_V['__NAME__'],_OFFER_V['__CLS__'],_OFFER_V['__COST__'],_OFFER_V['__RANK__']), 'offer card text is out of step with SHIPS'
 def credits(n): return 'Starter ship' if n==0 else f'{n:,} credits'
 
 # ------------------------------------------------------------------ index
@@ -492,7 +523,7 @@ INDEX = f'''
 LD = '''<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Loot Fleet","url":"https://lootfleet.com/"},{"@type":"Organization","name":"Loot Fleet","url":"https://lootfleet.com/","logo":"https://lootfleet.com/icon-512.png","email":"support@lootfleet.com","sameAs":["https://www.facebook.com/lootfleet","https://lootfleet.itch.io/"]},{"@type":["VideoGame","WebApplication"],"name":"Loot Fleet","url":"https://lootfleet.com/","image":"https://lootfleet.com/img/og.jpg","description":"Free neon 3D space shooter game in the browser. Level up mid-fight, loot rare parts in ten tiers, fly 21 spaceships, conquer a live 720-system galaxy and battle in a five-pilot arena.","genre":["Space shooter","Action RPG","Action roguelite","Survivors-like","Idle"],"gamePlatform":["Web browser","PC","Mac","Chromebook","iOS","Android"],"operatingSystem":"Any (web browser)","applicationCategory":"GameApplication","playMode":["SinglePlayer","MultiPlayer"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":["https://apps.apple.com/app/lootfleet-idle-space-rpg/id6785651473","https://play.google.com/store/apps/details?id=com.lootfleet.app","https://lootfleet.itch.io/loot-fleet","https://www.facebook.com/lootfleet"]},{"@type":"VideoObject","name":"Loot Fleet gameplay","description":"Gameplay of the free 3D space shooter Loot Fleet: combat with the damage meter, a level-up, a boss fight and the galaxy map.","thumbnailUrl":"https://lootfleet.com/img/hero-poster.jpg","contentUrl":"https://lootfleet.com/media/gameplay.mp4","uploadDate":"2026-12-15","duration":"PT30S"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is Loot Fleet free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every sector, all 21 hangar ships, the galaxy and the Arena are free to play. Loot Fleet Pro is an optional subscription that speeds up progress; it never changes ship stats, so Arena fights stay even."}},{"@type":"Question","name":"Do I need to download anything?","acceptedAnswer":{"@type":"Answer","text":"No. Loot Fleet runs in any modern browser on desktop, tablet or phone."}},{"@type":"Question","name":"Can I play on my phone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drag anywhere to steer, tap the round button for your skill, and pinch to zoom."}},{"@type":"Question","name":"Is there an iPhone or Android app?","acceptedAnswer":{"@type":"Answer","text":"Yes, both: Loot Fleet is on the App Store for iPhone and iPad, and on Google Play for Android. Your account and progress carry over between the apps and the browser."}},{"@type":"Question","name":"Does it work on a Chromebook or school laptop?","acceptedAnswer":{"@type":"Answer","text":"Yes. Loot Fleet runs in Chrome on any Chromebook, with no download or install."}},{"@type":"Question","name":"What kind of game is Loot Fleet?","acceptedAnswer":{"@type":"Answer","text":"A top-down 3D space shooter in the survivors-like (bullet heaven) style: you steer, your weapons fire on their own, and every level-up offers upgrade cards. It adds an 18-world campaign, ten loot tiers, 21 ships, an idle auto-farm and a galaxy conquest map."}},{"@type":"Question","name":"Do I need an account?","acceptedAnswer":{"@type":"Answer","text":"Not for your first flight: tap Play and you are in the air. To keep playing in the browser after that, create a free account with Google, Apple or email. It takes a few seconds and everything you earned comes with you. In the iPhone and Android apps the account is optional."}}]}]}</script>'''
 page('index.html','Loot Fleet: Free 3D Space Shooter Game, Play Online (No Download)',
  'Play Loot Fleet free: a neon 3D space shooter in your browser. Level up mid-fight, loot rare parts and fly 21 ships. No download; also on iPhone and Android.',
- '', INDEX, LD.replace('"@graph":[','"@graph":['+''.join(_json.dumps(x)+',' for x in vid_ld()),1))
+ '', INDEX, LD.replace('"@graph":[','"@graph":['+''.join(_json.dumps(x)+',' for x in vid_ld()),1), offer=True)
 
 # ------------------------------------------------------------------ guide
 ship_rows = ''.join(f'<tr><td><b style="color:{c}">{n}</b></td><td class="m">{cl}</td><td class="m">{r}</td><td class="m">{credits(cost)}</td><td class="m">{sig}</td></tr>' for k,n,cl,r,cost,c,sig in SHIPS)
@@ -1256,7 +1287,38 @@ for k,name,title,desc,h1,lead,img,alt,secs,faqs in LANDS:
       {'@type':'WebPage','name':title,'url':f'{SITE}/{k}','description':desc,'isPartOf':{'@type':'WebSite','name':'Loot Fleet','url':SITE+'/'},'about':{'@type':'VideoGame','name':'Loot Fleet','url':SITE+'/'}},
       {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'},{'@type':'ListItem','position':2,'name':name,'item':f'{SITE}/{k}'}]},
       {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':a}} for q,a in faqs]}]}
-    page(k+'.html', title, desc, '', land_html(k,name,h1,lead,img,alt,secs,faqs), '<script type="application/ld+json">'+_json.dumps(ld)+'</script>')
+    page(k+'.html', title, desc, '', land_html(k,name,h1,lead,img,alt,secs,faqs), '<script type="application/ld+json">'+_json.dumps(ld)+'</script>', offer=True)
+
+# ------------------------------------------------------------------ PC / general gaming landing pages (tools/pc_lands.py)
+# Hub: /pc-games (linked from the footer) lists the rest; every page in the group links to the others through its side menu.
+# These pages ask for the account first: the main button opens sign-up, "Play first" is the second choice.
+import sys as _sys0; _sys0.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pc_lands import PC_LANDS
+PC_LINKS = [(k,n) for k,n,*_ in PC_LANDS]
+def _notag(x): return _re.sub(r'<[^>]+>','',x)
+def pc_hub_html():
+    items=''.join(f'<li><a href="{k}.html"><b>{n}</b></a>: {_notag(d)}</li>' for k,n,t,d,*_ in PC_LANDS if k!='pc-games')
+    return f'<h2>More ways to look at it</h2><p>The same game answers a lot of different searches. Each page below looks at it from one angle.</p><ul>{items}</ul>'
+def pc_land_html(k, name, h1, lead, img, alt, secs, faqs):
+    from PIL import Image as _Im
+    _W,_H=_Im.open(os.path.join(OUT,'img',img)).size
+    toc = '<nav class="toc" aria-label="Play on PC"><b style="display:block;margin-bottom:8px;color:var(--dim2)">Play on PC</b>' + ''.join('<a href="%s.html"%s>%s</a>' % (kk, ' aria-current="page"' if kk==k else '', nn) for kk,nn in PC_LINKS) + '<a href="guides.html">Player guide</a><a href="index.html">Loot Fleet home</a></nav>'
+    body = ''.join(f'<h2>{t}</h2><p>{p}</p>' for t,p in secs)
+    fq = ''.join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)
+    _sm=_small(img); srcset=f' srcset="img/{_sm} 800w, img/{img} {_W}w" sizes="(max-width: 900px) 100vw, 760px"' if _sm else ''
+    extra=pc_hub_html() if k=='pc-games' else ''
+    def cta(pos): return (f'<div class="acts" style="display:flex;gap:12px;flex-wrap:wrap;margin:22px 0"><a class="btn gold lg" href="game.html#signup" data-cta="pc-{k}-signup-{pos}" data-su="pc-{k}">Create free account</a>'
+        f'<a class="btn ghost lg" href="game.html" data-cta="pc-{k}-play-{pos}">{I("play")}Play first, no account</a></div>' + su_row(f'pc-{k}', 'One tap with'))
+    crumb = crumbs(name) if k=='pc-games' else f'<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Loot Fleet</a><span aria-hidden="true">/</span><a href="pc-games.html">PC game</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>'
+    return (f'<div class="wrap doc">{toc}<article class="prose">\n{crumb}<span class="kick">{name} · Free · No download</span><h1>{h1}</h1><p class="lead">{lead}</p>{cta("top")}\n'
+            f'<div class="shot"><img src="img/{img}"{srcset} alt="{alt}" width="{_W}" height="{_H}" loading="eager" fetchpriority="high"></div>\n'
+            f'{body}{extra}{cta("end")}<h2>Questions</h2><div class="faq" style="margin:14px 0 0">{fq}</div></article></div>')
+for k,name,title,desc,h1,lead,img,alt,secs,faqs in PC_LANDS:
+    ld = {'@context':'https://schema.org','@graph':[
+      {'@type':'WebPage','name':title,'url':f'{SITE}/{k}','description':desc,'isPartOf':{'@type':'WebSite','name':'Loot Fleet','url':SITE+'/'},'about':{'@type':'VideoGame','name':'Loot Fleet','url':SITE+'/'}},
+      {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'Loot Fleet','item':SITE+'/'}]+([{'@type':'ListItem','position':2,'name':'PC game','item':f'{SITE}/pc-games'}] if k!='pc-games' else [])+[{'@type':'ListItem','position':(3 if k!='pc-games' else 2),'name':name,'item':f'{SITE}/{k}'}]},
+      {'@type':'FAQPage','mainEntity':[{'@type':'Question','name':q,'acceptedAnswer':{'@type':'Answer','text':_notag(a)}} for q,a in faqs]}]}
+    page(k+'.html', title, desc, '', pc_land_html(k,name,h1,lead,img,alt,secs,faqs), '<script type="application/ld+json">'+_json.dumps(ld)+'</script>', offer=True)
 
 # ------------------------------------------------------------------ press kit (/press)
 # A plain fact sheet for journalists, directories, YouTubers and anyone writing about the game, so they can
@@ -1459,7 +1521,7 @@ page(_CG_HUB['slug']+'.html', _CG_HUB['title'], _CG_HUB['desc'], '', _cg_hub, _c
 # sitemap + robots
 from datetime import date as _d
 _today=_d.today().isoformat()
-_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[('support',0.5,'monthly'),('press',0.4,'monthly'),('ai-game-development',0.6,'monthly'),('build-games-with-claude',0.6,'monthly')]+[(g['slug'],0.5,'monthly') for g in _CG]+[('delete-account',0.3,'yearly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
+_urls=[('',1.0,'weekly'),('game',0.9,'weekly'),('guides',0.8,'monthly')]+[(k,0.8,'monthly') for k,_ in LAND_LINKS]+[(k,0.7,'monthly') for k,_ in PC_LINKS]+[('support',0.5,'monthly'),('press',0.4,'monthly'),('ai-game-development',0.6,'monthly'),('build-games-with-claude',0.6,'monthly')]+[(g['slug'],0.5,'monthly') for g in _CG]+[('delete-account',0.3,'yearly'),('privacy',0.3,'yearly'),('terms',0.3,'yearly')]
 # lastmod moves only when a page's HTML changes (hashes kept in tools/lastmod.json)
 import hashlib as _h
 _lmf=os.path.join(os.path.dirname(os.path.abspath(__file__)),'lastmod.json')
@@ -1487,7 +1549,7 @@ def _txt(x): return _re.sub(r'\s*\(see [^)]*\)','',_html.unescape(_re.sub(r'<[^>
 _home=open(os.path.join(OUT,'index.html'),encoding='utf-8').read()
 _gl=_re.search(r'<section id="glance">(.*?)</section>',_home,_re.S)
 _rows=_re.findall(r'<th scope="row">(.*?)</th><td>(.*?)</td>',_gl.group(1),_re.S) if _gl else []
-_ld={k:(t,d) for k,n,t,d,*_ in LANDS}
+_ld={k:(t,d) for k,n,t,d,*_ in LANDS+PC_LANDS}
 _llms=('# Loot Fleet\n\n> Loot Fleet is a free 3D space shooter you play in the browser (no download) or in the phone apps. '
   'You steer and dodge while your weapons fire on their own, pick upgrade cards each level, bring loot home and fight for systems on a shared galaxy map.\n\n'
   + ''.join(f'- {_txt(a)}: {_txt(b)}\n' for a,b in _rows) +
@@ -1497,7 +1559,7 @@ _llms=('# Loot Fleet\n\n> Loot Fleet is a free 3D space shooter you play in the 
   f'- [Press kit]({SITE}/press): fact sheet, descriptions, screenshots, video and official links\n'
   f'- [Made with AI]({SITE}/ai-game-development): how a developer who can\'t code built Loot Fleet with AI, and 10 steps to make your own game\n'
   f'- [Build games with Claude]({SITE}/build-games-with-claude): guides with real Loot Fleet releases: core loop, balance, phones and app stores, accounts and saves, prompts that worked\n\n## What kind of game it is\n\n'
-  + ''.join(f'- [{_txt(_ld[k][0]).split(" · ")[0]}]({SITE}/{k}): {_txt(_ld[k][1])}\n' for k,_ in LAND_LINKS) +
+  + ''.join(f'- [{_txt(_ld[k][0]).split(" · ")[0]}]({SITE}/{k}): {_txt(_ld[k][1])}\n' for k,_ in LAND_LINKS+PC_LINKS) +
   f'\n## Optional\n\n- [Privacy policy]({SITE}/privacy)\n- [Terms]({SITE}/terms)\n- Contact: support@lootfleet.com\n')
 open(os.path.join(OUT,'llms.txt'),'w',encoding='utf-8').write(_llms)
 print('seo pages built', len(LANDS))

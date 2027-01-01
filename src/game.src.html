@@ -1432,7 +1432,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.29.3';
+const LF_BUILD='2.29.4';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -1610,6 +1610,11 @@ async function enterUser(user){try{if(!sessionStorage.getItem('lf2-ga-auth')){se
  let pick=cloud&&local?(stale?cloud:sync&&sync.rev!=null?(sync.rev===AUTH.rev&&(local.lvl||1)>=(cloud.lvl||1)?local:cloud):(weight(local)>weight(cloud)?local:cloud)):(cloud||local);
  if(!pick){const g=loadLocal(GUEST_KEY);if(weight(g)>weight(normalize(null))+1){pick=g;note='Fleet saved. It now follows your account to any device.'}}
  S=normalize(pick);AUTH.ready=true;if(!S.callsign)S.callsign=cleanName(meta.full_name||meta.name||(AUTH.email.split('@')[0]))||'Pilot';ensureStarter();
+ // Site welcome offer (2.29.4): a visitor who took the timed "register now" offer on lootfleet.com gets the Viper with a new account.
+ // The site writes lf2-offer = 'viper|<device time>' when the offer is taken before its countdown ends. It counts once, for an account
+ // made within the hour, and only if the ship is not owned yet. Device time is compared with device time (Date here is the server clock).
+ try{const[ok,ot]=(localStorage.getItem('lf2-offer')||'').split('|');if(ok){localStorage.removeItem('lf2-offer');const dn=globalThis.Date.now(),age=Date.now()-new Date(user.created_at).getTime();
+  if(ok==='viper'&&SHIPS.viper&&!S.fleet.viper&&dn-(+ot||0)<36e5&&dn-(+ot||0)>-6e4&&age<36e5){S.fleet.viper={up:{}};note='Welcome gift: the Viper corvette is in your hangar.';track('offer_ship',{ship:'viper'})}}}catch(_){}
  persist();clearTimeout(AUTH.pushT);await pushSave();await Promise.race([tSync(true),new Promise(r=>setTimeout(r,3500))]);hideLogin();galInit();galWelcome();enterGame();if(note)toastMenu(note);try{const gt=+localStorage.getItem('lf2-gate')||0;localStorage.removeItem('lf2-gate');if(gt&&Date.now()-gt<18e5)track('gate_passed',{runs:S.st.runs})}catch(_){}if(S.tutDone&&S.st.runs<=2&&!S.hintro&&!needPick())setTimeout(hintroStart,1500);if(SES.note){const n=SES.note;SES.note='';setTimeout(()=>toastMenu(n),1500)}pushLB();fetchPro();refSync();bmFetch().then(()=>{bmReturn();bmWant()});if(NATIVE)iapRefresh(true)}
 function toastMenu(t){let box=$('mts');if(!box){box=document.createElement('div');box.id='mts';box.setAttribute('role','status');box.setAttribute('aria-live','polite');document.body.appendChild(box)}
  for(const c of box.children)if(c.textContent===t)return;while(box.children.length>=3)box.firstChild.remove();const d=document.createElement('div');d.className='mtoast';d.textContent=t;box.appendChild(d);setTimeout(()=>d.remove(),4200)}

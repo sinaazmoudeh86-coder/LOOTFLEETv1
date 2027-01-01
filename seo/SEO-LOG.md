@@ -694,3 +694,10 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 - Watch: /space-shooter-game position (28.9 last 7 days) and any "controller" / "gamepad" queries; /spaceship-upgrade-game vs 7.2. If the gamepad ever learns to pick upgrade cards, update both texts (and a controller page becomes honest).
 - Note: two scheduled runs overlapped again this hour (the 11:40 "no change" entry is the other one).
 - Daily report: due on the first run after 13:00 CST.
+
+## 2027-01-01 (hourly run, 12:40 CST)
+- Data: reused today's GSC/GA4 pull (10:40 entry). No Chrome work needed (no new or changed URLs).
+- Shipped (body copy only, no titles/metas touched): the fact lists still stopped at game 2.26. "31 pilots to collect" (PLP in src/game.src.html has 31) added to the Content row of the homepage "At a glance" table, the press-kit fact sheet and feature list, and so llms.txt (built from the table). Sitemap lastmod for / and /press moved to 2027-01-01.
+- v2-launch: nothing ported (2.8.x has no pilots).
+- Left alone: the page-2 pages (/free-space-games, /shoot-em-up-games, /space-shooter-game) were all edited in the last four days; wait for the recrawl. The /game noscript list (tools/build_game.py) does not name pilots yet; add it with the next game build rather than rebuilding game.html for copy alone.
+- Daily report: due on the first run after 13:00 CST.

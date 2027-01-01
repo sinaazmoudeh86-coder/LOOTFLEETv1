@@ -738,3 +738,6 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 
 ## 2027-01-01 (hourly run, 14:40 CST)
 - No change shipped. Reused today's GSC/GA4 pull (10:40 entry); daily report already sent at 13:50. Audit script over all 54 sitemap pages, including the 20 PC pages from 13:30 (title and meta length, canonical, one h1, JSON-LD parses, no duplicate titles or metas, inbound links): clean except /terms meta (166 characters) and the known 71-character title on /claude-game-backend-guide (leave until 2027-01-07). Homepage hero video checked after commit 9c0568c: preload="none", poster preloaded, so no page-speed cost. Every ranking page and all new pages were edited or created in the last four days, so more edits now would be churn. Main deploy fa00a03 healthy (Vercel success).
+
+## 2027-01-01 (hourly run, 15:40 CST)
+- No change shipped. Reused today's GSC/GA4 pull (10:40 entry); daily report already sent at 13:50. No commits on main since the 14:40 entry, so its audit of all 54 pages still stands; every ranking page and every new page was edited or created in the last four days, so further edits before a recrawl would be churn. Main deploy 5bfff21 healthy (Vercel success). Next useful step: tomorrow's fresh GSC/GA4 pull (check /3d-browser-game and the 20 PC pages for indexing).

@@ -52,8 +52,8 @@
   "sha": "1877fb1d4fa36f6a7a851f5a36c9510fed2a420e3e48ab195f6c47bf2f74efd1"
  },
  "free-space-games": {
-  "date": "2026-12-31",
-  "sha": "a56f2c6a0781107ee5a71df5278e14ee367dc5eb4a5b9e7f612add04d504e8da"
+  "date": "2027-01-01",
+  "sha": "dc08acdd1cdf8ef24adff02e9e7c24aabd759ea3f792e5f851560fad13564716"
  },
  "galaxy-conquest-game": {
   "date": "2026-12-31",
@@ -61,7 +61,7 @@
  },
  "game": {
   "date": "2027-01-01",
-  "sha": "a5153073a5a2de14526b6c1b396b9033f8b131084155ba70ea584cfdc5d33bb6"
+  "sha": "d6fabda4c083d5487118924406491448e27dcbb17eeb1d9261b48a8039718c96"
  },
  "games-like-vampire-survivors": {
   "date": "2026-12-31",

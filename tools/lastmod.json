@@ -61,7 +61,7 @@
  },
  "game": {
   "date": "2027-01-01",
-  "sha": "d6fabda4c083d5487118924406491448e27dcbb17eeb1d9261b48a8039718c96"
+  "sha": "91938d576d4ede4b6503e3f54defd70bf94b722f57be9398b4c57f7275dad957"
  },
  "games-like-vampire-survivors": {
   "date": "2026-12-31",
@@ -69,7 +69,7 @@
  },
  "guides": {
   "date": "2027-01-01",
-  "sha": "3e034f3c2b4c925a33ebc14630885557cbebd0f068f68948fa17b75a84067fed"
+  "sha": "7cea0eace14da3498a3b1c74e20a0c0d2d873b574a0de37c3d7efa17849eb2a6"
  },
  "idle-space-game": {
   "date": "2026-12-31",
@@ -104,8 +104,8 @@
   "sha": "551b713af276d042dba8c199dc514c53477291f3448897f42eee18ab2a9f34db"
  },
  "space-shooter-game": {
-  "date": "2026-12-31",
-  "sha": "47e4609eaddb151e270f7aa06a05486390683673dccef254e1ed246c092851b9"
+  "date": "2027-01-01",
+  "sha": "31ba6bebd6aaed4e123dacbfa5e7b575278c5133f0597e2bbd08469e977f5f8e"
  },
  "space-survivors": {
   "date": "2026-12-31",
@@ -116,8 +116,8 @@
   "sha": "583fd5b2250f87808c7e24198248f79b43f8554fc30f276d8741fa1979ee2db3"
  },
  "spaceship-upgrade-game": {
-  "date": "2026-12-31",
-  "sha": "c0efd9116a3dd04bf434dc2e0621312bd9c6d20283cae561fd10c88decfce330"
+  "date": "2027-01-01",
+  "sha": "ec7b59fb1a5783dc109a746c1aa7f042a4902650c57db348877f4512cfdb650e"
  },
  "support": {
   "date": "2026-12-31",

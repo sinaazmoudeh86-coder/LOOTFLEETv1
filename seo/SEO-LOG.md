@@ -776,3 +776,6 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 - No change shipped. Every page with impressions was edited in the last five days and the data above still predates most of those edits, so another edit now would be churn, not improvement. Known leftover: /terms meta is 166 characters (legal page, no search value; not worth a deploy alone, fold into the next site build). Main deploy 35344cf healthy (Vercel success).
 - Watch: /shoot-em-up-games (19.3, still sliding; first candidate for a title/meta test once its 12-28 expansion has been recrawled, not before 01-04); /free-space-games (16.4) after the Flash section; indexing of /3d-browser-game and the PC group.
 - Daily report: due on the first run after 13:00 CST today.
+
+## 2027-01-02 (hourly run, 01:40 CST)
+- No change shipped. Reused today's GSC/GA4 pull (00:40 entry). No commits on main since that entry, so the 14:40 audit of all 54 pages and the 22:40 guide fix still stand; every page with impressions was edited in the last five days and the data predates most of those edits, so further edits before a recrawl would be churn. Main deploy c9da243 healthy (Vercel success). Next: /shoot-em-up-games title/meta test not before 01-04; daily report on the first run after 13:00 CST.

@@ -270,24 +270,11 @@ h3.sh .mut{letter-spacing:0;font-weight:400}
 .bars{display:grid;grid-template-columns:20px 92px 1fr;gap:5px 8px;align-items:center;font-size:13px;color:var(--dim);margin-top:10px}
 .bars>div{height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}.bars>div i{display:block;height:100%}
 
-.tiH{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font:800 13px/1 inherit;letter-spacing:3px;color:#ffd36a}
-.tiH em{font-style:normal;font-weight:600;letter-spacing:0;color:var(--mut,#9a93c0);font-size:12px}
-.tic{position:relative;overflow:hidden;border:1px solid color-mix(in srgb,var(--tc) 55%,transparent);background:radial-gradient(120% 90% at 80% 0%,color-mix(in srgb,var(--tc) 22%,transparent),transparent 60%),linear-gradient(160deg,#120c26,#0a0718);margin-bottom:12px}
-.tic::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--tc) 35%,transparent),transparent 30%);animation:tiSpin 9s linear infinite;opacity:.35;pointer-events:none}
-.tic.t3::before{background:conic-gradient(from 0deg,#ff3d5e55,#fff06a55,#3df0ff55,#ff5ad855,#ff3d5e55);opacity:.28}
 @keyframes tiSpin{to{transform:rotate(360deg)}}
-.tic>*{position:relative}
-.tic .tit{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.tic .tit b{font-size:22px;letter-spacing:1px;color:var(--tc);text-shadow:0 0 14px var(--tc)}
-.tic .tit span{font:800 11px/1 inherit;letter-spacing:2px;color:#ffd36a}
-.tic canvas.thumb{width:100%;height:auto;max-height:170px;object-fit:contain}
-.tic ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.5;color:#d8d3f0}
 .treq{display:grid;gap:6px;margin-top:10px;font-size:13px}
 .treq>div{display:flex;align-items:center;gap:8px}
 .treq .ok{color:#7dff6a}.treq .no{color:#ff6a8a}
 .tbar{height:6px;border-radius:9px;background:#221c44;overflow:hidden;flex:1}.tbar i{display:block;height:100%;background:linear-gradient(90deg,var(--tc),#fff)}
-.tic .ft{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
-@media (prefers-reduced-motion:reduce){.tic::before{animation:none}}
 
 .ingI{color:#9ff3ff;font-weight:900;margin-right:2px}
 .ncC,.ncF{border-color:color-mix(in srgb,var(--rc,#9ff3ff) 45%,transparent)}
@@ -1481,7 +1468,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.29.5';
+const LF_BUILD='2.29.6';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -3749,7 +3736,6 @@ function capRender(){const el=$('capM'),sc=el.querySelector('.capC'),top=sc?sc.s
  <h3 class="sh">COMPONENTS</h3><div class="cfG">${grid}</div>
  ${fold('imp','WHAT SHE CAN DO','',`<ul class="cfF">${SHIPS.imperion.feats.map(f=>`<li>${f}</li>`).join('')}</ul>${statBars('imperion')}`)}</div>`;
  const q=el.querySelector('.capC');if(q)q.scrollTop=top}
-function capCard(){const n=capParts(),c=capMine(),own=S.fleet.imperion,s=SHIPS.imperion;return`<div class="card2 capT" data-cap="open" role="button" tabindex="0"><small>SUPER TITAN · EARNED, NEVER SOLD</small><b>Imperion</b><canvas class="thumb hq" data-k="imperion" width="480" height="300" aria-label="Imperion preview"></canvas><p>${s.desc}</p><div class="tbar"><i style="width:${own?100:n/2.5}%"></i></div><div class="capTf"><span>${own?'In your fleet':c?`${n}/250 components`:'Needs a Capitol City'}</span>${own?S.ship==='imperion'?`<span class="ok">${I('check')}Flying</span>`:'<button class="btn p" data-fly="imperion">Fly this titan</button>':`<button class="btn g" data-cap="open">${c?'Open the Forge':'How to get it'}</button>`}</div></div>`}
 function capArm(k){if(CAP.arm===k){CAP.arm=null;return true}CAP.arm=k;setTimeout(()=>{if(CAP.arm===k){CAP.arm=null;if(!G)renderMenu();if(!$('capM').classList.contains('hide'))capRender()}},4000);if(!$('capM').classList.contains('hide'))capRender();else renderMenu();return false}
 document.addEventListener('click',e=>{const t=e.target;if(t.id==='capM'){capClose();return}const q=t.closest('[data-gsel2]');if(q){capClose();goSystem(q.dataset.gsel2);return}
  const b=t.closest('[data-cap]');if(!b||b.disabled||t.closest('[data-fly]'))return;const a=b.dataset.cap;e.preventDefault();
@@ -4333,7 +4319,7 @@ const seasonOn=()=>!newP(4);
 const titanTab=()=>!newP(8)||TITANS.some(k=>S.fleet[k])||!!S.fleet.imperion;
 const marketTab=()=>!newP(8)||BMK.some(k=>S.fleet[k]);
 function opensCheck(){if(G||!S.tutDone)return;const now={s:seasonOn()?1:0,h:titanTab()&&marketTab()?1:0},was=S.opn;S.opn=now;if(!was)return;
- if(now.s&&!was.s)toastMenu('New in Missions: Tour of Duty, a season track full of rewards.');if(now.h&&!was.h)toastMenu(`New in Fleet: the Titan yard${bmShop()?' and the Market':''}.`)}
+ if(now.s&&!was.s)toastMenu('New in Missions: Tour of Duty, a season track full of rewards.');if(now.h&&!was.h)toastMenu(`New in Fleet: Titans in the Shipyard${bmShop()?', and the Market':''}.`)}
 // how many different days this pilot has played; a pilot with ten flights behind them is no newcomer
 function visitDay(){const d=today();if(S.vDay===d)return;S.vN=S.vN==null?((S.st.runs||0)>=10?3:1):S.vN+1;S.vDay=d;save()}
 // The first days: the hangar greets a new pilot with the day's Starter Path reward. The Pro offer waits until the third day.
@@ -4896,7 +4882,7 @@ const PATCH={id:'2.29',ver:'2.29',date:'January 1, 2027',go:['pilot','See my cre
  {k:'Rarities',ic:'star',img:'img/dc/pilots-rar.jpg',h:'Trade up to something rarer',p:'The same pilot gets stronger at every rarity. Trade spare pilots for a random one of the next rarity.',
   g:()=>`<div class="pnL"><p>${I('crown')}<span><b>Cosmic is 1 in 100 million.</b> All the odds are on the Pilots page.</span></p><p>${I('check')}<span><b>Your active pilot is never traded.</b></span></p></div>`},
  {k:'Bigger ships',ic:'fleet',img:'img/dc/ships-226.jpg',h:'The fleet just got bigger',p:'Every ship is larger, and the later ones are more than twice their old size. You are not easier to hit.'},
- {k:'Titans',ic:'crown',img:'img/dc/titans-226.jpg',h:'Titans tower over everything',p:'Aurelion, Nyxara and Omnarch are almost twice the size they were.'}]};
+ {k:'Titans',ic:'crown',img:'img/dc/titans-226.jpg',h:'Titans tower over everything',p:'Aurelion, Nyxara and Omnarch are almost twice the size they were. Find them in the Shipyard.'}]};
 const PN={i:0,on:0,x:null};
 function patchOpen(i){if(!PATCH||G)return;PN.on=1;PN.i=i||0;S.patch=PATCH.id;save();$('patchM').innerHTML=`<div class="pnC0"><div class="pnTop"><div><small>WHAT'S NEW · ${PATCH.date.toUpperCase()}</small><b>Update ${PATCH.ver}</b></div><button class="dayX" data-pn="x" aria-label="Close">✕</button></div><div class="pnTabs" role="tablist">${PATCH.slides.map((s,j)=>`<button role="tab" data-pn="${j}">${I(s.ic)}<span>${s.k}</span></button>`).join('')}</div><div class="pnS" id="pnS"></div><div class="pnNav"><button class="btn" data-pn="prev">Back</button><span id="pnN"></span><button class="big pri" data-pn="next" id="pnGo"></button></div></div>`;
  $('patchM').classList.remove('hide');pnGo(PN.i);track('patch_open',{v:PATCH.id})}
@@ -5059,25 +5045,26 @@ function showCo(){if(!coOpen())return;const el=$('coS'),ck=coKey(),ps=SHIPS[S.sh
 $('coS').addEventListener('click',e=>{const r=e.target.closest('[data-cpk]'),b=e.target.closest('[data-cpact]');if(!r&&!b)return;if(r)coSet(r.dataset.cpk);else if(b.dataset.cpact==='clr')coSet(null);$('coS').classList.add('hide');save();if(!G)renderMenu()});
 $('tag').addEventListener('click',e=>{if(e.target.closest('[data-cp]')&&!G)showCo()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('coS').classList.contains('hide')){$('coS').classList.add('hide');save();if(!G)renderMenu()}});
-// ---- Fleet tab: My ships | Shipyard | Titans ----
-// Three pages under one sticky bar, so the ships a pilot owns, the ships for sale and the Titan yard never share a scroll.
+// ---- Fleet tab: Ships | Pilots | Shipyard | Market ----
+// Three pages under one sticky bar, so the ships a pilot owns and the ships still to get never share a scroll.
 //   My ships: a rail of owned hulls (flying first, copilot second, the rest by power) and one card for the selected ship. Its two
 //             decisions are always in view: fly it, or put it on the wing. That ship's upgrades follow.
 //   Shipyard: ships not owned yet as compact rows, the ones the pilot can buy now first. Tap a row to open it.
-//   Titans:   the Titan yard.
+//             The Titans are its last section, in the same rows (titanRows).
 // FLV.seg is the page; it follows S.view when something outside the tab changes the viewed ship (FLV.for remembers which ship it was set for).
 const FLV={seg:null,for:null,det:false,yx:true,rx:0};
-const flSegOf=k=>S.fleet[k]?'own':isBM(k)?(bmShop()?'bm':'own'):SHIPS[k]&&SHIPS[k].titan?'titan':'yard';
+const flSegOf=k=>S.fleet[k]?'own':isBM(k)?(bmShop()?'bm':'own'):'yard';
 const flLock=k=>{const s=SHIPS[k];return s.hero?!heroOpen(k):S.lvl<s.rank||!!(s.art&&(S.ar?S.ar.rt:0)<s.art)};
 const flLockWhy=k=>{const s=SHIPS[k];return s.hero?'Conquer the Singularity':s.art&&(S.ar?S.ar.rt:0)<s.art?arBadge(s.art,15)+' '+rtName(s.art)[1]+' arena rank':'Pilot Lv '+s.rank};
 const flCanBuy=k=>!S.fleet[k]&&!flLock(k)&&(SHIPS[k].hero||S.cr>=SHIPS[k].cost);
 function tabFleet(){
  if(!SHIPS[S.view])S.view=S.ship;
- if(!FLV.seg||FLV.for!==S.view){FLV.seg=flSegOf(S.view);FLV.for=S.view;FLV.yx=true}
+ if(!FLV.seg||FLV.for!==S.view){FLV.seg=flSegOf(S.view);FLV.for=S.view;FLV.yx=true;if(FLV.seg==='yard'&&SHIPS[S.view].titan)setTimeout(yardSee,60)}
+ if(FLV.seg==='titan')FLV.seg='yard';
  const nOwn=Object.keys(S.fleet).filter(k=>SHIPS[k]).length,buy=SHIPK.some(flCanBuy);
  if(FLV.seg==='bm'&&!bmShop())FLV.seg='own';if(FLV.seg==='bm'&&!S.bmSeen){S.bmSeen=1;save()}
- const tabs=[['own','fleet','Ships',''],['pil','pilot','Pilots',plFree()?'<span class="dot nw" aria-label="a free box"></span>':''],['yard','cred','Shipyard',buy?'<span class="dot nw" aria-label="a ship you can buy"></span>':''],...(titanTab()||FLV.seg==='titan'?[['titan','star','Titans','']]:[]),...(bmShop()&&(marketTab()||FLV.seg==='bm')?[['bm','venom','Market',S.bmSeen?'':'<span class="dot nw" aria-label="new"></span>']]:[])],seg=FLV.seg;
- return`<div class="cmdSub flSeg" role="tablist" aria-label="Fleet pages">${tabs.map(([id,ic,n,x])=>`<button role="tab" class="${seg===id?'on':''}" aria-selected="${seg===id}" data-fseg="${id}">${I(ic)}${n}${x}</button>`).join('')}</div>`+(seg==='pil'?flPilots():seg==='yard'?flYard():seg==='titan'?`<div style="margin-top:4px">${capCard()}${titanCards()}</div>`:seg==='bm'?flBM():flMine())}
+ const tabs=[['own','fleet','Ships',''],['pil','pilot','Pilots',plFree()?'<span class="dot nw" aria-label="a free box"></span>':''],['yard','cred','Shipyard',buy||TITANS.some(titanUp)?'<span class="dot nw" aria-label="a ship you can get"></span>':''],...(bmShop()&&(marketTab()||FLV.seg==='bm')?[['bm','venom','Market',S.bmSeen?'':'<span class="dot nw" aria-label="new"></span>']]:[])],seg=FLV.seg;
+ return`<div class="cmdSub flSeg" role="tablist" aria-label="Fleet pages">${tabs.map(([id,ic,n,x])=>`<button role="tab" class="${seg===id?'on':''}" aria-selected="${seg===id}" data-fseg="${id}">${I(ic)}${n}${x}</button>`).join('')}</div>`+(seg==='pil'?flPilots():seg==='yard'?flYard():seg==='bm'?flBM():flMine())}
 function flMine(){const ck=coKey(),k=S.fleet[S.view]?S.view:S.ship,own=S.fleet[k],list=coOpen()?coList():[];
  const order=[S.ship,...(ck?[ck]:[]),...Object.keys(S.fleet).filter(x=>SHIPS[x]&&x!==S.ship&&x!==ck).sort((a,b)=>power(b)-power(a))];
  const rail=order.map(x=>{const s=SHIPS[x],fly=x===S.ship,co=x===ck;return`<button class="flS${x===k?' on':''}${fly?' fly':co?' co':''}" data-view="${x}" aria-pressed="${x===k}" style="--sc:${s.col}"><canvas class="thumb" data-k="${x}" width="240" height="150" aria-hidden="true"></canvas><b>${s.name}</b><em>${fly?I('check')+'Flying':co?I('wing')+'Copilot':I('power')+cnum(power(x))}</em></button>`});
@@ -5112,8 +5099,8 @@ function flYard(){const rest=SHIPK.filter(k=>!S.fleet[k]),open=rest.filter(k=>!f
   const btn=lock?`<span class="flLk">${I('lock')}<span>${flLockWhy(k)}</span></span>`:s.hero?`<button class="btn g" data-buy="${k}">Claim free</button>`:`<button class="btn ${S.cr>=s.cost?'g':''}" data-buy="${k}" ${S.cr<s.cost?'disabled':''} aria-label="Buy ${s.name} for ${num(s.cost)} credits">${I('cred')}${num(s.cost)}</button>`;
   return`<div class="card2 flY${on?' on':''}${lock?' lk':''}" data-view="${k}" role="button" tabindex="0" aria-expanded="${on}" style="--sc:${s.col}"><div class="flYr"><canvas class="thumb" data-k="${k}" width="240" height="150" aria-hidden="true"></canvas><div class="flYt"><b style="color:${s.col}">${s.name}</b><span class="flYs">${I(sp.ic)}${s.cls} · ${s.slots} slots</span></div>${btn}</div>${on?`<div class="flx"><p class="mut">${s.desc}</p><div class="roles" style="color:${s.col}"><span>★ ${sp.n}</span>${s.roles.map(r=>`<span>${r}</span>`).join('')}</div>${statBars(k)}<p class="mut flSig">${s.sig}</p>${!lock&&!s.hero&&S.cr<s.cost?`<p class="flNeed">${I('cred')}<span>${num(s.cost-S.cr)} more credits and it is yours.</span></p>`:''}</div>`:''}</div>`};
  const yM=(id,l,n)=>{if(l.indexOf(S.view)>=n)MORE[id]=1;return more(id,l.map(row),n)};
- if(!rest.length)return`<p class="mut flE">You own every ship in the shipyard. The Titan yard is the next step.</p><button class="btn" data-fseg="titan" style="margin-top:8px">${I('star')}See the Titans</button>`;
- return`<h3 class="sh">READY TO BUY<span class="mut">${I('cred')}${num(S.cr)}</span></h3>${yM('yd',open,5)||`<p class="mut flE">Nothing new at pilot level ${S.lvl}. The next ship opens at level ${Math.min(...lk.filter(k=>!SHIPS[k].hero&&!SHIPS[k].art).map(k=>SHIPS[k].rank),999)}.</p>`}${lk.length?`<h3 class="sh">UNLOCKS LATER<span class="mut">${nOwn}/${SHIPK.length} owned</span></h3>${yM('yl',lk,2)}`:''}`}
+ const ti=titanRows();if(!rest.length)return ti||`<p class="mut flE">You own every ship in the yard, titans included.</p>`;
+ return`<h3 class="sh">READY TO BUY<span class="mut">${I('cred')}${num(S.cr)}</span></h3>${yM('yd',open,5)||`<p class="mut flE">Nothing new at pilot level ${S.lvl}. The next ship opens at level ${Math.min(...lk.filter(k=>!SHIPS[k].hero&&!SHIPS[k].art).map(k=>SHIPS[k].rank),999)}.</p>`}${lk.length?`<h3 class="sh">UNLOCKS LATER<span class="mut">${nOwn}/${SHIPK.length} owned</span></h3>${yM('yl',lk,2)}`:''}${ti}`}
 
 // ---- Pilots: the page in the Fleet tab, box opening, trade-ins and the daily free box ----
 // Every roll happens on the server (supabase/pilots-2.27.sql); a box or a trade comes back as the list of cards it gave.
@@ -5272,24 +5259,22 @@ const tNow=()=>Date.now()+TI.off,fmtDur=ms=>{ms=Math.max(0,ms);const d=Math.floo
 async function titanFetch(){if(!AUTH.cloud||!AUTH.uid)return;try{const{data,error}=await AUTH.client.rpc('titan_state_v2');if(error)throw error;TI.days=data.days||0;TI.orders=data.orders||{};TI.off=Date.parse(data.now)-Date.now();TI.ok=1;
  for(const k in TI.orders)if(SHIPS[k]&&!S.fleet[k]&&Date.parse(TI.orders[k].ready)<=tNow()&&!TI.note){TI.note=1;toastMenu(`Your titan ${SHIPS[k].name} is ready to launch in the shipyard.`)}if(!G&&S.tab==='fleet')renderMenu()}catch(e){}}
 const TRN=['','I','II','III'];
-function titanCards(){const pro=proOn(),signed=!!(AUTH.cloud&&AUTH.uid);
- return`<div class="tiH">${I('star')} TITAN CLASS <em>Pro pilots only · built to order</em></div>`+TITANS.map(k=>{const s=SHIPS[k],own=S.fleet[k],act=S.ship===k,o=TI.orders[k],need=s.proM*30,dd=Math.min(TI.days,need),ready=o&&Date.parse(o.ready)<=tNow(),on=S.view===k;
-  let btn;
-  if(act)btn=`<span class="ok" style="display:flex;gap:4px;align-items:center;font-weight:700">${I('check')}Flying</span>`;
-  else if(own)btn=`<button class="btn p" data-fly="${k}">Fly this titan</button>`;
-  else if(o&&ready)btn=`<button class="btn g" data-tlaunch="${k}">${I('star')}Launch ${s.name}</button>`;
-  else if(o){const t0=Date.parse(o.at),t1=Date.parse(o.ready),f=clamp((tNow()-t0)/(t1-t0),0,1);btn=`<div style="flex:1;max-width:240px"><div class="mut" style="font-size:12px;margin-bottom:4px">In the dry dock · ${fmtDur(t1-tNow())} left</div><div class="tbar"><i style="width:${(f*100).toFixed(1)}%"></i></div></div>`}
-  else if(!signed)btn=`<button class="btn" data-tabgo="set">Sign in to order</button>`;
-  else if(!pro)btn=`<button class="btn g" data-pronag="titan">★ Go Pro to unlock</button>`;
-  else if(TI.days<need)btn=`<button class="btn" disabled>${need-TI.days} more Pro days</button>`;
-  else if(S.cr<s.cost)btn=`<button class="btn" disabled>${I('cred')}${num(s.cost)}</button>`;
-  else btn=`<button class="btn g" data-torder="${k}">${TI.arm===k?`Tap again to confirm · ${num(s.cost)}`:`${I('cred')}Order · ${num(s.cost)}`}</button>`;
-  const ck=(okv,txt)=>`<div><span class="${okv?'ok':'no'}">${I(okv?'check':'lock')}</span><span>${txt}</span></div>`;
-  return`<div class="card2 tic t${s.tier} ${on?'on':''}" data-view="${k}" role="button" tabindex="0" style="--tc:${s.col}"><div class="tit"><b>${s.name}</b><span>TITAN ${TRN[s.tier]}</span></div>
-  <canvas class="thumb" data-k="${k}" width="240" height="150" aria-label="${s.name} preview"></canvas>
-  ${on?`<p class="mut" style="margin:6px 0 0">${s.desc}</p><ul>${s.feats.map(f=>`<li>${f}</li>`).join('')}</ul>${statBars(k)}`:`<div class="roles" style="color:${s.col};margin-top:6px">${s.roles.map(r=>`<span>${r}</span>`).join('')}</div>`}
-  ${own?'':!on?`<p class="mut tiq">${s.proM} months of Pro · ${I('cred')}${cnum(s.cost)} · ${s.buildW} week${s.buildW>1?'s':''} to build</p>`:`<div class="treq">${ck(pro,'Loot Fleet Pro active')}<div><span class="${TI.days>=need?'ok':'no'}">${I(TI.days>=need?'check':'lock')}</span><span style="white-space:nowrap">${s.proM} months of Pro history</span><div class="tbar"><i style="width:${(dd/need*100).toFixed(1)}%"></i></div><span class="mut" style="font-size:12px;white-space:nowrap">${dd}/${need} days</span></div>${ck(S.cr>=s.cost||!!o,`${num(s.cost)} credits`)}${ck(!!o,`${s.buildW} week${s.buildW>1?'s':''} in the dry dock after ordering`)}</div>`}
-  <div class="ft"><span class="mut" style="font-size:13px">${s.sig}</span>${btn}</div></div>`}).join('')}
+const titanUp=k=>{const o=TI.orders[k];return!S.fleet[k]&&!!o&&Date.parse(o.ready)<=tNow()};
+function yardSee(){const P=$('panel'),c=P&&P.querySelector('.flY.ti.on');if(!c||S.tab!=='fleet')return;const p=P.getBoundingClientRect(),q=c.getBoundingClientRect();if(q.top<p.top+56||q.bottom>p.bottom-20)P.scrollTop+=q.top-p.top-62}
+// Titans as shipyard rows: the same row as any other ship, its requirements inside when it is open. Owned ones live under Ships.
+function titanRows(){if(!titanTab()&&!(SHIPS[S.view]&&SHIPS[S.view].titan&&!S.fleet[S.view]))return'';
+ const pro=proOn(),signed=!!(AUTH.cloud&&AUTH.uid),ck=(okv,txt)=>`<div><span class="${okv?'ok':'no'}">${I(okv?'check':'lock')}</span><span>${txt}</span></div>`;
+ const row=(k,tag,sub,btn,more)=>{const s=SHIPS[k],on=S.view===k&&FLV.yx;return`<div class="card2 flY ti${on?' on':''}" data-view="${k}" role="button" tabindex="0" aria-expanded="${on}" style="--sc:${s.col};--tc:${s.col}"><div class="flYr"><canvas class="thumb" data-k="${k}" width="240" height="150" aria-hidden="true"></canvas><div class="flYt"><b style="color:${s.col}">${s.name}</b><span class="flYs">${I(tag[0])}${tag[1]}</span><span>${sub}</span></div>${btn}</div>${on?`<div class="flx"><p class="mut">${s.desc}</p><ul>${s.feats.map(f=>`<li>${f}</li>`).join('')}</ul>${statBars(k)}${more}</div>`:''}</div>`};
+ const list=TITANS.filter(k=>!S.fleet[k]).sort((a,b)=>titanUp(b)-titanUp(a)).map(k=>{const s=SHIPS[k],o=TI.orders[k],need=s.proM*30,dd=Math.min(TI.days,need),up=titanUp(k);let btn,sub=`${s.proM} months of Pro`,bar='';
+  if(up){btn=`<button class="btn g" data-tlaunch="${k}">Launch</button>`;sub='Built and waiting'}
+  else if(o){const t0=Date.parse(o.at),t1=Date.parse(o.ready),f=clamp((tNow()-t0)/(t1-t0),0,1);btn=`<span class="flLk"><span>${fmtDur(t1-tNow())}</span></span>`;sub='In the dry dock';bar=`<div class="tbar" style="margin-top:10px"><i style="width:${(f*100).toFixed(1)}%"></i></div>`}
+  else if(!signed)btn=`<button class="btn" data-tabgo="set">Sign in</button>`;
+  else if(!pro)btn=`<button class="btn" data-pronag="titan">${I('star')}Go Pro</button>`;
+  else if(TI.days<need)btn=`<span class="flLk">${I('lock')}<span>${need-TI.days} more Pro days</span></span>`;
+  else{btn=`<button class="btn ${S.cr>=s.cost?'g':''}" data-torder="${k}" ${S.cr<s.cost?'disabled':''} aria-label="Order ${s.name} for ${num(s.cost)} credits">${TI.arm===k?'Confirm?':I('cred')+cnum(s.cost)}</button>`;sub=`${s.buildW} week${s.buildW>1?'s':''} to build`}
+  return row(k,['star','Titan '+TRN[s.tier]],sub,btn,bar+`<div class="treq">${ck(pro,'Loot Fleet Pro active')}<div><span class="${TI.days>=need?'ok':'no'}">${I(TI.days>=need?'check':'lock')}</span><span style="white-space:nowrap">${s.proM} months of Pro history</span><div class="tbar"><i style="width:${(dd/need*100).toFixed(1)}%"></i></div><span class="mut" style="font-size:12px;white-space:nowrap">${dd}/${need} days</span></div>${ck(S.cr>=s.cost||!!o,`${num(s.cost)} credits`)}${ck(!!o,`${s.buildW} week${s.buildW>1?'s':''} in the dry dock after ordering`)}</div>`)});
+ if(!S.fleet.imperion){const c=capMine(),n=capParts();list.push(row('imperion',['crown','Super titan'],c?`${n}/250 components`:'Earned, never sold',`<button class="btn" data-cap="open">${c?'Forge':'How to'}</button>`,`<div class="treq">${ck(!!c,'A Capitol City of your own')}<div><span class="${n>=250?'ok':'no'}">${I(n>=250?'check':'lock')}</span><span style="white-space:nowrap">250 components</span><div class="tbar"><i style="width:${n/2.5}%"></i></div><span class="mut" style="font-size:12px">${n}/250</span></div></div>`))}
+ return list.length?`<h3 class="sh">TITANS<span class="mut">Built to order</span></h3>${list.join('')}`:''}
 let selItem=null,sellArm=0;
 function affLine(it){return it.aff.slice(0,2).map(([k,v])=>`${AFF[k].neg?'−':'+'}${v}${AFF[k].u} ${AFF[k].n}`).join(' · ')}
 function tile(it){const eq=Object.values(S.equip).includes(it.id),bt=!eq&&betterFor(it);
@@ -5595,7 +5580,7 @@ $('panel').addEventListener('click',e=>{
  else if(q('[data-brgo]')){brStart();return}
  else if(el=q('[data-pronag]')){showPro(el.dataset.pronag)}
  else if(el=q('[data-torder]')){const k=el.dataset.torder,sx=SHIPS[k];if(TI.busy||S.cr<sx.cost)return;if(TI.arm!==k){TI.arm=k;setTimeout(()=>{if(TI.arm===k){TI.arm=null;if(!G)renderMenu()}},4000)}else{TI.arm=null;TI.busy=1;(async()=>{try{const{data,error}=await AUTH.client.rpc('titan_order_v2',{p_ship:k});if(error)throw error;S.cr-=sx.cost;save();try{pushSave()}catch(_){}TI.orders[k]={at:new Date(tNow()).toISOString(),ready:data};sfx('buy');toastMenu(`${sx.name} is in the dry dock. Ready in ${fmtDur(Date.parse(data)-tNow())}.`);track('titan_order',{ship:k});titanFetch()}catch(e){toastMenu('Order failed: '+String(e.message||e).slice(0,80))}TI.busy=0;if(!G)renderMenu()})()}}
- else if(el=q('[data-tlaunch]')){const k=el.dataset.tlaunch,o=TI.orders[k];if(o&&Date.parse(o.ready)<=tNow()&&!S.fleet[k]){S.fleet[k]={up:{}};S.ship=k;S.view=k;save();try{pushSave()}catch(_){}sfx('level');banner&&0;toastMenu(`${SHIPS[k].name} has launched. Welcome to the Titan class.`);track('titan_launch',{ship:k})}}
+ else if(el=q('[data-tlaunch]')){const k=el.dataset.tlaunch,o=TI.orders[k];if(o&&Date.parse(o.ready)<=tNow()&&!S.fleet[k]){S.fleet[k]={up:{}};S.ship=k;S.view=k;setTimeout(()=>{$('panel').scrollTop=0},30);save();try{pushSave()}catch(_){}sfx('level');banner&&0;toastMenu(`${SHIPS[k].name} has launched. Welcome to the Titan class.`);track('titan_launch',{ship:k})}}
  else if(el=q('[data-buy]')){const k=el.dataset.buy;if(!S.fleet[k]&&S.cr>=SHIPS[k].cost&&(SHIPS[k].hero?heroOpen(k):S.lvl>=SHIPS[k].rank)&&!(SHIPS[k].art&&(S.ar?S.ar.rt:0)<SHIPS[k].art)){S.cr-=SHIPS[k].cost;S.fleet[k]={up:{}};if(coOpen())toastMenu(`${SHIPS[k].name} joined your fleet. Fly it, or make it your copilot.`);else S.ship=k;S.view=k;FLV.seg='own';FLV.for=k;keep=false;sfx('buy');ripple(0,0,2);if(savePromptOK()&&Date.now()-(S.nagT||0)>2*60000){S.nagT=Date.now();setTimeout(()=>{save();openSignup('ship')},900)}}}
  else if(el=q('[data-fly]')){const nk=el.dataset.fly;if(!titanOK(nk)){showPro('titan');return}
   // flying the copilot hull yourself swaps the two seats
@@ -7181,6 +7166,7 @@ body.bossOn:has(#obj.boss) #boss{top:50px}
 .flYt span{display:flex;gap:5px;align-items:center;font-size:12px;line-height:1.25;color:var(--dim);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.flYt .flYs{color:var(--gd);margin-top:2px}.flYt .ic{flex:none;width:13px;height:13px}
 .flYr .btn{min-height:44px}
 .flLk{display:inline-flex;align-items:center;gap:5px;max-width:128px;font-size:12px;line-height:1.2;color:var(--dim);text-align:right}.flLk .ic{flex:none;width:14px;height:14px}
+.flY.ti{background:radial-gradient(120% 140% at 0% 50%,color-mix(in srgb,var(--tc) 15%,transparent),transparent 60%),linear-gradient(160deg,#120c26,#0a0718);border-color:color-mix(in srgb,var(--tc) 38%,transparent)}.flY.ti .flx ul{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.5;color:#d8d3f0}
 .flY .flx{padding-top:8px;border-top:1px solid rgba(255,255,255,.07)}
 .flNeed{display:flex;gap:6px;align-items:center;margin:10px 0 0!important;font-size:13px;color:var(--gd)}
 .flE{margin:10px 2px}.flFoot{margin:14px 2px 0;font-size:12.5px;text-align:center}

@@ -759,3 +759,9 @@ Run these as part of the daily routine; the Monday run does the weekly ones.
 
 ## 2027-01-01 (hourly run, 21:40 CST)
 - No change shipped. Reused today's GSC/GA4 pull (10:40 entry); daily report already sent at 13:50. Only commit on main since the 20:40 entry is a reel log (f5aadc8, no site pages touched), so the 14:40 audit of all 54 pages still stands and further edits before a recrawl would be churn. Main deploy f5aadc8 healthy (Vercel success). Next useful step unchanged: tomorrow's fresh GSC/GA4 pull (indexing of /3d-browser-game and the 20 PC pages).
+
+## 2027-01-01 (hourly run, 22:40 CST)
+- Data: reused today's GSC/GA4 pull (10:40 entry); daily report already sent at 13:50. No Chrome work needed (no new or changed URLs).
+- Shipped (accuracy fix, body copy only, no titles or metas touched): game 2.29.6 (45cbbc5) folded the Titans page into the Shipyard, so the guide's #ships text was wrong. It now says the Fleet tab has four pages (Ships, Pilots, Shipyard with the Titans as its last section, Market); checked against the Fleet tab code and titanRows in src/game.src.html. The rebuild also refreshed the homepage video carousel and its VideoObject data with reel_22 (already in the reel data). Sitemap dates unchanged (/, /guides already 2027-01-01). JSON-LD on both pages parses.
+- v2-launch: nothing ported (its guide has no Fleet-pages text).
+- Watch: unchanged. Next useful step: tomorrow's fresh GSC/GA4 pull (indexing of /3d-browser-game and the 20 PC pages).

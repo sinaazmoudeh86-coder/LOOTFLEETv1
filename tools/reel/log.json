@@ -79,7 +79,8 @@
     "views": 125,
     "likes": 1,
     "comments": 0
-   }
+   },
+   "yt_views": 87
   },
   {
    "at": "2026-12-27T17:41-06:00",
@@ -105,7 +106,8 @@
     "views": 89,
     "likes": 1,
     "comments": 0
-   }
+   },
+   "yt_views": 34
   },
   {
    "at": "2026-12-27T18:14-06:00",
@@ -122,7 +124,8 @@
    "thumb": "img/fb/reel_7.webp",
    "platform": "youtube_short",
    "posted_by": "interactive session",
-   "youtube": "https://youtube.com/shorts/RBPrR7kIlO8"
+   "youtube": "https://youtube.com/shorts/RBPrR7kIlO8",
+   "yt_views": 28
   },
   {
    "at": "2026-12-27T20:33-06:00",
@@ -155,7 +158,8 @@
     "views": 74,
     "likes": 1,
     "comments": 0
-   }
+   },
+   "yt_views": 20
   },
   {
    "at": "2026-12-28T12:21-06:00",
@@ -188,7 +192,8 @@
     "views": 196,
     "likes": 1,
     "comments": 0
-   }
+   },
+   "yt_views": 17
   },
   {
    "at": "2026-12-28T17:20-06:00",
@@ -234,7 +239,8 @@
     "views": 54,
     "likes": 2,
     "comments": 0
-   }
+   },
+   "yt_views": 59
   },
   {
    "at": "2026-12-28T20:15-06:00",
@@ -280,7 +286,8 @@
     "views": 370,
     "likes": 2,
     "comments": 0
-   }
+   },
+   "yt_views": 32
   },
   {
    "at": "2026-12-29T12:24-06:00",
@@ -326,7 +333,8 @@
     "likes": 2,
     "comments": 0
    },
-   "youtube": "https://youtube.com/shorts/fr-EvZZTeIw"
+   "youtube": "https://youtube.com/shorts/fr-EvZZTeIw",
+   "yt_views": 28
   },
   {
    "at": "2026-12-29T17:18-06:00",
@@ -369,7 +377,8 @@
     "likes": 2,
     "comments": 0
    },
-   "youtube": "https://youtube.com/shorts/8kVkwLY2kgw"
+   "youtube": "https://youtube.com/shorts/8kVkwLY2kgw",
+   "yt_views": 33
   },
   {
    "at": "2026-12-29T20:24-06:00",
@@ -411,7 +420,8 @@
     "likes": 1,
     "comments": 0
    },
-   "youtube": "https://youtube.com/shorts/e7c9d_mrHEc"
+   "youtube": "https://youtube.com/shorts/e7c9d_mrHEc",
+   "yt_views": 6
   },
   {
    "at": "2026-12-30T12:22-06:00",
@@ -453,7 +463,8 @@
     "likes": 1,
     "comments": 0
    },
-   "youtube": "https://youtube.com/shorts/1XijvjwDs9Q"
+   "youtube": "https://youtube.com/shorts/1XijvjwDs9Q",
+   "yt_views": 22
   },
   {
    "at": "2026-12-30T17:18-06:00",
@@ -495,7 +506,8 @@
     "likes": 0,
     "comments": 0
    },
-   "youtube": "https://youtube.com/shorts/tsWkFJ8RMG4"
+   "youtube": "https://youtube.com/shorts/tsWkFJ8RMG4",
+   "yt_views": 6
   },
   {
    "at": "2026-12-30T20:16-06:00",
@@ -565,7 +577,8 @@
     "likes": 0,
     "comments": 0
    },
-   "youtube": "https://youtube.com/shorts/MZEhsrqb1wM"
+   "youtube": "https://youtube.com/shorts/MZEhsrqb1wM",
+   "yt_views": 25
   },
   {
    "at": "2026-12-31T12:24-06:00",
@@ -635,7 +648,8 @@
     "likes": 0,
     "comments": 0
    },
-   "youtube": "https://youtube.com/shorts/qCsb9pT1Z3s"
+   "youtube": "https://youtube.com/shorts/qCsb9pT1Z3s",
+   "yt_views": 31
   },
   {
    "at": "2026-12-31T13:05-06:00",
@@ -705,7 +719,8 @@
     "likes": 0,
     "comments": 0
    },
-   "youtube": "https://youtube.com/shorts/o2Pj-2LZIZI"
+   "youtube": "https://youtube.com/shorts/o2Pj-2LZIZI",
+   "yt_views": 28
   },
   {
    "at": "2027-01-01T12:20-06:00",
@@ -777,7 +792,8 @@
     "views": 115,
     "likes": 0,
     "comments": 0
-   }
+   },
+   "yt_views": 14
   },
   {
    "at": "2027-01-01T17:16-06:00",
@@ -847,7 +863,8 @@
     "views": 215,
     "likes": 0,
     "comments": 0
-   }
+   },
+   "yt_views": 4
   },
   {
    "at": "2027-01-01T20:14-06:00",
@@ -905,7 +922,9 @@
    "thumb": "img/fb/reel_22.webp",
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
-   "url": "https://www.facebook.com/reel/30344518028499539/"
+   "url": "https://www.facebook.com/reel/30344518028499539/",
+   "youtube": "https://youtube.com/shorts/X6bBtT4QyB8",
+   "yt_views": 0
   }
  ]
 }

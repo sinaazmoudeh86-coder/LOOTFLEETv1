@@ -20,7 +20,7 @@ html = re.sub(r'<script>window\.dataLayer=.*?</script>\n', '', html, flags=re.S)
 html = re.sub(r'<link rel="canonical"[^>]*>\n?', '', html)
 html = re.sub(r'<meta property="og:[^>]*>', '', html)
 html = re.sub(r'<link rel="manifest"[^>]*>\n?', '', html)
-html = html.replace('<script src="vendor/supabase/supabase.js"></script>\n', '')
+html = html.replace('<script defer src="vendor/supabase/supabase.js"></script>\n', '')
 html = re.sub(r'<title>.*?</title>', '<title>Loot Fleet</title>', html, count=1)
 
 # local-only config: no Supabase, no Stripe, legal pages on lootfleet.com (allowed by CrazyGames)
@@ -28,8 +28,8 @@ cfg = ("window.LOOTFLEET={supabaseUrl:'',supabaseAnonKey:'',proLink:'',proPortal
        f"portal:'{portal}',privacy:'https://lootfleet.com/privacy',terms:'https://lootfleet.com/terms'}};")
 open(os.path.join(out, 'config.live.js'), 'w').write(cfg + '\n')
 if portal == 'crazygames':
-    html = html.replace('<script src="config.live.js"></script>',
-                        '<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>\n<script src="config.live.js"></script>')
+    html = html.replace('<script defer src="config.live.js"></script>',
+                        '<script defer src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>\n<script defer src="config.live.js"></script>')
 assert 'config.live.js' in html and 'googletagmanager' not in html and '_vercel' not in html
 open(os.path.join(out, 'index.html'), 'w').write(html)
 

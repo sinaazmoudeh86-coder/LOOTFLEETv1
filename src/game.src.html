@@ -41,8 +41,44 @@ body:has(#login:not(.hide)) #mts,body:has(#pickS:not(.hide)) #mts{display:none!i
 /* the hangar tour explains the Flight Plan, so it stays visible during the tour */
 body.tour #nextS{visibility:visible!important}
 </style>
+<style>
+/* ============ Loading screen ============ */
+.boot{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(120% 80% at 50% 40%,#151033 0%,#05030d 62%);color:#efeaff;font-family:'Chakra Petch',system-ui,sans-serif}
+.boot img{width:150px;height:150px;filter:drop-shadow(0 0 26px rgba(61,240,255,.35));animation:bootF 2.6s ease-in-out infinite}
+.bootBar{width:min(240px,60vw);height:4px;border-radius:4px;background:rgba(61,240,255,.14);overflow:hidden}
+.bootBar i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,#3df0ff,#ff3d8b);animation:bootB 1.15s cubic-bezier(.4,0,.2,1) infinite}
+.boot p{margin:2px 0 0;font-size:15px;font-weight:600;letter-spacing:.04em}
+.boot small{max-width:300px;font-size:12.5px;line-height:1.4;color:#a39bcc}
+@keyframes bootB{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@keyframes bootF{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.boot img,.bootBar i{animation:none}.bootBar i{width:100%}}
+#lfGo{padding:12px 24px;border-radius:12px;border:0;background:#3df0ff;color:#04121a;font:700 16px 'Chakra Petch',system-ui,sans-serif;min-height:44px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+<script>
+/* Loading watchdog. Lives in the head so it works even when the rest of the page never arrives:
+   a download that stops moving is retried once by itself, then the player gets a Reload button. */
+(function(){var K='lf_boot',last=-1,still=0,t0=Date.now(),tries=0,shown=0;try{tries=+sessionStorage.getItem(K)||0}catch(e){}
+function ev(n){try{if(window.gtag)gtag('event',n,{stage:document.readyState})}catch(e){}}
+function go(){location.reload()}
+function say(h,p){var m=document.getElementById('loadMsg');if(!m){if(!document.body)return;m=document.createElement('div');m.id='loadMsg';m.className='boot';m.style.zIndex=9999;document.body.appendChild(m)}
+ if(shown===h)return;if(!shown)ev('load_slow');shown=h;m.setAttribute('role','alert');m.innerHTML='<p></p><small></small><button id="lfGo">Reload</button>';m.children[0].textContent=h;m.children[1].textContent=p;m.children[2].onclick=go}
+addEventListener('error',function(e){var t=e.target;if(!window.__lfOK&&t&&t.tagName==='SCRIPT'&&/vendor|config\.live|three/.test(t.src||''))still=99},true);
+var iv=setInterval(function(){
+ if(window.__lfOK){clearInterval(iv);try{sessionStorage.removeItem(K)}catch(e){}var m=document.getElementById('loadMsg');if(m)m.remove();return}
+ if(document.hidden){t0+=1000;return}
+ var n=(document.body?document.body.textContent.length:0)+(window.performance&&performance.getEntriesByType?performance.getEntriesByType('resource').length:0);
+ if(n===last)still++;else{last=n;if(still<99)still=0}
+ var lim=document.readyState==='loading'?8:18;
+ if(still>=lim&&tries<1&&navigator.onLine!==false){tries=1;try{sessionStorage.setItem(K,'1');if(sessionStorage.getItem(K)==='1'){clearInterval(iv);ev('load_retry');go();return}}catch(e){}}
+ if(still>=lim)say('The download stopped','Your connection dropped out for a moment. Tap to try again.');
+ else if(Date.now()-t0>25000)say('Still loading','Your connection looks slow. It will start by itself, or you can try again.')
+},1000)})()
+</script>
 </head>
 <body>
+<div id="loadMsg" class="boot"><img src="logo.webp" alt="" width="150" height="150"><div class="bootBar"><i></i></div><p>Warming up the engines…</p><small>You only steer. Your guns aim and fire on their own.</small></div>
 <canvas id="cv"></canvas>
 <style>
 #login{position:fixed;inset:0;z-index:50;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:max(28px,env(safe-area-inset-top)) 16px 40px;background:radial-gradient(ellipse at 50% 20%,rgba(10,14,30,.55),rgba(5,6,14,.9) 70%);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
@@ -795,7 +831,6 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
 .cmul{display:flex;flex-direction:column;gap:2px;margin-left:auto;font-size:12px;font-weight:600}.cmul span{display:flex;align-items:center;gap:4px}.cmul .ic{width:13px;height:13px}
 .ctn{font-size:12px;color:var(--dim);margin:-6px 2px 12px}
 </style>
-<div id="loadMsg" class="boot"><img src="logo.webp" alt="" width="150" height="150"><div class="bootBar"><i></i></div><p>Warming up the engines…</p><small>You only steer. Your guns aim and fire on their own.</small></div>
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
@@ -937,11 +972,8 @@ body:has(#hud:not(.hide)) #coach{bottom:auto;top:max(112px,calc(env(safe-area-in
  <div id="ovSave" class="hide"></div>
  <div class="mb ovF"><button id="againB" class="pri" style="color:#04121a">Fly again</button><button id="nextB">Next tier</button><button id="hangB">Hangar</button></div></div>
 
-<script>setTimeout(()=>{if(!window.__ps){document.getElementById('loadMsg').textContent='The 3D engine could not load. Check your connection and reload the page.'}},12000)</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="config.live.js"></script>
-<script>setTimeout(function(){if(window.__lfOK)return;var d=document.createElement('div');d.setAttribute('role','alert');d.style.cssText='position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:#05030d;color:#e8e6ff;font:16px system-ui,sans-serif';d.innerHTML='<b style="font-size:22px">Loot Fleet couldn\'t start</b><span style="max-width:420px;color:#a39bcc">Check your connection and try again. If it keeps happening, your browser may not support WebGL.</span><button style="padding:12px 22px;border-radius:12px;border:0;background:#3df0ff;color:#04121a;font-weight:700;font-size:16px" onclick="location.reload()">Reload</button>';document.body.appendChild(d);var t=setInterval(function(){if(window.__lfOK){d.remove();clearInterval(t)}},1000)},15000)</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script defer src="config.live.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
@@ -1432,7 +1464,7 @@ function loadLocal(k){try{const r=JSON.parse(localStorage.getItem(k)||'null');if
 let S=loadLocal(GUEST_KEY);
 const save=()=>persist();
 /* ===================== ACCOUNTS (Supabase) ===================== */
-const LF_BUILD='2.29.4';
+const LF_BUILD='2.29.5';
 const SANDBOX=/(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname)||location.protocol==='file:';
 const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());const NATIVE_CB='com.lootfleet.game://auth';const WEB_GAME='https://lootfleet.com/game';
 if(NATIVE)document.documentElement.classList.add('native');
@@ -7398,16 +7430,6 @@ body:has(#over:not(.hide)) .blbl,body:has(#pause:not(.hide)) .blbl{display:none!
  body.tabC:not(.shMin) #tag,body.tabC:not(.shMin) #nextS{display:none}
 }
 
-/* ============ Loading screen ============ */
-.boot{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(120% 80% at 50% 40%,#151033 0%,#05030d 62%);color:#efeaff;font-family:'Chakra Petch',system-ui,sans-serif}
-.boot img{width:150px;height:150px;filter:drop-shadow(0 0 26px rgba(61,240,255,.35));animation:bootF 2.6s ease-in-out infinite}
-.bootBar{width:min(240px,60vw);height:4px;border-radius:4px;background:rgba(61,240,255,.14);overflow:hidden}
-.bootBar i{display:block;width:40%;height:100%;border-radius:4px;background:linear-gradient(90deg,transparent,#3df0ff,#ff3d8b);animation:bootB 1.15s cubic-bezier(.4,0,.2,1) infinite}
-.boot p{margin:2px 0 0;font-size:15px;font-weight:600;letter-spacing:.04em}
-.boot small{max-width:300px;font-size:12.5px;line-height:1.4;color:#a39bcc}
-@keyframes bootB{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
-@keyframes bootF{50%{transform:translateY(-6px)}}
-@media (prefers-reduced-motion:reduce){.boot img,.bootBar i{animation:none}.bootBar i{width:100%}}
 /* ============ Steering hint (training flight, first seconds) ============ */
 #steerH{position:fixed;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 150px);transform:translateX(-50%);display:none;flex-direction:column;align-items:center;gap:10px;pointer-events:none;z-index:3}
 body.steer #steerH{display:flex}

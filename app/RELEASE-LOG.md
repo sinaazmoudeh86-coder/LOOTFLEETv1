@@ -6,7 +6,8 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Track / status | Notes |
 |---|---|---|---|---|
-| 2027-01-01 | 2.0.13 (code 2020) | 2.27.0 | production, sent for Google review (Jan 1, 13:25 CT) | Promoted by hand in Play Console from library bundle 2020: release "2020 (2.0.13)", full rollout, release notes from What's New below. Two warnings: the usual missing deobfuscation file, and a larger download (the game pictures now ship inside the app). Managed publishing is off, so it goes live when Google approves it. Earlier state of this row: | Run 53161787712, started by hand from a chat after the scheduled run lost access to the repo. Supersedes 2.0.12 (never promoted). 2.0.10 is live in production (published Dec 30), so nothing is in review: promote library bundle 2020 to production in Play Console (full rollout, release notes from What's New below) and send for review. |
+| 2027-01-02 | 2.0.14 (code 2021) | 2.29.6 | production, sent for Google review (Jan 2, 09:17 CT) | Run 53315917015 (internal track, draft). 2.0.13 was live (published Jan 1) and nothing was in review, so it was promoted by hand in Play Console from library bundle 2021: release "2021 (2.0.14)", full rollout, release notes from What's New below. One warning, the usual one: no deobfuscation file. Managed publishing is off, so it goes live when Google approves it. |
+| 2027-01-01 | 2.0.13 (code 2020) | 2.27.0 | LIVE in production (published Jan 1; sent for review 13:25 CT) | Promoted by hand in Play Console from library bundle 2020: release "2020 (2.0.13)", full rollout, release notes from What's New below. Two warnings: the usual missing deobfuscation file, and a larger download (the game pictures now ship inside the app). Managed publishing is off, so it goes live when Google approves it. Earlier state of this row: | Run 53161787712, started by hand from a chat after the scheduled run lost access to the repo. Supersedes 2.0.12 (never promoted). 2.0.10 is live in production (published Dec 30), so nothing is in review: promote library bundle 2020 to production in Play Console (full rollout, release notes from What's New below) and send for review. |
 | 2026-12-31 | 2.0.12 (code 2019) | 2.22.0 | internal, draft (uploaded) | Run 52988625176. Production promotion pending: no Chrome in this run. Supersedes 2.0.11 (never promoted). If 2.0.10's review is done, promote library bundle 2019 to production in Play Console (full rollout, release notes from app/play-listing/whatsnew/whatsnew-en-US) and send for review. |
 | 2026-12-30 | 2.0.11 (code 2018) | 2.21.4 | internal, draft (uploaded) | Run 52778324087. Production promotion pending: no Chrome in this run. 2.0.10 was sent for Google review early Dec 30; once that review is done, promote library bundle 2018 to production in Play Console (full rollout, release notes from app/play-listing/whatsnew/whatsnew-en-US) and send for review. |
 | 2026-12-29 | 2.0.10 (code 2017) | 2.21.3 | production, sent for Google review (Dec 30, early morning CT) | Run 52549995948. Promoted by hand from library bundle 2017, full rollout. |
@@ -24,6 +25,7 @@ Written by the once-a-morning app release. The newest entries go at the top. "Ga
 
 | Date | App version | Game | Status | Notes |
 |---|---|---|---|---|
+| 2027-01-02 | 2.0.14 (build 2030) | 2.29.6 | uploaded, not submitted (App Store Connect is still signed out in Sina's Chrome, seen Jan 2 09:18 CT) | Run 53315919354 on macos-15-intel, upload succeeded. Supersedes 2.0.13 (build 2029, never submitted). Nothing is in review: once Sina signs in, rename the prepared 2.0.10 page to 2.0.14 (or create 2.0.14), attach build 2030, What's New below, release automatically, finish the iPad preview, then Add for Review. |
 | 2027-01-01 | 2.0.13 (build 2029) | 2.27.0 | uploaded, not submitted (App Store Connect is signed out in Sina's Chrome, seen Jan 1 13:26 CT) | Run 53161789827 on macos-15-intel, upload succeeded (same notice 90725 about the iOS 27 SDK). Supersedes 2.0.12 (build 2028, never submitted). Nothing is in review: rename the prepared 2.0.10 page to 2.0.13 (or create 2.0.13), attach this build, What's New below, release automatically, finish the iPad preview, then Add for Review. |
 | 2026-12-31 | 2.0.12 (build 2028) | 2.22.0 | uploaded, not submitted | Run 52988627832 on macos-15-intel, upload succeeded (same notice 90725 about the iOS 27 SDK). Submission pending: no browser in this run. Supersedes 2.0.11 (build 2027, never submitted). Nothing is in review, so once Sina signs in to App Store Connect: rename the prepared 2.0.10 page to 2.0.12 (or create 2.0.12), attach build 2028, What's New below, release automatically, finish the iPad preview, then Add for Review. |
 | 2026-12-30 | 2.0.11 (build 2027) | 2.21.4 | uploaded, not submitted | Run 52778328243 on macos-15-intel, upload succeeded (same notice 90725 about the iOS 27 SDK). Submission pending: no browser in this run. Nothing is in review (2.0.10 was never submitted), so once Sina signs in to App Store Connect, the prepared 2.0.10 page can be renamed to 2.0.11 with build 2027 attached (or create 2.0.11), What's New below, release automatically, then Add for Review. |
@@ -66,6 +68,14 @@ Waiting on Sina:
 - Trailers: both files were delivered to Sina; the YouTube upload (needed for the Play listing video) and the App Store preview upload are his, because the files are larger than the 3.8 MB the browser tool can upload.
 - App Store Connect shows two notices for China mainland distribution, both due by Jan 31, 2027: a security assessment and an AI-generated content (AIGC) services declaration.
 - Play target audience (18 and over only today, set Jun 30), the trader status declaration (due Feb 2027) and the Korea rating number in App Store Connect.
+
+## What's New (2027-01-02, app 2.0.14 / game 2.29.6)
+
+- New crew bay: your pilot, ship and copilot side by side in live 3D
+- Ship pictures in chat, rankings, the galaxy map, sieges and the Arena
+- Titans now live in the Shipyard, so the Fleet menu is simpler
+- Faster loading that recovers from a slow connection by itself
+- Safer saves, small fixes and polish
 
 ## What's New (2027-01-01, app 2.0.13 / game 2.27.0)
 

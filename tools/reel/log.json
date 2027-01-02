@@ -151,7 +151,7 @@
    "url": "https://www.facebook.com/reel/1202933389346488/",
    "youtube": "https://youtube.com/shorts/yTZtadoW4_c",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
+    "read": "2027-01-01T20:08-06:00",
     "views": 74,
     "likes": 1,
     "comments": 0
@@ -184,7 +184,7 @@
    "url": "https://www.facebook.com/reel/2158536381483281/",
    "youtube": "https://youtube.com/shorts/Uqw8EVayyEI",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
+    "read": "2027-01-01T20:08-06:00",
     "views": 196,
     "likes": 1,
     "comments": 0
@@ -230,8 +230,8 @@
    "url": "https://www.facebook.com/reel/1403284728425084/",
    "youtube": "https://youtube.com/shorts/6Mbt-9MijTk",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
-    "views": 53,
+    "read": "2027-01-01T20:08-06:00",
+    "views": 54,
     "likes": 2,
     "comments": 0
    }
@@ -276,7 +276,7 @@
    "url": "https://www.facebook.com/reel/1452288613350179/",
    "youtube": "https://youtube.com/shorts/xRQdmGbX6V8",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
+    "read": "2027-01-01T20:08-06:00",
     "views": 370,
     "likes": 2,
     "comments": 0
@@ -321,7 +321,7 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/30087564920878091/",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
+    "read": "2027-01-01T20:08-06:00",
     "views": 92,
     "likes": 2,
     "comments": 0
@@ -364,7 +364,7 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1509131671197615/",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
+    "read": "2027-01-01T20:08-06:00",
     "views": 86,
     "likes": 2,
     "comments": 0
@@ -406,8 +406,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1253462160679363/",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
-    "views": 65,
+    "read": "2027-01-01T20:08-06:00",
+    "views": 66,
     "likes": 1,
     "comments": 0
    },
@@ -448,8 +448,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1729447415246115/",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
-    "views": 84,
+    "read": "2027-01-01T20:08-06:00",
+    "views": 87,
     "likes": 1,
     "comments": 0
    },
@@ -490,7 +490,7 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/2330512554397917/",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
+    "read": "2027-01-01T20:08-06:00",
     "views": 243,
     "likes": 0,
     "comments": 0
@@ -560,7 +560,7 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1184669447268933/",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
+    "read": "2027-01-01T20:08-06:00",
     "views": 234,
     "likes": 0,
     "comments": 0
@@ -630,8 +630,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1761546285342335/",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
-    "views": 140,
+    "read": "2027-01-01T20:08-06:00",
+    "views": 142,
     "likes": 0,
     "comments": 0
    },
@@ -700,8 +700,8 @@
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1134170449610688/",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
-    "views": 60,
+    "read": "2027-01-01T20:08-06:00",
+    "views": 62,
     "likes": 0,
     "comments": 0
    },
@@ -773,8 +773,8 @@
    "url": "https://www.facebook.com/reel/985588281151677/",
    "youtube": "https://youtube.com/shorts/6_T1oAg4X0A",
    "stats": {
-    "read": "2027-01-01T17:10-06:00",
-    "views": 83,
+    "read": "2027-01-01T20:08-06:00",
+    "views": 115,
     "likes": 0,
     "comments": 0
    }
@@ -841,7 +841,71 @@
    "platform": "facebook_reel",
    "posted_by": "fb-post (API)",
    "url": "https://www.facebook.com/reel/1627512292397616/",
-   "youtube": "https://youtube.com/shorts/Z4n1nGumHGg"
+   "youtube": "https://youtube.com/shorts/Z4n1nGumHGg",
+   "stats": {
+    "read": "2027-01-01T20:08-06:00",
+    "views": 215,
+    "likes": 0,
+    "comments": 0
+   }
+  },
+  {
+   "at": "2027-01-01T20:14-06:00",
+   "date": "2027-01-01",
+   "reel": "reel_22",
+   "format": "tile",
+   "scene": "boss (--endgame, bossat 5.8)",
+   "ship": "sovereign",
+   "tier": 3,
+   "feature": "campaign tiers / tier scaling",
+   "hook": "Beat all 18 worlds. Then tier up.",
+   "hook_style": "escalation",
+   "beats": [
+    {
+     "head": "BEAT ALL 18 WORLDS. / THEN *TIER UP*",
+     "sub": "Each new tier makes every enemy tougher",
+     "screen": "live",
+     "secs": 3.0
+    },
+    {
+     "head": "TIER 3: *10X* / ENEMY HULL",
+     "sub": "Tier 2 doubles it. Every tier after is x5",
+     "screen": "live",
+     "secs": 2.6
+    },
+    {
+     "head": "THEN THE *BOSS*. / STILL NO CONTEST",
+     "sub": "A fully upgraded supercarrier and its wing",
+     "screen": "live",
+     "secs": 3.8
+    },
+    {
+     "head": "18 WORLDS. / NO *TOP* TIER",
+     "sub": "Tougher tiers pay bigger rewards",
+     "screen": "campaign",
+     "secs": 2.6
+    }
+   ],
+   "caption_angle": "tier scaling numbers (x10 hull at tier 3, x5 per tier, no top tier) + one-shot payoff + free/no-download line",
+   "tags": [
+    "#lootfleet",
+    "#vampiresurvivorslike",
+    "#bullethell",
+    "#spaceshooter",
+    "#roguelite",
+    "#webgame",
+    "#freegames",
+    "#mobilegames"
+   ],
+   "experiment": "tier-scaling feature retold with an escalation hook + boss kill (reel_12 told it as a number claim: 92 views)",
+   "oneshot": 0.958,
+   "hugging_avg": 0.0,
+   "around_avg": 69.9,
+   "fighters": 27,
+   "thumb": "img/fb/reel_22.webp",
+   "platform": "facebook_reel",
+   "posted_by": "fb-post (API)",
+   "url": "https://www.facebook.com/reel/30344518028499539/"
   }
  ]
 }
